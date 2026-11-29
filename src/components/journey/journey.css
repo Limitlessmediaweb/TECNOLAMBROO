@@ -341,6 +341,10 @@
 .sj-photo--static img {
   aspect-ratio: 8 / 5;
 }
+/* Telefoni e tablet: nell'hero c'è già la clip a tutto schermo (HeroClip), la foto non serve */
+html[data-touch] .sj-photo--static {
+  display: none;
+}
 /* Clip in loop nel riquadro di un capitolo (LoopVideo): stesso formato 4:3 delle foto */
 .sj-photo--clip video {
   display: block;
@@ -866,7 +870,7 @@ html[data-js]:not([data-touch]) .sj[data-sj-fade="1"] .sj-stage::after {
   height: 100svh;
   z-index: 0;
   overflow: hidden;
-  background: #05090d center / cover no-repeat;
+  background: radial-gradient(90% 70% at 70% 40%, #10273a 0%, #05090d 70%);
   pointer-events: none;
 }
 .sj-clip video {

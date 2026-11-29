@@ -25,7 +25,10 @@ export function HeroClip() {
     const box = boxRef.current;
     if (!client || !video || !box) return;
     const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
-    if (window.matchMedia(MQ.reduce).matches || nav.connection?.saveData) return; // solo poster
+    if (window.matchMedia(MQ.reduce).matches || nav.connection?.saveData) {
+      box.setAttribute("data-playing", ""); // solo poster, fermo
+      return;
+    }
     let io: IntersectionObserver | null = null;
     let idle = 0;
     const begin = () => {
@@ -62,7 +65,9 @@ export function HeroClip() {
   if (!client) return null;
   const poster = small ? HERO_CLIP.posterMobile : HERO_CLIP.poster;
   return (
-    <div ref={boxRef} className="sj-clip" aria-hidden="true" style={{ backgroundImage: `url(${poster})` }}>
+    // il poster sta solo sul video, che compare in dissolvenza quando parte: nessun riquadro a tutto
+    // schermo dipinto dopo l'idratazione (non diventa l'elemento LCP)
+    <div ref={boxRef} className="sj-clip" aria-hidden="true">
       <video ref={ref} muted loop playsInline preload="none" poster={poster} disablePictureInPicture disableRemotePlayback />
     </div>
   );
