@@ -2,19 +2,18 @@
 
 import Image from "next/image";
 import NextLink from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowDown, ArrowRight, Play, RotateCcw, ShieldCheck } from "lucide-react";
 import { isTouch, loadGsap, MQ } from "@/lib/motion";
 import { CHAPTER_EDGES, L, PANEL_WINDOWS, chapterOfP, clamp01, sOfP, sstep } from "@/lib/journey/path";
 import type { JourneyScene } from "@/lib/journey/scene";
-import { HeroCode, HeroCtas, HeroLead, HeroMedia, readHeroVariant, type HeroVariantId } from "./HeroVariant";
 import "./journey.css";
 
 export type JourneyText = Record<
   | "aria" | "scroll" | "skip" | "hudTitle" | "signal"
   | "c1" | "c2" | "c3" | "c4" | "c5" | "c6" | "c7"
-  | "heroEyebrow" | "heroTitle" | "heroText" | "fact1k" | "fact1v" | "fact2k" | "fact2v" | "fact3k" | "fact3v" | "iso" | "heroPhotoAlt"
+  | "heroEyebrow" | "heroTitle" | "heroText" | "heroCode" | "heroCodeLabel" | "heroVideoAlt" | "heroVideoRec" | "heroVideoCap" | "fact1k" | "fact1v" | "fact2k" | "fact2v" | "fact3k" | "fact3v" | "iso" | "heroPhotoAlt"
   | "enterTitle" | "enterText" | "enterLegend" | "rigidTitle" | "rigidText"
   | "bendTitle" | "bendText" | "bendPhotoAlt" | "bendPhotoCap" | "twistTitle" | "twistText"
   | "flexTitle" | "flexText" | "videoSoon" | "videoSoonCap" | "videoSoonAlt"
@@ -27,7 +26,6 @@ type Props = { t: JourneyText; shopHref: string; quoteHref: string; isoHref: str
 
 /** Capitolo (0..6) di ogni pannello di testo: la flessibile e la catena montata stanno nello stesso capitolo */
 const PANEL_CHAPTER = [0, 1, 2, 3, 4, 5, 5, 6];
-const noSubscribe = () => () => {};
 const two = (n: number) => String(n).padStart(2, "0");
 
 /** Scelta «Salta intro» salvata nel browser: chi torna parte già dopo il percorso */
@@ -67,8 +65,6 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
   const [skipHost, setSkipHost] = useState<HTMLElement | null>(null);
   /** partenza già dopo il percorso: decisa una volta sola all'arrivo sulla pagina */
   const startAfterRef = useRef<boolean | null>(null);
-  /** variante dell'hero in anteprima (?hero=a|b), letta dopo l'idratazione */
-  const heroV = useSyncExternalStore<HeroVariantId | null>(noSubscribe, readHeroVariant, () => null);
   const chapters = [t.c1, t.c2, t.c3, t.c4, t.c5, t.c6, t.c7];
 
   // Prima del primo paint: scelta del modo e header scuro sopra la scena.
@@ -215,10 +211,10 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
     };
 
     if (mode === "static") {
-      // Video dell'hero (solo touch): parte quando è sullo schermo, si ferma quando esce. Con
+      // Video vero dell'hero: parte quando è sullo schermo, si ferma quando esce. Con
       // prefers-reduced-motion resta il fotogramma iniziale (poster).
       const video = root.querySelector<HTMLVideoElement>("[data-sj-video]");
-      if (!video || !isTouch() || window.matchMedia(MQ.reduce).matches) return cleanBase;
+      if (!video || window.matchMedia(MQ.reduce).matches) return cleanBase;
       video.preload = "auto";
       const vio = new IntersectionObserver(([e]) => {
         if (e.isIntersecting) void video.play().catch(() => {});
@@ -238,6 +234,9 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
     let revert: (() => void) | null = null;
     const state = { p: 0 };
     const calm = mode === "calm";
+    // video vero dell'hero anche con la scena 3D (fermo sul poster con prefers-reduced-motion)
+    const heroVideo = root.querySelector<HTMLVideoElement>("[data-sj-video]");
+    if (heroVideo && !calm) void heroVideo.play().catch(() => {});
     const scrollProgress = () => {
       const r = root.getBoundingClientRect();
       const span = r.height - window.innerHeight;
@@ -389,7 +388,7 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
   );
 
   return (
-    <section ref={rootRef} className="sj" data-sj data-hero={heroV ?? undefined} data-tone="dark" aria-label={t.aria}>
+    <section ref={rootRef} className="sj" data-sj data-hero="a" data-tone="dark" aria-label={t.aria}>
       {skipHost
         ? createPortal(
             <button ref={skipRef} type="button" className="sj-skipintro" onClick={() => jump.current.toEnd(true)} aria-keyshortcuts="Escape" data-track="intro_skip">
@@ -411,13 +410,26 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
           {/* 1 · Hero */}
           <article className="sj-panel sj-panel--hero" data-sj-panel>
             <div className="sj-copy">
-              {heroV ? <HeroCode /> : null}
+              {/* riga di codice tecnico (gamma reale del catalogo e certificazioni) */}
+              <p className="sjv-code" aria-label={t.heroCodeLabel}>
+                <span className="sjv-code-dot" aria-hidden="true" />
+                {t.heroCode}
+              </p>
               <p className="sj-eyebrow">
                 <span>{t.heroEyebrow}</span>
               </p>
               <h1 className="sj-title sj-title--xl">{t.heroTitle}</h1>
-              {heroV ? <HeroLead /> : <p className="sj-text">{t.heroText}</p>}
-              {heroV ? <HeroCtas configHref={shopHref} quoteHref={quoteHref} /> : null}
+              <p className="sj-text sjv-lead">{t.heroText}</p>
+              <div className="sjv-ctas">
+                <NextLink href={shopHref} className="sj-btn sj-btn--primary" data-track="cta_config_click" data-source="journey_hero">
+                  {t.ctaConfig}
+                  <ArrowRight aria-hidden="true" strokeWidth={1.75} />
+                </NextLink>
+                <NextLink href={quoteHref} className="sjv-link" data-track="cta_quote_click" data-source="journey_hero">
+                  {t.ctaQuote}
+                  <ArrowRight aria-hidden="true" strokeWidth={1.75} />
+                </NextLink>
+              </div>
               <dl className="sj-facts">
                 <div>
                   <dt>{t.fact1k}</dt>
@@ -445,26 +457,15 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
                 </NextLink>
               </p>
             </div>
-            {heroV ? <HeroMedia variant={heroV} /> : null}
-            <figure className="sj-photo sj-photo--static">
-              <Image src="/journey/flessibili.webp" alt={t.heroPhotoAlt} width={1600} height={1000} sizes="(min-width: 64rem) 46vw, 92vw" />
-              {/* Solo telefoni e tablet (CSS html[data-touch]): loop di 8 s, 116 KB (960 px) / 258 KB (1280 px) */}
-              <video
-                data-sj-video
-                className="sj-video-loop"
-                width={960}
-                height={540}
-                muted
-                loop
-                playsInline
-                preload="none"
-                poster="/journey/loop-twistable-poster.webp"
-                role="img"
-                aria-label={t.heroPhotoAlt}
-              >
-                <source src="/journey/loop-twistable-1280.mp4" type="video/mp4" media="(min-width: 48rem)" />
-                <source src="/journey/loop-twistable-960.mp4" type="video/mp4" />
+            {/* video vero dal reparto (21/11/2026): in basso a destra sopra la scena 3D, al posto della foto senza scena */}
+            <figure className="sjv-media sjv-media--video">
+              <video data-sj-video muted loop playsInline preload="metadata" poster="/hero/flessibile-mano.webp" width={720} height={900} aria-label={t.heroVideoAlt}>
+                <source src="/hero/flessibile-mano.mp4" type="video/mp4" />
               </video>
+              <figcaption>
+                <span>{t.heroVideoRec}</span>
+                {t.heroVideoCap}
+              </figcaption>
             </figure>
           </article>
 

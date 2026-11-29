@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 const KEYS = [
   "aria", "scroll", "skip", "hudTitle", "signal",
   "c1", "c2", "c3", "c4", "c5", "c6", "c7",
-  "heroEyebrow", "heroTitle", "heroText", "fact1k", "fact1v", "fact2k", "fact2v", "fact3k", "fact3v", "iso", "heroPhotoAlt",
+  "heroEyebrow", "heroTitle", "heroText", "heroCode", "heroCodeLabel", "heroVideoAlt", "heroVideoRec", "heroVideoCap", "fact1k", "fact1v", "fact2k", "fact2v", "fact3k", "fact3v", "iso", "heroPhotoAlt",
   "enterTitle", "enterText", "enterLegend", "rigidTitle", "rigidText",
   "bendTitle", "bendText", "bendPhotoAlt", "bendPhotoCap", "twistTitle", "twistText",
   "flexTitle", "flexText", "videoSoon", "videoSoonCap", "videoSoonAlt",
