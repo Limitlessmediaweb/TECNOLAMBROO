@@ -1798,7 +1798,8 @@
       "title": "产品系列",
       "text": "Tecnolambro 目录中的 WR 尺寸和法兰。每个系列均可 3D 配置或按需报价。",
       "sizes": "{count, plural, other {# 种尺寸}}",
-      "all": "全部产品"
+      "all": "全部产品",
+      "imgAlt": "{name}，产品照片"
     },
     "config": {
       "eyebrow": "3D 配置器",

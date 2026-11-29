@@ -1798,7 +1798,8 @@
       "title": "Le famiglie di prodotto",
       "text": "Misure WR e flange dal catalogo Tecnolambro. Ogni famiglia si configura in 3D o si chiede a preventivo.",
       "sizes": "{count, plural, one {# misura} other {# misure}}",
-      "all": "Tutti i prodotti"
+      "all": "Tutti i prodotti",
+      "imgAlt": "{name}, foto del prodotto"
     },
     "config": {
       "eyebrow": "Configuratore 3D",

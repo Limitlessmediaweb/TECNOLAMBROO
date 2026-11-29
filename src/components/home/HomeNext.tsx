@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight, ArrowUpRight, FileUp, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { LocalLink as Link } from "@/components/ui/LocalLink";
@@ -6,6 +7,8 @@ import type { Locale } from "@/i18n/routing";
 import { CERTIFICATIONS } from "@/data/certifications";
 import { COMPANY, whatsappHref } from "@/data/site";
 import { productFamilies } from "@/lib/product-families";
+import { publicExists } from "@/lib/public-files";
+import type { PartType } from "@/data/configurator/types";
 import { PartGlyph } from "./PartGlyph";
 import { HomeReveal } from "./HomeReveal";
 import { HomePart3D } from "./HomePart3D";
@@ -14,6 +17,19 @@ import "./home-next.css";
 /** Massimo di card dei prodotti in home (le altre famiglie sono in /prodotti). */
 const MAX_CARDS = 8;
 const FORMATS = ["STEP", "IGES", "STL", "PDF", "DWG", "DXF"];
+
+/**
+ * Immagine della card di una famiglia: prima la FOTO VERA (public/foto/prodotti-home/<tipo>.webp, npm run foto:home),
+ * altrimenti il render 3D del configuratore (public/render/home-<tipo>.webp, npm run render:home); mai immagini AI.
+ * Senza nessuna delle due resta il disegno a linee.
+ */
+function cardImage(type: PartType): { src: string; kind: "photo" | "render" } | null {
+  const photo = `/foto/prodotti-home/${type}.webp`;
+  if (publicExists(photo)) return { src: photo, kind: "photo" };
+  const render = `/render/home-${type}.webp`;
+  if (publicExists(render)) return { src: render, kind: "render" };
+  return null;
+}
 
 /**
  * Home dopo l'intro e il percorso «Segui il segnale», corta e con un solo obiettivo per sezione:
@@ -43,11 +59,17 @@ export async function HomeNext() {
             <p className="hx-lead">{t("products.text")}</p>
           </header>
           <ul className="hx-cards" data-hx-stagger>
-            {cards.map((c) => (
+            {cards.map((c) => {
+              const img = cardImage(c.type);
+              return (
               <li key={c.type} data-hx-item>
                 <Link href={c.href} className="hx-card" data-track="home_family_click" data-source={c.type}>
-                  <span className="hx-card-art">
-                    <PartGlyph type={c.type} />
+                  <span className="hx-card-art" data-kind={img?.kind}>
+                    {img ? (
+                      <Image src={img.src} alt={t("products.imgAlt", { name: types(`${c.type}.name`) })} fill sizes="(min-width: 80rem) 18vw, (min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 88px" loading="lazy" />
+                    ) : (
+                      <PartGlyph type={c.type} />
+                    )}
                   </span>
                   <span className="hx-card-body">
                     <span className="hx-card-name">{types(`${c.type}.name`)}</span>
@@ -61,7 +83,8 @@ export async function HomeNext() {
                   <ArrowUpRight className="hx-card-arrow" aria-hidden="true" strokeWidth={1.5} />
                 </Link>
               </li>
-            ))}
+              );
+            })}
           </ul>
           <p className="hx-more" data-hx-reveal>
             <Link href="/prodotti" className="hx-link">
@@ -150,13 +173,13 @@ export async function HomeNext() {
           </div>
           <div className="hx-photos" data-hx-stagger>
             <div data-hx-item>
-              <PhotoSlot id="cnc" alt={t("about.photos.cncAlt")} caption={t("about.photos.cnc")} sizes="(min-width: 64rem) 30vw, 92vw" />
+              <PhotoSlot id="cnc" alt={t("about.photos.cncAlt")} caption={t("about.photos.cnc")} sizes="(min-width: 48rem) 62vw, 92vw" />
             </div>
             <div data-hx-item>
-              <PhotoSlot id="montaggio-flange" alt={t("about.photos.flangesAlt")} caption={t("about.photos.flanges")} provisionalCaption={t("about.photos.flangesProvisional")} sizes="(min-width: 64rem) 30vw, 92vw" />
+              <PhotoSlot id="montaggio-flange" alt={t("about.photos.flangesAlt")} caption={t("about.photos.flangesProvisional")} sizes="(min-width: 48rem) 36vw, 92vw" />
             </div>
             <div data-hx-item>
-              <PhotoSlot id="collaudo" alt={t("about.photos.testAlt")} caption={t("about.photos.test")} sizes="(min-width: 64rem) 30vw, 92vw" />
+              <PhotoSlot id="collaudo" alt={t("about.photos.testAlt")} caption={t("about.photos.test")} sizes="(min-width: 48rem) 36vw, 92vw" />
             </div>
           </div>
         </section>

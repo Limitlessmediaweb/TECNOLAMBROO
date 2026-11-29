@@ -12,7 +12,7 @@ import { PRINT } from "@/data/brand";
 
 async function logoBytes(): Promise<Uint8Array | null> {
   try {
-    const res = await fetch("/brand/logo.png");
+    const res = await fetch("/brand/tecnolambro-wordmark.png");
     return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
   } catch {
     return null;

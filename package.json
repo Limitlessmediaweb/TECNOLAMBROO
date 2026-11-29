@@ -28,7 +28,10 @@
     "foto": "node scripts/foto.mjs",
     "test:premium": "node scripts/premium-e2e.mjs",
     "datasheet:esempi": "node scripts/datasheet-esempi.mjs",
-    "catalogo:ufficiale": "node scripts/catalogo-ufficiale.mjs"
+    "catalogo:ufficiale": "node scripts/catalogo-ufficiale.mjs",
+    "foto:home": "node scripts/foto-home.mjs",
+    "render:home": "node scripts/render-home.mjs",
+    "logo:wordmark": "node scripts/brand/wordmark.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

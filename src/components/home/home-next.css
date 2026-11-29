@@ -186,6 +186,23 @@
     rgb(7 13 19 / 0.7);
   color: var(--sj-ice);
 }
+/* foto vera o render 3D del configuratore (HomeNext: cardImage) */
+.hx-card-art[data-kind] {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #0b141c;
+}
+.hx-card-art[data-kind] img {
+  object-fit: cover;
+  transition: scale 0.6s var(--ease-out-quart);
+}
+.hx-card-art[data-kind="render"] {
+  background: #eef3f6;
+}
+.hx-card:hover .hx-card-art[data-kind] img {
+  scale: 1.04;
+}
 .hx-glyph {
   width: 100%;
   height: auto;
@@ -399,9 +416,25 @@
   gap: 1rem;
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
 }
+/* foto vere più grandi: la CNC larga a sinistra, flessibili con flange e collaudo impilate a destra */
 @media (min-width: 48rem) {
   .hx-photos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1.25rem;
+  }
+  .hx-photos > :first-child {
+    grid-row: span 2;
+  }
+  .hx-photos > :first-child .photo-slot {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .hx-photos > :first-child .photo-slot-frame {
+    flex: 1;
+    aspect-ratio: auto;
+    min-height: 20rem;
   }
 }
 .hx .photo-slot-frame {

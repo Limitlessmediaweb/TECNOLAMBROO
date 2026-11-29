@@ -1798,7 +1798,8 @@
       "title": "Product families",
       "text": "WR sizes and flanges from the Tecnolambro catalogue. Every family can be configured in 3D or quoted on request.",
       "sizes": "{count, plural, one {# size} other {# sizes}}",
-      "all": "All products"
+      "all": "All products",
+      "imgAlt": "{name}, product photo"
     },
     "config": {
       "eyebrow": "3D configurator",

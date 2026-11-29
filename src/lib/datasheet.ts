@@ -12,6 +12,7 @@
  * La pagina è composta in SVG e convertita in immagine ad alta risoluzione: funziona in tutte le lingue
  * del sito senza incorporare font.
  */
+import { wordmarkGroup } from "./wordmark";
 import { PRINT } from "@/data/brand";
 import type { SheetData, SheetRow } from "./datasheet-fields";
 import type { SheetView } from "./part3d";
@@ -35,24 +36,11 @@ export type SheetInput = {
 const LOGO = { blue: "#0070bd", ink: "#1e2128", stripe: "#c9d1d8", green: "#1a9440", red: "#e2231a", grey: "#a1adb7" } as const;
 
 /**
- * Logo Tecnolambro vettoriale (stesso disegno di LogoTecnolambro.tsx, viewBox 540 × 190) in un gruppo
- * SVG, largo `w` punti: nitido a qualunque risoluzione, a differenza del PNG.
+ * Logo testuale Tecnolambro (lo stesso dell'header del sito: TECNOLAMBRO / MICROWAVE COMPONENTS),
+ * vettoriale, largo `w` punti: nitido a qualunque risoluzione.
  */
 function logoSvg(x: number, y: number, w: number): string {
-  const k = w / 540;
-  const flange = (cx: number, cy: number, size: number) => {
-    const h = size / 2;
-    const b = size * 0.27 * 1.35;
-    return `<rect x="${cx - h}" y="${cy - h}" width="${size}" height="${size}" rx="${size * 0.08}" fill="#fff" stroke="${LOGO.blue}" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="${size * 0.2}" fill="#fff" stroke="${LOGO.blue}" stroke-width="4"/>${[[-b, -b], [b, -b], [-b, b], [b, b]].map(([dx, dy]) => `<circle cx="${cx + dx}" cy="${cy + dy}" r="${size * 0.045}" fill="${LOGO.blue}"/>`).join("")}`;
-  };
-  const letters = ["T", "E", "C", "N", "O", "L", "A", "M", "B", "R", "O"];
-  const font = `font-family="'Arial Black', 'Archivo Black', Arial, sans-serif"`;
-  return `<g transform="translate(${x} ${y}) scale(${k})">${Array.from({ length: 31 }, (_, n) => `<rect x="${20 + n * 16.2}" y="22" width="9" height="96" rx="4.5" fill="${LOGO.stripe}"/>`).join("")}<rect x="44" y="30" width="452" height="11" fill="${LOGO.blue}"/>${flange(30, 36, 34)}${flange(510, 36, 34)}${letters
-    .map((l, n) => {
-      const cx = 76 + n * 38.8;
-      return l === "O" ? flange(cx, 83, 40) : `<text x="${cx}" y="105" text-anchor="middle" ${font} font-size="56" font-weight="900" fill="${LOGO.blue}" stroke="${LOGO.ink}" stroke-width="1.2" paint-order="stroke">${l}</text>`;
-    })
-    .join("")}<text x="18" y="138" textLength="504" lengthAdjust="spacingAndGlyphs" ${font} font-size="14" font-weight="800" fill="${LOGO.ink}">MANUFACTURER OF TWISTABLE FLEXIBLE AND SEAMLESS FLEXIBLE WAVEGUIDE</text><rect x="18" y="145" width="504" height="3" fill="${LOGO.blue}"/><text x="18" y="172" textLength="504" lengthAdjust="spacingAndGlyphs" ${font} font-size="24" font-weight="800"><tspan fill="${LOGO.green}">components </tspan><tspan fill="#fff" stroke="${LOGO.grey}" stroke-width="1">for microwave </tspan><tspan fill="${LOGO.red}">applications</tspan></text><rect x="18" y="180" width="504" height="3" fill="${LOGO.blue}"/></g>`;
+  return wordmarkGroup(x, y, w, { ink: LOGO.ink, accent: "#0066cc" });
 }
 
 const W = 595;
@@ -91,7 +79,7 @@ export function datasheetSvg(i: SheetInput): string {
 
   /* ------------------------------------------------------------ intestazione */
   o.push(`<rect x="0" y="0" width="${W}" height="5" fill="${P.accent}"/>`);
-  o.push(logoSvg(M, 16, 168));
+  o.push(logoSvg(M, 22, 196));
   text(W - M, 32, "DATASHEET", { size: 9, weight: 700, fill: P.accent, anchor: "end", spacing: 3.2, mono: true });
   text(W - M, 46, `N. ${i.number}`, { size: 7.5, fill: P.muted, anchor: "end", mono: true });
   text(W - M, 57, i.date, { size: 7.5, fill: P.muted, anchor: "end", mono: true });

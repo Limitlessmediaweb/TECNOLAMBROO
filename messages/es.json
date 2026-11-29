@@ -1798,7 +1798,8 @@
       "title": "Familias de productos",
       "text": "Tamaños WR y bridas del catálogo Tecnolambro. Cada familia se puede configurar en 3D o presupuestar bajo pedido.",
       "sizes": "{count, plural, one {# tamaño} other {# tamaños}}",
-      "all": "Todos los productos"
+      "all": "Todos los productos",
+      "imgAlt": "{name}, foto del producto"
     },
     "config": {
       "eyebrow": "Configurador 3D",

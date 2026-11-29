@@ -1,4 +1,3 @@
-import { LogoTecnolambro } from "@/components/ui/LogoTecnolambro";
 import { getLocale, getTranslations } from "next-intl/server";
 import { LocalLink as Link } from "@/components/ui/LocalLink";
 import type { StaticPathname } from "@/i18n/routing";
@@ -31,8 +30,6 @@ export async function Footer() {
           <Wordmark />
           <p className="mt-5 max-w-[34ch] text-sm text-muted">{t("tagline")}</p>
           <IsoBadges href={await localizedHref({ pathname: "/azienda", hash: "qualita" })} className="mt-4" />
-          {/* Logo vettoriale: nitido su retina, colori adattati al tema (chiaro sul fondo scuro) */}
-          <LogoTecnolambro title={t("logoAlt")} className="mt-6 w-[240px]" />
         </div>
 
         <nav aria-label={t("navTitle")} className="lg:col-span-2">

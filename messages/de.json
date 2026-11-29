@@ -1798,7 +1798,8 @@
       "title": "Produktfamilien",
       "text": "WR-Größen und Flansche aus dem Tecnolambro-Katalog. Jede Familie ist im 3D-Konfigurator einstellbar oder auf Anfrage erhältlich.",
       "sizes": "{count, plural, one {# Größe} other {# Größen}}",
-      "all": "Alle Produkte"
+      "all": "Alle Produkte",
+      "imgAlt": "{name}, Produktfoto"
     },
     "config": {
       "eyebrow": "3D-Konfigurator",
