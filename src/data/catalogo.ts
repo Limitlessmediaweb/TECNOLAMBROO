@@ -89,40 +89,29 @@ export function sideSize(s: Side, side: 1 | 2): string {
 }
 
 /**
- * Flange del catalogo per un lato del pezzo, le consigliate per prime. Solo quelle con le quote in
- * flanges.ts e, in produzione, solo quelle confermate.
+ * Flange per un lato del pezzo: TUTTE le flange della misura con le quote in flanges.ts (norme IEC/EIA),
+ * le consigliate dai nostri datasheet per prime. Regola del titolare (29/11/2026): flangia 1 e
+ * flangia 2 si scelgono liberamente su ogni prodotto, anche diverse tra loro; nessuna combinazione
+ * è bloccata e non si scrivono avvisi: la fattibilità si valuta nel preventivo.
  */
 export function catalogFlanges(s: Side, side: 1 | 2): CatFlange[] {
   const p = catalogProduct(s.type, s.wr, s.plane, s.wr2);
-  if (!p) return [];
   const wr = sideSize(s, side);
-  // sulle transizioni il prodotto può essere scritto al contrario (wr2 → wr)
-  const flip = s.type === "transition" && p.wr !== s.wr;
-  const lado2 = (side === 2) !== flip && s.type === "transition";
-  const names = lado2 ? (p.flanges2 ?? p.flanges) : p.flanges;
-  const recs = lado2 ? (p.rec2 ?? p.rec) : p.rec;
-  const defs = FLANGES[wr] ?? [];
-  const out: CatFlange[] = [];
-  for (const def of defs) {
-    if (!names.includes("*") && !names.includes(def.label)) continue;
-    const st = FLANGE_STATUS[`${wr}|${def.label}`];
-    if (!st) continue; // flangia non a catalogo per questa misura
-    if (st === "tbc" && !SHOW_TBC) continue;
-    out.push({ def, status: st, rec: recs.includes(def.label) });
+  let recs: string[] = [];
+  if (p) {
+    // sulle transizioni il prodotto può essere scritto al contrario (wr2 → wr)
+    const flip = s.type === "transition" && p.wr !== s.wr;
+    const lado2 = (side === 2) !== flip && s.type === "transition";
+    recs = lado2 ? (p.rec2 ?? p.rec) : p.rec;
   }
+  const out: CatFlange[] = (FLANGES[wr] ?? []).map((def) => ({ def, status: "ok" as CatStatus, rec: recs.includes(def.label) }));
   const order = (f: CatFlange) => (f.rec ? recs.indexOf(f.def.label) : 100);
   return out.sort((a, b) => order(a) - order(b));
 }
 
-/** Flange della misura che il catalogo NON prevede per questo prodotto (per spiegare perché non si scelgono). */
-export function blockedFlanges(s: Side, side: 1 | 2): FlangeDef[] {
-  const ok = new Set(catalogFlanges(s, side).map((f) => f.def.id));
-  return (FLANGES[sideSize(s, side)] ?? []).filter((f) => !ok.has(f.id));
-}
-
-/** La flangia `id` si può scegliere su quel lato? ("Altra flangia" sempre) */
+/** La flangia `id` si può scegliere su quel lato? Sì, se è una flangia della misura (o "Altra flangia"). */
 export function flangeAllowed(s: Side, side: 1 | 2, id: string, other = "other"): boolean {
-  return id === other || catalogFlanges(s, side).some((f) => f.def.id === id);
+  return id === other || (FLANGES[sideSize(s, side)] ?? []).some((f) => f.id === id);
 }
 
 /**

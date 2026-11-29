@@ -1696,7 +1696,7 @@
         "tag": "WG-COAX"
       },
       "shimDesc": "AISI 301 steel · 0.2 mm thick",
-      "coaxDesc": "N female connector · {mat} · performance on request"
+      "coaxDesc": "N female connector · {mat}"
     },
     "sheet": {
       "button": "Download datasheet",

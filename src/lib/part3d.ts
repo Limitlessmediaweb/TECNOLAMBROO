@@ -880,11 +880,17 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (
     const c = world(fr.p).addScaledVector(out, shift);
     const { w, h } = flangeOutline(def);
     const sizeMm = Math.max(w, h);
-    const side = Math.abs(fr.u.y) > 0.9 ? fr.v.clone() : fr.u.clone();
-    const dir = out.clone().multiplyScalar(1).addScaledVector(side, 0.55).add(new V3(0, 0.34, 0)).normalize();
-    if (dir.y < 0.12) dir.setY(0.12).normalize();
-    const fit = (sizeMm * 2.35) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / Math.min(1, camera.aspect);
-    return { pos: c.clone().addScaledVector(dir, fit), target: c.clone().add(new V3(0, sizeMm * 0.3, 0)), dist: fit, radius: sizeMm };
+    // 29/11/2026: la camera resta sempre di 3/4 e poco sopra l'orizzonte. Prima, con la flangia rivolta
+    // in alto (curva piano E), guardava quasi dall'alto: il tratto verticale finiva dietro la flangia e
+    // la flangia sembrava sospesa nel vuoto sopra il pezzo.
+    const vertical = Math.abs(out.y) > 0.7;
+    const hor = vertical ? new V3(Math.cos(-0.62), 0, Math.sin(-0.62)) : out.clone().setY(0).normalize();
+    const side = new V3(-hor.z, 0, hor.x);
+    const dir = hor.clone().addScaledVector(side, 0.55).normalize().multiplyScalar(Math.cos(0.42)).setY(Math.sin(0.42)).normalize();
+    // con la flangia in alto si inquadra anche il tratto che la regge (più indietro e mirando più in basso)
+    const fit = ((sizeMm * 2.35) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / Math.min(1, camera.aspect)) * (vertical ? 1.45 : 1);
+    const target = vertical ? c.clone().addScaledVector(out, -sizeMm * 0.55) : c.clone().add(new V3(0, sizeMm * 0.3, 0));
+    return { pos: target.clone().addScaledVector(dir, fit), target, dist: fit, radius: sizeMm };
   };
   const placeCamera = (instant: boolean, ms = 600) => {
     if (!current) return;
@@ -938,11 +944,16 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (
         const fb = new THREE.Box3().setFromObject(flange);
         const inward = i === 0 ? fr.t.clone() : fr.t.clone().negate();
         const c = fr.p.clone().addScaledVector(inward, def.C / 2);
+        const c0 = c.clone();
         const top = fb.max.y - info.group.position.y;
         const stem = Math.max(7, (fb.max.y - fb.min.y) * 0.42);
+        // flange vicine (spessori, pezzi corti): le due etichette si spostano verso l'esterno
+        const gap = info.ends[0].p.distanceTo(info.ends[1].p);
+        const near = gap < 60 ? (60 - gap) / 2 + 8 : 0;
+        if (near) c.addScaledVector(inward, -near);
         const anchor = new THREE.Group();
         anchor.userData = { axis: flange.userData.axis ?? new V3(), dist: flange.userData.dist ?? 0, kind: "tag" };
-        anchor.add(line([new V3(c.x, top + 0.6, c.z), new V3(c.x, top + stem, c.z)]));
+        anchor.add(line([new V3(c0.x, top + 0.6, c0.z), new V3(c.x, top + stem, c.z)]));
         const obj = new CSS2DObject(tag(i === 0 ? labels!.flange1 : labels!.flange2, i === 0 ? labels!.f1 : labels!.f2));
         snapTags.push({ obj, title: i === 0 ? labels!.flange1 : labels!.flange2, code: i === 0 ? labels!.f1 : labels!.f2 });
         obj.center.set(0.5, 1);
@@ -1401,4 +1412,127 @@ export function triangleCount(spec: PartSpec): number {
   const info = buildPart(spec);
   disposeGroup(info.group);
   return info.triangles;
+}
+
+/* ------------------------------------------------------- vista del datasheet */
+
+/** Punto proiettato nell'immagine, in frazioni (0..1) della larghezza e dell'altezza. */
+export type SheetPoint = { x: number; y: number };
+export type SheetView = {
+  /** PNG ad alta risoluzione, sfondo grigio chiarissimo */
+  image: string;
+  width: number;
+  height: number;
+  /** punto d'attacco delle etichette FLANGIA 1 / FLANGIA 2 (sopra il centro di ogni flangia); null = assente */
+  flanges: [SheetPoint | null, SheetPoint | null];
+  /** quote reali della configurazione (lunghezza, gambe, angolo), già proiettate */
+  dims: { lines: [SheetPoint, SheetPoint][]; labels: (SheetPoint & { text: string })[] };
+};
+
+/**
+ * Render del pezzo per il datasheet (29/11/2026): fuori schermo, ad alta risoluzione, con luci da studio
+ * morbide, metallo e finitura scelti (stessi materiali del configuratore), ombra leggera a terra, sfondo
+ * grigio chiarissimo e inquadratura di 3/4 che mostra entrambe le flange. Le etichette e le quote NON
+ * sono nell'immagine: si restituiscono le posizioni, il datasheet le disegna in vettoriale.
+ */
+export async function renderSheetView(spec: PartSpec, fmt: (v: number) => string, width = 2400, height = 1120): Promise<SheetView> {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(width, height, false);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.02;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.VSMShadowMap;
+  renderer.setClearColor(0xf3f5f7, 1);
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const studio = studioScene();
+  const env = pmrem.fromScene(studio, 0.035);
+  scene.environment = env.texture;
+  // luce chiave morbida dall'alto a sinistra e luce di riempimento debole: niente riflessi bruciati
+  const key = new THREE.DirectionalLight(0xffffff, 1.25);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.radius = 12;
+  key.shadow.blurSamples = 20;
+  key.shadow.bias = -0.0004;
+  const fill = new THREE.DirectionalLight(0xdfe8f2, 0.35);
+  scene.add(key, key.target, fill);
+
+  const info = buildPart(spec);
+  const c0 = info.box.getCenter(new V3());
+  info.group.position.set(-c0.x, -info.box.min.y, -c0.z);
+  info.group.updateMatrixWorld(true);
+  scene.add(info.group);
+  const box = info.box.clone().translate(info.group.position);
+  const center = box.getCenter(new V3());
+  const sz = box.getSize(new V3());
+  const r = Math.max(sz.length() / 2, 30);
+  key.position.set(-r * 0.6, r * 2.4 + sz.y, r * 1.1);
+  key.target.position.set(0, sz.y / 2, 0);
+  fill.position.set(r * 1.5, r * 0.6, -r);
+  const sc = key.shadow.camera;
+  sc.left = sc.bottom = -r * 1.6;
+  sc.right = sc.top = r * 1.6;
+  sc.near = r * 0.2;
+  sc.far = r * 7;
+  sc.updateProjectionMatrix();
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(r * 14, r * 14), new THREE.ShadowMaterial({ opacity: 0.16 }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // 3/4 dall'alto: si vedono la faccia della flangia 1 e il corpo fino alla flangia 2
+  const camera = new THREE.PerspectiveCamera(24, width / height, 0.5, 100000);
+  const az = -0.5;
+  const elev = 0.4;
+  const dir = new V3(Math.cos(az) * Math.cos(elev), Math.sin(elev), Math.sin(az) * Math.cos(elev));
+  // distanza: si avvicina finché tutti gli angoli del pezzo (con il margine per le etichette) stanno nel fotogramma
+  const corners: THREE.Vector3[] = [];
+  for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) corners.push(new V3(x, y, z));
+  const fits = (d: number) => {
+    camera.position.copy(center).addScaledVector(dir, d);
+    camera.lookAt(center);
+    camera.updateMatrixWorld(true);
+    camera.updateProjectionMatrix();
+    return corners.every((p) => {
+      const q = p.clone().project(camera);
+      return Math.abs(q.x) < 0.84 && q.y < 1 - 2 * (62 / ((527 * height) / width)) && q.y > -0.84;
+    });
+  };
+  let lo = r * 0.5, hi = r * 12;
+  for (let i = 0; i < 30; i++) {
+    const mid = (lo + hi) / 2;
+    if (fits(mid)) hi = mid;
+    else lo = mid;
+  }
+  fits(hi);
+  renderer.render(scene, camera);
+  const image = renderer.domElement.toDataURL("image/png");
+
+  const proj = (p: THREE.Vector3): SheetPoint => {
+    const q = p.clone().project(camera);
+    return { x: (q.x + 1) / 2, y: (1 - q.y) / 2 };
+  };
+  const flanges = (["Flangia 1", "Flangia 2"] as const).map((name) => {
+    const f = info.group.children.find((c) => c.name === name);
+    if (!f) return null;
+    const fb = new THREE.Box3().setFromObject(f);
+    const c = fb.getCenter(new V3());
+    return proj(new V3(c.x, fb.max.y, c.z));
+  }) as [SheetPoint | null, SheetPoint | null];
+  const d = spec.type === "custom" ? { labels: [], lines: [] } : dimLabels(spec, info, fmt);
+  const w = (p: THREE.Vector3) => p.clone().add(info.group.position);
+  const dims = { lines: d.lines.map(([a, b]) => [proj(w(a)), proj(w(b))] as [SheetPoint, SheetPoint]), labels: d.labels.map((l) => ({ ...proj(w(l.at)), text: l.text })) };
+
+  disposeGroup(info.group);
+  ground.geometry.dispose();
+  (ground.material as THREE.Material).dispose();
+  env.dispose();
+  studio.traverse((o) => o instanceof THREE.Mesh && (o.geometry.dispose(), (o.material as THREE.Material).dispose()));
+  pmrem.dispose();
+  renderer.dispose();
+  renderer.forceContextLoss();
+  return { image, width, height, flanges, dims };
 }
