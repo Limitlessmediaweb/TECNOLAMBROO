@@ -498,7 +498,8 @@ export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: b
         float prof = sin(3.14159265 * vUv.x);
         float beat = pow(0.5 + 0.5 * sin(uT * 2.4), 2.0);
         float edge = smoothstep(0.0, 0.12, vUv.y) * smoothstep(1.0, 0.88, vUv.y);
-        float e = prof * (0.25 + 0.75 * beat) * mix(0.75, 1.0, edge);
+        // battito leggero (0,72 → 1): con il bloom un battito pieno faceva lampeggiare tutta la flangia
+        float e = prof * (0.72 + 0.28 * beat) * mix(0.75, 1.0, edge);
         vec3 c = mix(uBlue, uIce, e * e) * (0.5 + 2.6 * e);
         gl_FragColor = vec4(c, e * uAmount);
       }`,

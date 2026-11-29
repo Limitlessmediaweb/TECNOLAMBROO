@@ -67,7 +67,9 @@ export function usePartText() {
       if (geo === "twist") bits.push(`${num(spec.rotation ?? 90, locale, 0, 1)}° ${t(`dir.${spec.direction ?? "cw"}`)}`, `L ${mm(spec.length)}`);
       if (geo === "offset") bits.push(t(`plane.${spec.plane ?? "E"}`), `X ${mm(spec.offset)}`, `L ${mm(spec.length)}`);
       if (geo !== "custom") {
-        bits.push(`${t("flanges")}: ${spec.type === "termination" ? flange(spec.f1) : `${flange(spec.f1)} / ${flange(spec.f2)}`}`);
+        // flangia 1 e flangia 2 separate, con la sigla ufficiale (possono essere diverse)
+        bits.push(`${t("flange1")}: ${flange(spec.f1)}`);
+        if (spec.type !== "termination") bits.push(`${t("flange2")}: ${flange(spec.f2)}`);
         bits.push(`${t("finish")}: ${t(`finishes.${spec.finish}`)}`);
         bits.push(`${t("treatment")}: ${t(`treatments.${spec.treatment}`)}`);
       }

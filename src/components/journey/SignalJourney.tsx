@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import NextLink from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ArrowDown, ArrowRight, Play, RotateCcw, ShieldCheck } from "lucide-react";
 import { isTouch, loadGsap, MQ } from "@/lib/motion";
 import { CHAPTER_EDGES, L, PANEL_WINDOWS, chapterOfP, clamp01, sOfP, sstep } from "@/lib/journey/path";
 import type { JourneyScene } from "@/lib/journey/scene";
+import { HeroCode, HeroCtas, HeroLead, HeroMedia, readHeroVariant, type HeroVariantId } from "./HeroVariant";
 import "./journey.css";
 
 export type JourneyText = Record<
@@ -26,6 +27,7 @@ type Props = { t: JourneyText; shopHref: string; quoteHref: string; isoHref: str
 
 /** Capitolo (0..6) di ogni pannello di testo: la flessibile e la catena montata stanno nello stesso capitolo */
 const PANEL_CHAPTER = [0, 1, 2, 3, 4, 5, 5, 6];
+const noSubscribe = () => () => {};
 const two = (n: number) => String(n).padStart(2, "0");
 
 /** Scelta «Salta intro» salvata nel browser: chi torna parte già dopo il percorso */
@@ -65,6 +67,8 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
   const [skipHost, setSkipHost] = useState<HTMLElement | null>(null);
   /** partenza già dopo il percorso: decisa una volta sola all'arrivo sulla pagina */
   const startAfterRef = useRef<boolean | null>(null);
+  /** variante dell'hero in anteprima (?hero=a|b), letta dopo l'idratazione */
+  const heroV = useSyncExternalStore<HeroVariantId | null>(noSubscribe, readHeroVariant, () => null);
   const chapters = [t.c1, t.c2, t.c3, t.c4, t.c5, t.c6, t.c7];
 
   // Prima del primo paint: scelta del modo e header scuro sopra la scena.
@@ -385,7 +389,7 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
   );
 
   return (
-    <section ref={rootRef} className="sj" data-sj data-tone="dark" aria-label={t.aria}>
+    <section ref={rootRef} className="sj" data-sj data-hero={heroV ?? undefined} data-tone="dark" aria-label={t.aria}>
       {skipHost
         ? createPortal(
             <button ref={skipRef} type="button" className="sj-skipintro" onClick={() => jump.current.toEnd(true)} aria-keyshortcuts="Escape" data-track="intro_skip">
@@ -407,11 +411,13 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
           {/* 1 · Hero */}
           <article className="sj-panel sj-panel--hero" data-sj-panel>
             <div className="sj-copy">
+              {heroV ? <HeroCode /> : null}
               <p className="sj-eyebrow">
                 <span>{t.heroEyebrow}</span>
               </p>
               <h1 className="sj-title sj-title--xl">{t.heroTitle}</h1>
-              <p className="sj-text">{t.heroText}</p>
+              {heroV ? <HeroLead /> : <p className="sj-text">{t.heroText}</p>}
+              {heroV ? <HeroCtas configHref={shopHref} quoteHref={quoteHref} /> : null}
               <dl className="sj-facts">
                 <div>
                   <dt>{t.fact1k}</dt>
@@ -439,6 +445,7 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
                 </NextLink>
               </p>
             </div>
+            {heroV ? <HeroMedia variant={heroV} /> : null}
             <figure className="sj-photo sj-photo--static">
               <Image src="/journey/flessibili.webp" alt={t.heroPhotoAlt} width={1600} height={1000} sizes="(min-width: 64rem) 46vw, 92vw" />
               {/* Solo telefoni e tablet (CSS html[data-touch]): loop di 8 s, 116 KB (960 px) / 258 KB (1280 px) */}
