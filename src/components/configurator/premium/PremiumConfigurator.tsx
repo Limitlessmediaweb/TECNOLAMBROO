@@ -4,9 +4,9 @@ import { useEffect, useId, useMemo, useRef, useState, type DragEvent, type React
 import NextLink from "next/link";
 import { ArrowLeft, ArrowRight, Check, FileDown, Link2, Minus, Plus, RotateCcw, Star, Upload, X } from "lucide-react";
 import { useClientLocale, useT } from "@/lib/client-i18n";
-import { BEND_ANGLES, FINISHES_BY_MATERIAL, FINISH_ON_REQUEST, TWIST_ROTATIONS, TYPE_DEF, hasFlange2, isFlexible, type Finish, type Material, type PartSpec, type PartType, type Plane } from "@/data/configurator/types";
+import { BEND_ANGLES, FINISHES_BY_MATERIAL, TWIST_ROTATIONS, TYPE_DEF, hasFlange2, isFlexible, type Finish, type Material, type PartSpec, type PartType, type Plane } from "@/data/configurator/types";
 import { defaultSpec, specFromParams, specToParams } from "@/data/configurator/defaults";
-import { SHOW_TBC, blockedFlanges, catalogFlanges, catalogProduct, catalogSizes, defaultFlanges, firstSize, flangeAllowed, transitionPartners, typeInCatalog } from "@/data/catalogo";
+import { SHOW_TBC, catalogFlanges, catalogProduct, catalogSizes, defaultFlanges, firstSize, flangeAllowed, transitionPartners, typeInCatalog } from "@/data/catalogo";
 import { FREE_LENGTH, SIZES, SIZE_BY_WR, bestSizeFor, iecNumber, num, range, sizesFor, standardLengths } from "@/data/waveguides";
 import { OTHER_FLANGE, flangeLabel, flangeOutline, type FlangeDef } from "@/data/flanges";
 import { specValid } from "@/lib/part";
@@ -17,11 +17,14 @@ import { track } from "@/lib/analytics";
 import { decimalSep } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
 import type { Accessory, ViewFocus, ViewerLabels } from "@/lib/part3d";
-import { FINISH_SUFFIX, configCode } from "@/lib/config-code";
-import { drawingDate, drawingSvg } from "@/lib/drawing";
+import { configCode } from "@/lib/config-code";
+import { drawingDate } from "@/lib/drawing";
 import { CAST_BEND_SIZES, COAX, COVERS, GASKETS, SHIMS, TGR_LENGTHS, rigidSheets } from "@/data/catalogo-ditta";
-import { COMPANY } from "@/data/site";
-import { useDrawingLabels, usePartText } from "../Configurator";
+import { COMPANY, ENV } from "@/data/site";
+
+/** sito nel piè di pagina del datasheet, senza https:// */
+const COMPANY_SITE = ENV.siteUrl.replace(/^https?:\/\//, "").replace(/^www\./, "");
+import { usePartText } from "../Configurator";
 import { FlangeIcon } from "./FlangeIcon";
 import { Stage3D, type StageApi } from "./Stage3D";
 
@@ -201,7 +204,6 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   const [cast, setCast] = useState<{ wr: string; plane: Plane }>({ wr: CAST_BEND_SIZES[0].wr, plane: CAST_BEND_SIZES[0].planes[0] });
   const [sheetState, setSheetState] = useState<"idle" | "busy" | "error">("idle");
   const stage = useRef<StageApi | null>(null);
-  const drawLabels = useDrawingLabels();
   /** l'utente ha toccato qualcosa: da qui la configurazione va nell'indirizzo */
   const [dirty, setDirty] = useState(false);
   const loaded = useRef(false);
@@ -490,10 +492,9 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
     const value = which === 1 ? spec.f1 : spec.f2;
     const sz = which === 2 && size2 ? size2 : size;
     const shownFlanges = catalogFlanges(spec, which);
-    const blocked = blockedFlanges(spec, which);
     return (
       <div role="radiogroup" aria-label={t(`steps.flange${which}`)} className="grid gap-2.5">
-        {shownFlanges.map(({ def: f, rec, status }) => (
+        {shownFlanges.map(({ def: f, rec }) => (
           <button key={f.id} type="button" role="radio" aria-checked={value === f.id} onClick={() => chooseFlange(which, f.id)} className={card(value === f.id)} data-flange={f.id}>
             <FlangeIcon flange={f} a={sz.a} b={sz.b} className="size-14 shrink-0" />
             <span className="grid min-w-0 gap-1">
@@ -502,7 +503,6 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
                   {t(`flange.styles.${f.style}`)} {t(`flange.shapes.${f.shape}`)}
                 </span>
                 {rec ? badge : null}
-                {status === "tbc" ? tbcBadge : null}
               </span>
               <span className="font-mono text-[0.8125rem] font-medium text-primary-ink">{f.label}</span>
               <span className="text-xs text-muted">{flangeDesc(f)}</span>
@@ -517,18 +517,6 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
           </span>
           {dot(value === OTHER_FLANGE)}
         </button>
-        {blocked.length ? (
-          <div className="grid gap-1.5" data-flange-blocked>
-            {blocked.map((f) => (
-              <button key={f.id} type="button" role="radio" aria-checked={false} aria-disabled disabled className={cn(card(false, true), "py-2.5")} data-flange-off={f.id}>
-                <span className="grid gap-0.5">
-                  <span className="font-mono text-[0.8125rem] font-medium">{f.label}</span>
-                  <span className="text-xs text-muted">{t("catalog.flangeOff", { size: sz.wr })}</span>
-                </span>
-              </button>
-            ))}
-          </div>
-        ) : null}
         <p className="annot text-muted">{t("flange.source", { size: `${sz.wr} (${sz.iec})` })}</p>
       </div>
     );
@@ -812,7 +800,6 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
               <span className="grid gap-0.5">
                 <span className="font-semibold leading-tight">
                   {t(`finish.${f}.name`)}
-                  {FINISH_ON_REQUEST[material].includes(f) ? <span className="ml-2 text-xs font-normal text-primary-ink">{t("finish.onRequest")}</span> : null}
                 </span>
                 <span className="text-xs text-muted">{t(`finish.${f}.note`)}</span>
               </span>
@@ -946,22 +933,35 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   const downloadSheet = async () => {
     setSheetState("busy");
     try {
-      const [{ datasheetPdf }, { sheetFields, editionFor }, { downloadBytes }] = await Promise.all([import("@/lib/datasheet"), import("@/lib/datasheet-fields"), import("@/lib/pdf")]);
-      const drawing = drawingSvg({ spec, flangeA: `${f1Tag} · ${f1Name}`, flangeB: hasFlange2(spec.type) ? `${f2Tag} · ${f2Name}` : t("flange.closed"), code: code.replace(FINISH_SUFFIX, ""), locale, labels: drawLabels, palette: "print", date: drawingDate(locale) });
+      const [{ datasheetPdf }, { sheetData, sheetNumber }, { renderSheetView }, { downloadBytes }] = await Promise.all([import("@/lib/datasheet"), import("@/lib/datasheet-fields"), import("@/lib/part3d"), import("@/lib/pdf")]);
       const op = COMPANY.operationalAddress;
-      const edition = editionFor();
-      // campi e testi in italiano / inglese come nel datasheet ufficiale, in qualunque lingua del sito
-      const fields = sheetFields({ spec, code, f1: f1Name, f2: hasFlange2(spec.type) ? f2Name : null, edition });
+      const two = hasFlange2(spec.type);
+      // flange con la sigla ufficiale, sempre separate (anche se uguali)
+      const data = sheetData({ spec, code, f1: f1Name, f2: two ? f2Name : null, qty });
+      let view = null;
+      try {
+        // la vista 3D occupa lo spazio lasciato libero dalle tabelle (A4: 527 pt di larghezza utile)
+        const rows = Math.max(data.config.length, data.tech.length + data.tech.filter((r) => r.value.length > 30).length * 0.5);
+        const viewPt = Math.max(240, Math.min(380, 600 - 40 - rows * 20));
+        view = await renderSheetView(spec, (v) => num(v, "it", 0, 1), 2400, Math.round((2400 * viewPt) / 527));
+      } catch {
+        // senza WebGL il datasheet esce lo stesso, senza la vista 3D
+      }
+      const now = new Date();
       const bytes = await datasheetPdf({
         code,
-        product: fields[0].value ?? t(`types.${tile}.name`),
-        fields,
-        edition,
-        note: "Dati di catalogo indicativi, da confermare in offerta. «Su richiesta»: dato non a catalogo per questo pezzo. / Indicative catalogue data, confirmed in the quotation. «On request»: not catalogued for this part.",
-        date: drawingDate("it"),
-        view3d: stage.current?.snapshot() ?? null,
-        drawingSvg: drawing,
-        company: { name: COMPANY.brandFull, address: `${op.street} · ${op.postalCode} ${op.city} (${op.province}) · Italy`, contact: `${COMPANY.email} · ${COMPANY.phone2}` },
+        data,
+        number: sheetNumber(now),
+        date: drawingDate("it", now),
+        flangeLabels: [`FLANGIA 1 / FLANGE 1 · ${f1Name}`, two ? `FLANGIA 2 / FLANGE 2 · ${f2Name}` : null],
+        view,
+        company: {
+          legalName: COMPANY.legalName,
+          site: COMPANY_SITE,
+          vat: COMPANY.vatFull,
+          address: `Sede operativa: ${op.street} · ${op.postalCode} ${op.city} (${op.province}) · Italia`,
+          contact: `${COMPANY.email} · ${COMPANY.phone2} · ${COMPANY.phone}`,
+        },
       });
       downloadBytes(bytes, `${code.replace(/[^A-Za-z0-9._-]+/g, "_")}.pdf`, "application/pdf");
       setSheetState("idle");

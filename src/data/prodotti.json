@@ -1,0 +1,1208 @@
+{
+  "leggimi": [
+    "UNICO file dei dati tecnici del datasheet. Il codice non contiene valori: li legge solo da qui.",
+    "Ogni famiglia ha 'generali' (valgono per tutte le misure) e 'righe' (valgono solo se la configurazione corrisponde a TUTTE le chiavi scritte: misura, misura2, piano, lunghezza, angolo, codice).",
+    "Un dato che non c'è NON compare nel datasheet (la riga sparisce). Per aggiungerne uno basta scriverlo qui con la chiave di 'campi'.",
+    "Numeri con il punto decimale (0.4); l'unità di misura è in 'campi'. 'fonte' è il datasheet della ditta da cui arriva il dato (solo per noi)."
+  ],
+  "campi": {
+    "il_m": {
+      "it": "Perdita di inserzione",
+      "en": "Insertion loss",
+      "unita": "dB/m"
+    },
+    "il": {
+      "it": "Perdita di inserzione max",
+      "en": "Insertion loss max",
+      "unita": "dB"
+    },
+    "rl": {
+      "it": "Return loss",
+      "en": "Return loss",
+      "unita": "dB"
+    },
+    "vswr": {
+      "it": "VSWR max",
+      "en": "VSWR max",
+      "unita": ""
+    },
+    "cw": {
+      "it": "Potenza CW",
+      "en": "CW power",
+      "unita": "W"
+    },
+    "picco": {
+      "it": "Potenza di picco",
+      "en": "Peak power",
+      "unita": "kW"
+    },
+    "rE": {
+      "it": "Raggio min. piano E (statico)",
+      "en": "Min E-plane bend radius (static)",
+      "unita": "mm"
+    },
+    "rH": {
+      "it": "Raggio min. piano H (statico)",
+      "en": "Min H-plane bend radius (static)",
+      "unita": "mm"
+    },
+    "rEdin": {
+      "it": "Raggio min. piano E (dinamico)",
+      "en": "Min E-plane bend radius (dynamic)",
+      "unita": "mm"
+    },
+    "rHdin": {
+      "it": "Raggio min. piano H (dinamico)",
+      "en": "Min H-plane bend radius (dynamic)",
+      "unita": "mm"
+    },
+    "twist": {
+      "it": "Torsione max (statica)",
+      "en": "Maximum twist (static)",
+      "unita": "°/m"
+    },
+    "pMax": {
+      "it": "Pressurizzazione max",
+      "en": "Max pressurization",
+      "unita": "psi"
+    },
+    "pOp": {
+      "it": "Pressione di esercizio",
+      "en": "Operating pressure",
+      "unita": "psi"
+    },
+    "peso": {
+      "it": "Peso",
+      "en": "Weight",
+      "unita": "g"
+    },
+    "tolleranzaLunghezza": {
+      "it": "Tolleranza sulla lunghezza",
+      "en": "Length tolerance",
+      "unita": ""
+    },
+    "temperatura": {
+      "it": "Temperatura di esercizio",
+      "en": "Operating temperature",
+      "unita": "°C"
+    },
+    "rivestimento": {
+      "it": "Rivestimento",
+      "en": "Jacket",
+      "unita": ""
+    },
+    "ingombroGuaina": {
+      "it": "Dimensioni del rivestimento",
+      "en": "Jacket dimensions",
+      "unita": "mm"
+    },
+    "viteria": {
+      "it": "Viteria",
+      "en": "Screws",
+      "unita": ""
+    },
+    "guarnizione": {
+      "it": "Guarnizione",
+      "en": "Gasket",
+      "unita": ""
+    },
+    "tenuta": {
+      "it": "Grado di protezione",
+      "en": "Ingress protection",
+      "unita": ""
+    }
+  },
+  "famiglie": {
+    "twistable": {
+      "generali": {
+        "pMax": 30,
+        "pOp": 5.8,
+        "tolleranzaLunghezza": "± 2 %",
+        "viteria": "Inox, adatta alla flangia / Stainless steel, to suit the flange",
+        "guarnizione": "Gomma siliconica / Silicone rubber / NBR",
+        "rivestimento": "Gomma siliconica MIL-S-23586 / Silicone rubber MIL-S-23586"
+      },
+      "righe": [
+        {
+          "misura": "WR-187",
+          "fonte": "TFTG-48",
+          "dati": {
+            "il_m": 0.17,
+            "cw": 3000,
+            "rE": 160,
+            "rH": 310,
+            "twist": 110,
+            "ingombroGuaina": "35,5 × 62"
+          }
+        },
+        {
+          "misura": "WR-137",
+          "fonte": "TFTG-70",
+          "dati": {
+            "il_m": 0.3,
+            "cw": 2000,
+            "rE": 60,
+            "rH": 85,
+            "twist": 210,
+            "ingombroGuaina": "27 × 46"
+          }
+        },
+        {
+          "misura": "WR-112",
+          "fonte": "TFTG-84",
+          "dati": {
+            "il_m": 0.36,
+            "cw": 1500,
+            "rE": 77,
+            "rH": 120,
+            "twist": 260,
+            "ingombroGuaina": "22 × 40"
+          }
+        },
+        {
+          "misura": "WR-90",
+          "fonte": "TFTG-100",
+          "dati": {
+            "il_m": 0.4,
+            "cw": 1000,
+            "rE": 44,
+            "rH": 63,
+            "twist": 230,
+            "ingombroGuaina": "18,5 × 32"
+          }
+        },
+        {
+          "misura": "WR-75",
+          "fonte": "TFTG-120",
+          "dati": {
+            "il_m": 0.5,
+            "cw": 750,
+            "rE": 35,
+            "rH": 63,
+            "twist": 230,
+            "ingombroGuaina": "18,5 × 27,5"
+          }
+        },
+        {
+          "misura": "WR-62",
+          "fonte": "TFTG-140",
+          "dati": {
+            "il_m": 0.8,
+            "cw": 400,
+            "rE": 25,
+            "rH": 47,
+            "twist": 250,
+            "ingombroGuaina": "16 × 24"
+          }
+        },
+        {
+          "misura": "WR-51",
+          "fonte": "TFTG-180",
+          "dati": {
+            "il_m": 1,
+            "cw": 250,
+            "rE": 25,
+            "rH": 47,
+            "twist": 250,
+            "ingombroGuaina": "14 × 22"
+          }
+        },
+        {
+          "misura": "WR-42",
+          "fonte": "TFTG-220",
+          "dati": {
+            "il_m": 1.2,
+            "cw": 100,
+            "rE": 35,
+            "rH": 64,
+            "twist": 360,
+            "ingombroGuaina": "Ø 17,5"
+          }
+        },
+        {
+          "misura": "WR-34",
+          "fonte": "TFTG-260",
+          "dati": {
+            "il_m": 1.5,
+            "cw": 100,
+            "rE": 35,
+            "rH": 64,
+            "twist": 360,
+            "ingombroGuaina": "Ø 16"
+          }
+        },
+        {
+          "misura": "WR-28",
+          "fonte": "TFTG-320",
+          "dati": {
+            "il_m": 2,
+            "cw": 75,
+            "rE": 22,
+            "rH": 40,
+            "twist": 360,
+            "ingombroGuaina": "Ø 13,5"
+          }
+        },
+        {
+          "misura": "WR-187",
+          "lunghezza": 600,
+          "fonte": "TFTG-48",
+          "dati": {
+            "rl": 28.3
+          }
+        },
+        {
+          "misura": "WR-187",
+          "lunghezza": 900,
+          "fonte": "TFTG-48",
+          "dati": {
+            "rl": 27.3
+          }
+        },
+        {
+          "misura": "WR-187",
+          "lunghezza": 1200,
+          "fonte": "TFTG-48",
+          "dati": {
+            "rl": 27.3
+          }
+        },
+        {
+          "misura": "WR-137",
+          "lunghezza": 600,
+          "fonte": "TFTG-70",
+          "dati": {
+            "rl": 28.3
+          }
+        },
+        {
+          "misura": "WR-137",
+          "lunghezza": 900,
+          "fonte": "TFTG-70",
+          "dati": {
+            "rl": 27.3
+          }
+        },
+        {
+          "misura": "WR-137",
+          "lunghezza": 1200,
+          "fonte": "TFTG-70",
+          "dati": {
+            "rl": 27.3
+          }
+        },
+        {
+          "misura": "WR-112",
+          "lunghezza": 600,
+          "fonte": "TFTG-84",
+          "dati": {
+            "rl": 27.3
+          }
+        },
+        {
+          "misura": "WR-112",
+          "lunghezza": 900,
+          "fonte": "TFTG-84",
+          "dati": {
+            "rl": 26.4
+          }
+        },
+        {
+          "misura": "WR-112",
+          "lunghezza": 1200,
+          "fonte": "TFTG-84",
+          "dati": {
+            "rl": 26.4
+          }
+        },
+        {
+          "misura": "WR-90",
+          "lunghezza": 600,
+          "fonte": "TFTG-100",
+          "dati": {
+            "rl": 27.3
+          }
+        },
+        {
+          "misura": "WR-90",
+          "lunghezza": 900,
+          "fonte": "TFTG-100",
+          "dati": {
+            "rl": 26.4
+          }
+        },
+        {
+          "misura": "WR-90",
+          "lunghezza": 1200,
+          "fonte": "TFTG-100",
+          "dati": {
+            "rl": 26.4
+          }
+        },
+        {
+          "misura": "WR-75",
+          "lunghezza": 600,
+          "fonte": "TFTG-120",
+          "dati": {
+            "rl": 25.7
+          }
+        },
+        {
+          "misura": "WR-75",
+          "lunghezza": 900,
+          "fonte": "TFTG-120",
+          "dati": {
+            "rl": 24.9
+          }
+        },
+        {
+          "misura": "WR-75",
+          "lunghezza": 1200,
+          "fonte": "TFTG-120",
+          "dati": {
+            "rl": 24.9
+          }
+        },
+        {
+          "misura": "WR-62",
+          "lunghezza": 600,
+          "fonte": "TFTG-140",
+          "dati": {
+            "rl": 25.7
+          }
+        },
+        {
+          "misura": "WR-62",
+          "lunghezza": 900,
+          "fonte": "TFTG-140",
+          "dati": {
+            "rl": 24.9
+          }
+        },
+        {
+          "misura": "WR-62",
+          "lunghezza": 1200,
+          "fonte": "TFTG-140",
+          "dati": {
+            "rl": 24.9
+          }
+        },
+        {
+          "misura": "WR-51",
+          "lunghezza": 600,
+          "fonte": "TFTG-180",
+          "dati": {
+            "rl": 24.9
+          }
+        },
+        {
+          "misura": "WR-51",
+          "lunghezza": 900,
+          "fonte": "TFTG-180",
+          "dati": {
+            "rl": 23.1
+          }
+        },
+        {
+          "misura": "WR-51",
+          "lunghezza": 1200,
+          "fonte": "TFTG-180",
+          "dati": {
+            "rl": 23.1
+          }
+        },
+        {
+          "misura": "WR-42",
+          "lunghezza": 600,
+          "fonte": "TFTG-220",
+          "dati": {
+            "rl": 20.8
+          }
+        },
+        {
+          "misura": "WR-42",
+          "lunghezza": 900,
+          "fonte": "TFTG-220",
+          "dati": {
+            "rl": 20.8
+          }
+        },
+        {
+          "misura": "WR-42",
+          "lunghezza": 1200,
+          "fonte": "TFTG-220",
+          "dati": {
+            "rl": 20.8
+          }
+        },
+        {
+          "misura": "WR-34",
+          "lunghezza": 600,
+          "fonte": "TFTG-260",
+          "dati": {
+            "rl": 20.8
+          }
+        },
+        {
+          "misura": "WR-34",
+          "lunghezza": 900,
+          "fonte": "TFTG-260",
+          "dati": {
+            "rl": 20.1
+          }
+        },
+        {
+          "misura": "WR-34",
+          "lunghezza": 1200,
+          "fonte": "TFTG-260",
+          "dati": {
+            "rl": 19.4
+          }
+        },
+        {
+          "misura": "WR-28",
+          "lunghezza": 600,
+          "fonte": "TFTG-320",
+          "dati": {
+            "rl": 19.7
+          }
+        },
+        {
+          "misura": "WR-28",
+          "lunghezza": 900,
+          "fonte": "TFTG-320",
+          "dati": {
+            "rl": 18.8
+          }
+        },
+        {
+          "misura": "WR-28",
+          "lunghezza": 1200,
+          "fonte": "TFTG-320",
+          "dati": {
+            "rl": 18.8
+          }
+        },
+        {
+          "codice": "TFTG-84/600-DF.EF",
+          "dati": {
+            "peso": 750
+          }
+        },
+        {
+          "codice": "TFTG-84/600-FF.GF",
+          "dati": {
+            "peso": 730
+          }
+        },
+        {
+          "codice": "TFTG-84/600-GF.GF",
+          "dati": {
+            "peso": 730
+          }
+        },
+        {
+          "codice": "TFTG-84/900-DF.EF",
+          "dati": {
+            "peso": 930
+          }
+        },
+        {
+          "codice": "TFTG-84/900-EF.EF",
+          "dati": {
+            "peso": 930
+          }
+        },
+        {
+          "codice": "TFTG-84/900-FF.GF",
+          "dati": {
+            "peso": 900
+          }
+        },
+        {
+          "codice": "TFTG-84/900-GF.GF",
+          "dati": {
+            "peso": 900
+          }
+        },
+        {
+          "codice": "TFTG-84/1200-DF.EF",
+          "dati": {
+            "peso": 1240
+          }
+        },
+        {
+          "codice": "TFTG-84/1200-FF.GF",
+          "dati": {
+            "peso": 1200
+          }
+        },
+        {
+          "codice": "TFTG-84/1200-GF.GF",
+          "dati": {
+            "peso": 1200
+          }
+        },
+        {
+          "codice": "TFTG-100/600-DF.EF",
+          "dati": {
+            "peso": 570
+          }
+        },
+        {
+          "codice": "TFTG-100/600-FF.GF",
+          "dati": {
+            "peso": 550
+          }
+        },
+        {
+          "codice": "TFTG-100/900-DF.EF",
+          "dati": {
+            "peso": 740
+          }
+        },
+        {
+          "codice": "TFTG-100/900-FF.GF",
+          "dati": {
+            "peso": 720
+          }
+        },
+        {
+          "codice": "TFTG-100/900-GF.GF",
+          "dati": {
+            "peso": 720
+          }
+        },
+        {
+          "codice": "TFTG-100/1200-DF.EF",
+          "dati": {
+            "peso": 860
+          }
+        },
+        {
+          "codice": "TFTG-100/1200-FF.GF",
+          "dati": {
+            "peso": 830
+          }
+        },
+        {
+          "codice": "TFTG-100/1200-GF.GF",
+          "dati": {
+            "peso": 830
+          }
+        },
+        {
+          "codice": "TFTG-120/600-DF.EF",
+          "dati": {
+            "peso": 420
+          }
+        },
+        {
+          "codice": "TFTG-120/600-FF.GF",
+          "dati": {
+            "peso": 390
+          }
+        },
+        {
+          "codice": "TFTG-120/600-GF.GF",
+          "dati": {
+            "peso": 390
+          }
+        },
+        {
+          "codice": "TFTG-120/900-DF.EF",
+          "dati": {
+            "peso": 580
+          }
+        },
+        {
+          "codice": "TFTG-120/900-FF.GF",
+          "dati": {
+            "peso": 550
+          }
+        },
+        {
+          "codice": "TFTG-120/900-GF.GF",
+          "dati": {
+            "peso": 550
+          }
+        },
+        {
+          "codice": "TFTG-120/1200-DF.EF",
+          "dati": {
+            "peso": 725
+          }
+        },
+        {
+          "codice": "TFTG-120/1200-FF.GF",
+          "dati": {
+            "peso": 700
+          }
+        },
+        {
+          "codice": "TFTG-120/1200-GF.GF",
+          "dati": {
+            "peso": 700
+          }
+        },
+        {
+          "codice": "TFTG-140/600-DF.EF",
+          "dati": {
+            "peso": 340
+          }
+        },
+        {
+          "codice": "TFTG-140/600-FF.GF",
+          "dati": {
+            "peso": 320
+          }
+        },
+        {
+          "codice": "TFTG-140/600-GF.GF",
+          "dati": {
+            "peso": 320
+          }
+        },
+        {
+          "codice": "TFTG-140/900-DF.EF",
+          "dati": {
+            "peso": 480
+          }
+        },
+        {
+          "codice": "TFTG-140/900-FF.GF",
+          "dati": {
+            "peso": 460
+          }
+        },
+        {
+          "codice": "TFTG-140/900-GF.GF",
+          "dati": {
+            "peso": 460
+          }
+        },
+        {
+          "codice": "TFTG-140/1200-DF.EF",
+          "dati": {
+            "peso": 660
+          }
+        },
+        {
+          "codice": "TFTG-140/1200-FF.GF",
+          "dati": {
+            "peso": 650
+          }
+        },
+        {
+          "codice": "TFTG-140/1200-GF.GF",
+          "dati": {
+            "peso": 650
+          }
+        },
+        {
+          "codice": "TFTG-180/600-DF.EF",
+          "dati": {
+            "peso": 290
+          }
+        },
+        {
+          "codice": "TFTG-180/600-FF.GF",
+          "dati": {
+            "peso": 280
+          }
+        },
+        {
+          "codice": "TFTG-180/600-GF.GF",
+          "dati": {
+            "peso": 280
+          }
+        },
+        {
+          "codice": "TFTG-180/900-DF.EF",
+          "dati": {
+            "peso": 370
+          }
+        },
+        {
+          "codice": "TFTG-180/900-FF.GF",
+          "dati": {
+            "peso": 350
+          }
+        },
+        {
+          "codice": "TFTG-180/900-GF.GF",
+          "dati": {
+            "peso": 350
+          }
+        },
+        {
+          "codice": "TFTG-180/1200-DF.EF",
+          "dati": {
+            "peso": 510
+          }
+        },
+        {
+          "codice": "TFTG-180/1200-FF.GF",
+          "dati": {
+            "peso": 500
+          }
+        },
+        {
+          "codice": "TFTG-180/1200-GF.GF",
+          "dati": {
+            "peso": 500
+          }
+        },
+        {
+          "codice": "TFTG-220/600-FF.GF",
+          "dati": {
+            "peso": 230
+          }
+        },
+        {
+          "codice": "TFTG-220/600-GF.GF",
+          "dati": {
+            "peso": 230
+          }
+        },
+        {
+          "codice": "TFTG-220/900-FF.GF",
+          "dati": {
+            "peso": 330
+          }
+        },
+        {
+          "codice": "TFTG-220/900-GF.GF",
+          "dati": {
+            "peso": 330
+          }
+        },
+        {
+          "codice": "TFTG-220/1200-FF.GF",
+          "dati": {
+            "peso": 410
+          }
+        },
+        {
+          "codice": "TFTG-220/1200-GF.GF",
+          "dati": {
+            "peso": 410
+          }
+        },
+        {
+          "codice": "TFTG-260/600-FF.GF",
+          "dati": {
+            "peso": 180
+          }
+        },
+        {
+          "codice": "TFTG-260/600-GF.GF",
+          "dati": {
+            "peso": 180
+          }
+        },
+        {
+          "codice": "TFTG-260/900-FF.GF",
+          "dati": {
+            "peso": 250
+          }
+        },
+        {
+          "codice": "TFTG-260/900-GF.GF",
+          "dati": {
+            "peso": 250
+          }
+        },
+        {
+          "codice": "TFTG-260/1200-FF.GF",
+          "dati": {
+            "peso": 330
+          }
+        },
+        {
+          "codice": "TFTG-260/1200-GF.GF",
+          "dati": {
+            "peso": 330
+          }
+        },
+        {
+          "codice": "TFTG-320/600-FF.GF",
+          "dati": {
+            "peso": 150
+          }
+        },
+        {
+          "codice": "TFTG-320/600-GF.GF",
+          "dati": {
+            "peso": 150
+          }
+        },
+        {
+          "codice": "TFTG-320/900-FF.GF",
+          "dati": {
+            "peso": 210
+          }
+        },
+        {
+          "codice": "TFTG-320/900-GF.GF",
+          "dati": {
+            "peso": 210
+          }
+        },
+        {
+          "codice": "TFTG-320/1200-FF.GF",
+          "dati": {
+            "peso": 270
+          }
+        },
+        {
+          "codice": "TFTG-320/1200-GF.GF",
+          "dati": {
+            "peso": 270
+          }
+        }
+      ]
+    },
+    "seamless": {
+      "generali": {},
+      "righe": [
+        {
+          "misura": "WR-90",
+          "fonte": "TLFX-100",
+          "dati": {
+            "il_m": 0.3,
+            "vswr": 1.07,
+            "rE": 20,
+            "rH": 38
+          }
+        }
+      ]
+    },
+    "bend": {
+      "generali": {},
+      "righe": [
+        {
+          "misura": "WR-90",
+          "piano": "E",
+          "angolo": 90,
+          "fonte": "TCE-WR90",
+          "dati": {
+            "il": 0.2,
+            "vswr": 1.1
+          }
+        },
+        {
+          "misura": "WR-90",
+          "piano": "H",
+          "angolo": 90,
+          "fonte": "TCH-WR90",
+          "dati": {
+            "il": 0.2,
+            "vswr": 1.1
+          }
+        },
+        {
+          "misura": "WR-75",
+          "piano": "E",
+          "angolo": 90,
+          "fonte": "TCE-WR75",
+          "dati": {
+            "il": 0.2,
+            "vswr": 1.1
+          }
+        },
+        {
+          "misura": "WR-42",
+          "piano": "H",
+          "angolo": 90,
+          "fonte": "TCH-WR42",
+          "dati": {
+            "il": 0.2,
+            "vswr": 1.1
+          }
+        },
+        {
+          "misura": "WR-34",
+          "piano": "H",
+          "angolo": 90,
+          "fonte": "TCH-WR34",
+          "dati": {
+            "il": 0.2,
+            "vswr": 1.1
+          }
+        },
+        {
+          "misura": "WR-28",
+          "piano": "E",
+          "angolo": 90,
+          "fonte": "TCE-WR28",
+          "dati": {
+            "il": 0.25,
+            "vswr": 1.15
+          }
+        },
+        {
+          "misura": "WR-28",
+          "piano": "H",
+          "angolo": 90,
+          "fonte": "TCH-WR28",
+          "dati": {
+            "il": 0.2,
+            "vswr": 1.2
+          }
+        },
+        {
+          "misura": "WR-137",
+          "piano": "E",
+          "angolo": 90,
+          "fonte": "TCE-WR137",
+          "dati": {
+            "vswr": 1.09
+          }
+        }
+      ]
+    },
+    "twist": {
+      "generali": {},
+      "righe": []
+    },
+    "offset": {
+      "generali": {},
+      "righe": []
+    },
+    "straight": {
+      "generali": {},
+      "righe": [
+        {
+          "misura": "WR-22",
+          "lunghezza": 3000,
+          "fonte": "TGR-400/3000-FG",
+          "dati": {
+            "vswr": 1.09,
+            "il_m": 0.2
+          }
+        },
+        {
+          "misura": "WR-34",
+          "lunghezza": 3000,
+          "fonte": "TGR-260/3000-FG",
+          "dati": {
+            "vswr": 1.09,
+            "il_m": 0.15
+          }
+        },
+        {
+          "misura": "WR-42",
+          "lunghezza": 100,
+          "fonte": "TGR-220/100-GG",
+          "dati": {
+            "vswr": 1.06,
+            "il": 0.2
+          }
+        },
+        {
+          "misura": "WR-51",
+          "lunghezza": 3000,
+          "fonte": "TGR-180/3000-FG",
+          "dati": {
+            "vswr": 1.08,
+            "il_m": 0.15
+          }
+        },
+        {
+          "misura": "WR-75",
+          "lunghezza": 50,
+          "fonte": "TGR-120/50-EF",
+          "dati": {
+            "vswr": 1.06
+          }
+        },
+        {
+          "misura": "WR-75",
+          "lunghezza": 50,
+          "fonte": "TGR-120/50-DG",
+          "dati": {
+            "vswr": 1.05
+          }
+        },
+        {
+          "misura": "WR-90",
+          "lunghezza": 100,
+          "fonte": "TGR-100/100-FG",
+          "dati": {
+            "vswr": 1.03
+          }
+        },
+        {
+          "misura": "WR-90",
+          "lunghezza": 80,
+          "fonte": "TGR-100/80-EG",
+          "dati": {
+            "vswr": 1.03
+          }
+        },
+        {
+          "misura": "WR-229",
+          "lunghezza": 150,
+          "fonte": "TGR-40/150-HI",
+          "dati": {
+            "vswr": 1.06
+          }
+        }
+      ]
+    },
+    "transition": {
+      "generali": {},
+      "righe": [
+        {
+          "misura": "WR-137",
+          "misura2": "WR-112",
+          "lunghezza": 100,
+          "fonte": "TTG-70-84/100-DG",
+          "dati": {
+            "vswr": 1.1
+          }
+        },
+        {
+          "misura": "WR-112",
+          "misura2": "WR-90",
+          "lunghezza": 100,
+          "fonte": "TTG-84-100/100-EG",
+          "dati": {
+            "vswr": 1.1
+          }
+        },
+        {
+          "misura": "WR-112",
+          "misura2": "WR-90",
+          "lunghezza": 100,
+          "fonte": "TTG-84-100/100-FG",
+          "dati": {
+            "vswr": 1.1
+          }
+        },
+        {
+          "misura": "WR-112",
+          "misura2": "WR-90",
+          "lunghezza": 100,
+          "fonte": "TTG-84-100/100-F.CBR100",
+          "dati": {
+            "vswr": 1.1
+          }
+        },
+        {
+          "misura": "WR-90",
+          "misura2": "WR-75",
+          "lunghezza": 100,
+          "fonte": "TTG-100-120/100-ED",
+          "dati": {
+            "vswr": 1.06
+          }
+        },
+        {
+          "misura": "WR-90",
+          "misura2": "WR-75",
+          "lunghezza": 100,
+          "fonte": "TTG-100-120/100-GD",
+          "dati": {
+            "vswr": 1.06
+          }
+        },
+        {
+          "misura": "WR-90",
+          "misura2": "WR-75",
+          "lunghezza": 50,
+          "fonte": "TTG-100-120/50-GF",
+          "dati": {
+            "vswr": 1.06
+          }
+        }
+      ]
+    },
+    "termination": {
+      "generali": {},
+      "righe": [
+        {
+          "misura": "WR-42",
+          "lunghezza": 74,
+          "fonte": "TR-220/74-F",
+          "dati": {
+            "vswr": 1.08
+          }
+        },
+        {
+          "misura": "WR-62",
+          "lunghezza": 60,
+          "fonte": "TR-140/60-G",
+          "dati": {
+            "vswr": 1.13
+          }
+        },
+        {
+          "misura": "WR-112",
+          "lunghezza": 70,
+          "fonte": "TR-84/70-G",
+          "dati": {
+            "vswr": 1.12
+          }
+        }
+      ]
+    },
+    "pressure": {
+      "generali": {},
+      "righe": [
+        {
+          "misura": "WR-22",
+          "lunghezza": 100,
+          "fonte": "TGP-400/100-FG",
+          "dati": {
+            "vswr": 1.06,
+            "il": 0.15,
+            "pMax": 30
+          }
+        },
+        {
+          "misura": "WR-34",
+          "lunghezza": 100,
+          "fonte": "TGP-260/100-FG",
+          "dati": {
+            "vswr": 1.06,
+            "il": 0.15,
+            "pMax": 30
+          }
+        },
+        {
+          "misura": "WR-51",
+          "lunghezza": 100,
+          "fonte": "TGP-180/100-FG",
+          "dati": {
+            "vswr": 1.06,
+            "il": 0.15,
+            "pMax": 30
+          }
+        }
+      ]
+    },
+    "spacer": {
+      "generali": {},
+      "righe": [
+        {
+          "misura": "WR-42",
+          "lunghezza": 4,
+          "fonte": "TSP-220-GG",
+          "dati": {
+            "vswr": 1.06
+          }
+        },
+        {
+          "misura": "WR-90",
+          "lunghezza": 12,
+          "fonte": "TSP-100-EF-EF",
+          "dati": {
+            "vswr": 1.06
+          }
+        }
+      ]
+    }
+  }
+}

@@ -521,7 +521,9 @@ export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: b
   const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: opts.compact ? 2 : 4 });
   const composer = new EffectComposer(renderer, target);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.36, 0.6, 1.0);
+  // 29/11/2026: bloom più debole e soglia più alta: prima i riflessi delle flange superavano la soglia a
+  // intermittenza (luce pulsante + rotazione) e comparivano aloni bianchi "a caso" durante lo scroll
+  const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.22, 0.45, 1.25);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
@@ -600,6 +602,8 @@ export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: b
     out.set(c.x + dist * Math.cos(el) * Math.sin(az), c.y + dist * Math.sin(el), c.z + dist * Math.cos(el) * Math.cos(az));
 
   const GLOW_IN = 105;
+  /** bagliore blu davanti alla flangia nell'apertura: costante, dentro il foro (non sulla faccia) */
+  const GLOW_OUT = 70;
   const LAMP_IN = 8;
   let slow = 0;
   let frames = 0;
@@ -704,10 +708,11 @@ export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: b
     pulseMat.uniforms.uAmount.value = pulseAmount;
     pulse.visible = pulseAmount > 0.01;
 
-    const beat = 0.5 + 0.5 * Math.sin(t * 2.4);
     if (p < P.enter) {
-      glow.position.set(0, 0, 9 - 24 * inside);
-      glow.intensity = (90 + 200 * beat * beat) * (1 - inside) + GLOW_IN * inside;
+      // luce del segnale FERMA (niente battito): il battito resta solo nel foro (shader dell'impulso).
+      // Prima la luce pulsava 90 → 290 a 9 mm dalla faccia: la flangia si accendeva e spegneva.
+      glow.position.set(0, 0, -6 - 18 * inside);
+      glow.intensity = GLOW_OUT * (1 - inside) + GLOW_IN * inside;
     } else {
       frameAt(Math.min(L, head + 34), flex, f1);
       v3(f1.p, glow.position);
@@ -752,8 +757,8 @@ export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: b
     pulseMat.uniforms.uT.value = 0.65;
     pulseMat.uniforms.uAmount.value = 1;
     pulse.visible = true;
-    glow.position.set(0, 0, 9);
-    glow.intensity = 200;
+    glow.position.set(0, 0, -6);
+    glow.intensity = GLOW_OUT;
     lamp.intensity = 0;
     composer.render();
   }

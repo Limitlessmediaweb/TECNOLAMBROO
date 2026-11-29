@@ -1696,7 +1696,7 @@
         "tag": "波导-同轴"
       },
       "shimDesc": "AISI 301 钢 · 厚 0.2 mm",
-      "coaxDesc": "N 型母头 · {mat} · 性能按需提供"
+      "coaxDesc": "N 型母头 · {mat}"
     },
     "sheet": {
       "button": "下载数据表",

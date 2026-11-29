@@ -1,103 +1,67 @@
 /**
- * Datasheet PDF del pezzo configurato (A4 verticale), generato nel browser dal riepilogo del
- * configuratore: intestazione con il logo, codice di configurazione, vista 3D, disegno quotato con
- * FLANGIA 1 / FLANGIA 2, tabella dei dati, dati elettrici e nota "da confermare in offerta".
+ * Datasheet PDF del pezzo configurato (A4 verticale, 1 pagina), generato nel browser (29/11/2026).
  *
- * I dati elettrici arrivano solo da data/catalogo-ditta.ts e solo per la stessa famiglia e misura
- * (datasheet di catalogo Tecnolambro); se mancano compare il riquadro "su richiesta".
- * La pagina è composta in SVG e inserita nel PDF come immagine: così funziona in tutte le lingue del
- * sito (cinese compreso) senza incorporare font.
+ * Struttura (ispirata a quella di APEX, vedi APEX-DATASHEET-NOTE.md, ma con grafica e testi nostri):
+ *  1. intestazione: logo, «DATASHEET», nome del prodotto, codice di configurazione, numero e data;
+ *  2. vista 3D grande (lib/part3d.ts → renderSheetView), con FLANGIA 1 / FLANGIA 2 indicate da
+ *     etichette e linee di richiamo e le quote reali della configurazione;
+ *  3. «Configurazione» e «Dati tecnici» affiancati: solo righe con un valore reale (lib/datasheet-fields.ts);
+ *  4. una sola frase fissa in piccolo e piè di pagina con i dati dell'azienda.
+ * Niente vista in sezione (tolta su richiesta del titolare) e nessun segnaposto per i dati mancanti.
+ *
+ * La pagina è composta in SVG e convertita in immagine ad alta risoluzione: funziona in tutte le lingue
+ * del sito senza incorporare font.
  */
-import { BENDS, TFTG, TFTG_LENGTHS, TFTG_PRESSURE, TLFX_SHEET, TTG, bendRow, rigidSheets } from "@/data/catalogo-ditta";
 import { PRINT } from "@/data/brand";
-import type { PartSpec } from "@/data/configurator/types";
-import { ON_REQUEST, type SheetField } from "./datasheet-fields";
+import type { SheetData, SheetRow } from "./datasheet-fields";
+import type { SheetView } from "./part3d";
 
-export type SheetRow = { label: string; value: string };
-
-/** Chiavi dei dati elettrici (i testi sono in messages → premium.sheet.el.<chiave>). */
-export type ElectricalKey = "il" | "ilMax" | "rl" | "vswr" | "cw" | "rE" | "rH" | "twist" | "pMax" | "pOp";
-export type Electrical = { source: string; values: { key: ElectricalKey; value: string }[] };
-
-/**
- * Dati elettrici e meccanici di catalogo per questa configurazione, oppure null ("su richiesta").
- * `fmt` formatta i numeri nella lingua del sito.
- */
-export function electricalFor(spec: PartSpec, fmt: (v: number, decimals?: number) => string): Electrical | null {
-  if (spec.type === "twistable") {
-    const r = TFTG[spec.wr];
-    if (!r) return null;
-    const values: Electrical["values"] = [{ key: "il", value: `${fmt(r.il, 2)} dB/m` }];
-    // il return loss è dichiarato solo alle lunghezze di catalogo
-    const L = spec.length as (typeof TFTG_LENGTHS)[number];
-    if (TFTG_LENGTHS.includes(L)) values.push({ key: "rl", value: `${fmt(r.rl[L], 1)} dB` });
-    values.push(
-      { key: "cw", value: `${fmt(r.cw)} W` },
-      { key: "rE", value: `${fmt(r.rE)} mm` },
-      { key: "rH", value: `${fmt(r.rH)} mm` },
-      { key: "twist", value: `${fmt(r.twist)} °/m` },
-      { key: "pMax", value: `${fmt(TFTG_PRESSURE.max)} psi` },
-      { key: "pOp", value: `${fmt(TFTG_PRESSURE.operating, 1)} psi` },
-    );
-    return { source: r.code, values };
-  }
-  if (spec.type === "seamless") {
-    const r = TLFX_SHEET[spec.wr];
-    if (!r) return null;
-    return { source: r.code, values: [{ key: "il", value: `${fmt(r.il, 2)} dB/m` }, { key: "vswr", value: fmt(r.vswr, 2) }, { key: "rE", value: `${fmt(r.rE)} mm` }, { key: "rH", value: `${fmt(r.rH)} mm` }] };
-  }
-  if (spec.type === "bend" && (spec.angle ?? 90) === 90) {
-    const r = bendRow(spec.wr, spec.plane);
-    if (!r) return null;
-    const values: Electrical["values"] = [];
-    if (r.il != null) values.push({ key: "ilMax", value: `${fmt(r.il, 2)} dB` });
-    values.push({ key: "vswr", value: fmt(r.vswr, 2) });
-    return { source: `${spec.plane === "H" ? "TCH" : "TCE"}-${spec.wr.replace("WR-", "WR")}`, values };
-  }
-  if (spec.type === "straight" || spec.type === "pressure" || spec.type === "termination" || spec.type === "spacer") {
-    // solo se misura E lunghezza sono quelle di un nostro datasheet
-    const r = rigidSheets(spec.type, spec.wr).find((x) => x.L === spec.length && x.vswr != null);
-    if (!r) return null;
-    const values: Electrical["values"] = [{ key: "vswr", value: fmt(r.vswr!, 2) }];
-    if (r.il) values.push({ key: r.il.includes("/m") ? "il" : "ilMax", value: r.il });
-    if (r.pMax) values.push({ key: "pMax", value: `${fmt(r.pMax)} psi` });
-    return { source: r.code, values };
-  }
-  if (spec.type === "transition") {
-    const r = TTG.find((x) => x.L === spec.length && x.vswr != null && ((x.wr === spec.wr && x.wr2 === spec.wr2) || (x.wr === spec.wr2 && x.wr2 === spec.wr)));
-    if (!r) return null;
-    return { source: r.code, values: [{ key: "vswr", value: fmt(r.vswr!, 2) }] };
-  }
-  return null;
-}
-
-/** Misure con un datasheet di catalogo per la curva (per il configuratore). */
-export const BEND_SIZES = new Set(BENDS.map((b) => `${b.wr}|${b.plane}`));
+/** L'unica frase fissa del datasheet (regola del titolare, 29/11/2026). */
+export const SHEET_NOTE = "Dati riferiti alla configurazione standard. Valori definitivi confermati in offerta.";
 
 export type SheetInput = {
   code: string;
-  /** nome del prodotto in italiano e in inglese */
-  product: string;
-  /** campi del datasheet (lib/datasheet-fields.ts), sempre tutti */
-  fields: SheetField[];
-  /** "ED. 11/26 REV 00" */
-  edition: string;
+  data: SheetData;
+  /** numero del datasheet, es. DS-261129-1530 */
+  number: string;
   date: string;
-  /** testo della nota finale (bilingue) */
-  note: string;
-  /** immagini come data URL */
-  logo?: string | null;
-  view3d?: string | null;
-  drawing?: string | null;
-  company: { name: string; address: string; contact: string };
+  /** etichette delle flange con la sigla ufficiale, es. ["FLANGIA 1 · IEC-UBR 100", …] */
+  flangeLabels: [string, string | null];
+  view: SheetView | null;
+  company: { legalName: string; site: string; vat: string; address: string; contact: string };
 };
+
+/** Colori del logo (gli stessi di components/ui/LogoTecnolambro.tsx, tema chiaro). */
+const LOGO = { blue: "#0070bd", ink: "#1e2128", stripe: "#c9d1d8", green: "#1a9440", red: "#e2231a", grey: "#a1adb7" } as const;
+
+/**
+ * Logo Tecnolambro vettoriale (stesso disegno di LogoTecnolambro.tsx, viewBox 540 × 190) in un gruppo
+ * SVG, largo `w` punti: nitido a qualunque risoluzione, a differenza del PNG.
+ */
+function logoSvg(x: number, y: number, w: number): string {
+  const k = w / 540;
+  const flange = (cx: number, cy: number, size: number) => {
+    const h = size / 2;
+    const b = size * 0.27 * 1.35;
+    return `<rect x="${cx - h}" y="${cy - h}" width="${size}" height="${size}" rx="${size * 0.08}" fill="#fff" stroke="${LOGO.blue}" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="${size * 0.2}" fill="#fff" stroke="${LOGO.blue}" stroke-width="4"/>${[[-b, -b], [b, -b], [-b, b], [b, b]].map(([dx, dy]) => `<circle cx="${cx + dx}" cy="${cy + dy}" r="${size * 0.045}" fill="${LOGO.blue}"/>`).join("")}`;
+  };
+  const letters = ["T", "E", "C", "N", "O", "L", "A", "M", "B", "R", "O"];
+  const font = `font-family="'Arial Black', 'Archivo Black', Arial, sans-serif"`;
+  return `<g transform="translate(${x} ${y}) scale(${k})">${Array.from({ length: 31 }, (_, n) => `<rect x="${20 + n * 16.2}" y="22" width="9" height="96" rx="4.5" fill="${LOGO.stripe}"/>`).join("")}<rect x="44" y="30" width="452" height="11" fill="${LOGO.blue}"/>${flange(30, 36, 34)}${flange(510, 36, 34)}${letters
+    .map((l, n) => {
+      const cx = 76 + n * 38.8;
+      return l === "O" ? flange(cx, 83, 40) : `<text x="${cx}" y="105" text-anchor="middle" ${font} font-size="56" font-weight="900" fill="${LOGO.blue}" stroke="${LOGO.ink}" stroke-width="1.2" paint-order="stroke">${l}</text>`;
+    })
+    .join("")}<text x="18" y="138" textLength="504" lengthAdjust="spacingAndGlyphs" ${font} font-size="14" font-weight="800" fill="${LOGO.ink}">MANUFACTURER OF TWISTABLE FLEXIBLE AND SEAMLESS FLEXIBLE WAVEGUIDE</text><rect x="18" y="145" width="504" height="3" fill="${LOGO.blue}"/><text x="18" y="172" textLength="504" lengthAdjust="spacingAndGlyphs" ${font} font-size="24" font-weight="800"><tspan fill="${LOGO.green}">components </tspan><tspan fill="#fff" stroke="${LOGO.grey}" stroke-width="1">for microwave </tspan><tspan fill="${LOGO.red}">applications</tspan></text><rect x="18" y="180" width="504" height="3" fill="${LOGO.blue}"/></g>`;
+}
 
 const W = 595;
 const H = 842;
-const M = 32;
+const M = 34;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-/** Spezza la nota in righe di al più `max` caratteri. */
-function wrapNote(t: string, max: number): string[] {
+
+/** Spezza un testo in righe di al più `max` caratteri (si va a capo sugli spazi). */
+function wrap(t: string, max: number): string[] {
   const out: string[] = [];
   let line = "";
   for (const w of t.split(/\s+/)) {
@@ -109,94 +73,129 @@ function wrapNote(t: string, max: number): string[] {
   if (line) out.push(line);
   return out;
 }
-const GROUPS: Record<SheetField["group"], string> = { id: "IDENTIFICAZIONE / IDENTIFICATION", rf: "DATI RF / RF DATA", mech: "MECCANICA E PRESSURIZZAZIONE / MECHANICAL AND PRESSURIZATION" };
 
-/**
- * La pagina del datasheet come SVG (unità = punti tipografici, A4 595 × 842): intestazione con logo,
- * codice grande, vista 3D e disegno tecnico affiancati, tabella con tutti i campi del datasheet
- * ufficiale (italiano / inglese) e cartiglio in basso come nell'originale.
- */
 export function datasheetSvg(i: SheetInput): string {
-  const P = PRINT;
+  // colori del logo Tecnolambro (blu #0070bd) su un blu notte per testata e piè di pagina
+  const P = { ...PRINT, accent: LOGO.blue };
+  const NAVY = "#0b1a2a";
   const o: string[] = [];
-  const text = (x: number, y: number, s: string, a: { size?: number; weight?: number; fill?: string; anchor?: string; mono?: boolean; spacing?: number; italic?: boolean } = {}) =>
+  type T = { size?: number; weight?: number; fill?: string; anchor?: string; mono?: boolean; spacing?: number };
+  const text = (x: number, y: number, s: string, a: T = {}) =>
     o.push(
-      `<text x="${x}" y="${y}" font-size="${a.size ?? 9}" font-weight="${a.weight ?? 400}" fill="${a.fill ?? P.ink}" text-anchor="${a.anchor ?? "start"}"${a.mono ? ` font-family="Consolas, 'Courier New', monospace"` : ""}${a.spacing ? ` letter-spacing="${a.spacing}"` : ""}${a.italic ? ` font-style="italic"` : ""}>${esc(s)}</text>`,
+      `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-size="${a.size ?? 8}" font-weight="${a.weight ?? 400}" fill="${a.fill ?? P.ink}" text-anchor="${a.anchor ?? "start"}"${a.mono ? ` font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace"` : ""}${a.spacing ? ` letter-spacing="${a.spacing}"` : ""}>${esc(s)}</text>`,
     );
-  const rect = (x: number, y: number, w: number, h: number, fill = "none", stroke: string = P.line, sw = 0.6, r = 0) =>
-    o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`);
+  const approxW = (s: string, size: number, mono = false) => s.length * size * (mono ? 0.56 : 0.52);
 
   o.push(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">`);
-  o.push(`<defs><linearGradient id="v3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fb"/><stop offset="1" stop-color="#e7edf2"/></linearGradient></defs>`);
-  o.push(`<rect width="${W}" height="${H}" fill="${P.paper}"/>`);
+  o.push(`<rect width="${W}" height="${H}" fill="#ffffff"/>`);
 
-  // ---- intestazione
-  o.push(`<rect x="0" y="0" width="${W}" height="4" fill="${P.accent}"/>`);
-  if (i.logo) o.push(`<image x="${M}" y="18" width="138" height="50" preserveAspectRatio="xMinYMid meet" xlink:href="${i.logo}" href="${i.logo}"/>`);
-  text(W - M, 32, "DATASHEET", { size: 8, weight: 700, fill: P.accent, anchor: "end", spacing: 2.4 });
-  text(W - M, 45, "Scheda tecnica / Technical datasheet", { size: 8, anchor: "end" });
-  text(W - M, 58, `${i.edition} · ${i.date}`, { size: 7, fill: P.muted, anchor: "end", mono: true });
-  o.push(`<line x1="${M}" y1="76" x2="${W - M}" y2="76" stroke="${P.ink}" stroke-width="1.1"/>`);
+  /* ------------------------------------------------------------ intestazione */
+  o.push(`<rect x="0" y="0" width="${W}" height="5" fill="${P.accent}"/>`);
+  o.push(logoSvg(M, 16, 168));
+  text(W - M, 32, "DATASHEET", { size: 9, weight: 700, fill: P.accent, anchor: "end", spacing: 3.2, mono: true });
+  text(W - M, 46, `N. ${i.number}`, { size: 7.5, fill: P.muted, anchor: "end", mono: true });
+  text(W - M, 57, i.date, { size: 7.5, fill: P.muted, anchor: "end", mono: true });
 
-  // ---- codice grande
-  text(M, 96, "CODICE / PART NUMBER", { size: 6.8, weight: 700, fill: P.muted, spacing: 1.6 });
-  const codeSize = i.code.length > 30 ? 17 : i.code.length > 22 ? 21 : 26;
-  text(M, 96 + codeSize + 4, i.code, { size: codeSize, weight: 700, spacing: 0.4 });
-  text(M, 96 + codeSize + 21, i.product, { size: 9.5, fill: P.muted });
+  // nome del prodotto e codice di configurazione
+  const top = 80;
+  text(M, top + 22, i.data.product.it, { size: 22, weight: 800, fill: NAVY, spacing: -0.3 });
+  text(M, top + 36, i.data.product.en, { size: 9, fill: P.muted });
+  const codeSize = i.code.length > 30 ? 9.5 : 11;
+  const cw = approxW(i.code, codeSize, true) + 22;
+  const cx = W - M - cw;
+  text(W - M, top + 8, "CODICE DI CONFIGURAZIONE / CONFIGURATION CODE", { size: 5.6, weight: 700, fill: P.muted, anchor: "end", spacing: 1 });
+  o.push(`<rect x="${cx}" y="${top + 15}" width="${cw}" height="22" rx="3" fill="${NAVY}"/>`);
+  text(cx + 11, top + 30, i.code, { size: codeSize, weight: 700, fill: "#ffffff", mono: true, spacing: 0.3 });
+  o.push(`<line x1="${M}" y1="${top + 48}" x2="${W - M}" y2="${top + 48}" stroke="${P.line}" stroke-width="0.6"/>`);
 
-  // ---- vista 3D e disegno tecnico
-  const top = 158;
-  const vh = 188;
-  const vw = 252;
-  rect(M, top, vw, vh, "url(#v3)", P.line, 0.6, 3);
-  if (i.view3d) o.push(`<image x="${M + 1}" y="${top + 1}" width="${vw - 2}" height="${vh - 2}" preserveAspectRatio="xMidYMid slice" xlink:href="${i.view3d}" href="${i.view3d}"/>`);
-  text(M + 9, top + 14, "VISTA 3D / 3D VIEW", { size: 6, weight: 700, fill: P.muted, spacing: 1.2 });
-  const dx = M + vw + 10;
-  const dw = W - M - dx;
-  rect(dx, top, dw, vh, P.paper, P.line, 0.6, 3);
-  if (i.drawing) o.push(`<image x="${dx + 2}" y="${top + 2}" width="${dw - 4}" height="${vh - 4}" preserveAspectRatio="xMidYMid meet" xlink:href="${i.drawing}" href="${i.drawing}"/>`);
-
-  // ---- tabella dei campi
-  let y = top + vh + 16;
-  const rowH = 16.4;
-  const vx = M + 214;
-  let group: SheetField["group"] | null = null;
-  let k = 0;
-  for (const f of i.fields) {
-    if (f.group !== group) {
-      group = f.group;
-      y += group === "id" ? 0 : 5;
-      text(M, y + 8, GROUPS[group], { size: 6.4, weight: 700, fill: P.accent, spacing: 1.3 });
-      o.push(`<line x1="${M}" y1="${y + 12}" x2="${W - M}" y2="${y + 12}" stroke="${P.ink}" stroke-width="0.7"/>`);
-      y += 13;
-      k = 0;
+  /* ------------------------------------------------------------- vista 3D */
+  const vx = M;
+  const vy = top + 58;
+  const vw = W - 2 * M;
+  const v = i.view;
+  const vh = v ? Math.round((vw * v.height) / v.width) : 280;
+  o.push(`<clipPath id="vclip"><rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" rx="6"/></clipPath>`);
+  o.push(`<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" rx="6" fill="#f3f5f7"/>`);
+  if (v) {
+    o.push(`<image x="${vx}" y="${vy}" width="${vw}" height="${vh}" clip-path="url(#vclip)" preserveAspectRatio="xMidYMid slice" xlink:href="${v.image}" href="${v.image}"/>`);
+    const X = (p: { x: number }) => vx + p.x * vw;
+    const Y = (p: { y: number }) => vy + p.y * vh;
+    // quote reali (lunghezza, gambe, angolo)
+    for (const [a, b] of v.dims.lines) o.push(`<line x1="${X(a).toFixed(2)}" y1="${Y(a).toFixed(2)}" x2="${X(b).toFixed(2)}" y2="${Y(b).toFixed(2)}" stroke="${P.accent}" stroke-width="0.7"/>`);
+    for (const l of v.dims.labels) {
+      const lw = approxW(l.text, 7, true) + 10;
+      const x = Math.min(Math.max(X(l) - lw / 2, vx + 4), vx + vw - lw - 4);
+      const y = Math.min(Math.max(Y(l) - 7, vy + 4), vy + vh - 18);
+      o.push(`<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${lw.toFixed(2)}" height="14" rx="7" fill="#ffffff" stroke="${P.accent}" stroke-width="0.7"/>`);
+      text(x + lw / 2, y + 9.8, l.text, { size: 7, weight: 700, fill: P.accent, anchor: "middle", mono: true });
     }
-    if (k % 2 === 1) o.push(`<rect x="${M}" y="${y}" width="${W - 2 * M}" height="${rowH}" fill="${P.fill}" opacity="0.6"/>`);
-    text(M + 4, y + 7.4, f.it, { size: 7.4, weight: 600 });
-    text(M + 4, y + 14, f.en, { size: 5.9, fill: P.muted });
-    if (f.value) {
-      const v = f.value.length > 74 ? `${f.value.slice(0, 73)}…` : f.value;
-      text(vx, y + 11, v, { size: v.length > 58 ? 7.2 : 8.4, weight: 600 });
-    } else {
-      o.push(`<circle cx="${vx + 2.5}" cy="${y + 8.3}" r="2" fill="none" stroke="${P.accent}" stroke-width="0.8"/>`);
-      text(vx + 9, y + 11, ON_REQUEST, { size: 8, fill: P.muted, italic: true });
+    // FLANGIA 1 / FLANGIA 2: etichetta nella fascia alta della vista, linea di richiamo fino alla flangia
+    const tags = ([0, 1] as const)
+      .map((k) => ({ k, p: v.flanges[k], label: i.flangeLabels[k] }))
+      .filter((t): t is { k: 0 | 1; p: { x: number; y: number }; label: string } => Boolean(t.p && t.label));
+    const boxes = tags.map((t) => {
+      const [title, ...rest] = t.label.split(" · ");
+      const sigla = rest.join(" · ");
+      const w = Math.max(approxW(title, 6.4) + title.length * 1.2, approxW(sigla, 8.4, true)) + 20;
+      return { ...t, title, sigla, w, x: X(t.p) - w / 2 };
+    });
+    boxes.sort((a, b) => a.x - b.x);
+    for (const b of boxes) b.x = Math.min(Math.max(b.x, vx + 10), vx + vw - b.w - 10);
+    if (boxes.length === 2 && boxes[0].x + boxes[0].w + 12 > boxes[1].x) {
+      const mid = (boxes[0].x + boxes[0].w + boxes[1].x) / 2;
+      boxes[0].x = Math.max(vx + 10, mid - 6 - boxes[0].w);
+      boxes[1].x = Math.min(vx + vw - boxes[1].w - 10, mid + 6);
     }
-    y += rowH;
-    k++;
+    for (const b of boxes) {
+      const by = vy + 14;
+      const ax = X(b.p);
+      const ay = Y(b.p);
+      const lx = Math.min(Math.max(ax, b.x + 8), b.x + b.w - 8);
+      o.push(`<path d="M${lx.toFixed(2)} ${(by + 30).toFixed(2)} L${lx.toFixed(2)} ${(by + 38).toFixed(2)} L${ax.toFixed(2)} ${(ay - 4).toFixed(2)}" fill="none" stroke="${NAVY}" stroke-width="0.7"/>`);
+      o.push(`<circle cx="${ax.toFixed(2)}" cy="${(ay - 2).toFixed(2)}" r="2.2" fill="#ffffff" stroke="${NAVY}" stroke-width="0.9"/>`);
+      o.push(`<rect x="${b.x.toFixed(2)}" y="${by}" width="${b.w.toFixed(2)}" height="30" rx="3" fill="#ffffff" stroke="${NAVY}" stroke-width="0.8"/>`);
+      o.push(`<rect x="${b.x.toFixed(2)}" y="${by}" width="3" height="30" fill="${P.accent}"/>`);
+      text(b.x + 10, by + 11.5, b.title, { size: 6.4, weight: 700, fill: P.accent, spacing: 1.2 });
+      text(b.x + 10, by + 23.5, b.sigla, { size: 8.4, weight: 700, fill: NAVY, mono: true });
+    }
   }
+  text(vx + vw - 10, vy + vh - 9, "VISTA 3D / 3D VIEW", { size: 5.6, weight: 700, fill: P.muted, anchor: "end", spacing: 1.2 });
 
-  // ---- nota e cartiglio (come nell'originale: azienda a sinistra, codice a destra)
-  wrapNote(i.note, 150).slice(0, 2).forEach((l, n) => text(M, y + 13 + n * 9, l, { size: 6.6, fill: P.muted }));
-  const by = H - 50;
-  const bw = W - 2 * M;
-  const cw = 168;
-  rect(M, by, bw, 34, "none", P.ink, 1.1);
-  o.push(`<line x1="${W - M - cw}" y1="${by}" x2="${W - M - cw}" y2="${by + 34}" stroke="${P.ink}" stroke-width="1.1"/>`);
-  text(M + 10, by + 15, i.company.name.toUpperCase(), { size: 10, weight: 700, spacing: 0.6 });
-  text(M + 10, by + 27, `${i.company.address} · ${i.company.contact}`, { size: 6.2, fill: P.muted });
-  text(W - M - cw + 9, by + 11, "CODICE / CODE", { size: 5.8, fill: P.muted, spacing: 1 });
-  text(W - M - cw + 9, by + 26, i.code, { size: i.code.length > 24 ? 9 : 11, weight: 700 });
-  text(W - M, H - 8, i.edition, { size: 6, fill: P.muted, anchor: "end", mono: true });
+  /* ------------------------------------------------- configurazione e dati */
+  const ty = vy + vh + 22;
+  const colW = (vw - 18) / 2;
+  const table = (x: number, title: string, en: string, rows: SheetRow[]) => {
+    text(x, ty, title.toUpperCase(), { size: 7.4, weight: 800, fill: NAVY, spacing: 1.6 });
+    text(x + colW, ty, en.toUpperCase(), { size: 5.6, weight: 600, fill: P.muted, anchor: "end", spacing: 1.2 });
+    o.push(`<rect x="${x}" y="${ty + 5}" width="${colW}" height="1.6" fill="${P.accent}"/>`);
+    let y = ty + 8;
+    const labelW = colW * 0.46;
+    rows.forEach((r, n) => {
+      const lines = wrap(r.value, Math.floor((colW - labelW - 8) / (7.3 * 0.5)));
+      const labels = wrap(r.it, Math.floor((labelW - 8) / (6.7 * 0.5)));
+      const h = Math.max(8 + labels.length * 7.6 + 5, 6 + lines.length * 8.8, 17);
+      if (n % 2 === 0) o.push(`<rect x="${x}" y="${y}" width="${colW}" height="${h}" fill="#f4f6f8"/>`);
+      labels.forEach((l, k) => text(x + 5, y + 8.2 + k * 7.6, l, { size: 6.7, weight: 600, fill: NAVY }));
+      text(x + 5, y + 8.2 + labels.length * 7.6 - 0.8, r.en, { size: 5.1, fill: P.muted });
+      lines.forEach((l, k) => text(x + labelW, y + 10.4 + k * 8.8, l, { size: 7.3, weight: 600, fill: P.ink, mono: /^(Flangia|Guida)/.test(r.it) }));
+      y += h;
+    });
+    return y;
+  };
+  table(M, "Configurazione", "Configuration", i.data.config);
+  table(M + colW + 18, "Dati tecnici", "Technical data", i.data.tech);
+
+  /* ------------------------------------------------------------ piè di pagina */
+  const fy = H - 64;
+  text(M, fy - 10, SHEET_NOTE, { size: 6.4, fill: P.muted });
+  o.push(`<rect x="0" y="${fy}" width="${W}" height="${H - fy}" fill="${NAVY}"/>`);
+  o.push(`<rect x="0" y="${fy}" width="${W}" height="2" fill="${P.accent}"/>`);
+  text(M, fy + 20, i.company.legalName, { size: 8.6, weight: 700, fill: "#ffffff" });
+  text(M, fy + 32, i.company.address, { size: 6.6, fill: "#b9c6d3" });
+  text(M, fy + 43, `${i.company.contact} · P.IVA ${i.company.vat}`, { size: 6.6, fill: "#b9c6d3" });
+  text(W - M, fy + 20, i.company.site, { size: 8.6, weight: 700, fill: "#ffffff", anchor: "end" });
+  text(W - M, fy + 32, i.code, { size: 6.6, fill: "#b9c6d3", anchor: "end", mono: true });
+  text(W - M, fy + 43, `${i.number} · 1/1`, { size: 6.6, fill: "#b9c6d3", anchor: "end", mono: true });
   o.push(`</svg>`);
   return o.join("");
 }
@@ -212,6 +211,7 @@ async function rasterize(svg: string, w: number, h: number, scale: number): Prom
     canvas.height = Math.round(h * scale);
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("canvas 2D non disponibile");
+    ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, "image/png"));
     if (!blob) throw new Error("PNG non generato");
@@ -221,34 +221,14 @@ async function rasterize(svg: string, w: number, h: number, scale: number): Prom
   }
 }
 
-const toDataUrl = (bytes: Uint8Array, mime: string) =>
-  new Promise<string>((res, rej) => {
-    const r = new FileReader();
-    r.onload = () => res(String(r.result));
-    r.onerror = () => rej(r.error);
-    r.readAsDataURL(new Blob([bytes as BlobPart], { type: mime }));
-  });
-
-/**
- * PDF A4 del datasheet. `drawingSvg` è il disegno tecnico (lib/drawing.ts, palette "print"): viene
- * convertito in immagine prima di entrare nella pagina, perché un SVG dentro un altro SVG usato come
- * immagine non sempre si vede.
- */
-export async function datasheetPdf(input: Omit<SheetInput, "logo" | "drawing"> & { drawingSvg?: string }, scale = 4): Promise<Uint8Array> {
+/** PDF A4 del datasheet: la pagina SVG convertita a 4× (≈ 290 dpi). */
+export async function datasheetPdf(input: SheetInput, scale = 4): Promise<Uint8Array> {
   const { PDFDocument } = await import("pdf-lib");
-  let logo: string | null = null;
-  try {
-    const res = await fetch("/brand/logo.png");
-    if (res.ok) logo = await toDataUrl(new Uint8Array(await res.arrayBuffer()), "image/png");
-  } catch {
-    // senza logo il datasheet esce lo stesso, con il nome dell'azienda in testata
-  }
-  const drawing = input.drawingSvg ? await toDataUrl(await rasterize(input.drawingSvg, 1000, 707, 2), "image/png") : null;
-  const png = await rasterize(datasheetSvg({ ...input, logo, drawing }), W, H, scale);
+  const png = await rasterize(datasheetSvg(input), W, H, scale);
   const doc = await PDFDocument.create();
   doc.setTitle(`${input.code} – Datasheet`);
-  doc.setAuthor(input.company.name);
-  doc.setSubject(input.product);
+  doc.setAuthor(input.company.legalName);
+  doc.setSubject(input.data.product.it);
   const page = doc.addPage([W, H]);
   page.drawImage(await doc.embedPng(png), { x: 0, y: 0, width: W, height: H });
   return doc.save();

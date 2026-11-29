@@ -1696,7 +1696,7 @@
         "tag": "GUIDA-CAVO"
       },
       "shimDesc": "Acciaio AISI 301 · spessore 0,2 mm",
-      "coaxDesc": "Connettore N femmina · {mat} · prestazioni su richiesta"
+      "coaxDesc": "Connettore N femmina · {mat}"
     },
     "sheet": {
       "button": "Scarica datasheet",

@@ -1696,7 +1696,7 @@
         "tag": "HL-KOAX"
       },
       "shimDesc": "Stahl AISI 301 · 0,2 mm dick",
-      "coaxDesc": "N-Buchse · {mat} · Leistungsdaten auf Anfrage"
+      "coaxDesc": "N-Buchse · {mat}"
     },
     "sheet": {
       "button": "Datenblatt herunterladen",
