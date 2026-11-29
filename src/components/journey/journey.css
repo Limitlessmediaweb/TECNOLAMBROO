@@ -341,18 +341,12 @@
 .sj-photo--static img {
   aspect-ratio: 8 / 5;
 }
-/* Video in loop dell'hero: solo su telefoni e tablet, al posto della foto (stesso riquadro 8:5) */
-.sj-video-loop {
-  display: none;
-}
-html[data-touch] .sj-photo--static img {
-  display: none;
-}
-html[data-touch] .sj-video-loop {
+/* Clip in loop nel riquadro di un capitolo (LoopVideo): stesso formato 4:3 delle foto */
+.sj-photo--clip video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 8 / 5;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   background: #05090d;
 }
@@ -860,5 +854,55 @@ html[data-js]:not([data-touch]) .sj[data-sj-fade="1"] .sj-stage::after {
 @media (max-width: 71.99rem) {
   html[data-js]:not([data-touch]):has(.sj-skipintro) .sj:not([data-mode="static"]) .sj-hint {
     display: none;
+  }
+}
+
+/* ------------------------------------------------ clip in loop dietro al 3D dell'hero (HeroClip, 29/11/2026)
+   A tutto schermo, sotto la scena 3D (trasparente) e sotto il velo che tiene leggibile il testo.
+   Le regole valgono sempre (non con :has), così l'arrivo della clip dopo l'idratazione non sposta nulla. */
+.sj-clip {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  z-index: 0;
+  overflow: hidden;
+  background: #05090d center / cover no-repeat;
+  pointer-events: none;
+}
+.sj-clip video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out-quart);
+}
+.sj-clip[data-playing] video {
+  opacity: 1;
+}
+/* velo scuro sopra la clip: il testo dell'hero resta leggibile */
+.sj-clip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(5 10 15 / 0.88) 0%, rgb(5 10 15 / 0.62) 42%, rgb(5 10 15 / 0.3) 100%),
+    linear-gradient(to top, rgb(7 13 19 / 1) 0%, rgb(7 13 19 / 0) 30%);
+}
+/* senza scena (telefoni, tablet, statico): la clip riempie la prima schermata, il testo sta sopra */
+.sj-panel--hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  background: linear-gradient(to top, rgb(5 10 15 / 0.92) 0%, rgb(5 10 15 / 0.55) 45%, rgb(5 10 15 / 0.25) 100%);
+}
+html[data-js]:not([data-touch]) .sj:not([data-mode="static"]) {
+  .sj-clip {
+    height: 100%;
+    opacity: var(--sj-hero, 1);
+  }
+  .sj-panel--hero {
+    position: absolute;
+    min-height: 0;
+    background: none;
   }
 }

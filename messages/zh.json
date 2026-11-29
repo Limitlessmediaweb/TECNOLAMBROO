@@ -1771,19 +1771,19 @@
     "rigidText": "四面光亮的金属壁让电磁波沿既定路线前进。电场一个波峰接一个波峰地向前推进。",
     "bendTitle": "弯波导。",
     "bendText": "E 面或 H 面：信号随部件一同转向。",
-    "bendPhotoAlt": "Tecnolambro 车间内数控铣床正在加工铝块",
-    "bendPhotoCap": "数控铣削 · 我们的车间",
+    "bendPhotoAlt": "Tecnolambro车间的加工区，配有工作台和机器",
+    "bendPhotoCap": "加工区 · 我们的车间",
     "twistTitle": "扭波导。",
     "twistText": "波导旋转 90°，电场随之旋转。",
     "flexTitle": "软波导。",
     "flexText": "波纹结构，可弯曲并贴合您的系统布局。可扭型或无缝型。",
     "videoSoon": "视频即将上线",
-    "videoSoonCap": "软波导绕制机工作中",
-    "videoSoonAlt": "Tecnolambro 车间内的软波导绕制机",
+    "videoSoonCap": "波纹软波导，镀金黄铜",
+    "videoSoonAlt": "金色波纹软波导在深色背景上旋转",
     "chainTitle": "一条完整的线路。",
     "chainText": "硬波导、弯波导、扭波导与软波导，法兰对法兰。每个部件出货前都经过测试。",
-    "chainPhotoAlt": "Tecnolambro 测试台上的网络分析仪",
-    "chainPhotoCap": "测试台 · 网络分析仪",
+    "chainPhotoAlt": "Tecnolambro车间中带控制面板的软波导绕制机",
+    "chainPhotoCap": "软波导绕制机 · 我们的车间",
     "finalTitle": "从信号到部件。",
     "finalText": "选择类型、规格与法兰，其余交给我们。",
     "ctaConfig": "配置您的部件",
@@ -1843,7 +1843,11 @@
         "flangesAlt": "已装配法兰的柔性波导",
         "test": "测试",
         "testAlt": "测试台上的网络分析仪",
-        "flangesProvisional": "已装配法兰的柔性波导"
+        "flangesProvisional": "已装配法兰的柔性波导",
+        "workshop": "车间 · Miradolo Terme",
+        "workshopAlt": "Tecnolambro车间里带气缸和夹具的工作台",
+        "site": "我们位于Miradolo Terme的厂址",
+        "siteAlt": "Tecnolambro位于Miradolo Terme的厂区入口和厂房"
       }
     },
     "sectors": {
@@ -1906,6 +1910,11 @@
       "termination": "在单个法兰上终接线路的负载。",
       "pressure": "带进气口的短段，用于给线路加压。",
       "spacer": "安装在两个法兰之间的薄垫片。"
-    }
+    },
+    "photoAlt": "{name}：黄铜部件",
+    "flangesTitle": "法兰",
+    "flangesText": "我们波导上安装的法兰：平面、带O形圈槽、扼流和圆形法兰，符合IEC、UG和CPR标准。在配置器中可为每一端选择法兰。",
+    "flangeAlt": "{name} 黄铜法兰",
+    "gasket": "O形密封圈"
   }
 }

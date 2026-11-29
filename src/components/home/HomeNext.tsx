@@ -9,9 +9,12 @@ import { COMPANY, whatsappHref } from "@/data/site";
 import { productFamilies } from "@/lib/product-families";
 import { publicExists } from "@/lib/public-files";
 import type { PartType } from "@/data/configurator/types";
+import { STUDIO_PART } from "@/data/studio-photos";
 import { PartGlyph } from "./PartGlyph";
 import { HomeReveal } from "./HomeReveal";
 import { HomePart3D } from "./HomePart3D";
+import { LoopVideo } from "@/components/ui/LoopVideo";
+import { OFFICINA_CLIP } from "@/data/clips";
 import "./home-next.css";
 
 /** Massimo di card dei prodotti in home (le altre famiglie sono in /prodotti). */
@@ -19,11 +22,25 @@ const MAX_CARDS = 8;
 const FORMATS = ["STEP", "IGES", "STL", "PDF", "DWG", "DXF"];
 
 /**
- * Immagine della card di una famiglia: prima la FOTO VERA (public/foto/prodotti-home/<tipo>.webp, npm run foto:home),
- * altrimenti il render 3D del configuratore (public/render/home-<tipo>.webp, npm run render:home); mai immagini AI.
- * Senza nessuna delle due resta il disegno a linee.
+ * Sfondo fotografico di una sezione o di un riquadro (public/foto/sfondi, 29/11/2026), con velo scuro
+ * sopra (CSS .hx-bg::after) perché il testo resti leggibile. Lazy: si scarica solo vicino allo schermo.
  */
-function cardImage(type: PartType): { src: string; kind: "photo" | "render" } | null {
+function Backdrop({ src, position }: { src: string; position?: string }) {
+  return (
+    <span className="hx-bg" aria-hidden="true">
+      <Image src={src} alt="" fill sizes="100vw" loading="lazy" style={position ? { objectPosition: position } : undefined} />
+    </span>
+  );
+}
+
+/**
+ * Immagine della card di una famiglia: prima l'immagine di studio (src/data/studio-photos.ts, stesso fondo e
+ * taglio per tutte), poi la foto vera (public/foto/prodotti-home/<tipo>.webp), poi il render 3D del
+ * configuratore (public/render/home-<tipo>.webp). Senza nessuna resta il disegno a linee.
+ */
+function cardImage(type: PartType): { src: string; kind: "studio" | "photo" | "render" } | null {
+  const studio = STUDIO_PART[type];
+  if (studio && publicExists(studio)) return { src: studio, kind: "studio" };
   const photo = `/foto/prodotti-home/${type}.webp`;
   if (publicExists(photo)) return { src: photo, kind: "photo" };
   const render = `/render/home-${type}.webp`;
@@ -95,7 +112,8 @@ export async function HomeNext() {
         </section>
 
         {/* b) Configuratore 3D: il punto dell'innovazione */}
-        <section className="hx-section hx-config" aria-labelledby="hx-config">
+        <section className="hx-section hx-config hx-band" aria-labelledby="hx-config">
+          <Backdrop src="/foto/sfondi/bg-segnale.webp" />
           <div className="hx-config-copy" data-hx-reveal>
             <p className="hx-eyebrow">{t("config.eyebrow")}</p>
             <h2 id="hx-config" className="hx-title hx-title--xl">
@@ -114,7 +132,8 @@ export async function HomeNext() {
 
         {/* c) Su misura */}
         <section className="hx-section hx-custom" aria-labelledby="hx-custom">
-          <div className="hx-custom-inner" data-hx-reveal>
+          <div className="hx-custom-inner hx-has-bg" data-hx-reveal>
+            <Backdrop src="/foto/sfondi/wow-pressa.webp" position="50% 40%" />
             <FileUp className="hx-custom-icon" aria-hidden="true" strokeWidth={1.25} />
             <div>
               <p className="hx-eyebrow">{t("custom.eyebrow")}</p>
@@ -143,7 +162,8 @@ export async function HomeNext() {
         </section>
 
         {/* d) Chi siamo in tre numeri */}
-        <section className="hx-section" aria-labelledby="hx-about">
+        <section className="hx-section hx-band hx-band--about" aria-labelledby="hx-about">
+          <Backdrop src="/foto/sfondi/bg-officina-notte.webp" position="50% 30%" />
           <header className="hx-head" data-hx-reveal>
             <p className="hx-eyebrow">{t("about.eyebrow")}</p>
             <h2 id="hx-about" className="hx-title">
@@ -173,10 +193,20 @@ export async function HomeNext() {
           </div>
           <div className="hx-photos" data-hx-stagger>
             <div data-hx-item>
-              <PhotoSlot id="cnc" alt={t("about.photos.cncAlt")} caption={t("about.photos.cnc")} sizes="(min-width: 48rem) 62vw, 92vw" />
+              <figure className="photo-slot" data-photo-slot="officina-clip">
+                <div className="photo-slot-frame aspect-[4/3]">
+                  <LoopVideo clip={OFFICINA_CLIP} label={t("about.photos.workshopAlt")} className="hx-clip" />
+                </div>
+                <figcaption>{t("about.photos.workshop")}</figcaption>
+              </figure>
             </div>
             <div data-hx-item>
-              <PhotoSlot id="montaggio-flange" alt={t("about.photos.flangesAlt")} caption={t("about.photos.flangesProvisional")} sizes="(min-width: 48rem) 36vw, 92vw" />
+              <figure className="photo-slot" data-photo-slot="sede">
+                <div className="photo-slot-frame aspect-[4/3]">
+                  <Image src="/foto/officina-nuove/chisiamo-esterno.webp" alt={t("about.photos.siteAlt")} fill sizes="(min-width: 48rem) 36vw, 92vw" className="object-cover" style={{ objectPosition: "50% 70%" }} />
+                </div>
+                <figcaption>{t("about.photos.site")}</figcaption>
+              </figure>
             </div>
             <div data-hx-item>
               <PhotoSlot id="collaudo" alt={t("about.photos.testAlt")} caption={t("about.photos.test")} sizes="(min-width: 48rem) 36vw, 92vw" />
@@ -204,7 +234,8 @@ export async function HomeNext() {
 
         {/* f) Preventivo */}
         <section className="hx-section hx-cta" aria-labelledby="hx-cta">
-          <div className="hx-cta-inner" data-hx-reveal>
+          <div className="hx-cta-inner hx-has-bg" data-hx-reveal>
+            <Backdrop src="/foto/sfondi/bg-rame.webp" />
             <p className="hx-eyebrow">{t("cta.eyebrow")}</p>
             <h2 id="hx-cta" className="hx-title hx-title--xl">
               {t("cta.title")}

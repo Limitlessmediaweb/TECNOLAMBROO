@@ -4,10 +4,13 @@ import Image from "next/image";
 import NextLink from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowDown, ArrowRight, Play, RotateCcw, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, RotateCcw, ShieldCheck } from "lucide-react";
 import { isTouch, loadGsap, MQ } from "@/lib/motion";
 import { CHAPTER_EDGES, L, PANEL_WINDOWS, chapterOfP, clamp01, sOfP, sstep } from "@/lib/journey/path";
 import type { JourneyScene } from "@/lib/journey/scene";
+import { HeroClip } from "./HeroClip";
+import { LoopVideo } from "@/components/ui/LoopVideo";
+import { FLEX_CLIP } from "@/data/clips";
 import "./journey.css";
 
 export type JourneyText = Record<
@@ -210,22 +213,8 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
       window.clearTimeout(fadeTimer);
     };
 
-    if (mode === "static") {
-      // Video dell'hero (solo touch): parte quando è sullo schermo, si ferma quando esce. Con
-      // prefers-reduced-motion resta il fotogramma iniziale (poster).
-      const video = root.querySelector<HTMLVideoElement>("[data-sj-video]");
-      if (!video || !isTouch() || window.matchMedia(MQ.reduce).matches) return cleanBase;
-      video.preload = "auto";
-      const vio = new IntersectionObserver(([e]) => {
-        if (e.isIntersecting) void video.play().catch(() => {});
-        else video.pause();
-      });
-      vio.observe(video);
-      return () => {
-        vio.disconnect();
-        cleanBase();
-      };
-    }
+    // senza scena 3D: niente altro da collegare (la clip dell'hero si gestisce da sola: HeroClip)
+    if (mode === "static") return cleanBase;
 
     let disposed = false;
     let scene: JourneyScene | null = null;
@@ -253,6 +242,8 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
       el.style.visibility = v < 0.01 ? "hidden" : "visible";
       el.style.pointerEvents = v > 0.6 ? "auto" : "none";
       for (const a of links[i]) a.tabIndex = v > 0.6 ? 0 : -1;
+      // la clip dell'hero sfuma insieme al pannello dell'hero
+      if (i === 0) root.style.setProperty("--sj-hero", String(v));
     };
     const setHud = (c: number, s: number, p: number) => {
       if (c !== chapter) {
@@ -287,7 +278,8 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
       try {
         const mod = await import("@/lib/journey/scene");
         if (disposed) return;
-        scene = mod.createJourneyScene(canvas, { compact: Math.min(window.innerWidth, window.innerHeight) < 600 });
+        // 3D trasparente: dietro al pezzo si vede la clip dell'hero
+        scene = mod.createJourneyScene(canvas, { compact: Math.min(window.innerWidth, window.innerHeight) < 600, transparent: true });
       } catch {
         // WebGL non disponibile davvero: capitoli statici con le foto
         root.dataset.mode = "static";
@@ -400,6 +392,8 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
           <RotateCcw aria-hidden="true" strokeWidth={1.75} />
           {t.replayIntro}
         </button>
+        {/* clip in loop dietro al 3D dell'hero (src/data/clips.ts) */}
+        <HeroClip />
         <canvas ref={canvasRef} className="sj-canvas" aria-hidden="true" />
         <div className="sj-veil" aria-hidden="true" />
 
@@ -441,23 +435,6 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
             </div>
             <figure className="sj-photo sj-photo--static">
               <Image src="/journey/flessibili.webp" alt={t.heroPhotoAlt} width={1600} height={1000} sizes="(min-width: 64rem) 46vw, 92vw" />
-              {/* Solo telefoni e tablet (CSS html[data-touch]): loop di 8 s, 116 KB (960 px) / 258 KB (1280 px) */}
-              <video
-                data-sj-video
-                className="sj-video-loop"
-                width={960}
-                height={540}
-                muted
-                loop
-                playsInline
-                preload="none"
-                poster="/journey/loop-twistable-poster.webp"
-                role="img"
-                aria-label={t.heroPhotoAlt}
-              >
-                <source src="/journey/loop-twistable-1280.mp4" type="video/mp4" media="(min-width: 48rem)" />
-                <source src="/journey/loop-twistable-960.mp4" type="video/mp4" />
-              </video>
             </figure>
           </article>
 
@@ -491,7 +468,7 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
               <p className="sj-text">{t.bendText}</p>
             </div>
             <figure className="sj-photo">
-              <Image src="/journey/fresatura.webp" alt={t.bendPhotoAlt} width={960} height={720} sizes="(min-width: 64rem) 20rem, 9rem" />
+              <Image src="/foto/officina-nuove/officina-3.webp" alt={t.bendPhotoAlt} width={960} height={720} sizes="(min-width: 64rem) 20rem, 9rem" />
               <figcaption>{t.bendPhotoCap}</figcaption>
             </figure>
           </article>
@@ -512,15 +489,9 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
               <h2 className="sj-title">{t.flexTitle}</h2>
               <p className="sj-text">{t.flexText}</p>
             </div>
-            <figure className="sj-photo sj-photo--video">
-              <Image src="/journey/avvolgitrice.webp" alt={t.videoSoonAlt} width={960} height={720} sizes="(min-width: 64rem) 20rem, 9rem" />
-              <span className="sj-video" aria-hidden="true">
-                <Play strokeWidth={1.25} />
-              </span>
-              <figcaption>
-                <strong>{t.videoSoon}</strong>
-                {t.videoSoonCap}
-              </figcaption>
+            <figure className="sj-photo sj-photo--clip">
+              <LoopVideo clip={FLEX_CLIP} label={t.videoSoonAlt} />
+              <figcaption>{t.videoSoonCap}</figcaption>
             </figure>
           </article>
 
@@ -532,7 +503,7 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
               <p className="sj-text">{t.chainText}</p>
             </div>
             <figure className="sj-photo">
-              <Image src="/journey/collaudo.webp" alt={t.chainPhotoAlt} width={960} height={720} sizes="(min-width: 64rem) 20rem, 9rem" />
+              <Image src="/foto/officina-nuove/officina-2.webp" alt={t.chainPhotoAlt} width={960} height={720} sizes="(min-width: 64rem) 20rem, 9rem" />
               <figcaption>{t.chainPhotoCap}</figcaption>
             </figure>
           </article>

@@ -1771,19 +1771,19 @@
     "rigidText": "Cuatro paredes de metal pulido mantienen la onda en su camino. El campo avanza, cresta tras cresta.",
     "bendTitle": "El codo.",
     "bendText": "Plano E o plano H: la señal gira con la pieza.",
-    "bendPhotoAlt": "Fresadora de control numérico trabajando un bloque de aluminio en el taller de Tecnolambro",
-    "bendPhotoCap": "Fresado CNC · nuestro taller",
+    "bendPhotoAlt": "Taller de mecanizado de Tecnolambro con bancos y máquinas",
+    "bendPhotoCap": "Taller de mecanizado · nuestro taller",
     "twistTitle": "El twist.",
     "twistText": "La guía gira 90°. El campo gira con ella.",
     "flexTitle": "La flexible.",
     "flexText": "Corrugada, se dobla y sigue tu instalación. Twistable o seamless.",
     "videoSoon": "Vídeo próximamente",
-    "videoSoonCap": "La bobinadora de guías flexibles en marcha",
-    "videoSoonAlt": "La bobinadora de guías flexibles en el taller de Tecnolambro",
+    "videoSoonCap": "La flexible corrugada, en latón dorado",
+    "videoSoonAlt": "Guía de onda flexible corrugada dorada girando sobre fondo oscuro",
     "chainTitle": "Una línea completa.",
     "chainText": "Rígida, codo, twist y flexible: brida con brida. Cada pieza se prueba antes de salir.",
-    "chainPhotoAlt": "Analizador de redes en el banco de pruebas de Tecnolambro",
-    "chainPhotoCap": "Banco de pruebas · analizador de redes",
+    "chainPhotoAlt": "Bobinadora de guías flexibles con su cuadro de control en el taller Tecnolambro",
+    "chainPhotoCap": "La bobinadora de flexibles · nuestro taller",
     "finalTitle": "De la señal a la pieza.",
     "finalText": "Elige tipo, tamaño y bridas. Del resto nos ocupamos nosotros.",
     "ctaConfig": "Configura tu pieza",
@@ -1843,7 +1843,11 @@
         "flangesAlt": "Guías de onda flexibles con las bridas montadas",
         "test": "Prueba",
         "testAlt": "Analizador de redes en el banco de pruebas",
-        "flangesProvisional": "Guías de onda flexibles con las bridas montadas"
+        "flangesProvisional": "Guías de onda flexibles con las bridas montadas",
+        "workshop": "El taller · Miradolo Terme",
+        "workshopAlt": "Banco de trabajo con cilindros y utillaje en el taller Tecnolambro",
+        "site": "Nuestra sede en Miradolo Terme",
+        "siteAlt": "Entrada y nave de la sede de Tecnolambro en Miradolo Terme"
       }
     },
     "sectors": {
@@ -1906,6 +1910,11 @@
       "termination": "Carga que cierra la línea sobre una sola brida.",
       "pressure": "Tramo corto con entrada de aire para presurizar la línea.",
       "spacer": "Calce fino montado entre dos bridas."
-    }
+    },
+    "photoAlt": "{name}: pieza de latón",
+    "flangesTitle": "Bridas",
+    "flangesText": "Las bridas que montamos en nuestras guías: planas, con ranura para junta tórica, choke y redondas, según normas IEC, UG y CPR. En el configurador elegís la brida de cada extremo.",
+    "flangeAlt": "Brida {name} de latón",
+    "gasket": "Junta tórica"
   }
 }

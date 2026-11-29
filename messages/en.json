@@ -1771,19 +1771,19 @@
     "rigidText": "Four walls of polished metal keep the wave on track. The field moves on, crest after crest.",
     "bendTitle": "The bend.",
     "bendText": "E-plane or H-plane: the signal turns with the part.",
-    "bendPhotoAlt": "CNC milling machine working an aluminium block in the Tecnolambro workshop",
-    "bendPhotoCap": "CNC milling · our workshop",
+    "bendPhotoAlt": "Tecnolambro machining shop with benches and machines",
+    "bendPhotoCap": "Machining shop · our workshop",
     "twistTitle": "The twist.",
     "twistText": "The waveguide rotates by 90°. The field rotates with it.",
     "flexTitle": "The flexible.",
     "flexText": "Corrugated, it bends and follows your layout. Twistable or seamless.",
     "videoSoon": "Video coming soon",
-    "videoSoonCap": "The flexible waveguide winding machine at work",
-    "videoSoonAlt": "The flexible waveguide winding machine on the Tecnolambro shop floor",
+    "videoSoonCap": "The corrugated flexible, in gold-plated brass",
+    "videoSoonAlt": "Gold corrugated flexible waveguide rotating on a dark background",
     "chainTitle": "A complete line.",
     "chainText": "Rigid, bend, twist and flexible: flange to flange. Every part is tested before it ships.",
-    "chainPhotoAlt": "Network analyser on the Tecnolambro test bench",
-    "chainPhotoCap": "Test bench · network analyser",
+    "chainPhotoAlt": "Flexible waveguide winding machine with its control panel in the Tecnolambro shop",
+    "chainPhotoCap": "The flexible winding machine · our workshop",
     "finalTitle": "From signal to part.",
     "finalText": "Choose type, size and flanges. We take care of the rest.",
     "ctaConfig": "Configure your part",
@@ -1843,7 +1843,11 @@
         "flangesAlt": "Flexible waveguides with flanges fitted",
         "test": "Testing",
         "testAlt": "Network analyser on the test bench",
-        "flangesProvisional": "Flexible waveguides with flanges fitted"
+        "flangesProvisional": "Flexible waveguides with flanges fitted",
+        "workshop": "The shop floor · Miradolo Terme",
+        "workshopAlt": "Workbench with cylinders and fixtures in the Tecnolambro shop",
+        "site": "Our premises in Miradolo Terme",
+        "siteAlt": "Entrance and building of the Tecnolambro premises in Miradolo Terme"
       }
     },
     "sectors": {
@@ -1906,6 +1910,11 @@
       "termination": "Load that closes the line on a single flange.",
       "pressure": "Short section with air inlet to pressurise the line.",
       "spacer": "Thin shim fitted between two flanges."
-    }
+    },
+    "photoAlt": "{name}: brass part",
+    "flangesTitle": "Flanges",
+    "flangesText": "The flanges we fit on our waveguides: flat, o-ring groove, choke and round, to IEC, UG and CPR standards. In the configurator you choose the flange for each end.",
+    "flangeAlt": "{name} brass flange",
+    "gasket": "O-ring gasket"
   }
 }

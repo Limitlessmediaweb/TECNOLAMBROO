@@ -1771,19 +1771,19 @@
     "rigidText": "Quattro pareti di metallo lucido tengono l’onda sulla sua strada. Il campo avanza, cresta dopo cresta.",
     "bendTitle": "La curva.",
     "bendText": "Piano E o piano H: il segnale gira insieme al pezzo.",
-    "bendPhotoAlt": "Fresa a controllo numerico al lavoro su un blocco di alluminio nell’officina Tecnolambro",
-    "bendPhotoCap": "Fresatura CNC · la nostra officina",
+    "bendPhotoAlt": "Reparto lavorazioni dell'officina Tecnolambro con banchi e macchine",
+    "bendPhotoCap": "Reparto lavorazioni · la nostra officina",
     "twistTitle": "Il twist.",
     "twistText": "La guida ruota di 90°. Il campo ruota con lei.",
     "flexTitle": "La flessibile.",
     "flexText": "Corrugata, si piega e segue l’impianto. Twistabile o seamless.",
     "videoSoon": "Video in arrivo",
-    "videoSoonCap": "L’avvolgitrice delle flessibili al lavoro",
-    "videoSoonAlt": "L’avvolgitrice delle guide flessibili nel reparto Tecnolambro",
+    "videoSoonCap": "La flessibile corrugata, in ottone dorato",
+    "videoSoonAlt": "Guida d'onda flessibile corrugata dorata che ruota su fondo scuro",
     "chainTitle": "Una linea completa.",
     "chainText": "Rigida, curva, twist e flessibile: flangia contro flangia. Ogni pezzo è collaudato prima di partire.",
-    "chainPhotoAlt": "Analizzatore di rete sul banco di collaudo Tecnolambro",
-    "chainPhotoCap": "Banco di collaudo · analizzatore di rete",
+    "chainPhotoAlt": "Avvolgitrice delle guide flessibili con il quadro di controllo nel reparto Tecnolambro",
+    "chainPhotoCap": "L'avvolgitrice delle flessibili · la nostra officina",
     "finalTitle": "Dal segnale al pezzo.",
     "finalText": "Scegli tipo, misura e flange. Al resto pensiamo noi.",
     "ctaConfig": "Configura il tuo pezzo",
@@ -1843,7 +1843,11 @@
         "flangesAlt": "Guide d’onda flessibili con le flange montate",
         "test": "Collaudo",
         "testAlt": "Analizzatore di rete al banco di collaudo",
-        "flangesProvisional": "Guide d’onda flessibili con le flange montate"
+        "flangesProvisional": "Guide d’onda flessibili con le flange montate",
+        "workshop": "Il reparto · Miradolo Terme",
+        "workshopAlt": "Banco di lavoro con cilindri e attrezzature nel reparto Tecnolambro",
+        "site": "La nostra sede a Miradolo Terme",
+        "siteAlt": "Ingresso e capannone della sede Tecnolambro a Miradolo Terme"
       }
     },
     "sectors": {
@@ -1906,6 +1910,11 @@
       "termination": "Carico che chiude la linea su una sola flangia.",
       "pressure": "Tronchetto con ingresso aria per pressurizzare la linea.",
       "spacer": "Spessore sottile da montare tra due flange."
-    }
+    },
+    "photoAlt": "{name}: pezzo in ottone",
+    "flangesTitle": "Flange",
+    "flangesText": "Le flange che montiamo sulle nostre guide: piane, con gola per o-ring, choke e tonde, secondo norma IEC, UG e CPR. Nel configuratore scegliete la flangia per ogni estremità.",
+    "flangeAlt": "Flangia {name} in ottone",
+    "gasket": "Guarnizione o-ring"
   }
 }

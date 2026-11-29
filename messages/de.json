@@ -1771,19 +1771,19 @@
     "rigidText": "Vier Wände aus blankem Metall halten die Welle auf Kurs. Das Feld wandert weiter, Wellenberg für Wellenberg.",
     "bendTitle": "Der Bogen.",
     "bendText": "E-Ebene oder H-Ebene: Das Signal folgt dem Teil um die Kurve.",
-    "bendPhotoAlt": "CNC-Fräse bei der Bearbeitung eines Aluminiumblocks in der Tecnolambro-Werkstatt",
-    "bendPhotoCap": "CNC-Fräsen · unsere Werkstatt",
+    "bendPhotoAlt": "Fertigungsbereich der Tecnolambro-Werkstatt mit Werkbänken und Maschinen",
+    "bendPhotoCap": "Fertigung · unsere Werkstatt",
     "twistTitle": "Der Twist.",
     "twistText": "Der Hohlleiter dreht sich um 90°. Das Feld dreht sich mit.",
     "flexTitle": "Der Flexible.",
     "flexText": "Gewellt, biegsam, folgt er Ihrer Anlage. Twistable oder seamless.",
     "videoSoon": "Video folgt",
-    "videoSoonCap": "Die Wickelmaschine für flexible Hohlleiter in Betrieb",
-    "videoSoonAlt": "Die Wickelmaschine für flexible Hohlleiter in der Tecnolambro-Fertigung",
+    "videoSoonCap": "Der gewellte flexible Hohlleiter, aus vergoldetem Messing",
+    "videoSoonAlt": "Goldener gewellter flexibler Hohlleiter, der sich vor dunklem Hintergrund dreht",
     "chainTitle": "Eine komplette Strecke.",
     "chainText": "Starr, Bogen, Twist und flexibel: Flansch an Flansch. Jedes Teil wird vor dem Versand geprüft.",
-    "chainPhotoAlt": "Netzwerkanalysator am Prüfplatz von Tecnolambro",
-    "chainPhotoCap": "Prüfplatz · Netzwerkanalysator",
+    "chainPhotoAlt": "Wickelmaschine für flexible Hohlleiter mit Schaltschrank in der Tecnolambro-Werkstatt",
+    "chainPhotoCap": "Die Wickelmaschine für Flexible · unsere Werkstatt",
     "finalTitle": "Vom Signal zum Teil.",
     "finalText": "Typ, Größe und Flansche wählen. Den Rest übernehmen wir.",
     "ctaConfig": "Teil konfigurieren",
@@ -1843,7 +1843,11 @@
         "flangesAlt": "Flexible Hohlleiter mit montierten Flanschen",
         "test": "Prüfung",
         "testAlt": "Netzwerkanalysator am Prüfstand",
-        "flangesProvisional": "Flexible Hohlleiter mit montierten Flanschen"
+        "flangesProvisional": "Flexible Hohlleiter mit montierten Flanschen",
+        "workshop": "Die Werkstatt · Miradolo Terme",
+        "workshopAlt": "Werkbank mit Zylindern und Vorrichtungen in der Tecnolambro-Werkstatt",
+        "site": "Unser Standort in Miradolo Terme",
+        "siteAlt": "Eingang und Halle des Tecnolambro-Standorts in Miradolo Terme"
       }
     },
     "sectors": {
@@ -1906,6 +1910,11 @@
       "termination": "Last, die die Leitung an einem einzelnen Flansch abschließt.",
       "pressure": "Kurzes Stück mit Lufteinlass zur Druckbeaufschlagung der Leitung.",
       "spacer": "Dünne Distanzscheibe zwischen zwei Flanschen."
-    }
+    },
+    "photoAlt": "{name}: Messingteil",
+    "flangesTitle": "Flansche",
+    "flangesText": "Die Flansche an unseren Hohlleitern: plan, mit O-Ring-Nut, Choke und rund, nach IEC-, UG- und CPR-Norm. Im Konfigurator wählen Sie den Flansch für jedes Ende.",
+    "flangeAlt": "Messingflansch {name}",
+    "gasket": "O-Ring-Dichtung"
   }
 }

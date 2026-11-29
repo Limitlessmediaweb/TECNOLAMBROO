@@ -197,8 +197,9 @@
   object-fit: cover;
   transition: scale 0.6s var(--ease-out-quart);
 }
-.hx-card-art[data-kind="render"] {
-  background: #eef3f6;
+.hx-card-art[data-kind="render"],
+.hx-card-art[data-kind="studio"] {
+  background: #e9eaec;
 }
 .hx-card:hover .hx-card-art[data-kind] img {
   scale: 1.04;
@@ -545,4 +546,63 @@
 }
 .hx-contacts a:hover {
   color: var(--sj-ice);
+}
+
+/* ------------------------------------------------ sfondi fotografici (HomeNext: Backdrop, 29/11/2026)
+   Fascia a tutta larghezza (.hx-band) o dentro un riquadro (.hx-has-bg). Il velo scuro sopra la foto
+   tiene il contrasto del testo (bianco/azzurro su ≥ 85% di nero-blu nelle zone del testo). */
+.hx-band,
+.hx-has-bg {
+  position: relative;
+  isolation: isolate;
+}
+.hx-band {
+  padding-bottom: clamp(4.5rem, 10vw, 9rem);
+}
+.hx-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.hx-band > .hx-bg {
+  inset: 0 calc(50% - 50vw);
+}
+.hx-bg img {
+  object-fit: cover;
+}
+.hx-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(7 13 19 / 0.92) 0%, rgb(7 13 19 / 0.78) 50%, rgb(7 13 19 / 0.55) 100%),
+    linear-gradient(to bottom, var(--sj-bg) 0%, rgb(7 13 19 / 0) 18%, rgb(7 13 19 / 0) 82%, var(--sj-bg) 100%);
+}
+.hx-has-bg > .hx-bg::after {
+  background: linear-gradient(90deg, rgb(7 13 19 / 0.9) 0%, rgb(7 13 19 / 0.74) 55%, rgb(7 13 19 / 0.5) 100%);
+}
+/* chi siamo: tante cose sopra (numeri, foto), la foto di fondo resta solo un'atmosfera */
+.hx-band--about > .hx-bg::after {
+  background:
+    linear-gradient(rgb(7 13 19 / 0.8), rgb(7 13 19 / 0.8)),
+    linear-gradient(to bottom, var(--sj-bg) 0%, rgb(7 13 19 / 0) 18%, rgb(7 13 19 / 0) 82%, var(--sj-bg) 100%);
+}
+@media (max-width: 47.99rem) {
+  .hx-bg::after,
+  .hx-has-bg > .hx-bg::after {
+    background:
+      linear-gradient(rgb(7 13 19 / 0.82), rgb(7 13 19 / 0.82)),
+      linear-gradient(to bottom, var(--sj-bg) 0%, rgb(7 13 19 / 0) 18%, rgb(7 13 19 / 0) 82%, var(--sj-bg) 100%);
+  }
+}
+.hx-clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #05090d;
 }

@@ -14,6 +14,8 @@ import { QuoteLink, localizedHref } from "@/components/ui/TrackedLink";
 import { SpecTables } from "@/components/tables/SpecTables";
 import { PartGlyph } from "@/components/home/PartGlyph";
 import { Reveal } from "@/components/motion/Reveal";
+import Image from "next/image";
+import { STUDIO_FLANGES, STUDIO_PART } from "@/data/studio-photos";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/prodotti">): Promise<Metadata> {
   const { locale } = await params;
@@ -55,6 +57,11 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
             </li>
           ))}
           <li>
+            <a href="#flange" className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm text-muted transition-colors hover:border-accent hover:text-accent">
+              {t("flangesTitle")}
+            </a>
+          </li>
+          <li>
             <a href="#tabelle" className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm text-muted transition-colors hover:border-accent hover:text-accent">
               {t("dimsTitle")}
             </a>
@@ -69,9 +76,15 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
           <section key={f.type} id={f.anchor} className="scroll-mt-24 border-t border-line py-14 lg:py-20" aria-labelledby={`${f.anchor}-title`} data-family-block={f.type}>
             <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-8">
               <Reveal className="grid content-start gap-5 lg:col-span-4">
-                <span className="grid aspect-[4/3] max-w-[18rem] place-items-center border border-line bg-surface p-6 text-primary-ink">
-                  <PartGlyph type={f.type} />
-                </span>
+                {STUDIO_PART[f.type] ? (
+                  <span className="relative block aspect-[4/3] max-w-[18rem] overflow-hidden border border-line bg-[#e9eaec]">
+                    <Image src={STUDIO_PART[f.type]!} alt={t("photoAlt", { name })} fill sizes="18rem" className="object-cover" />
+                  </span>
+                ) : (
+                  <span className="grid aspect-[4/3] max-w-[18rem] place-items-center border border-line bg-surface p-6 text-primary-ink">
+                    <PartGlyph type={f.type} />
+                  </span>
+                )}
                 <h2 id={`${f.anchor}-title`} className="text-display-m font-bold">
                   {name}
                 </h2>
@@ -134,6 +147,30 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
           </section>
         );
       })}
+
+      <section id="flange" className="scroll-mt-24 border-t border-line py-14 lg:py-20" aria-labelledby="flanges-title">
+        <div className="container-site grid gap-8">
+          <div className="grid gap-3">
+            <h2 id="flanges-title" className="text-display-m font-bold">
+              {t("flangesTitle")}
+            </h2>
+            <p className="max-w-[60ch] text-muted">{t("flangesText")}</p>
+          </div>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
+            {STUDIO_FLANGES.map((fl) => {
+              const label = fl.gasket ? t("gasket") : fl.label;
+              return (
+                <li key={fl.id} className="grid gap-2">
+                  <span className="relative block aspect-[4/3] overflow-hidden border border-line bg-[#e9eaec]">
+                    <Image src={fl.src} alt={t("flangeAlt", { name: label })} fill sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 30vw, 46vw" className="object-cover" />
+                  </span>
+                  <span className="annot font-medium">{label}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
 
       <section id="tabelle" className="scroll-mt-24 border-t border-line py-14 lg:py-20" aria-labelledby="dims-title">
         <div className="container-site grid gap-6">
