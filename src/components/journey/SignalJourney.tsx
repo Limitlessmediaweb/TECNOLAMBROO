@@ -5,7 +5,7 @@ import NextLink from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowDown, ArrowRight, Play, RotateCcw, ShieldCheck } from "lucide-react";
-import { loadGsap, MQ } from "@/lib/motion";
+import { isTouch, loadGsap, MQ } from "@/lib/motion";
 import { CHAPTER_EDGES, L, PANEL_WINDOWS, chapterOfP, clamp01, sOfP, sstep } from "@/lib/journey/path";
 import type { JourneyScene } from "@/lib/journey/scene";
 import "./journey.css";
@@ -51,6 +51,9 @@ const writeSkip = (on: boolean) => {
  *  - live: scena 3D fissata allo schermo, camera guidata dallo scroll (GSAP ScrollTrigger);
  *  - calm: prefers-reduced-motion, capitoli fermi con il pezzo che ruota piano;
  *  - static: senza WebGL (o senza JavaScript) i capitoli sono una pagina normale con le foto vere.
+ * Telefoni e tablet (html[data-touch], 28/11/2026): sempre static, con scorrimento nativo; nell'hero
+ * un video in loop (render 3D della flessibile twistabile) al posto della scena legata allo scroll.
+ * Il layout static vale dal primo paint (CSS su html[data-touch]): nessun salto all'idratazione.
  */
 export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
   const rootRef = useRef<HTMLElement>(null);
@@ -74,7 +77,7 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
     } catch {
       webgl = false;
     }
-    root.dataset.mode = !webgl ? "static" : window.matchMedia(MQ.reduce).matches ? "calm" : "live";
+    root.dataset.mode = isTouch() || !webgl ? "static" : window.matchMedia(MQ.reduce).matches ? "calm" : "live";
     const html = document.documentElement;
     html.dataset.sjHeader = "on";
     // L'intro animata (components/domain/Intro) copre la pagina solo alla prima visita: quando non
@@ -190,7 +193,8 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
     sizeWatch.observe(root);
     // Visitatore di ritorno o prefers-reduced-motion: la pagina parte già dopo il percorso
     // (non se arriva con un'ancora o con la pagina già scorsa, es. tasto Indietro).
-    startAfterRef.current ??= (readSkip() || window.matchMedia(MQ.reduce).matches) && !location.hash && window.scrollY < 4;
+    // Su telefoni e tablet i capitoli sono una pagina normale: nessun salto automatico al finale.
+    startAfterRef.current ??= !isTouch() && (readSkip() || window.matchMedia(MQ.reduce).matches) && !location.hash && window.scrollY < 4;
     const startAfter = startAfterRef.current;
     if (startAfter) {
       window.scrollTo({ top: endTop(), behavior: "instant" });
@@ -206,7 +210,22 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
       window.clearTimeout(fadeTimer);
     };
 
-    if (mode === "static") return cleanBase;
+    if (mode === "static") {
+      // Video dell'hero (solo touch): parte quando è sullo schermo, si ferma quando esce. Con
+      // prefers-reduced-motion resta il fotogramma iniziale (poster).
+      const video = root.querySelector<HTMLVideoElement>("[data-sj-video]");
+      if (!video || !isTouch() || window.matchMedia(MQ.reduce).matches) return cleanBase;
+      video.preload = "auto";
+      const vio = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) void video.play().catch(() => {});
+        else video.pause();
+      });
+      vio.observe(video);
+      return () => {
+        vio.disconnect();
+        cleanBase();
+      };
+    }
 
     let disposed = false;
     let scene: JourneyScene | null = null;
@@ -422,6 +441,23 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
             </div>
             <figure className="sj-photo sj-photo--static">
               <Image src="/journey/flessibili.webp" alt={t.heroPhotoAlt} width={1600} height={1000} sizes="(min-width: 64rem) 46vw, 92vw" />
+              {/* Solo telefoni e tablet (CSS html[data-touch]): loop di 8 s, 116 KB (960 px) / 258 KB (1280 px) */}
+              <video
+                data-sj-video
+                className="sj-video-loop"
+                width={960}
+                height={540}
+                muted
+                loop
+                playsInline
+                preload="none"
+                poster="/journey/loop-twistable-poster.webp"
+                role="img"
+                aria-label={t.heroPhotoAlt}
+              >
+                <source src="/journey/loop-twistable-1280.mp4" type="video/mp4" media="(min-width: 48rem)" />
+                <source src="/journey/loop-twistable-960.mp4" type="video/mp4" />
+              </video>
             </figure>
           </article>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { MQ, useLazyGSAP } from "@/lib/motion";
+import { MQ, onceInView, useLazyGSAP } from "@/lib/motion";
 
 /**
  * Animazioni leggere delle sezioni dopo il percorso: blocchi che salgono di poco e appaiono,
@@ -17,13 +17,17 @@ export function HomeReveal({ children }: { children: ReactNode }) {
     if (!root) return;
     const mm = gsap.matchMedia();
     mm.add(MQ.motion, () => {
+      const stops: (() => void)[] = [];
       root.querySelectorAll<HTMLElement>("[data-hx-reveal]").forEach((el) => {
-        gsap.from(el, { y: 20, autoAlpha: 0, duration: 0.5, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
+        const tween = gsap.from(el, { y: 20, autoAlpha: 0, duration: 0.5, ease: "power2.out", paused: true });
+        stops.push(onceInView(el, () => tween.play()));
       });
       root.querySelectorAll<HTMLElement>("[data-hx-stagger]").forEach((list) => {
         const items = list.querySelectorAll<HTMLElement>("[data-hx-item]");
-        gsap.from(items, { y: 16, autoAlpha: 0, duration: 0.45, stagger: 0.05, ease: "power2.out", scrollTrigger: { trigger: list, start: "top 90%", once: true } });
+        const tween = gsap.from(items, { y: 16, autoAlpha: 0, duration: 0.45, stagger: 0.05, ease: "power2.out", paused: true });
+        stops.push(onceInView(list, () => tween.play()));
       });
+      return () => stops.forEach((stop) => stop());
     });
     return () => mm.revert();
   }, ref);

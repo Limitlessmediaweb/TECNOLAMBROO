@@ -25,7 +25,8 @@ export function HorizontalScroll({ children, heading, className, trackClassName,
   useLazyGSAP(
     ({ gsap }) => {
       const mm = gsap.matchMedia();
-      mm.add(`${MQ.motion} and ${MQ.desktop}`, () => {
+      // Scorrimento orizzontale fissato solo con mouse o trackpad: su tablet e telefoni resta la fila nativa
+      mm.add(`${MQ.motion} and ${MQ.desktop} and ${MQ.fine}`, () => {
         const t = track.current;
         const w = wrap.current;
         if (!t || !w) return;

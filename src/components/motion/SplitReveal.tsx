@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ElementType, type ReactNode } from "react";
-import { useLazyGSAP, MQ } from "@/lib/motion";
+import { isTouch, useLazyGSAP, MQ, onceInView } from "@/lib/motion";
 
 type Props = {
   children: ReactNode;
@@ -59,9 +59,17 @@ export function SplitReveal({ children, as: Tag = "h2", className, by = "lines",
       if (immediate) return;
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
-        if (!ref.current) return;
+        const el = ref.current;
+        if (!el) return;
+        // Telefoni e tablet: niente divisione in righe (SplitText cambia gli a capo del titolo e
+        // toglie text-wrap: balance). Il titolo intero sale di poco: solo transform.
+        if (isTouch()) {
+          const tween = gsap.from(el, { y: 16, duration: 0.5, delay, ease: "power2.out", paused: true });
+          return onceInView(el, () => tween.play());
+        }
         let played = false;
-        const split = SplitText.create(ref.current, {
+        let stopView = () => {};
+        const split = SplitText.create(el, {
           type: by === "lines" ? "lines" : "words",
           autoSplit: true,
           aria: "auto",
@@ -69,7 +77,7 @@ export function SplitReveal({ children, as: Tag = "h2", className, by = "lines",
             // Dopo un re-split (resize, font caricati) non rianimare.
             if (played) return;
             const targets = by === "lines" ? self.lines : self.words;
-            return gsap.from(targets, {
+            const tween = gsap.from(targets, {
               yPercent: 60,
               rotateX: -38,
               transformOrigin: "50% 100%",
@@ -80,11 +88,17 @@ export function SplitReveal({ children, as: Tag = "h2", className, by = "lines",
               onComplete: () => {
                 played = true;
               },
-              scrollTrigger: { trigger: ref.current, start: "top 90%", toggleActions: "play none none none" },
+              paused: true,
             });
+            stopView();
+            stopView = onceInView(el, () => tween.play());
+            return tween;
           },
         });
-        return () => split.revert();
+        return () => {
+          stopView();
+          split.revert();
+        };
       });
       return () => mm.revert();
     },

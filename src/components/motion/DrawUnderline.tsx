@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { useLazyGSAP, MQ } from "@/lib/motion";
+import { useLazyGSAP, MQ, onceInView } from "@/lib/motion";
 
 /** Sottolineatura a forma d'onda che si disegna (DrawSVG) quando la parola entra in vista. */
 export function DrawUnderline({ children, delay = 0.2 }: { children: ReactNode; delay?: number }) {
@@ -13,17 +13,8 @@ export function DrawUnderline({ children, delay = 0.2 }: { children: ReactNode; 
       mm.add(MQ.motion, () => {
         const path = ref.current?.querySelector("path");
         if (!path) return;
-        gsap.fromTo(
-          path,
-          { drawSVG: "0%" },
-          {
-            drawSVG: "100%",
-            duration: 1.2,
-            delay,
-            ease: "power2.inOut",
-            scrollTrigger: { trigger: ref.current, start: "top 90%", toggleActions: "play none none none" },
-          },
-        );
+        const tween = gsap.fromTo(path, { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.2, delay, ease: "power2.inOut", paused: true });
+        return onceInView(ref.current, () => tween.play());
       });
       return () => mm.revert();
     },

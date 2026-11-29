@@ -12,7 +12,8 @@ export function ScrollProgress() {
   useLazyGSAP(
     ({ gsap }) => {
       const mm = gsap.matchMedia();
-      mm.add(MQ.motion, () => {
+      // solo con mouse o trackpad (su telefono e tablet la barra non c'è: niente scrub durante lo scroll)
+      mm.add(`${MQ.motion} and ${MQ.fine}`, () => {
         gsap.fromTo(
           ref.current,
           { scaleX: 0 },

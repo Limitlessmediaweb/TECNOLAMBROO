@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ElementType, type ReactNode } from "react";
-import { useLazyGSAP, MQ } from "@/lib/motion";
+import { useLazyGSAP, MQ, onceInView } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
 type Props = {
@@ -24,13 +24,8 @@ export function Reveal({ children, as: Tag = "div", className, y = 20, delay = 0
     ({ gsap }) => {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
-        gsap.from(ref.current, {
-          y,
-          duration: 0.5,
-          delay: Math.min(delay, 0.1),
-          ease: "power2.out",
-          scrollTrigger: { trigger: ref.current, start: "top 90%", toggleActions: "play none none none" },
-        });
+        const tween = gsap.from(ref.current, { y, duration: 0.5, delay: Math.min(delay, 0.1), ease: "power2.out", paused: true });
+        return onceInView(ref.current, () => tween.play());
       });
       return () => mm.revert();
     },

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { loadGsap, MQ } from "@/lib/motion";
+import { isTouch, loadGsap, MQ } from "@/lib/motion";
 
 /**
  * Scroll NATIVO del browser con le animazioni GSAP sopra (27/11/2026: tolto lo smooth scroll Lenis).
@@ -18,6 +18,11 @@ import { loadGsap, MQ } from "@/lib/motion";
  *  - niente refresh per la barra degli indirizzi del telefono (ignoreMobileResize);
  *  - link interni (#sezione) con scorrimento morbido, o istantaneo con prefers-reduced-motion. La
  *    distanza dall'header è lo scroll-padding-top di html (globals.css).
+ *
+ * Telefoni e tablet (28/11/2026): nessun ScrollTrigger.refresh(). Ogni refresh riporta la pagina in
+ * cima per misurare e poi rimette la posizione (scrollTo): su iPhone, durante l'inerzia, questo
+ * fermava lo scorrimento e lo faceva tornare indietro ("salta", "va giù e poi su da sola"). Su touch
+ * non ci sono più pin né scrub (vedi lib/motion.ts, isTouch), quindi il refresh non serve.
  */
 export function ScrollSync() {
   const pathname = usePathname();
@@ -26,9 +31,15 @@ export function ScrollSync() {
     let disposed = false;
     let cleanup: (() => void) | undefined;
 
+    const touch = isTouch();
     void loadGsap().then(({ ScrollTrigger }) => {
       if (disposed) return;
       ScrollTrigger.config({ ignoreMobileResize: true });
+      if (touch) {
+        // niente refresh automatici su resize/visibilità: solo al caricamento
+        ScrollTrigger.config({ ignoreMobileResize: true, autoRefreshEvents: "DOMContentLoaded,load" });
+        return;
+      }
 
       let timer: number | undefined;
       const refresh = () => {
@@ -85,6 +96,7 @@ export function ScrollSync() {
 
   // a ogni cambio pagina i trigger si ricalcolano dopo il render
   useEffect(() => {
+    if (isTouch()) return;
     const id = requestAnimationFrame(() => {
       void loadGsap().then(({ ScrollTrigger }) => ScrollTrigger.refresh());
     });

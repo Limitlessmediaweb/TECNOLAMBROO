@@ -121,6 +121,13 @@
   line-height: 1.05;
   white-space: nowrap;
 }
+/* Telefoni stretti: «24/48 Stunden», «24/48 hours» vanno a capo dopo il numero invece di sforare */
+@media (max-width: 29.99rem) {
+  .sj-facts dt {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
 .sj-facts dd {
   margin-top: 0.4rem;
   font-size: 0.8125rem;
@@ -334,6 +341,26 @@
 .sj-photo--static img {
   aspect-ratio: 8 / 5;
 }
+/* Video in loop dell'hero: solo su telefoni e tablet, al posto della foto (stesso riquadro 8:5) */
+.sj-video-loop {
+  display: none;
+}
+html[data-touch] .sj-photo--static img {
+  display: none;
+}
+html[data-touch] .sj-video-loop {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  background: #05090d;
+}
+/* Telefoni e tablet: i capitoli sono una pagina normale, «Salta intro» e «Rivedi intro» non servono */
+html[data-touch] .sj-skip-host,
+html[data-touch] .sj-replay {
+  display: none;
+}
 @media (min-width: 64rem) {
   .sj-panel {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -346,16 +373,16 @@
 
 /* ------------------------------------------------ scena fissata allo schermo (con JS) */
 
-html[data-js] .sj:not([data-mode="static"]) {
+html[data-js]:not([data-touch]) .sj:not([data-mode="static"]) {
   height: 880vh;
   /* la barra del browser su telefono non cambia l'altezza della scena */
   --sj-safe: calc(100lvh - 100svh);
 }
-html[data-js] .sj[data-mode="calm"] {
+html[data-js]:not([data-touch]) .sj[data-mode="calm"] {
   height: 640vh;
 }
 
-html[data-js] .sj:not([data-mode="static"]) {
+html[data-js]:not([data-touch]) .sj:not([data-mode="static"]) {
   .sj-stage {
     position: sticky;
     top: 0;
@@ -590,7 +617,7 @@ html[data-js] .sj:not([data-mode="static"]) {
   }
 }
 
-html[data-js] .sj[data-ready] .sj-canvas {
+html[data-js]:not([data-touch]) .sj[data-ready] .sj-canvas {
   opacity: 1;
 }
 
@@ -612,7 +639,7 @@ html[data-js] .sj[data-ready] .sj-canvas {
 /* ------------------------------------------------------------------ telefono */
 
 @media (max-width: 47.99rem) {
-  html[data-js] .sj:not([data-mode="static"]) {
+  html[data-js]:not([data-touch]) .sj:not([data-mode="static"]) {
     .sj-veil {
       background:
         linear-gradient(to top, rgb(5 10 15 / 0.94) 0%, rgb(5 10 15 / 0.72) 30%, rgb(5 10 15 / 0) 62%),
@@ -802,7 +829,7 @@ html:not(:has(.sj)) .sj-skipintro {
 }
 
 /* dissolvenza breve durante il salto: lo spostamento non si vede */
-html[data-js] .sj:not([data-mode="static"]) .sj-stage::after {
+html[data-js]:not([data-touch]) .sj:not([data-mode="static"]) .sj-stage::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -812,7 +839,7 @@ html[data-js] .sj:not([data-mode="static"]) .sj-stage::after {
   pointer-events: none;
   transition: opacity 0.24s ease;
 }
-html[data-js] .sj[data-sj-fade="1"] .sj-stage::after {
+html[data-js]:not([data-touch]) .sj[data-sj-fade="1"] .sj-stage::after {
   opacity: 1;
 }
 
@@ -831,7 +858,7 @@ html[data-js] .sj[data-sj-fade="1"] .sj-stage::after {
 
 /* sotto i 72rem la scritta «Scorri» e il tasto «Salta intro» si toccano: resta il tasto */
 @media (max-width: 71.99rem) {
-  html[data-js]:has(.sj-skipintro) .sj:not([data-mode="static"]) .sj-hint {
+  html[data-js]:not([data-touch]):has(.sj-skipintro) .sj:not([data-mode="static"]) .sj-hint {
     display: none;
   }
 }

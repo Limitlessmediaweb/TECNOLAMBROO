@@ -24,7 +24,37 @@ export const MQ = {
   desktop: "(min-width: 1024px)",
   mobile: "(max-width: 1023.98px)",
   fine: "(pointer: fine) and (hover: hover)",
+  /** telefoni e tablet: scorrimento nativo, niente pin, scrub, parallax o refresh durante lo scroll */
+  touch: "(hover: none) and (pointer: coarse)",
 } as const;
+
+/**
+ * true su telefoni e tablet. Deciso una volta dallo script inline nel <head> (html[data-touch]),
+ * prima del primo paint: il CSS usa lo stesso attributo, quindi layout e JS sono sempre d'accordo.
+ */
+export function isTouch(): boolean {
+  return typeof document !== "undefined" && document.documentElement.dataset.touch === "1";
+}
+
+/**
+ * Chiama `cb` una volta quando `el` entra nello schermo (bordo alto sotto il 90% dell'altezza), o
+ * subito se è già stato superato. IntersectionObserver invece di ScrollTrigger: nessun
+ * ScrollTrigger.refresh() e quindi nessuno scrollTo mentre si scorre (su iPhone interrompeva
+ * l'inerzia e faceva saltare la pagina). Restituisce l'annullamento.
+ */
+export function onceInView(el: Element | null | undefined, cb: () => void, bottom = "-10%"): () => void {
+  if (!el) return () => {};
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting || e.boundingClientRect.top < 0)) return;
+      io.disconnect();
+      cb();
+    },
+    { rootMargin: `0px 0px ${bottom} 0px` },
+  );
+  io.observe(el);
+  return () => io.disconnect();
+}
 
 export function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia(MQ.reduce).matches;
@@ -64,7 +94,8 @@ export function useLazyGSAP(
       const kit = await loadGsap();
       if (disposed) return;
       ctx = kit.gsap.context(() => setup(kit), el ?? undefined);
-      if (mode === "view") kit.queueRefresh();
+      // Su touch non ci sono pin né scrub: nessun refresh globale (farebbe scrollTo durante lo scroll)
+      if (mode === "view" && !isTouch()) kit.queueRefresh();
     };
 
     if (mode === "now" || !el) {

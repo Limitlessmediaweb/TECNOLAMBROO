@@ -16,7 +16,7 @@ export function PinnedSteps({ heading, steps, className }: Props) {
   const root = useRef<HTMLElement>(null);
 
   useLazyGSAP(
-    ({ gsap, ScrollTrigger }) => {
+    ({ gsap }) => {
       const el = root.current;
       if (!el) return;
       const items = gsap.utils.toArray<HTMLElement>("[data-step]", el);
@@ -27,7 +27,8 @@ export function PinnedSteps({ heading, steps, className }: Props) {
       setActive(0);
 
       const mm = gsap.matchMedia();
-      mm.add(`${MQ.motion} and ${MQ.desktop}`, () => {
+      // Sezione fissata solo su schermo largo con mouse o trackpad (non su tablet e telefoni)
+      mm.add(`${MQ.motion} and ${MQ.desktop} and ${MQ.fine}`, () => {
         const fill = el.querySelector<HTMLElement>("[data-fill]");
         const wave = el.querySelector<SVGElement>("[data-wave]");
         const tl = gsap.timeline({
@@ -48,12 +49,21 @@ export function PinnedSteps({ heading, steps, className }: Props) {
         return () => setActive(0);
       });
 
-      // Mobile: ogni fase si accende quando arriva a metà schermo.
-      mm.add(`${MQ.motion} and ${MQ.mobile}`, () => {
-        const triggers = items.map((item, i) =>
-          ScrollTrigger.create({ trigger: item, start: "top 60%", end: "bottom 40%", onToggle: (s) => s.isActive && setActive(i) }),
+      // Telefoni e tablet: elenco normale, la fase al centro dello schermo si accende
+      // (IntersectionObserver: nessun ScrollTrigger, nessun refresh durante lo scroll)
+      mm.add({ motion: MQ.motion, pinned: `${MQ.desktop} and ${MQ.fine}` }, (mctx) => {
+        const { motion, pinned } = mctx.conditions as { motion: boolean; pinned: boolean };
+        if (!motion || pinned) return;
+        const fill = el.querySelector<HTMLElement>("[data-fill]");
+        if (fill) gsap.set(fill, { scaleY: 1 });
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) if (e.isIntersecting) setActive(items.indexOf(e.target as HTMLElement));
+          },
+          { rootMargin: "-40% 0px -40% 0px" },
         );
-        return () => triggers.forEach((t) => t.kill());
+        items.forEach((item) => io.observe(item));
+        return () => io.disconnect();
       });
       return () => mm.revert();
     },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { useLazyGSAP, MQ } from "@/lib/motion";
+import { useLazyGSAP, MQ, onceInView } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
 type Props = {
@@ -32,12 +32,16 @@ export function ScrambleText({ text, className, chars = "0123456789WR-.,", durat
         const run = () => {
           gsap.to(el, { duration, scrambleText: { text, chars, speed: 0.6, revealDelay: 0.15 }, ease: "none", overwrite: true });
         };
-        gsap.timeline({ scrollTrigger: { trigger: el, start: "top 92%", onEnter: () => !entered && ((entered = true), run()) } });
+        const stopView = onceInView(el, () => !entered && ((entered = true), run()), "-8%");
         if (trigger === "hover") {
           const host = ref.current?.closest("a, button, [data-scramble-host]") ?? ref.current;
           host?.addEventListener("pointerenter", run);
-          return () => host?.removeEventListener("pointerenter", run);
+          return () => {
+            stopView();
+            host?.removeEventListener("pointerenter", run);
+          };
         }
+        return stopView;
       });
       return () => mm.revert();
     },

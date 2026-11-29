@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ElementType, type ReactNode } from "react";
-import { useLazyGSAP, MQ } from "@/lib/motion";
+import { useLazyGSAP, MQ, onceInView } from "@/lib/motion";
 
 type Props = {
   children: ReactNode;
@@ -22,13 +22,8 @@ export function Stagger({ children, as: Tag = "div", className, selector = ":sco
       mm.add(MQ.motion, () => {
         const items = ref.current?.querySelectorAll<HTMLElement>(selector);
         if (!items?.length) return;
-        gsap.from(items, {
-          y: 20,
-          duration: 0.5,
-          stagger,
-          ease: "power2.out",
-          scrollTrigger: { trigger: ref.current, start: "top 90%", toggleActions: "play none none none" },
-        });
+        const tween = gsap.from(items, { y: 20, duration: 0.5, stagger, ease: "power2.out", paused: true });
+        return onceInView(ref.current, () => tween.play());
       });
       return () => mm.revert();
     },

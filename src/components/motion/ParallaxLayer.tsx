@@ -12,7 +12,8 @@ export function ParallaxLayer({ children, className, speed = 12 }: Props) {
   useLazyGSAP(
     ({ gsap }) => {
       const mm = gsap.matchMedia();
-      mm.add(MQ.motion, () => {
+      // solo con mouse o trackpad: su telefono lo scrub legato allo scroll appesantisce lo scorrimento
+      mm.add(`${MQ.motion} and ${MQ.fine}`, () => {
         gsap.fromTo(
           ref.current,
           { yPercent: -speed / 2 },

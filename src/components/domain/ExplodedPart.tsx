@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { useLazyGSAP, MQ } from "@/lib/motion";
+import { useLazyGSAP, MQ, onceInView } from "@/lib/motion";
 import { PartDrawing, type DrawingKind, type PartLabels } from "./PartDrawings";
 
 type Props = {
@@ -15,8 +15,9 @@ type Props = {
 
 /**
  * Disegno esploso: allo scroll le parti (flangia, corpo, guarnizione…) si separano
- * lungo l'asse e compaiono le quote. Desktop: sezione fissata con scrub.
- * Mobile: scrub senza pin. Reduced motion: disegno già esploso, fermo.
+ * lungo l'asse e compaiono le quote. Desktop con mouse/trackpad: sezione fissata con scrub.
+ * Telefoni e tablet: l'esploso parte una volta quando il disegno entra nello schermo (niente scrub).
+ * Reduced motion: disegno già esploso, fermo.
  */
 export function ExplodedPart({ family, twist, labels, locale, title, caption }: Props) {
   const root = useRef<HTMLElement>(null);
@@ -31,8 +32,8 @@ export function ExplodedPart({ family, twist, labels, locale, title, caption }: 
       const partLabels = gsap.utils.toArray<SVGGElement>("[data-label]", el);
       const offset = (p: SVGGElement, axis: "dx" | "dy") => Number(p.dataset[axis] ?? 0);
 
-      const build = (scrollTrigger: ScrollTrigger.Vars) => {
-        const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, scrollTrigger });
+      const build = (scrollTrigger?: ScrollTrigger.Vars) => {
+        const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, scrollTrigger, paused: !scrollTrigger });
         tl.fromTo(partLabels, { opacity: 0 }, { opacity: 1, duration: 0.25, stagger: 0.03 }, 0.05);
         tl.to(parts, { x: (_i, p) => offset(p, "dx"), y: (_i, p) => offset(p, "dy"), duration: 1 }, 0.1);
         tl.fromTo(dimLines, { drawSVG: "0%" }, { drawSVG: "100%", duration: 0.6, stagger: 0.01 }, 0.7);
@@ -41,11 +42,16 @@ export function ExplodedPart({ family, twist, labels, locale, title, caption }: 
       };
 
       const mm = gsap.matchMedia();
-      mm.add(`${MQ.motion} and ${MQ.desktop}`, () => {
-        build({ trigger: el, start: "top top", end: "+=110%", pin: true, anticipatePin: 1, scrub: 0.6, invalidateOnRefresh: true });
-      });
-      mm.add(`${MQ.motion} and ${MQ.mobile}`, () => {
-        build({ trigger: el, start: "top 80%", end: "center 45%", scrub: 0.6 });
+      mm.add({ motion: MQ.motion, pinned: `${MQ.desktop} and ${MQ.fine}` }, (mctx) => {
+        const { motion, pinned } = mctx.conditions as { motion: boolean; pinned: boolean };
+        if (!motion) return;
+        if (pinned) {
+          build({ trigger: el, start: "top top", end: "+=110%", pin: true, anticipatePin: 1, scrub: 0.6, invalidateOnRefresh: true });
+          return;
+        }
+        const tl = build();
+        tl.duration(1.6);
+        return onceInView(el, () => tl.play(), "-20%");
       });
       mm.add(MQ.reduce, () => {
         gsap.set(parts, { x: (_i, p) => offset(p, "dx"), y: (_i, p) => offset(p, "dy") });
