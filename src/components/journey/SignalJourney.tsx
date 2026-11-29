@@ -434,7 +434,8 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
               </p>
             </div>
             <figure className="sj-photo sj-photo--static">
-              <Image src="/journey/flessibili.webp" alt={t.heroPhotoAlt} width={1600} height={1000} sizes="(min-width: 64rem) 46vw, 92vw" />
+              {/* su telefono è l'elemento LCP: caricata subito e con priorità alta */}
+              <Image src="/journey/flessibili.webp" alt={t.heroPhotoAlt} width={1600} height={1000} sizes="(min-width: 64rem) 46vw, 92vw" loading="eager" fetchPriority="high" />
             </figure>
           </article>
 
