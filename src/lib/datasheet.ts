@@ -15,6 +15,7 @@
 import { PRINT } from "@/data/brand";
 import type { SheetData, SheetRow } from "./datasheet-fields";
 import type { SheetView } from "./part3d";
+import { logoSvgAt } from "./brand-logo";
 
 /** L'unica frase fissa del datasheet (regola del titolare, 29/11/2026). */
 export const SHEET_NOTE = "Dati riferiti alla configurazione standard. Valori definitivi confermati in offerta.";
@@ -31,29 +32,8 @@ export type SheetInput = {
   company: { legalName: string; site: string; vat: string; address: string; contact: string };
 };
 
-/** Colori del logo (gli stessi di components/ui/LogoTecnolambro.tsx, tema chiaro). */
-const LOGO = { blue: "#0070bd", ink: "#1e2128", stripe: "#c9d1d8", green: "#1a9440", red: "#e2231a", grey: "#a1adb7" } as const;
-
-/**
- * Logo Tecnolambro vettoriale (stesso disegno di LogoTecnolambro.tsx, viewBox 540 × 190) in un gruppo
- * SVG, largo `w` punti: nitido a qualunque risoluzione, a differenza del PNG.
- */
-function logoSvg(x: number, y: number, w: number): string {
-  const k = w / 540;
-  const flange = (cx: number, cy: number, size: number) => {
-    const h = size / 2;
-    const b = size * 0.27 * 1.35;
-    return `<rect x="${cx - h}" y="${cy - h}" width="${size}" height="${size}" rx="${size * 0.08}" fill="#fff" stroke="${LOGO.blue}" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="${size * 0.2}" fill="#fff" stroke="${LOGO.blue}" stroke-width="4"/>${[[-b, -b], [b, -b], [-b, b], [b, b]].map(([dx, dy]) => `<circle cx="${cx + dx}" cy="${cy + dy}" r="${size * 0.045}" fill="${LOGO.blue}"/>`).join("")}`;
-  };
-  const letters = ["T", "E", "C", "N", "O", "L", "A", "M", "B", "R", "O"];
-  const font = `font-family="'Arial Black', 'Archivo Black', Arial, sans-serif"`;
-  return `<g transform="translate(${x} ${y}) scale(${k})">${Array.from({ length: 31 }, (_, n) => `<rect x="${20 + n * 16.2}" y="22" width="9" height="96" rx="4.5" fill="${LOGO.stripe}"/>`).join("")}<rect x="44" y="30" width="452" height="11" fill="${LOGO.blue}"/>${flange(30, 36, 34)}${flange(510, 36, 34)}${letters
-    .map((l, n) => {
-      const cx = 76 + n * 38.8;
-      return l === "O" ? flange(cx, 83, 40) : `<text x="${cx}" y="105" text-anchor="middle" ${font} font-size="56" font-weight="900" fill="${LOGO.blue}" stroke="${LOGO.ink}" stroke-width="1.2" paint-order="stroke">${l}</text>`;
-    })
-    .join("")}<text x="18" y="138" textLength="504" lengthAdjust="spacingAndGlyphs" ${font} font-size="14" font-weight="800" fill="${LOGO.ink}">MANUFACTURER OF TWISTABLE FLEXIBLE AND SEAMLESS FLEXIBLE WAVEGUIDE</text><rect x="18" y="145" width="504" height="3" fill="${LOGO.blue}"/><text x="18" y="172" textLength="504" lengthAdjust="spacingAndGlyphs" ${font} font-size="24" font-weight="800"><tspan fill="${LOGO.green}">components </tspan><tspan fill="#fff" stroke="${LOGO.grey}" stroke-width="1">for microwave </tspan><tspan fill="${LOGO.red}">applications</tspan></text><rect x="18" y="180" width="504" height="3" fill="${LOGO.blue}"/></g>`;
-}
+/** Blu del sito (accento accessibile, stessa famiglia del blu del logo originale #009ee3). */
+const LOGO = { blue: "#0070bd" } as const;
 
 const W = 595;
 const H = 842;
@@ -91,7 +71,7 @@ export function datasheetSvg(i: SheetInput): string {
 
   /* ------------------------------------------------------------ intestazione */
   o.push(`<rect x="0" y="0" width="${W}" height="5" fill="${P.accent}"/>`);
-  o.push(logoSvg(M, 16, 168));
+  o.push(logoSvgAt(M, 15, 176)); // logo originale vettoriale (lib/brand-logo.ts)
   text(W - M, 32, "DATASHEET", { size: 9, weight: 700, fill: P.accent, anchor: "end", spacing: 3.2, mono: true });
   text(W - M, 46, `N. ${i.number}`, { size: 7.5, fill: P.muted, anchor: "end", mono: true });
   text(W - M, 57, i.date, { size: 7.5, fill: P.muted, anchor: "end", mono: true });
@@ -193,6 +173,9 @@ export function datasheetSvg(i: SheetInput): string {
   text(M, fy + 20, i.company.legalName, { size: 8.6, weight: 700, fill: "#ffffff" });
   text(M, fy + 32, i.company.address, { size: 6.6, fill: "#b9c6d3" });
   text(M, fy + 43, `${i.company.contact} · P.IVA ${i.company.vat}`, { size: 6.6, fill: "#b9c6d3" });
+  // logo originale anche nel piè di pagina, su riquadro bianco (non esiste una versione per fondo scuro)
+  o.push(`<rect x="${W / 2 + 22}" y="${fy + 12}" width="118" height="30" rx="3" fill="#ffffff"/>`);
+  o.push(logoSvgAt(W / 2 + 27, fy + 16.2, 108));
   text(W - M, fy + 20, i.company.site, { size: 8.6, weight: 700, fill: "#ffffff", anchor: "end" });
   text(W - M, fy + 32, i.code, { size: 6.6, fill: "#b9c6d3", anchor: "end", mono: true });
   text(W - M, fy + 43, `${i.number} · 1/1`, { size: 6.6, fill: "#b9c6d3", anchor: "end", mono: true });

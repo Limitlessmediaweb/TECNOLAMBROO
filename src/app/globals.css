@@ -2,7 +2,7 @@
 
 /*
  * Design token Tecnolambro Microwave Components
- * Colori estratti da public/brand/logo.png (scripts/extract-logo-colors.mjs):
+ * Colori del sito (estratti dal vecchio logo web; il logo ORIGINALE ha blu #009ee3, vedi src/data/brand.ts):
  *   blu logo #0070bd · grigio guida corrugata #a1adb7 · grafite testo #3c404c
  * Neutri tinti di blu (tonalità 207-210), un solo accento per le CTA: il blu del logo più
  * saturo (#0066cc), verificato AA. Tema chiaro predefinito, scuro con gli stessi colori.
@@ -263,6 +263,25 @@
 /* ------------------------------------------------------------ components */
 
 @layer components {
+  /* Logo originale su riquadro bianco (non esiste una versione ufficiale per fondo scuro).
+     Altezza dal contenitore, larghezza automatica: proporzioni sempre bloccate. */
+  .brand-plate {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    height: 2.25rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.375rem;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgb(16 24 32 / 0.08);
+  }
+  .brand-plate-img {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: none;
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;

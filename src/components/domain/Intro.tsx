@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { loadGsap, MQ, type GsapKit } from "@/lib/motion";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 type Timeline = ReturnType<GsapKit["gsap"]["timeline"]>;
 
@@ -12,7 +13,6 @@ let interrupted = false;
 /** Linea mediana della guida: tratto dritto, curva in piano E, secondo tratto. */
 const GUIDE_CENTER = "M60 330 H360 C 430 330 450 330 480 300 L520 260 C 550 230 570 230 640 230 H760";
 const WALL_OFFSET = 22;
-const WORD = "Tecnolambro";
 
 type Pt = [number, number];
 
@@ -64,7 +64,7 @@ type Props = { tagline: string; skipLabel: string; label: string };
  * Micro-storia iniziale (~4 s, solo alla prima visita: poi resta saltata, chiave tl-intro-seen nel localStorage):
  * 1. la guida si disegna a linee  2. un'onda ottone la percorre
  * 3. all'uscita, dalla flangia finale, le onde si aprono a ventaglio
- * 4. il wordmark si allarga (asse wdth di Archivo)  5. tendina verso l'alto.
+ * 4. compare il logo originale (dissolvenza, proporzioni bloccate)  5. tendina verso l'alto.
  * L'hero è già renderizzato sotto (LCP non bloccato). Lo script inline nel <head>
  * attiva l'overlay prima del primo paint; senza JS l'overlay non compare mai.
  * Con prefers-reduced-motion è una dissolvenza di 300 ms.
@@ -147,14 +147,12 @@ export function Intro({ tagline, skipLabel, label }: Props) {
         // Onda (tratto + scia) e lettere già presenti nel markup
         const wave = q<SVGPathElement>("[data-wave]");
         const word = q<HTMLElement>("[data-word]")[0];
-        const chars = q<HTMLElement>("[data-char]");
 
         const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, onComplete: () => finish() });
         tl.set(q("[data-wall]"), { drawSVG: "0%" })
           .set(wave, { drawSVG: "0% 0%" })
           .set(q("[data-fan] path"), { drawSVG: "0%" })
-          .set(chars, { fontVariationSettings: '"wdth" 62', opacity: 0, yPercent: 30 })
-          .set(word, { opacity: 1 })
+          .set(word, { opacity: 0, y: 18 })
           .set(q("[data-tagline]"), { opacity: 0, y: 10 })
           // 1. profilo della guida
           .to(q("[data-wall]"), { drawSVG: "100%", duration: 0.95, stagger: 0.08 }, 0.1)
@@ -168,9 +166,8 @@ export function Intro({ tagline, skipLabel, label }: Props) {
           .set(q("[data-fan]"), { opacity: 1 }, 2.15)
           .to(q("[data-fan] path"), { drawSVG: "100%", duration: 0.55, stagger: 0.07, ease: "power2.out" }, 2.15)
           .to(q("[data-fan]"), { scale: 1.12, transformOrigin: "0% 50%", opacity: 0.35, duration: 0.9, ease: "power1.out" }, 2.3)
-          // 4. wordmark: le lettere si allargano da strette a larghe
-          .to(chars, { opacity: 1, yPercent: 0, duration: 0.45, stagger: 0.035, ease: "power3.out" }, 2.35)
-          .to(chars, { fontVariationSettings: '"wdth" 125', duration: 0.9, stagger: 0.03, ease: "expo.out" }, 2.4)
+          // 4. logo originale: entra dal basso in dissolvenza (nessuna deformazione)
+          .to(word, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 2.35)
           .to(q("[data-tagline]"), { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.95)
           // 5. tendina verso l'alto
           .to(el, { yPercent: -100, duration: 0.75, ease: "expo.inOut" }, 3.55);
@@ -267,17 +264,10 @@ export function Intro({ tagline, skipLabel, label }: Props) {
         </svg>
 
         <div className="text-center" aria-hidden="true">
-          <p
-            data-word
-            className="font-display text-[clamp(1.9rem,6.3vw,5.5rem)] font-extrabold uppercase leading-none tracking-[0.04em] text-fg"
-            style={{ fontVariationSettings: '"wdth" 125', opacity: 0 }}
-          >
-            {WORD.split("").map((ch, i) => (
-              <span key={i} data-char className="inline-block">
-                {ch}
-              </span>
-            ))}
-          </p>
+          {/* logo originale (public/brand/tecnolambro-logo.svg) su riquadro bianco */}
+          <div data-word style={{ opacity: 0 }}>
+            <BrandLogo alt="" className="h-[clamp(3.25rem,9vw,6.5rem)] !rounded-lg !px-4 !py-3" />
+          </div>
           <p data-tagline className="annot mt-4 tracking-[0.32em] text-primary-ink" style={{ opacity: 0 }}>
             {tagline}
           </p>

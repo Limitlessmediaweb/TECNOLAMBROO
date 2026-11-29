@@ -19,7 +19,7 @@ type Props = Omit<DrawingInput, "palette" | "labels" | "locale" | "date" | "logo
 export function TechDrawing({ labels, locale, alt, className, spec, flangeA, flangeB, code, generic, title }: Props) {
   const key = JSON.stringify(spec);
   const svg = useMemo(
-    () => drawingSvg({ spec, flangeA, flangeB, code, generic, title, labels, locale, palette: "screen", logoHref: "/brand/logo.webp", date: drawingDate(locale) }),
+    () => drawingSvg({ spec, flangeA, flangeB, code, generic, title, labels, locale, palette: "screen", logoHref: "/brand/tecnolambro-logo.svg", date: drawingDate(locale) }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [key, flangeA, flangeB, code, generic, title, labels, locale],
   );

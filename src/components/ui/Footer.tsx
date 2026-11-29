@@ -1,9 +1,8 @@
-import { LogoTecnolambro } from "@/components/ui/LogoTecnolambro";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { getLocale, getTranslations } from "next-intl/server";
 import { LocalLink as Link } from "@/components/ui/LocalLink";
 import type { StaticPathname } from "@/i18n/routing";
 import { COMPANY, ENV, whatsappHref } from "@/data/site";
-import { Wordmark } from "./Header";
 import { localizedHref } from "./TrackedLink";
 import { IsoBadges } from "@/components/sections/Certifications";
 import { ConsentPreferencesLink } from "./CookieBanner";
@@ -28,11 +27,10 @@ export async function Footer() {
     <footer data-area="footer" className="border-t border-line bg-surface pb-[max(5.5rem,env(safe-area-inset-bottom))] pt-14 lg:pb-[max(2rem,env(safe-area-inset-bottom))]">
       <div className="container-site grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Wordmark />
+          {/* logo originale (vettoriale, su riquadro bianco anche col tema scuro) */}
+          <BrandLogo alt={t("logoAlt")} className="h-14" />
           <p className="mt-5 max-w-[34ch] text-sm text-muted">{t("tagline")}</p>
           <IsoBadges href={await localizedHref({ pathname: "/azienda", hash: "qualita" })} className="mt-4" />
-          {/* Logo vettoriale: nitido su retina, colori adattati al tema (chiaro sul fondo scuro) */}
-          <LogoTecnolambro title={t("logoAlt")} className="mt-6 w-[240px]" />
         </div>
 
         <nav aria-label={t("navTitle")} className="lg:col-span-2">

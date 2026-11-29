@@ -10,6 +10,7 @@ import { Phone } from "lucide-react";
 import { COMPANY } from "@/data/site";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { cn } from "@/lib/cn";
+import { BrandLogo } from "./BrandLogo";
 
 /** Menu della versione finale: cinque voci + il bottone «Preventivo». */
 const PRIMARY: { href: StaticPathname; key: string }[] = [
@@ -20,15 +21,9 @@ const PRIMARY: { href: StaticPathname; key: string }[] = [
   { href: "/contatti", key: "contact" },
 ];
 
+/** Logo originale (BrandLogo): nell'header, nel menu del telefono e nel footer */
 export function Wordmark({ className }: { className?: string }) {
-  return (
-    <span className={cn("flex flex-col leading-none", className)}>
-      <span className="font-display text-[0.92rem] font-extrabold uppercase tracking-[0.04em] wdth-wide max-[420px]:text-[0.8rem] max-[420px]:tracking-[0.02em] max-[390px]:text-[0.74rem] max-[390px]:tracking-normal sm:text-[1.15rem] sm:tracking-[0.06em] sm:wdth-xwide">
-        Tecnolambro
-      </span>
-      <span className="annot mt-1 text-[0.5625rem] uppercase tracking-[0.2em] text-primary-ink max-[420px]:tracking-[0.12em] max-[390px]:tracking-[0.06em] sm:text-[0.625rem] sm:tracking-[0.26em]">Microwave Components</span>
-    </span>
-  );
+  return <BrandLogo alt="Tecnolambro" priority className={cn("h-8 sm:h-9 lg:h-10", className)} />;
 }
 
 /**

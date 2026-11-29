@@ -3,6 +3,7 @@ import { PRINT } from "@/data/brand";
 import { visualBendRadius } from "@/data/configurator/defaults";
 import { isFlexible, type PartSpec } from "@/data/configurator/types";
 import { intlLocale } from "@/i18n/locales";
+import { LOGO_VIEWBOX, logoSvgAt } from "./brand-logo";
 
 /**
  * Disegno tecnico indicativo del pezzo, come stringa SVG (stesso disegno a schermo, nel PDF e nella
@@ -284,7 +285,8 @@ export function drawingSvg(input: DrawingInput): string {
   line([bx + 170, by], [bx + 170, by + 72], Pl.ink, 1);
   line([bx + 150, by + 72], [bx + 150, by + 104], Pl.ink, 1);
   line([bx + 270, by + 72], [bx + 270, by + 104], Pl.ink, 1);
-  if (input.logoHref) out.push(`<image href="${esc(input.logoHref)}" x="${LOGO_BOX.x}" y="${LOGO_BOX.y}" width="${LOGO_BOX.w}" height="${LOGO_BOX.h}" preserveAspectRatio="xMidYMid meet"/>`);
+  // logo originale vettoriale (lib/brand-logo.ts), largo quanto il riquadro e centrato in altezza
+  if (input.logoHref) out.push(logoSvgAt(LOGO_BOX.x, LOGO_BOX.y + (LOGO_BOX.h - (LOGO_BOX.w * LOGO_VIEWBOX.h) / LOGO_VIEWBOX.w) / 2, LOGO_BOX.w));
   t(bx + 182, by + 22, L.titleBlock, { size: 11, color: Pl.muted });
   const code = input.code ?? size.wr;
   // il codice deve stare tutto nella casella (larga 196 unità): va a capo dopo un "-" o un " · " e,

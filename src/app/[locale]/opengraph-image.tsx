@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -11,7 +13,10 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-/** Immagine Open Graph: guida d'onda a linee, onda blu del logo, wordmark. Colori da data/brand. */
+/** Logo originale (PNG ad alta risoluzione ricavato dal vettoriale aziendale), proporzioni 2400 × 452 */
+const LOGO_SRC = `data:image/png;base64,${readFileSync(join(process.cwd(), "public", "brand", "tecnolambro-logo-2400.png")).toString("base64")}`;
+
+/** Immagine Open Graph: logo originale su fondo chiaro, guida d'onda a linee, onda blu. Colori da data/brand. */
 export default async function OgImage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "hero" });
@@ -29,8 +34,9 @@ export default async function OgImage({ params }: { params: Promise<{ locale: st
           <rect x="44" y="410" width="16" height="120" fill="none" stroke={LOGO.graphite} strokeWidth="2" />
           <path d={wave} stroke={LOGO.blue} strokeWidth="4" fill="none" />
         </svg>
-        <div style={{ display: "flex", fontSize: 30, letterSpacing: 10, color: LOGO.blue, textTransform: "uppercase" }}>Tecnolambro · Microwave Components</div>
-        <div style={{ display: "flex", flexDirection: "column", marginTop: 40, fontSize: 92, fontWeight: 800, lineHeight: 1, textTransform: "uppercase" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse accetta solo <img> */}
+        <img src={LOGO_SRC} width={557} height={105} alt="Tecnolambro" style={{ display: "flex" }} />
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 36, fontSize: 84, fontWeight: 800, lineHeight: 1, textTransform: "uppercase" }}>
           <span>{t("titleA")}</span>
           <span style={{ color: THEME.light.accent, fontWeight: 300, textTransform: "none", marginTop: 12 }}>{t("since")}</span>
         </div>

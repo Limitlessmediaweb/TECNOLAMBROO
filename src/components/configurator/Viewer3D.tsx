@@ -95,8 +95,9 @@ export function Viewer3D({ spec, eager = false, label }: { spec: PartSpec; eager
           </p>
         ) : null}
       </div>
-      {state === "ready" ? (
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-line px-3 py-2">
+      {/* la barra c'è sempre (nascosta finché il modello non è pronto): così la pagina non cresce durante lo scroll */}
+      {state !== "error" ? (
+        <div className={cn("flex flex-wrap items-center gap-1.5 border-t border-line px-3 py-2", state !== "ready" && "invisible")} aria-hidden={state !== "ready" || undefined} inert={state !== "ready" || undefined}>
           <div className="flex flex-wrap gap-1.5" role="toolbar" aria-label={t("viewTools")}>
             {(["iso", "front", "side"] as const).map((p) => (
               <button key={p} type="button" aria-pressed={view === p} onClick={() => (setView(p), viewer.current?.setView(p))} className={on(view === p)}>

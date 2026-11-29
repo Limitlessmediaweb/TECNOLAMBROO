@@ -30,7 +30,7 @@ await build({
 });
 const D = await import(pathToFileURL(TMP).href);
 const b64 = (p) => readFileSync(p).toString("base64");
-const LOGO = `data:image/png;base64,${b64(join(ROOT, "public", "brand", "logo.png"))}`;
+const LOGO = `data:image/png;base64,${b64(join(ROOT, "public", "brand", "tecnolambro-logo-2400.png"))}`;
 const FONT = `data:font/woff2;base64,${b64(join(ROOT, "src", "app", "fonts", "archivo-var-latin.woff2"))}`;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 

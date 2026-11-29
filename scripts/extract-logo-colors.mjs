@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Estrae i colori reali di public/brand/logo.png.
+ * Estrae i colori reali di public/brand/tecnolambro-logo-2400.png.
  * Legge i pixel con sharp, scarta trasparenti e quasi-bianchi, raggruppa con k-means (k = 8)
  * e stampa i cluster ordinati per peso, con esadecimale, HSL e quota di pixel.
  * Uso: node scripts/extract-logo-colors.mjs
  */
 import sharp from "sharp";
 
-const { data, info } = await sharp("public/brand/logo.png").ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+const { data, info } = await sharp("public/brand/tecnolambro-logo-2400.png").ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 
 const pixels = [];
 for (let i = 0; i < data.length; i += info.channels) {
