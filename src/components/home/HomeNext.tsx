@@ -13,12 +13,12 @@ import { STUDIO_PART } from "@/data/studio-photos";
 import { PartGlyph } from "./PartGlyph";
 import { HomeReveal } from "./HomeReveal";
 import { HomePart3D } from "./HomePart3D";
-import { LoopVideo } from "@/components/ui/LoopVideo";
-import { OFFICINA_CLIP } from "@/data/clips";
 import "./home-next.css";
 
 /** Massimo di card dei prodotti in home (le altre famiglie sono in /prodotti). */
 const MAX_CARDS = 8;
+/** In home solo le famiglie con l'immagine di studio (stessa serie di card); lo spessore resta in /prodotti. */
+const HOME_SKIP: PartType[] = ["spacer"];
 const FORMATS = ["STEP", "IGES", "STL", "PDF", "DWG", "DXF"];
 
 /**
@@ -51,7 +51,7 @@ function cardImage(type: PartType): { src: string; kind: "studio" | "photo" | "r
 /**
  * Home dopo l'intro e il percorso «Segui il segnale», corta e con un solo obiettivo per sezione:
  * configurare un pezzo o chiedere un preventivo.
- *  a) prodotti  b) configuratore 3D  c) su misura  d) chi siamo  e) settori  f) preventivo
+ *  a) prodotti  b) configuratore 3D  c) su misura  d) chi siamo  f) preventivo (settori tolti il 30/11: home più corta)
  * Tutte le sezioni sono scure come la scena (data-tone="dark": header scuro con blur).
  */
 export async function HomeNext() {
@@ -59,9 +59,8 @@ export async function HomeNext() {
   const t = await getTranslations("homeNext");
   const types = await getTranslations("configurator.types");
   // famiglie del catalogo con almeno una misura confermata: quelle tutte «da confermare» non vanno in evidenza
-  const cards = productFamilies(locale).slice(0, MAX_CARDS);
+  const cards = productFamilies(locale).filter((c) => !HOME_SKIP.includes(c.type)).slice(0, MAX_CARDS);
   const stats = t.raw("about.stats") as { value: string; label: string }[];
-  const sectors = t.raw("sectors.items") as { title: string; text: string }[];
 
   return (
     <HomeReveal>
@@ -75,7 +74,7 @@ export async function HomeNext() {
             </h2>
             <p className="hx-lead">{t("products.text")}</p>
           </header>
-          <ul className="hx-cards" data-hx-stagger>
+          <ul className="hx-cards" data-hx-stagger data-count={cards.length}>
             {cards.map((c) => {
               const img = cardImage(c.type);
               return (
@@ -132,8 +131,7 @@ export async function HomeNext() {
 
         {/* c) Su misura */}
         <section className="hx-section hx-custom" aria-labelledby="hx-custom">
-          <div className="hx-custom-inner hx-has-bg" data-hx-reveal>
-            <Backdrop src="/foto/sfondi/wow-pressa.webp" position="50% 40%" />
+          <div className="hx-custom-inner" data-hx-reveal>
             <FileUp className="hx-custom-icon" aria-hidden="true" strokeWidth={1.25} />
             <div>
               <p className="hx-eyebrow">{t("custom.eyebrow")}</p>
@@ -162,8 +160,7 @@ export async function HomeNext() {
         </section>
 
         {/* d) Chi siamo in tre numeri */}
-        <section className="hx-section hx-band hx-band--about" aria-labelledby="hx-about">
-          <Backdrop src="/foto/sfondi/bg-officina-notte.webp" position="50% 30%" />
+        <section className="hx-section" aria-labelledby="hx-about">
           <header className="hx-head" data-hx-reveal>
             <p className="hx-eyebrow">{t("about.eyebrow")}</p>
             <h2 id="hx-about" className="hx-title">
@@ -193,43 +190,15 @@ export async function HomeNext() {
           </div>
           <div className="hx-photos" data-hx-stagger>
             <div data-hx-item>
-              <figure className="photo-slot" data-photo-slot="officina-clip">
-                <div className="photo-slot-frame aspect-[4/3]">
-                  <LoopVideo clip={OFFICINA_CLIP} label={t("about.photos.workshopAlt")} className="hx-clip" />
-                </div>
-                <figcaption>{t("about.photos.workshop")}</figcaption>
-              </figure>
+              <PhotoSlot id="cnc" alt={t("about.photos.cncAlt")} caption={t("about.photos.cnc")} sizes="(min-width: 48rem) 62vw, 92vw" />
             </div>
             <div data-hx-item>
-              <figure className="photo-slot" data-photo-slot="sede">
-                <div className="photo-slot-frame aspect-[4/3]">
-                  <Image src="/foto/officina-nuove/chisiamo-esterno.webp" alt={t("about.photos.siteAlt")} fill sizes="(min-width: 48rem) 36vw, 92vw" className="object-cover" style={{ objectPosition: "50% 70%" }} />
-                </div>
-                <figcaption>{t("about.photos.site")}</figcaption>
-              </figure>
+              <PhotoSlot id="montaggio-flange" alt={t("about.photos.flangesAlt")} caption={t("about.photos.flanges")} sizes="(min-width: 48rem) 36vw, 92vw" />
             </div>
             <div data-hx-item>
               <PhotoSlot id="collaudo" alt={t("about.photos.testAlt")} caption={t("about.photos.test")} sizes="(min-width: 48rem) 36vw, 92vw" />
             </div>
           </div>
-        </section>
-
-        {/* e) Settori */}
-        <section className="hx-section" aria-labelledby="hx-sectors">
-          <header className="hx-head" data-hx-reveal>
-            <p className="hx-eyebrow">{t("sectors.eyebrow")}</p>
-            <h2 id="hx-sectors" className="hx-title">
-              {t("sectors.title")}
-            </h2>
-          </header>
-          <ul className="hx-sectors" data-hx-stagger>
-            {sectors.map((s) => (
-              <li key={s.title} data-hx-item>
-                <span className="hx-sector-name">{s.title}</span>
-                <span className="hx-sector-text">{s.text}</span>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* f) Preventivo */}

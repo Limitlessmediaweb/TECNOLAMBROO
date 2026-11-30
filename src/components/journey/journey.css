@@ -341,19 +341,6 @@
 .sj-photo--static img {
   aspect-ratio: 8 / 5;
 }
-/* Telefoni e tablet: nell'hero c'è già la clip a tutto schermo (HeroClip), la foto non serve */
-html[data-touch] .sj-photo--static {
-  display: none;
-}
-/* Clip in loop nel riquadro di un capitolo (LoopVideo): stesso formato 4:3 delle foto */
-.sj-photo--clip video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: #05090d;
-}
 /* Telefoni e tablet: i capitoli sono una pagina normale, «Salta intro» e «Rivedi intro» non servono */
 html[data-touch] .sj-skip-host,
 html[data-touch] .sj-replay {
@@ -372,12 +359,13 @@ html[data-touch] .sj-replay {
 /* ------------------------------------------------ scena fissata allo schermo (con JS) */
 
 html[data-js]:not([data-touch]) .sj:not([data-mode="static"]) {
-  height: 880vh;
+  /* 30/11/2026: 880vh -> 680vh, stessi capitoli con meno rotellina (home più corta) */
+  height: 680vh;
   /* la barra del browser su telefono non cambia l'altezza della scena */
   --sj-safe: calc(100lvh - 100svh);
 }
 html[data-js]:not([data-touch]) .sj[data-mode="calm"] {
-  height: 640vh;
+  height: 560vh;
 }
 
 html[data-js]:not([data-touch]) .sj:not([data-mode="static"]) {
@@ -858,55 +846,5 @@ html[data-js]:not([data-touch]) .sj[data-sj-fade="1"] .sj-stage::after {
 @media (max-width: 71.99rem) {
   html[data-js]:not([data-touch]):has(.sj-skipintro) .sj:not([data-mode="static"]) .sj-hint {
     display: none;
-  }
-}
-
-/* ------------------------------------------------ clip in loop dietro al 3D dell'hero (HeroClip, 29/11/2026)
-   A tutto schermo, sotto la scena 3D (trasparente) e sotto il velo che tiene leggibile il testo.
-   Le regole valgono sempre (non con :has), così l'arrivo della clip dopo l'idratazione non sposta nulla. */
-.sj-clip {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 100svh;
-  z-index: 0;
-  overflow: hidden;
-  background: radial-gradient(90% 70% at 70% 40%, #10273a 0%, #05090d 70%);
-  pointer-events: none;
-}
-.sj-clip video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.9s var(--ease-out-quart);
-}
-.sj-clip[data-playing] video {
-  opacity: 1;
-}
-/* velo scuro sopra la clip: il testo dell'hero resta leggibile */
-.sj-clip::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgb(5 10 15 / 0.88) 0%, rgb(5 10 15 / 0.62) 42%, rgb(5 10 15 / 0.3) 100%),
-    linear-gradient(to top, rgb(7 13 19 / 1) 0%, rgb(7 13 19 / 0) 30%);
-}
-/* senza scena (telefoni, tablet, statico): la clip riempie la prima schermata, il testo sta sopra */
-.sj-panel--hero {
-  position: relative;
-  z-index: 1;
-  min-height: 100svh;
-  background: linear-gradient(to top, rgb(5 10 15 / 0.92) 0%, rgb(5 10 15 / 0.55) 45%, rgb(5 10 15 / 0.25) 100%);
-}
-html[data-js]:not([data-touch]) .sj:not([data-mode="static"]) {
-  .sj-clip {
-    height: 100%;
-    opacity: var(--sj-hero, 1);
-  }
-  .sj-panel--hero {
-    position: absolute;
-    min-height: 0;
-    background: none;
   }
 }

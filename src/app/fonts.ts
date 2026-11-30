@@ -31,6 +31,8 @@ export const plexMono = localFont({
   ],
   variable: "--font-plex-mono",
   display: "swap",
+  // solo per etichette e numeri tecnici: niente preload, non compete con la foto dell'hero (30/11/2026)
+  preload: false,
   adjustFontFallback: false,
 });
 

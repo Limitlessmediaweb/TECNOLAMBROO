@@ -8,9 +8,6 @@ import { ArrowDown, ArrowRight, RotateCcw, ShieldCheck } from "lucide-react";
 import { isTouch, loadGsap, MQ } from "@/lib/motion";
 import { CHAPTER_EDGES, L, PANEL_WINDOWS, chapterOfP, clamp01, sOfP, sstep } from "@/lib/journey/path";
 import type { JourneyScene } from "@/lib/journey/scene";
-import { HeroClip } from "./HeroClip";
-import { LoopVideo } from "@/components/ui/LoopVideo";
-import { FLEX_CLIP } from "@/data/clips";
 import "./journey.css";
 
 export type JourneyText = Record<
@@ -213,7 +210,7 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
       window.clearTimeout(fadeTimer);
     };
 
-    // senza scena 3D: niente altro da collegare (la clip dell'hero si gestisce da sola: HeroClip)
+    // senza scena 3D (telefoni, tablet, statico): capitoli con le foto, niente altro da collegare
     if (mode === "static") return cleanBase;
 
     let disposed = false;
@@ -242,8 +239,6 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
       el.style.visibility = v < 0.01 ? "hidden" : "visible";
       el.style.pointerEvents = v > 0.6 ? "auto" : "none";
       for (const a of links[i]) a.tabIndex = v > 0.6 ? 0 : -1;
-      // la clip dell'hero sfuma insieme al pannello dell'hero
-      if (i === 0) root.style.setProperty("--sj-hero", String(v));
     };
     const setHud = (c: number, s: number, p: number) => {
       if (c !== chapter) {
@@ -278,8 +273,7 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
       try {
         const mod = await import("@/lib/journey/scene");
         if (disposed) return;
-        // 3D trasparente: dietro al pezzo si vede la clip dell'hero
-        scene = mod.createJourneyScene(canvas, { compact: Math.min(window.innerWidth, window.innerHeight) < 600, transparent: true });
+        scene = mod.createJourneyScene(canvas, { compact: Math.min(window.innerWidth, window.innerHeight) < 600 });
       } catch {
         // WebGL non disponibile davvero: capitoli statici con le foto
         root.dataset.mode = "static";
@@ -345,11 +339,23 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
     };
     // Con l'intro in corso la scena WebGL aspetta la fine: inizializzarla insieme bloccherebbe
     // l'animazione sui telefoni meno potenti (e la rete di sicurezza CSS chiuderebbe l'intro).
+    // Anche senza intro la scena parte DOPO il caricamento della pagina e a browser libero (idle):
+    // testo e foto si vedono subito, il 3D arriva dopo in dissolvenza e non blocca il primo caricamento.
     let waitTimer = 0;
+    let idleId = 0;
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    const whenIdle = () => {
+      window.removeEventListener("load", whenIdle);
+      if (disposed) return;
+      if (ric) idleId = ric(() => void (!disposed && start()), { timeout: 2000 });
+      else waitTimer = window.setTimeout(() => void (!disposed && start()), 600);
+    };
     const startOnce = () => {
       window.removeEventListener("tl:intro-end", startOnce);
       window.clearTimeout(waitTimer);
-      if (!disposed) void start();
+      if (disposed) return;
+      if (document.readyState === "complete") whenIdle();
+      else window.addEventListener("load", whenIdle);
     };
     if (html.dataset.intro === "play") {
       window.addEventListener("tl:intro-end", startOnce);
@@ -358,6 +364,8 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
 
     return () => {
       window.removeEventListener("tl:intro-end", startOnce);
+      window.removeEventListener("load", whenIdle);
+      (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(idleId);
       window.clearTimeout(waitTimer);
       disposed = true;
       cancelAnimationFrame(raf);
@@ -392,8 +400,6 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
           <RotateCcw aria-hidden="true" strokeWidth={1.75} />
           {t.replayIntro}
         </button>
-        {/* clip in loop dietro al 3D dell'hero (src/data/clips.ts) */}
-        <HeroClip />
         <canvas ref={canvasRef} className="sj-canvas" aria-hidden="true" />
         <div className="sj-veil" aria-hidden="true" />
 
@@ -434,8 +440,8 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
               </p>
             </div>
             <figure className="sj-photo sj-photo--static">
-              {/* solo senza scena 3D su computer (su telefoni e tablet c'è la clip a tutto schermo: CSS) */}
-              <Image src="/journey/flessibili.webp" alt={t.heroPhotoAlt} width={1600} height={1000} sizes="(min-width: 64rem) 46vw, 92vw" />
+              {/* su telefono è l'elemento LCP: caricata subito e con priorità alta (nessun video nell'hero) */}
+              <Image src="/journey/flessibili.webp" alt={t.heroPhotoAlt} width={1600} height={1000} sizes="(min-width: 64rem) 46vw, 92vw" loading="eager" fetchPriority="high" />
             </figure>
           </article>
 
@@ -469,7 +475,7 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
               <p className="sj-text">{t.bendText}</p>
             </div>
             <figure className="sj-photo">
-              <Image src="/foto/officina-nuove/officina-3.webp" alt={t.bendPhotoAlt} width={960} height={720} sizes="(min-width: 64rem) 20rem, 9rem" />
+              <Image src="/journey/fresatura.webp" alt={t.bendPhotoAlt} width={960} height={720} sizes="(min-width: 64rem) 20rem, 9rem" />
               <figcaption>{t.bendPhotoCap}</figcaption>
             </figure>
           </article>
@@ -490,8 +496,8 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
               <h2 className="sj-title">{t.flexTitle}</h2>
               <p className="sj-text">{t.flexText}</p>
             </div>
-            <figure className="sj-photo sj-photo--clip">
-              <LoopVideo clip={FLEX_CLIP} label={t.videoSoonAlt} />
+            <figure className="sj-photo">
+              <Image src="/journey/avvolgitrice.webp" alt={t.videoSoonAlt} width={960} height={720} sizes="(min-width: 64rem) 20rem, 9rem" />
               <figcaption>{t.videoSoonCap}</figcaption>
             </figure>
           </article>
@@ -504,7 +510,7 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
               <p className="sj-text">{t.chainText}</p>
             </div>
             <figure className="sj-photo">
-              <Image src="/foto/officina-nuove/officina-2.webp" alt={t.chainPhotoAlt} width={960} height={720} sizes="(min-width: 64rem) 20rem, 9rem" />
+              <Image src="/journey/collaudo.webp" alt={t.chainPhotoAlt} width={960} height={720} sizes="(min-width: 64rem) 20rem, 9rem" />
               <figcaption>{t.chainPhotoCap}</figcaption>
             </figure>
           </article>

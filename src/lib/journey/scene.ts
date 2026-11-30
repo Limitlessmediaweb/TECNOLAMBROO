@@ -242,10 +242,8 @@ function flangeGeometry(): THREE.ExtrudeGeometry {
   return new THREE.ExtrudeGeometry(f, { depth: FL - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 2, curveSegments: 18 }).translate(0, 0, bevel);
 }
 
-/** `transparent`: fondo trasparente, per vedere dietro al pezzo la clip in loop dell'hero (HeroClip) */
-export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: boolean; transparent?: boolean }): JourneyScene {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: Boolean(opts.transparent), premultipliedAlpha: true, powerPreference: "high-performance" });
-  if (opts.transparent) renderer.setClearColor(0x000000, 0);
+export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: boolean }): JourneyScene {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "high-performance" });
   const maxRatio = opts.compact ? 1.5 : 1.75;
   let ratio = Math.min(window.devicePixelRatio || 1, maxRatio);
   renderer.setPixelRatio(ratio);
@@ -279,8 +277,7 @@ export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: b
   );
   backdrop.frustumCulled = false;
   backdrop.renderOrder = -10;
-  // con la clip dell'hero il fondale è la clip stessa (e, dopo l'hero, il fondo CSS della scena)
-  if (!opts.transparent) scene.add(backdrop);
+  scene.add(backdrop);
 
   /* Materiali: rame, argento, ottone dorato, acciaio della viteria */
   const texA = brushed(7);

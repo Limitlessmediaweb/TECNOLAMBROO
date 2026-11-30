@@ -32,7 +32,17 @@ export function ScrollSync() {
     let cleanup: (() => void) | undefined;
 
     const touch = isTouch();
-    void loadGsap().then(({ ScrollTrigger }) => {
+    // GSAP non serve per il primo disegno: si carica dopo il load, a browser libero (30/11/2026)
+    const boot = (fn: () => void) => {
+      const go = () => {
+        const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+        if (ric) ric(fn, { timeout: 2500 });
+        else window.setTimeout(fn, 800);
+      };
+      if (document.readyState === "complete") go();
+      else window.addEventListener("load", go, { once: true });
+    };
+    boot(() => void loadGsap().then(({ ScrollTrigger }) => {
       if (disposed) return;
       ScrollTrigger.config({ ignoreMobileResize: true });
       if (touch) {
@@ -63,7 +73,7 @@ export function ScrollSync() {
         ro.disconnect();
         window.removeEventListener("load", refresh);
       };
-    });
+    }));
 
     // link interni: scorrimento morbido fino alla sezione, poi il focus va lì (tastiera e lettori di schermo)
     const onClick = (e: MouseEvent) => {

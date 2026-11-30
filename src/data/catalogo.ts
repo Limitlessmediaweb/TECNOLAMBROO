@@ -14,6 +14,7 @@ import data from "./catalogo-ufficiale.json";
 import { FLANGES, type FlangeDef } from "./flanges";
 import { WR_LIST } from "./waveguides";
 import type { PartType, Plane } from "./configurator/types";
+import { familyActive } from "./famiglie-attive";
 
 export type CatStatus = "ok" | "tbc";
 
@@ -40,7 +41,8 @@ function showTbc(): boolean {
 /** In questa build si vedono anche le righe da confermare (anteprima). */
 export const SHOW_TBC = showTbc();
 
-const ALL = data.products as RawProduct[];
+// le famiglie spente (src/data/famiglie-attive.ts) non esistono per il sito
+const ALL = (data.products as RawProduct[]).filter((p) => familyActive(p.type));
 const PRODUCTS = ALL.filter((p) => SHOW_TBC || p.status === "ok");
 const FLANGE_STATUS = data.flanges as Record<string, CatStatus>;
 

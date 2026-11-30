@@ -39,7 +39,7 @@ export function HomePart3D({ poster, alt, locale, hint }: { poster: string; alt:
           start();
         }
       },
-      { rootMargin: "400px 0px" },
+      { rootMargin: "150px 0px" },
     );
     io.observe(el);
     return () => {

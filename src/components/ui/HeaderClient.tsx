@@ -86,7 +86,7 @@ export function MobileMenu({
       <button
         type="button"
         onClick={open}
-        className="grid size-11 place-items-center rounded-full border border-line-strong lg:hidden"
+        className="grid size-11 place-items-center rounded-full border border-line-strong min-[1100px]:hidden"
         aria-label={openLabel}
         aria-haspopup="dialog"
       >
@@ -98,7 +98,7 @@ export function MobileMenu({
           if ((e.target as Element).closest("a")) close();
         }}
         aria-label={label}
-        className="m-0 h-[100dvh] max-h-none w-full max-w-none bg-bg p-0 text-fg backdrop:bg-bg/80 open:flex open:flex-col lg:hidden"
+        className="m-0 h-[100dvh] max-h-none w-full max-w-none bg-bg p-0 text-fg backdrop:bg-bg/80 open:flex open:flex-col min-[1100px]:hidden"
       >
         <div className="container-site flex h-16 shrink-0 items-center justify-between border-b border-line">
           {wordmark}

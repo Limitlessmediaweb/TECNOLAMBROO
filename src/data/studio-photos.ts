@@ -8,6 +8,9 @@ import type { PartType } from "@/data/configurator/types";
  */
 export const STUDIO_PART: Partial<Record<PartType, string>> = {
   straight: "/foto/studio/prod-tratto-rigido.webp",
+  // PROVVISORIE (30/11/2026, elenco in PROVVISORIE.md): si sostituiscono con le foto vere fatte in ditta
+  twistable: "/foto/studio/prod-twistabile.webp",
+  twist: "/foto/studio/prod-twist.webp",
   seamless: "/foto/studio/prod-flex-seamless-nuda.webp",
   bend: "/foto/studio/prod-curva-E.webp",
   offset: "/foto/studio/prod-disassato.webp",

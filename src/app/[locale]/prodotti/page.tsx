@@ -81,7 +81,7 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
                     <Image src={STUDIO_PART[f.type]!} alt={t("photoAlt", { name })} fill sizes="18rem" className="object-cover" />
                   </span>
                 ) : (
-                  <span className="grid aspect-[4/3] max-w-[18rem] place-items-center border border-line bg-surface p-6 text-primary-ink">
+                  <span className="grid aspect-[4/3] max-w-[18rem] place-items-center border border-line bg-[#e9eaec] p-6 text-[#2a3440]">
                     <PartGlyph type={f.type} />
                   </span>
                 )}

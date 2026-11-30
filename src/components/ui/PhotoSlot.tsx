@@ -8,13 +8,15 @@ import { cn } from "@/lib/cn";
  * dell'immagine provvisoria alla build successiva, senza toccare il codice.
  * Provvisoria: una foto già nostra (fresatura, collaudo) oppure un riquadro tecnico sobrio, mai un testo segnaposto.
  */
-export type PhotoSlotId = "cnc" | "montaggio-flange" | "collaudo" | "magazzino" | "esterno-sede";
+export type PhotoSlotId = "cnc" | "montaggio-flange" | "collaudo" | "magazzino" | "esterno-sede" | "sede";
 
 /** Foto già disponibili usate finché non arriva lo scatto definitivo. */
 const PROVISIONAL: Partial<Record<PhotoSlotId, string>> = {
   cnc: "/journey/fresatura.webp",
   collaudo: "/journey/collaudo.webp",
   "montaggio-flange": "/journey/flessibili.webp",
+  // sede: riquadro orizzontale con tutto l'edificio. PROVVISORIA (PROVVISORIE.md) finché non c'è public/foto/officina/sede.webp
+  sede: "/foto/officina/sede-provvisoria.webp",
 };
 
 function realPhoto(id: PhotoSlotId): string | null {
@@ -39,7 +41,7 @@ export function PhotoSlot({
   caption: string;
   /** didascalia/alt da usare finché c'è la foto provvisoria (se mostra un soggetto diverso dallo scatto previsto) */
   provisionalCaption?: string;
-  orientation?: "landscape" | "portrait";
+  orientation?: "landscape" | "portrait" | "wide";
   sizes?: string;
   className?: string;
 }) {
@@ -50,7 +52,7 @@ export function PhotoSlot({
   const captionText = label ?? caption;
   return (
     <figure className={cn("photo-slot", className)} data-photo-slot={id} data-provisional={real ? undefined : "1"}>
-      <div className={cn("photo-slot-frame", orientation === "portrait" ? "aspect-[4/5]" : "aspect-[4/3]")}>
+      <div className={cn("photo-slot-frame", orientation === "portrait" ? "aspect-[4/5]" : orientation === "wide" ? "aspect-[16/9]" : "aspect-[4/3]")}>
         {src ? (
           <Image src={src} alt={altText} fill sizes={sizes} className="object-cover" />
         ) : (

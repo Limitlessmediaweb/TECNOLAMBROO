@@ -47,12 +47,12 @@ export async function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-scrim backdrop-blur-md transition-colors duration-300">
       <DarkHeaderSync />
       <div className="container-site flex h-16 items-center gap-2 sm:gap-4 lg:h-[4.5rem]">
-        <NextLink href={home} className="mr-auto inline-flex min-h-11 min-w-0 items-center overflow-hidden rounded-sm">
+        <NextLink href={home} className="mr-auto inline-flex min-h-11 shrink-0 items-center rounded-sm">
           <Wordmark />
           <span className="sr-only">, {t("homeShort")}</span>
         </NextLink>
 
-        <nav aria-label={t("label")} className="hidden lg:block">
+        <nav aria-label={t("label")} className="hidden whitespace-nowrap min-[1100px]:block">
           <NavList items={primary} variant="desktop" />
         </nav>
 

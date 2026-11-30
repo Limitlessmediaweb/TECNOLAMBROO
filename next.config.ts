@@ -137,7 +137,27 @@ const nextConfig: NextConfig = {
       "flex-twist-wr75-600", "flex-twist-wr90-600", "bend-e-wr90-90", "bend-h-wr90-90", "twist-wr75-90", "straight-wr90-300",
       "flange-adapter-wr90", "install-kit-wr75", "transition-wr90-n", "termination-wr90", "feed-10ghz-qo100", "transition-10ghz-sma",
     ];
+    // Famiglie spente (src/data/famiglie-attive.ts, 30/11/2026): il configuratore aperto su una di loro porta a /prodotti
+    const spente = ["transizione", "terminazione", "pressurizzatore"];
+    const configPaths: [string, string][] = [
+      ["/configuratore", "/prodotti"],
+      ["/en/configurator", "/en/products"],
+      ["/es/configurador", "/es/productos"],
+      ["/de/konfigurator", "/de/produkte"],
+      ["/zh/configurator", "/zh/products"],
+    ];
+    const familyOff = configPaths.flatMap(([source, destination]) =>
+      spente.map((v) => ({ source, has: [{ type: "query" as const, key: "tipo", value: v }], destination, statusCode: 307 as const })),
+    );
+    const familyOffPages: [string, string][] = [
+      ["/prodotti/transizione", "/prodotti"], ["/prodotti/terminazione", "/prodotti"], ["/prodotti/terminazioni", "/prodotti"],
+      ["/prodotti/pressurizzatore", "/prodotti"], ["/prodotti/pressurizzatori", "/prodotti"],
+      ["/en/products/transition", "/en/products"], ["/en/products/termination", "/en/products"], ["/en/products/terminations", "/en/products"],
+      ["/en/products/pressurizer", "/en/products"], ["/en/products/pressurizers", "/en/products"],
+    ];
     return [
+      ...familyOff,
+      ...familyOffPages.map(([source, destination]) => ({ source, destination, statusCode: 307 as const })),
       ...HOST_REDIRECTS,
       ...REMOVED_PAGES,
       ...family.map(([source, destination]) => ({ source, destination, statusCode: 301 as const })),

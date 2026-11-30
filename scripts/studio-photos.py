@@ -10,8 +10,9 @@ FILL=0.74
 for f in sorted(glob.glob(src+'/*.png')):
     im=Image.open(f).convert('RGB'); W,H=im.size
     sm=im.resize((512,int(512*H/W)))
-    sat=np.array(sm.convert('HSV'))[:,:,1]
-    m=Image.fromarray(((sat>70)*255).astype('uint8')).filter(ImageFilter.MedianFilter(5))
+    hsv=np.array(sm.convert('HSV')); sat,val=hsv[:,:,1],hsv[:,:,2]
+    # pezzo = parti colorate (rame, ottone) o scure (guaina nera della twistabile) sul fondo grigio chiaro
+    m=Image.fromarray((((sat>70)|(val<90))*255).astype('uint8')).filter(ImageFilter.MedianFilter(5))
     s=W/512; x0,y0,x1,y1=[v*s for v in m.getbbox()]
     bw,bh=x1-x0,y1-y0; cx,cy=(x0+x1)/2,(y0+y1)/2
     cw=max(bw/FILL,bh/FILL*4/3); ch=cw*3/4

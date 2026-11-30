@@ -62,7 +62,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
             <p className="text-muted">{t("familyBody2")}</p>
           </Reveal>
           <div className="lg:col-span-7">
-            <PhotoSlot id="esterno-sede" alt={t("photos.siteAlt")} caption={t("photos.site")} sizes="(min-width: 64rem) 55vw, 92vw" />
+            <PhotoSlot id="sede" orientation="wide" alt={t("photos.siteAlt")} caption={t("photos.site")} sizes="(min-width: 64rem) 55vw, 92vw" />
           </div>
         </div>
       </section>
