@@ -69,11 +69,14 @@ for (const vp of VIEWPORTS) {
   if (await consent.isVisible().catch(() => false)) await consent.getByRole("button", { name: /Rifiuta/i }).click();
 
   // 2) percorso: Salta intro / Rivedi intro
+  // telefono: il percorso è una pagina normale (capitoli con le foto), «Salta intro» serve solo su computer
   const skipIntro = page.locator(".sj-skipintro");
-  check(await skipIntro.isVisible(), "«Salta intro» visibile nel percorso");
-  await skipIntro.click();
-  await page.waitForTimeout(1500);
-  check(await page.getByRole("button", { name: /Rivedi intro/i }).first().waitFor({ state: "visible", timeout: 6000 }).then(() => true, () => false), "dopo «Salta intro» compare «Rivedi intro»");
+  if (!vp.mobile) {
+    check(await skipIntro.isVisible(), "«Salta intro» visibile nel percorso");
+    await skipIntro.click();
+    await page.waitForTimeout(1500);
+    check(await page.getByRole("button", { name: /Rivedi intro/i }).first().waitFor({ state: "visible", timeout: 6000 }).then(() => true, () => false), "dopo «Salta intro» compare «Rivedi intro»");
+  }
   await shot("03-dopo-percorso");
   await page.locator("#dopo-il-percorso").scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);

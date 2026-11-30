@@ -60,7 +60,6 @@ export async function HomeNext() {
   const types = await getTranslations("configurator.types");
   // famiglie del catalogo con almeno una misura confermata: quelle tutte «da confermare» non vanno in evidenza
   const cards = productFamilies(locale).filter((c) => !HOME_SKIP.includes(c.type)).slice(0, MAX_CARDS);
-  const stats = t.raw("about.stats") as { value: string; label: string }[];
 
   return (
     <HomeReveal>
@@ -168,14 +167,7 @@ export async function HomeNext() {
             </h2>
             <p className="hx-lead">{t("about.text")}</p>
           </header>
-          <dl className="hx-stats" data-hx-stagger>
-            {stats.map((s) => (
-              <div key={s.label} data-hx-item>
-                <dt>{s.label}</dt>
-                <dd>{s.value}</dd>
-              </div>
-            ))}
-          </dl>
+          {/* i tre numeri (1987, 100%, 24/48 h) sono già nell'hero: qui non si ripetono (30/11/2026) */}
           <div className="hx-iso" data-hx-reveal>
             {CERTIFICATIONS.map((c) => (
               <Link key={c.id} href={{ pathname: "/azienda", hash: "qualita" }} className="sj-iso-badge">
