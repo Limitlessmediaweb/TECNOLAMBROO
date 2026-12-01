@@ -43,7 +43,7 @@ export function partReference(spec: PartSpec, opts: { other: string; flexName?: 
     ].join(" · ");
   }
   if (t === "twist") {
-    return ["TWIST", spec.wr, `${n(spec.rotation)}° ${spec.direction === "ccw" ? "CCW" : "CW"}`, `L${n(spec.length)}`, flanges].join(" · ");
+    return ["TWIST", spec.wr, `${n(spec.rotation)}° ${spec.direction === "ccw" ? "LH" : "RH"}`, `L${n(spec.length)}`, flanges].join(" · ");
   }
   if (t === "transition") return ["TRANSIZIONE", `${spec.wr}→${spec.wr2 ?? "?"}`, `L${n(spec.length)}`, flanges].join(" · ");
   if (t === "termination") return ["TERMINAZIONE", spec.wr, `L${n(spec.length)}`, fl(spec.f1)].join(" · ");

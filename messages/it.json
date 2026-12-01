@@ -266,7 +266,7 @@
       "twists": {
         "name": "Twist",
         "short": "Ruotano la polarizzazione: 90° di serie, 45° o su misura.",
-        "description": "Twist in guida d’onda rigida per ruotare la polarizzazione: a 90° per ogni misura, a 45° o con la rotazione che vi serve, in senso orario o antiorario.",
+        "description": "Twist in guida d’onda rigida per ruotare la polarizzazione: a 90° per ogni misura, a 45° o con la rotazione che vi serve, destrorsi o sinistrorsi.",
         "applications": [
           "Rotazione della polarizzazione tra apparati e antenne nei ponti radio",
           "Stazioni di terra satellitari e radar",
@@ -276,7 +276,7 @@
           "Guida d’onda rigida, per le misure da WR-284 a WR-22",
           "Ruotano la polarizzazione",
           "A 90° per ogni misura, a 45° o con la rotazione che vi serve",
-          "Senso orario o antiorario",
+          "Destrorso o sinistrorso",
           "Progettati, costruiti e collaudati nel nostro laboratorio",
           "Lavorazioni interne: taglio, fresatura, tornitura, assemblaggio e giunzione",
           "Collaudo del 100% dei pezzi prima della spedizione, con controllo elettrico e dimensionale",
@@ -513,7 +513,7 @@
       },
       "hours": {
         "q": "Quali sono gli orari dell’ufficio?",
-        "a": "%officeDays%, %officeHours%. %closedDays% chiuso. Le richieste dal sito arrivano anche fuori orario."
+        "a": "%officeDays%, %officeHours%. %closedDays% chiuso. Le richieste dal sito arrivano anche fuori dalle ore d’ufficio."
       }
     }
   },
@@ -1093,10 +1093,10 @@
     "leg2": "Tratto dritto L2 (mm)",
     "rotationLabel": "Rotazione",
     "rotationFree": "Rotazione libera (°)",
-    "directionLabel": "Senso di rotazione",
+    "directionLabel": "Verso del twist",
     "dir": {
-      "cw": "orario",
-      "ccw": "antiorario"
+      "cw": "destrorso",
+      "ccw": "sinistrorso"
     },
     "offsetLabel": "Disassamento X (mm)",
     "offsetLength": "Lunghezza totale L (mm)",
@@ -1578,8 +1578,8 @@
       "leg2": "Gamba L2",
       "radiusNote": "Raggio di curvatura standard; se te ne serve uno diverso scrivilo nelle note.",
       "rotation": "Rotazione e senso",
-      "cw": "Orario",
-      "ccw": "Antiorario",
+      "cw": "Destrorso",
+      "ccw": "Sinistrorso",
       "plane": "Piano dello spostamento",
       "planeE": "Piano E",
       "planeH": "Piano H",

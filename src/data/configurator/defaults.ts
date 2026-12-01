@@ -118,7 +118,7 @@ export function specToParams(spec: PartSpec): URLSearchParams {
   }
   if (geo === "twist") {
     p.set("rot", String(spec.rotation ?? 90));
-    p.set("dir", spec.direction === "ccw" ? "antiorario" : "orario");
+    p.set("dir", spec.direction === "ccw" ? "sinistrorso" : "destrorso");
   }
   if (geo === "offset") {
     p.set("piano", spec.plane ?? "E");
@@ -158,7 +158,7 @@ export function specFromParams(p: URLSearchParams): PartSpec | null {
   spec.leg1 = num(p.get("l1"), 0, 5000) ?? spec.leg1;
   spec.leg2 = num(p.get("l2"), 0, 5000) ?? spec.leg2;
   spec.rotation = num(p.get("rot"), 1, 360) ?? spec.rotation;
-  if (p.get("dir")) spec.direction = (p.get("dir") === "antiorario" ? "ccw" : "cw") as TwistDirection;
+  if (p.get("dir")) spec.direction = (/^(sinistrorso|anti)/.test(p.get("dir") ?? "") ? "ccw" : "cw") as TwistDirection; // "anti…": link vecchi
   spec.offset = num(p.get("x"), 0, 2000) ?? spec.offset;
   spec.length = num(p.get("l"), 1, 100000) ?? spec.length;
   const f1 = p.get("f1");

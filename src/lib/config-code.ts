@@ -85,7 +85,7 @@ function readableParts(spec: PartSpec): CodeParts {
     geometry = (spec.angle ?? 90) === 90 ? legs : `${legs}-A${n(spec.angle)}`;
   } else if (spec.type === "twist") {
     family = FAMILY.twist;
-    geometry = `${n(spec.length)}${(spec.rotation ?? 90) === 90 ? "" : `-R${n(spec.rotation)}`}${spec.direction === "ccw" ? "-CCW" : ""}`;
+    geometry = `${n(spec.length)}${(spec.rotation ?? 90) === 90 ? "" : `-R${n(spec.rotation)}`}${spec.direction === "ccw" ? "-LH" : ""}`;
   } else if (spec.type === "offset") {
     family = `${FAMILY.offset}${spec.plane === "H" ? "H" : "E"}`;
     geometry = `${n(spec.length)}X${n(spec.offset)}`;

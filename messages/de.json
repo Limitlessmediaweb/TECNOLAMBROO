@@ -266,7 +266,7 @@
       "twists": {
         "name": "Twists",
         "short": "Drehen die Polarisation: standardmäßig 90°, 45° oder nach Maß.",
-        "description": "Twists aus starrem Hohlleiter zum Drehen der Polarisation: 90° in jeder Größe, 45° oder mit der gewünschten Drehung, im oder gegen den Uhrzeigersinn.",
+        "description": "Twists aus starrem Hohlleiter zum Drehen der Polarisation: 90° in jeder Größe, 45° oder mit der gewünschten Drehung, rechtsgängig oder linksgängig.",
         "applications": [
           "Drehung der Polarisation zwischen Geräten und Antennen im Richtfunk",
           "Satelliten-Bodenstationen und Radar",
@@ -276,7 +276,7 @@
           "Starrer Hohlleiter, Größen WR-284 bis WR-22",
           "Drehen die Polarisation",
           "90° für jede Größe, 45° oder die Drehung, die Sie brauchen",
-          "Im oder gegen den Uhrzeigersinn",
+          "Rechtsgängig oder linksgängig",
           "In unserem Labor konstruiert, gefertigt und geprüft",
           "Eigene Fertigung: Schneiden, Fräsen, Drehen, Montage und Fügen",
           "100 % der Teile vor dem Versand geprüft, elektrisch und maßlich",
@@ -1093,10 +1093,10 @@
     "leg2": "Gerader Schenkel L2 (mm)",
     "rotationLabel": "Drehung",
     "rotationFree": "Freie Drehung (°)",
-    "directionLabel": "Drehrichtung",
+    "directionLabel": "Drehsinn des Twists",
     "dir": {
-      "cw": "im Uhrzeigersinn",
-      "ccw": "gegen den Uhrzeigersinn"
+      "cw": "rechtsgängig",
+      "ccw": "linksgängig"
     },
     "offsetLabel": "Versatz X (mm)",
     "offsetLength": "Gesamtlänge L (mm)",
@@ -1578,8 +1578,8 @@
       "leg2": "Schenkel L2",
       "radiusNote": "Standard-Biegeradius; einen anderen bitte in den Notizen angeben.",
       "rotation": "Drehung und Richtung",
-      "cw": "Im Uhrzeigersinn",
-      "ccw": "Gegen den Uhrzeigersinn",
+      "cw": "Rechtsgängig",
+      "ccw": "Linksgängig",
       "plane": "Ebene des Versatzes",
       "planeE": "E-Ebene",
       "planeH": "H-Ebene",

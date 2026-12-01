@@ -266,7 +266,7 @@
       "twists": {
         "name": "Twists",
         "short": "Rotate polarization: 90° as standard, 45° or custom.",
-        "description": "Rigid waveguide twists to rotate polarization: 90° in every size, 45° or the rotation you need, clockwise or counter-clockwise.",
+        "description": "Rigid waveguide twists to rotate polarization: 90° in every size, 45° or the rotation you need, right-hand or left-hand.",
         "applications": [
           "Polarization rotation between equipment and antennas in radio links",
           "Satellite ground stations and radar",
@@ -276,7 +276,7 @@
           "Rigid waveguide, sizes WR-284 to WR-22",
           "Rotate the polarization",
           "90° for every size, 45° or the rotation you need",
-          "Clockwise or counter-clockwise",
+          "Right-hand or left-hand",
           "Designed, built and tested in our laboratory",
           "In-house machining: cutting, milling, turning, assembly and joining",
           "100% of parts tested before shipping, with electrical and dimensional checks",
@@ -1093,10 +1093,10 @@
     "leg2": "Straight leg L2 (mm)",
     "rotationLabel": "Rotation",
     "rotationFree": "Custom rotation (°)",
-    "directionLabel": "Direction",
+    "directionLabel": "Twist hand",
     "dir": {
-      "cw": "clockwise",
-      "ccw": "counter-clockwise"
+      "cw": "right-hand",
+      "ccw": "left-hand"
     },
     "offsetLabel": "Offset X (mm)",
     "offsetLength": "Overall length L (mm)",
@@ -1578,8 +1578,8 @@
       "leg2": "Leg L2",
       "radiusNote": "Standard bend radius; if you need a different one, write it in the notes.",
       "rotation": "Rotation and direction",
-      "cw": "Clockwise",
-      "ccw": "Anticlockwise",
+      "cw": "Right-hand",
+      "ccw": "Left-hand",
       "plane": "Offset plane",
       "planeE": "E-plane",
       "planeH": "H-plane",

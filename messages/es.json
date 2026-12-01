@@ -126,7 +126,7 @@
     "allQuestions": "Todas las preguntas",
     "pauseMotion": "Pausar la animación",
     "playMotion": "Reanudar la animación",
-    "hoursTitle": "Horario",
+    "hoursTitle": "Horas de atención",
     "hoursWeek": "%officeDays%: %officeHours%",
     "hoursWeekend": "%closedDays%: cerrado",
     "missing": "falta: {what}",
@@ -266,7 +266,7 @@
       "twists": {
         "name": "Torsiones (twist)",
         "short": "Giran la polarización: 90° de serie, 45° o a medida.",
-        "description": "Torsiones (twist) en guía de ondas rígida para girar la polarización: a 90° en todos los tamaños, a 45° o con el giro que necesite, en sentido horario o antihorario.",
+        "description": "Torsiones (twist) en guía de ondas rígida para girar la polarización: a 90° en todos los tamaños, a 45° o con el giro que necesite, dextrógiras o levógiras.",
         "applications": [
           "Rotación de la polarización entre equipos y antenas en radioenlaces",
           "Estaciones terrenas de satélite y radar",
@@ -276,7 +276,7 @@
           "Guía de ondas rígida, medidas de WR-284 a WR-22",
           "Giran la polarización",
           "A 90° para cada medida, a 45° o con el giro que necesite",
-          "Sentido horario o antihorario",
+          "Dextrógiro o levógiro",
           "Diseñados, fabricados y probados en nuestro laboratorio",
           "Mecanizado propio: corte, fresado, torneado, montaje y unión",
           "Prueba del 100 % de las piezas antes del envío, con control eléctrico y dimensional",
@@ -512,8 +512,8 @@
         "a": "Sí. Cargue STEP, IGES, STL, PDF, DWG o DXF en la solicitud de presupuesto: nuestra oficina técnica lo estudia y le responde en %quoteTimeWorking%."
       },
       "hours": {
-        "q": "¿Cuál es el horario de oficina?",
-        "a": "%officeDays%, %officeHours% (CET). %closedDays%: cerrado. Las solicitudes desde el sitio web se reciben también fuera del horario."
+        "q": "¿En qué horas atiende la oficina?",
+        "a": "%officeDays%, %officeHours% (CET). %closedDays%: cerrado. Las solicitudes desde el sitio web se reciben también fuera de esas horas."
       }
     }
   },
@@ -698,7 +698,7 @@
   "contactPage": {
     "title": "Contacto y presupuestos",
     "intro": "Escríbanos, llámenos o envíe directamente su plano. Presupuesto en %quoteTime%.",
-    "hoursTitle": "Horario",
+    "hoursTitle": "Horas de atención",
     "company": "Datos de la empresa",
     "faqIntro": "Respuestas a las preguntas más frecuentes. Para todo lo demás, escríbanos."
   },
@@ -1093,10 +1093,10 @@
     "leg2": "Tramo recto L2 (mm)",
     "rotationLabel": "Giro",
     "rotationFree": "Giro libre (°)",
-    "directionLabel": "Sentido de giro",
+    "directionLabel": "Sentido de la torsión",
     "dir": {
-      "cw": "horario",
-      "ccw": "antihorario"
+      "cw": "dextrógiro",
+      "ccw": "levógiro"
     },
     "offsetLabel": "Desplazamiento X (mm)",
     "offsetLength": "Longitud total L (mm)",
@@ -1578,8 +1578,8 @@
       "leg2": "Tramo L2",
       "radiusNote": "Radio de curvatura estándar; si necesita otro, indíquelo en las notas.",
       "rotation": "Giro y sentido",
-      "cw": "Horario",
-      "ccw": "Antihorario",
+      "cw": "Dextrógiro",
+      "ccw": "Levógiro",
       "plane": "Plano del desplazamiento",
       "planeE": "Plano E",
       "planeH": "Plano H",
