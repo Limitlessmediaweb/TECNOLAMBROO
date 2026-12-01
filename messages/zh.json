@@ -78,7 +78,11 @@
     },
     "configurator3d": {
       "title": "波导 3D 配置器 | Tecnolambro",
-      "description": "通过 3D 模型分 7 步配置波导：类型、WR 规格、法兰、长度和表面处理。不在线报价，%quoteTime%内回复报价。"
+      "description": "分 5 步配置波导：产品、WR 规格、法兰、表面处理和汇总。不在线报价，%quoteTime%内回复报价。"
+    },
+    "flanges": {
+      "title": "波导法兰：尺寸与标准 | Tecnolambro",
+      "description": "各 WR 规格的 IEC、EIA 和 MIL 法兰：尺寸、厚度和孔。在配置器中选择合适的法兰并申请报价。"
     }
   },
   "nav": {
@@ -320,6 +324,62 @@
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "表面处理：光亮处理、喷漆、热处理和电镀处理"
         ]
+      },
+      "straight": {
+        "name": "直硬波导",
+        "short": "法兰到法兰的直段，长度按需。",
+        "description": "硬波导直段，法兰到法兰，长度按需，两端法兰可分别选择。",
+        "applications": [
+          "设备与天线之间的连接",
+          "卫星地面站与雷达",
+          "测试台"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "transitions": {
+        "name": "过渡波导",
+        "short": "连接两种相邻规格的波导。",
+        "description": "两种相邻规格之间的硬波导过渡段，每端配相应法兰。",
+        "applications": [
+          "连接不同波导规格的设备",
+          "测试台"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "terminations": {
+        "name": "终端负载",
+        "short": "以匹配负载终接线路。",
+        "description": "单法兰硬波导终端：另一端封闭并吸收信号。",
+        "applications": [
+          "测量与测试台",
+          "设备空闲端口"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "pressurizers": {
+        "name": "充气段",
+        "short": "带进气口的短段，用于线路充气。",
+        "description": "带干燥空气进气口的硬波导充气段：防止湿气和灰尘进入线路。",
+        "applications": [
+          "微波链路与户外线路",
+          "卫星地面站"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "spacers": {
+        "name": "垫片",
+        "short": "同规格两法兰之间的垫片。",
+        "description": "两端同规格法兰的硬波导垫片，用于补偿线路中的小间距。",
+        "applications": [
+          "线路与设备对齐",
+          "测试台"
+        ],
+        "specs": [],
+        "materials": []
       }
     },
     "page": {
@@ -1443,12 +1503,12 @@
     "page": {
       "eyebrow": "3D 配置器",
       "title": "配置您的波导",
-      "intro": "七个步骤，3D 模型随每次选择实时变化，采用 IEC 和 EIA 标准法兰。最后把询价发给我们，我们在 24/48 小时内报价。",
+      "intro": "五个步骤，每屏一个问题：产品、规格、法兰、表面处理和汇总。只能选择相互兼容的组合。最后把询价发给我们，我们在 24/48 小时内报价。",
       "drawingTitle": "有图纸？请上传",
       "drawingText": "如果零件不在目录中，请描述并附上图纸或 3D 模型：它将加入同一份询价，24/48 小时内回复。"
     },
     "banner": {
-      "title": "全新：7 步 3D 配置器",
+      "title": "全新：5 步配置器",
       "body": "真实法兰、真实金属质感、爆炸视图。边选边看零件变化。",
       "cta": "打开 3D 配置器"
     },
@@ -1804,7 +1864,7 @@
     "config": {
       "eyebrow": "3D 配置器",
       "title": "下单前，先看到您的零件 3D 模型。",
-      "text": "七个步骤依次选择类型、尺寸、法兰、长度和表面处理：模型随每次选择实时变化，最后可下载 PDF 数据表。",
+      "text": "五个步骤：产品、规格、法兰、表面处理和汇总。每次一个问题，只显示兼容组合，最后提交询价。",
       "cta": "打开配置器",
       "hint": "拖动旋转",
       "imgAlt": "带两端法兰的 WR-90 可扭转柔性波导，配置器 3D 模型"
@@ -1916,5 +1976,172 @@
     "flangesText": "我们波导上安装的法兰：平面、带O形圈槽、扼流和圆形法兰，符合IEC、UG和CPR标准。在配置器中可为每一端选择法兰。",
     "flangeAlt": "{name} 黄铜法兰",
     "gasket": "O形密封圈"
+  },
+  "cfg": {
+    "passiLabel": "配置步骤",
+    "passoDi": "第 {n} 步，共 {tot} 步：{nome}",
+    "anteprima": "部件预览",
+    "passi": {
+      "prodotto": "产品",
+      "misura": "规格",
+      "flange": "法兰",
+      "finiture": "表面处理",
+      "riepilogo": "汇总"
+    },
+    "q": {
+      "prodotto": "您需要哪种部件？",
+      "misura": "选择哪种波导规格？",
+      "riepilogo": "您的部件"
+    },
+    "misuraAiuto": "以下是该部件可选的规格。其他数值已设为最常用的选项，仅在需要时修改。",
+    "misureN": "可选 {n} 种规格",
+    "range": "范围 {min} 至 {max} {unita}",
+    "spessore": "厚度",
+    "fori": "{n} 个孔",
+    "verso": {
+      "titolo": "扭转旋向",
+      "aiuto": "右旋或左旋，从法兰 A 一侧观察部件。",
+      "destrorso": "右旋",
+      "sinistrorso": "左旋"
+    },
+    "flange": {
+      "latoA": "法兰 A",
+      "latoB": "法兰 B",
+      "unica": "法兰",
+      "aiuto": "仅显示适用于 {wr} 规格该部件的法兰。",
+      "mostraMil": "同时显示 MIL-DTL-3922 法兰（{n}）"
+    },
+    "finiture": {
+      "titolo": {
+        "interno": "内部处理",
+        "esterno": "外部处理",
+        "verniciatura": "喷漆",
+        "rivestimento": "涂层"
+      },
+      "aiuto": {
+        "interno": "波导内表面，即信号传输的表面。",
+        "esterno": "本体和法兰的外表面。",
+        "verniciatura": "仅限外部。",
+        "rivestimento": "如有需要，增加外部防护。"
+      },
+      "regolaFlange": "法兰仅在外侧喷漆：内侧和配合面一律不喷漆。",
+      "interno-argentatura": "镀银",
+      "interno-nichelatura": "镀镍",
+      "interno-stagnatura": "镀锡",
+      "interno-surtec650": "SURTEC 650 钝化",
+      "interno-nessun-trattamento": "无处理",
+      "esterno-argentatura": "镀银",
+      "esterno-nichelatura": "镀镍",
+      "esterno-stagnatura": "镀锡",
+      "esterno-surtec650": "SURTEC 650 钝化",
+      "esterno-nessun-trattamento": "无处理",
+      "verniciatura-nessuna": "不喷漆",
+      "verniciatura-nero": "黑色喷漆",
+      "rivestimento-nessuno": "无涂层",
+      "rivestimento-silicone": "黑色硅橡胶（MIL-S-23586）"
+    },
+    "codice": "部件代码",
+    "codiceNota": "这是配置代码：正式料号随报价提供。",
+    "modifica": "修改",
+    "quantita": "数量",
+    "meno": "减少一件",
+    "piu": "增加一件",
+    "note": "备注（可选）",
+    "notePlaceholder": "工作频率、使用环境、交期……",
+    "scaricaDisegno": "图纸（PDF）",
+    "scaricaScheda": "技术规格书（PDF）",
+    "copiaLink": "复制链接",
+    "linkCopiato": "链接已复制",
+    "richiedi": "申请报价",
+    "nessunPrezzo": "网上不显示价格：我们将回复正式报价。",
+    "indietro": "上一步",
+    "avanti": "下一步：{nome}",
+    "famiglie": {
+      "straight": "直硬波导",
+      "bends": "弯波导",
+      "twists": "扭波导",
+      "offsets": "偏移波导",
+      "twistable": "可扭软波导",
+      "seamless": "无缝软波导",
+      "transitions": "过渡波导",
+      "terminations": "终端负载",
+      "pressurizers": "充气段",
+      "spacers": "垫片"
+    },
+    "prodotti": {
+      "dritto": "直段",
+      "curva-e": "E 面弯波导",
+      "curva-h": "H 面弯波导",
+      "twist": "硬扭波导",
+      "twistabile": "可扭软波导",
+      "seamless": "无缝软波导",
+      "disassato": "偏移波导",
+      "transizione-137-112": "过渡 WR-137 → WR-112",
+      "transizione-112-90": "过渡 WR-112 → WR-90",
+      "transizione-90-75": "过渡 WR-90 → WR-75",
+      "terminazione": "终端负载",
+      "pressurizzatore": "充气段",
+      "spessore": "法兰垫片"
+    },
+    "param": {
+      "lunghezza": "长度",
+      "angolo": "角度",
+      "gamba1": "直段 1（法兰 A 至弯曲中心）",
+      "gamba2": "直段 2（法兰 B 至弯曲中心）",
+      "spostamento": "横向偏移",
+      "spessore": "厚度",
+      "wr2": "B 端规格"
+    },
+    "stile": {
+      "piana": "平面",
+      "gola": "带密封槽",
+      "choke": "扼流"
+    }
+  },
+  "schede": {
+    "codiceBase": "参考：{id}",
+    "dati": "数据",
+    "bocche": "法兰",
+    "unaFlangia": "一个（另一端封闭）",
+    "dueFlange": "两个，A 和 B 分别选择",
+    "intervallo": "{min} 至 {max} {unita}",
+    "misure": "可选规格",
+    "banda": "频段",
+    "latoB": "B 端为 {wr}。",
+    "flange": "适配法兰",
+    "tutteFlange": "全部法兰及尺寸",
+    "finiture": "表面处理",
+    "anteprima": "3D 预览与下载",
+    "configura": "配置此部件"
+  },
+  "flangePage": {
+    "title": "法兰",
+    "intro": "矩形波导全部法兰，按规格列出：标准、类型、外形尺寸、厚度和孔。配置器中只能选择与部件规格匹配的法兰。",
+    "regolaTitolo": "法兰喷漆",
+    "regola": "喷漆和颜色只用于法兰外侧：波导内部和配合面一律不喷漆，配合面保持裸金属以保证电接触。",
+    "stili": {
+      "piana": "平面",
+      "gola": "带槽",
+      "choke": "扼流"
+    },
+    "stiliDesc": {
+      "piana": "平整端面，直接接触。",
+      "gola": "带密封圈槽，用于充气或户外线路。",
+      "choke": "扼流槽加密封槽：无需金属接触即可实现电连接。"
+    },
+    "anteprima": "3D 预览与下载",
+    "scaricaDisegno": "法兰图纸（PDF）",
+    "scaricaScheda": "法兰表（PDF）",
+    "perMisura": "按规格分类的法兰",
+    "n": "{n} 种法兰",
+    "col": {
+      "sigla": "型号",
+      "norma": "标准",
+      "stile": "类型",
+      "esterno": "外形",
+      "spessore": "厚度",
+      "fori": "孔"
+    },
+    "nota": "标称尺寸，单位毫米，依据 IEC 60154-2、EIA 和 MIL-DTL-3922。螺纹孔给出螺钉公称直径。公差按标准执行。"
   }
 }

@@ -78,7 +78,11 @@
     },
     "configurator3d": {
       "title": "Configuratore 3D di guide d’onda | Tecnolambro",
-      "description": "Configura la tua guida d’onda in 7 passi con il modello 3D: tipo, misura WR, flange, lunghezza e finitura. Nessun prezzo online, preventivo in %quoteTime%."
+      "description": "Configura la tua guida d’onda in 5 passi: prodotto, misura WR, flange, finiture e riepilogo. Nessun prezzo online, preventivo in %quoteTime%."
+    },
+    "flanges": {
+      "title": "Flange per guida d’onda: misure e norme | Tecnolambro",
+      "description": "Flange IEC, EIA e MIL per ogni misura WR: dimensioni, spessore e fori. Scegli quella giusta nel configuratore e chiedi il preventivo."
     }
   },
   "nav": {
@@ -320,6 +324,62 @@
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "Finiture: brillantatura, verniciatura, trattamenti termici e galvanici"
         ]
+      },
+      "straight": {
+        "name": "Guida rigida dritta",
+        "short": "Tratti dritti flangia-flangia, nella lunghezza che vi serve.",
+        "description": "Tratti dritti in guida d’onda rigida, da flangia a flangia, nella lunghezza che vi serve e con le due flange scelte separatamente.",
+        "applications": [
+          "Tratte tra apparati e antenne",
+          "Stazioni di terra satellitari e radar",
+          "Banchi di misura"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "transitions": {
+        "name": "Transizioni",
+        "short": "Collegano due misure di guida vicine.",
+        "description": "Transizioni in guida rigida tra due misure vicine, con la flangia giusta su ciascun lato.",
+        "applications": [
+          "Collegare apparati con misure di guida diverse",
+          "Banchi di misura"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "terminations": {
+        "name": "Terminazioni",
+        "short": "Chiudono la linea su un carico adattato.",
+        "description": "Terminazioni in guida rigida con una sola flangia: l’altra estremità è chiusa e assorbe il segnale.",
+        "applications": [
+          "Banchi di misura e collaudo",
+          "Porte inutilizzate di apparati"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "pressurizers": {
+        "name": "Pressurizzatori",
+        "short": "Tronchetti con ingresso aria per pressurizzare la linea.",
+        "description": "Tronchetti pressurizzatori in guida rigida, con ingresso per l’aria secca: tengono fuori umidità e polvere dalla linea.",
+        "applications": [
+          "Ponti radio e linee all’aperto",
+          "Stazioni di terra satellitari"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "spacers": {
+        "name": "Spessori",
+        "short": "Spessori tra due flange della stessa misura.",
+        "description": "Spessori in guida rigida con due flange della stessa misura, per recuperare piccole distanze nella linea.",
+        "applications": [
+          "Allineare linee e apparati",
+          "Banchi di misura"
+        ],
+        "specs": [],
+        "materials": []
       }
     },
     "page": {
@@ -1443,12 +1503,12 @@
     "page": {
       "eyebrow": "Configuratore 3D",
       "title": "Configura la tua guida d’onda",
-      "intro": "Sette passi, un modello 3D che cambia a ogni scelta e le flange standard IEC ed EIA. Alla fine ci mandi la richiesta: il preventivo lo facciamo noi, in 24/48 ore.",
+      "intro": "Cinque passi, una domanda per schermata: prodotto, misura, flange, finiture e riepilogo. Si possono scegliere solo combinazioni compatibili. Alla fine ci mandi la richiesta: il preventivo lo facciamo noi, in 24/48 ore.",
       "drawingTitle": "Hai un disegno? Caricalo",
       "drawingText": "Se il pezzo non è a catalogo, descrivilo e allega il disegno o il modello 3D: entra nella stessa richiesta di preventivo, risposta in 24/48 ore."
     },
     "banner": {
-      "title": "Nuovo: configuratore 3D in 7 passi",
+      "title": "Nuovo: configuratore in 5 passi",
       "body": "Flange vere, metallo vero, vista esplosa. Scegli e guarda il pezzo cambiare.",
       "cta": "Apri il configuratore 3D"
     },
@@ -1804,7 +1864,7 @@
     "config": {
       "eyebrow": "Configuratore 3D",
       "title": "Il vostro pezzo in 3D, prima di ordinarlo.",
-      "text": "Sette passi tra tipo, misura, flange, lunghezza e finitura: il modello cambia a ogni scelta e alla fine scaricate il datasheet in PDF.",
+      "text": "Cinque passi: prodotto, misura, flange, finiture e riepilogo. Una domanda per volta, solo combinazioni compatibili, e alla fine la richiesta di preventivo.",
       "cta": "Apri il configuratore",
       "hint": "Trascinate per ruotare",
       "imgAlt": "Guida d’onda flessibile twistabile WR-90 con le due flange, modello 3D del configuratore"
@@ -1916,5 +1976,172 @@
     "flangesText": "Le flange che montiamo sulle nostre guide: piane, con gola per o-ring, choke e tonde, secondo norma IEC, UG e CPR. Nel configuratore scegliete la flangia per ogni estremità.",
     "flangeAlt": "Flangia {name} in ottone",
     "gasket": "Guarnizione o-ring"
+  },
+  "cfg": {
+    "passiLabel": "Passi del configuratore",
+    "passoDi": "Passo {n} di {tot}: {nome}",
+    "anteprima": "Anteprima del pezzo",
+    "passi": {
+      "prodotto": "Prodotto",
+      "misura": "Misura",
+      "flange": "Flange",
+      "finiture": "Finiture",
+      "riepilogo": "Riepilogo"
+    },
+    "q": {
+      "prodotto": "Quale pezzo ti serve?",
+      "misura": "Quale misura di guida?",
+      "riepilogo": "Il tuo pezzo"
+    },
+    "misuraAiuto": "Le misure sono quelle disponibili per questo pezzo. Gli altri valori sono già impostati sulle scelte più comuni: cambiali solo se ti serve.",
+    "misureN": "{n} misure disponibili",
+    "range": "Da {min} a {max} {unita}",
+    "spessore": "spessore",
+    "fori": "{n} fori",
+    "verso": {
+      "titolo": "Verso del twist",
+      "aiuto": "Destrorso o sinistrorso, guardando il pezzo dal lato della flangia A.",
+      "destrorso": "Destrorso",
+      "sinistrorso": "Sinistrorso"
+    },
+    "flange": {
+      "latoA": "Flangia A",
+      "latoB": "Flangia B",
+      "unica": "Flangia",
+      "aiuto": "Solo le flange che si montano su questo pezzo in {wr}.",
+      "mostraMil": "Mostra anche le flange MIL-DTL-3922 ({n})"
+    },
+    "finiture": {
+      "titolo": {
+        "interno": "Trattamento interno",
+        "esterno": "Trattamento esterno",
+        "verniciatura": "Verniciatura",
+        "rivestimento": "Rivestimento"
+      },
+      "aiuto": {
+        "interno": "La superficie dentro la guida, dove passa il segnale.",
+        "esterno": "La superficie esterna del corpo e delle flange.",
+        "verniciatura": "Solo all’esterno.",
+        "rivestimento": "Protezione esterna in più, se serve."
+      },
+      "regolaFlange": "Sulla flangia la verniciatura va solo all’esterno: mai all’interno e mai sulla faccia di accoppiamento.",
+      "interno-argentatura": "Argentatura",
+      "interno-nichelatura": "Nichelatura",
+      "interno-stagnatura": "Stagnatura",
+      "interno-surtec650": "Passivazione SURTEC 650",
+      "interno-nessun-trattamento": "Nessun trattamento",
+      "esterno-argentatura": "Argentatura",
+      "esterno-nichelatura": "Nichelatura",
+      "esterno-stagnatura": "Stagnatura",
+      "esterno-surtec650": "Passivazione SURTEC 650",
+      "esterno-nessun-trattamento": "Nessun trattamento",
+      "verniciatura-nessuna": "Nessuna verniciatura",
+      "verniciatura-nero": "Verniciatura nera",
+      "rivestimento-nessuno": "Nessun rivestimento",
+      "rivestimento-silicone": "Gomma siliconica nera (MIL-S-23586)"
+    },
+    "codice": "Codice del pezzo",
+    "codiceNota": "È un codice di configurazione: il codice definitivo arriva con l’offerta.",
+    "modifica": "Modifica",
+    "quantita": "Quantità",
+    "meno": "Un pezzo in meno",
+    "piu": "Un pezzo in più",
+    "note": "Note (facoltative)",
+    "notePlaceholder": "Frequenza di lavoro, ambiente, tempi…",
+    "scaricaDisegno": "Disegno (PDF)",
+    "scaricaScheda": "Scheda tecnica (PDF)",
+    "copiaLink": "Copia link",
+    "linkCopiato": "Link copiato",
+    "richiedi": "Richiedi preventivo",
+    "nessunPrezzo": "Nessun prezzo online: ti rispondiamo con l’offerta.",
+    "indietro": "Indietro",
+    "avanti": "Avanti: {nome}",
+    "famiglie": {
+      "straight": "Guida rigida dritta",
+      "bends": "Curve",
+      "twists": "Twist",
+      "offsets": "Disassati",
+      "twistable": "Guida flessibile twistabile",
+      "seamless": "Guida flessibile seamless",
+      "transitions": "Transizioni",
+      "terminations": "Terminazioni",
+      "pressurizers": "Pressurizzatori",
+      "spacers": "Spessori"
+    },
+    "prodotti": {
+      "dritto": "Tratto dritto",
+      "curva-e": "Curva piano E",
+      "curva-h": "Curva piano H",
+      "twist": "Twist rigido",
+      "twistabile": "Flessibile twistabile",
+      "seamless": "Flessibile seamless",
+      "disassato": "Disassato",
+      "transizione-137-112": "Transizione WR-137 → WR-112",
+      "transizione-112-90": "Transizione WR-112 → WR-90",
+      "transizione-90-75": "Transizione WR-90 → WR-75",
+      "terminazione": "Terminazione (carico)",
+      "pressurizzatore": "Tronchetto pressurizzatore",
+      "spessore": "Spessore tra flange"
+    },
+    "param": {
+      "lunghezza": "Lunghezza",
+      "angolo": "Angolo",
+      "gamba1": "Gamba 1 (dalla flangia A al centro della curva)",
+      "gamba2": "Gamba 2 (dalla flangia B al centro della curva)",
+      "spostamento": "Spostamento laterale",
+      "spessore": "Spessore",
+      "wr2": "Misura lato B"
+    },
+    "stile": {
+      "piana": "piana",
+      "gola": "con gola per guarnizione",
+      "choke": "choke"
+    }
+  },
+  "schede": {
+    "codiceBase": "Riferimento: {id}",
+    "dati": "Dati",
+    "bocche": "Flange",
+    "unaFlangia": "Una (l’altra estremità è chiusa)",
+    "dueFlange": "Due, A e B, scelte separatamente",
+    "intervallo": "da {min} a {max} {unita}",
+    "misure": "Misure disponibili",
+    "banda": "Banda",
+    "latoB": "Lato B in {wr}.",
+    "flange": "Flange compatibili",
+    "tutteFlange": "Tutte le flange con le misure",
+    "finiture": "Finiture",
+    "anteprima": "Anteprima 3D e download",
+    "configura": "Configura questo pezzo"
+  },
+  "flangePage": {
+    "title": "Flange",
+    "intro": "Tutte le flange per guida rettangolare, misura per misura: norma, tipo, dimensioni esterne, spessore e fori. Sul configuratore si possono scegliere solo quelle della misura del pezzo.",
+    "regolaTitolo": "Verniciatura delle flange",
+    "regola": "La verniciatura e il colore vanno solo sull’esterno della flangia: mai all’interno della guida e mai sulla faccia di accoppiamento, che resta metallo nudo per il contatto elettrico.",
+    "stili": {
+      "piana": "Piana",
+      "gola": "Con gola",
+      "choke": "Choke"
+    },
+    "stiliDesc": {
+      "piana": "faccia liscia, accoppiamento diretto.",
+      "gola": "gola per la guarnizione, per guide pressurizzate o all’aperto.",
+      "choke": "gola choke e gola per guarnizione: contatto elettrico senza toccare il metallo."
+    },
+    "anteprima": "Anteprima 3D e download",
+    "scaricaDisegno": "Disegni delle flange (PDF)",
+    "scaricaScheda": "Tabella delle flange (PDF)",
+    "perMisura": "Flange per misura",
+    "n": "{n} flange",
+    "col": {
+      "sigla": "Sigla",
+      "norma": "Norma",
+      "stile": "Tipo",
+      "esterno": "Esterno",
+      "spessore": "Spessore",
+      "fori": "Fori"
+    },
+    "nota": "Misure nominali in millimetri, dalle norme IEC 60154-2, EIA e MIL-DTL-3922. Per i fori filettati è indicato il diametro nominale della vite. Le tolleranze sono quelle della norma."
   }
 }

@@ -54,9 +54,9 @@ export async function ProductGrid({ exclude, headingLevel = 3 }: { exclude?: Fam
                     const render = familyRender(family);
                     return render ? (
                       <Image src={render} alt="" width={640} height={400} sizes={featured ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 30vw, 100vw"} className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
-                    ) : (
+                    ) : family.drawing ? (
                       <PartDrawing family={family.drawing} twist={family.key === "twistable"} compact className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
-                    );
+                    ) : null;
                   })()}
                 </div>
                 <H className="text-display-s font-bold">

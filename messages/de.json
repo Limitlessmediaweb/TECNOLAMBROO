@@ -78,7 +78,11 @@
     },
     "configurator3d": {
       "title": "3D-Konfigurator für Hohlleiter | Tecnolambro",
-      "description": "Konfigurieren Sie Ihren Hohlleiter in 7 Schritten mit 3D-Modell: Typ, WR-Größe, Flansche, Länge und Oberfläche. Keine Online-Preise, Angebot innerhalb von %quoteTime%."
+      "description": "Konfigurieren Sie Ihren Hohlleiter in 5 Schritten: Produkt, WR-Größe, Flansche, Oberflächen und Übersicht. Keine Online-Preise, Angebot innerhalb von %quoteTime%."
+    },
+    "flanges": {
+      "title": "Hohlleiterflansche: Maße und Normen | Tecnolambro",
+      "description": "IEC-, EIA- und MIL-Flansche für jede WR-Größe: Maße, Dicke und Bohrungen. Wählen Sie den passenden im Konfigurator und fordern Sie ein Angebot an."
     }
   },
   "nav": {
@@ -320,6 +324,62 @@
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "Oberflächen: Glanzbeizen, Lackieren, Wärme- und galvanische Behandlungen"
         ]
+      },
+      "straight": {
+        "name": "Gerader starrer Hohlleiter",
+        "short": "Gerade Stücke von Flansch zu Flansch, in der benötigten Länge.",
+        "description": "Gerade Stücke aus starrem Hohlleiter, von Flansch zu Flansch, in der benötigten Länge und mit zwei getrennt wählbaren Flanschen.",
+        "applications": [
+          "Strecken zwischen Geräten und Antennen",
+          "Satelliten-Bodenstationen und Radar",
+          "Messplätze"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "transitions": {
+        "name": "Übergänge",
+        "short": "Verbinden zwei benachbarte Hohlleitergrößen.",
+        "description": "Übergänge aus starrem Hohlleiter zwischen zwei benachbarten Größen, mit dem passenden Flansch auf jeder Seite.",
+        "applications": [
+          "Geräte mit unterschiedlichen Hohlleitergrößen verbinden",
+          "Messplätze"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "terminations": {
+        "name": "Abschlüsse",
+        "short": "Schließen die Leitung mit einer angepassten Last ab.",
+        "description": "Abschlüsse aus starrem Hohlleiter mit nur einem Flansch: das andere Ende ist geschlossen und absorbiert das Signal.",
+        "applications": [
+          "Mess- und Prüfplätze",
+          "Ungenutzte Geräteanschlüsse"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "pressurizers": {
+        "name": "Druckstücke",
+        "short": "Kurze Stücke mit Lufteinlass zum Bedrücken der Leitung.",
+        "description": "Druckstücke aus starrem Hohlleiter mit Einlass für Trockenluft: halten Feuchtigkeit und Staub aus der Leitung.",
+        "applications": [
+          "Richtfunk und Außenleitungen",
+          "Satelliten-Bodenstationen"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "spacers": {
+        "name": "Distanzstücke",
+        "short": "Distanzstücke zwischen zwei Flanschen gleicher Größe.",
+        "description": "Distanzstücke aus starrem Hohlleiter mit zwei Flanschen gleicher Größe, um kleine Abstände in der Leitung auszugleichen.",
+        "applications": [
+          "Leitungen und Geräte ausrichten",
+          "Messplätze"
+        ],
+        "specs": [],
+        "materials": []
       }
     },
     "page": {
@@ -1443,12 +1503,12 @@
     "page": {
       "eyebrow": "3D-Konfigurator",
       "title": "Konfigurieren Sie Ihren Hohlleiter",
-      "intro": "Sieben Schritte, ein 3D-Modell, das sich bei jeder Auswahl ändert, und Standardflansche nach IEC und EIA. Am Ende senden Sie uns die Anfrage, das Angebot erstellen wir in 24/48 Stunden.",
+      "intro": "Fünf Schritte, eine Frage pro Bildschirm: Produkt, Größe, Flansche, Oberflächen und Übersicht. Nur passende Kombinationen sind wählbar. Am Ende senden Sie uns die Anfrage, das Angebot erstellen wir in 24/48 Stunden.",
       "drawingTitle": "Haben Sie eine Zeichnung? Laden Sie sie hoch",
       "drawingText": "Ist das Teil nicht im Katalog, beschreiben Sie es und hängen Sie Zeichnung oder 3D-Modell an: Es kommt in dieselbe Angebotsanfrage, Antwort in 24/48 Stunden."
     },
     "banner": {
-      "title": "Neu: 3D-Konfigurator in 7 Schritten",
+      "title": "Neu: Konfigurator in 5 Schritten",
       "body": "Echte Flansche, echtes Metall, Explosionsansicht. Wählen Sie und sehen Sie, wie sich das Teil ändert.",
       "cta": "3D-Konfigurator öffnen"
     },
@@ -1804,7 +1864,7 @@
     "config": {
       "eyebrow": "3D-Konfigurator",
       "title": "Ihr Teil in 3D, bevor Sie es bestellen.",
-      "text": "Sieben Schritte durch Typ, Größe, Flansche, Länge und Oberfläche: Das Modell ändert sich mit jeder Wahl, am Ende laden Sie das PDF-Datenblatt herunter.",
+      "text": "Fünf Schritte: Produkt, Größe, Flansche, Oberflächen und Übersicht. Eine Frage nach der anderen, nur passende Kombinationen, am Ende die Angebotsanfrage.",
       "cta": "Konfigurator öffnen",
       "hint": "Zum Drehen ziehen",
       "imgAlt": "Verdrehbarer flexibler Hohlleiter WR-90 mit beiden Flanschen, 3D-Modell aus dem Konfigurator"
@@ -1916,5 +1976,172 @@
     "flangesText": "Die Flansche an unseren Hohlleitern: plan, mit O-Ring-Nut, Choke und rund, nach IEC-, UG- und CPR-Norm. Im Konfigurator wählen Sie den Flansch für jedes Ende.",
     "flangeAlt": "Messingflansch {name}",
     "gasket": "O-Ring-Dichtung"
+  },
+  "cfg": {
+    "passiLabel": "Schritte des Konfigurators",
+    "passoDi": "Schritt {n} von {tot}: {nome}",
+    "anteprima": "Vorschau des Teils",
+    "passi": {
+      "prodotto": "Produkt",
+      "misura": "Größe",
+      "flange": "Flansche",
+      "finiture": "Oberflächen",
+      "riepilogo": "Übersicht"
+    },
+    "q": {
+      "prodotto": "Welches Teil brauchen Sie?",
+      "misura": "Welche Hohlleitergröße?",
+      "riepilogo": "Ihr Teil"
+    },
+    "misuraAiuto": "Das sind die Größen, die es für dieses Teil gibt. Die übrigen Werte stehen schon auf den häufigsten Angaben: ändern Sie sie nur bei Bedarf.",
+    "misureN": "{n} Größen verfügbar",
+    "range": "Von {min} bis {max} {unita}",
+    "spessore": "Dicke",
+    "fori": "{n} Bohrungen",
+    "verso": {
+      "titolo": "Drehsinn des Twists",
+      "aiuto": "Rechtsgängig oder linksgängig, mit Blick von der Seite des Flanschs A.",
+      "destrorso": "Rechtsgängig",
+      "sinistrorso": "Linksgängig"
+    },
+    "flange": {
+      "latoA": "Flansch A",
+      "latoB": "Flansch B",
+      "unica": "Flansch",
+      "aiuto": "Nur die Flansche, die an dieses Teil in {wr} passen.",
+      "mostraMil": "Auch MIL-DTL-3922-Flansche zeigen ({n})"
+    },
+    "finiture": {
+      "titolo": {
+        "interno": "Innenbehandlung",
+        "esterno": "Außenbehandlung",
+        "verniciatura": "Lackierung",
+        "rivestimento": "Beschichtung"
+      },
+      "aiuto": {
+        "interno": "Die Innenfläche des Hohlleiters, in der das Signal läuft.",
+        "esterno": "Die Außenfläche von Körper und Flanschen.",
+        "verniciatura": "Nur außen.",
+        "rivestimento": "Zusätzlicher Schutz außen, falls nötig."
+      },
+      "regolaFlange": "Am Flansch wird nur außen lackiert: nie innen und nie auf der Dichtfläche.",
+      "interno-argentatura": "Versilberung",
+      "interno-nichelatura": "Vernickelung",
+      "interno-stagnatura": "Verzinnung",
+      "interno-surtec650": "SURTEC-650-Passivierung",
+      "interno-nessun-trattamento": "Ohne Behandlung",
+      "esterno-argentatura": "Versilberung",
+      "esterno-nichelatura": "Vernickelung",
+      "esterno-stagnatura": "Verzinnung",
+      "esterno-surtec650": "SURTEC-650-Passivierung",
+      "esterno-nessun-trattamento": "Ohne Behandlung",
+      "verniciatura-nessuna": "Ohne Lackierung",
+      "verniciatura-nero": "Schwarze Lackierung",
+      "rivestimento-nessuno": "Ohne Beschichtung",
+      "rivestimento-silicone": "Schwarzer Silikonkautschuk (MIL-S-23586)"
+    },
+    "codice": "Teilecode",
+    "codiceNota": "Das ist ein Konfigurationscode: die endgültige Teilenummer kommt mit dem Angebot.",
+    "modifica": "Ändern",
+    "quantita": "Menge",
+    "meno": "Ein Teil weniger",
+    "piu": "Ein Teil mehr",
+    "note": "Notizen (optional)",
+    "notePlaceholder": "Betriebsfrequenz, Umgebung, Liefertermin…",
+    "scaricaDisegno": "Zeichnung (PDF)",
+    "scaricaScheda": "Datenblatt (PDF)",
+    "copiaLink": "Link kopieren",
+    "linkCopiato": "Link kopiert",
+    "richiedi": "Angebot anfordern",
+    "nessunPrezzo": "Keine Preise online: Sie erhalten ein Angebot.",
+    "indietro": "Zurück",
+    "avanti": "Weiter: {nome}",
+    "famiglie": {
+      "straight": "Gerader starrer Hohlleiter",
+      "bends": "Bögen",
+      "twists": "Twists",
+      "offsets": "Versatzstücke",
+      "twistable": "Flexibler verdrehbarer Hohlleiter",
+      "seamless": "Nahtloser flexibler Hohlleiter",
+      "transitions": "Übergänge",
+      "terminations": "Abschlüsse",
+      "pressurizers": "Druckstücke",
+      "spacers": "Distanzstücke"
+    },
+    "prodotti": {
+      "dritto": "Gerades Stück",
+      "curva-e": "E-Bogen",
+      "curva-h": "H-Bogen",
+      "twist": "Starrer Twist",
+      "twistabile": "Flexibel, verdrehbar",
+      "seamless": "Flexibel, nahtlos",
+      "disassato": "Versatzstück",
+      "transizione-137-112": "Übergang WR-137 → WR-112",
+      "transizione-112-90": "Übergang WR-112 → WR-90",
+      "transizione-90-75": "Übergang WR-90 → WR-75",
+      "terminazione": "Abschluss (Last)",
+      "pressurizzatore": "Druckstück",
+      "spessore": "Flansch-Distanzstück"
+    },
+    "param": {
+      "lunghezza": "Länge",
+      "angolo": "Winkel",
+      "gamba1": "Schenkel 1 (Flansch A bis Bogenmitte)",
+      "gamba2": "Schenkel 2 (Flansch B bis Bogenmitte)",
+      "spostamento": "Seitlicher Versatz",
+      "spessore": "Dicke",
+      "wr2": "Größe Seite B"
+    },
+    "stile": {
+      "piana": "glatt",
+      "gola": "mit Dichtungsnut",
+      "choke": "Choke"
+    }
+  },
+  "schede": {
+    "codiceBase": "Referenz: {id}",
+    "dati": "Daten",
+    "bocche": "Flansche",
+    "unaFlangia": "Einer (das andere Ende ist geschlossen)",
+    "dueFlange": "Zwei, A und B, getrennt wählbar",
+    "intervallo": "{min} bis {max} {unita}",
+    "misure": "Verfügbare Größen",
+    "banda": "Band",
+    "latoB": "Seite B in {wr}.",
+    "flange": "Passende Flansche",
+    "tutteFlange": "Alle Flansche mit Maßen",
+    "finiture": "Oberflächen",
+    "anteprima": "3D-Vorschau und Downloads",
+    "configura": "Dieses Teil konfigurieren"
+  },
+  "flangePage": {
+    "title": "Flansche",
+    "intro": "Alle Flansche für Rechteckhohlleiter, Größe für Größe: Norm, Typ, Außenmaße, Dicke und Bohrungen. Im Konfigurator sind nur die zur Größe des Teils passenden wählbar.",
+    "regolaTitolo": "Lackierung der Flansche",
+    "regola": "Lack und Farbe kommen nur außen auf den Flansch: nie in den Hohlleiter und nie auf die Dichtfläche, die für den elektrischen Kontakt blankes Metall bleibt.",
+    "stili": {
+      "piana": "Glatt",
+      "gola": "Mit Nut",
+      "choke": "Choke"
+    },
+    "stiliDesc": {
+      "piana": "ebene Fläche, direkter Kontakt.",
+      "gola": "Nut für eine Dichtung, für Druck- oder Außenleitungen.",
+      "choke": "Choke-Nut und Dichtungsnut: elektrischer Kontakt ohne Metallberührung."
+    },
+    "anteprima": "3D-Vorschau und Downloads",
+    "scaricaDisegno": "Flanschzeichnungen (PDF)",
+    "scaricaScheda": "Flanschtabelle (PDF)",
+    "perMisura": "Flansche nach Größe",
+    "n": "{n} Flansche",
+    "col": {
+      "sigla": "Bezeichnung",
+      "norma": "Norm",
+      "stile": "Typ",
+      "esterno": "Außenmaß",
+      "spessore": "Dicke",
+      "fori": "Bohrungen"
+    },
+    "nota": "Nennmaße in Millimetern nach IEC 60154-2, EIA und MIL-DTL-3922. Bei Gewindebohrungen ist der Nenndurchmesser der Schraube angegeben. Toleranzen nach Norm."
   }
 }

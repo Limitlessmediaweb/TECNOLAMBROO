@@ -1,0 +1,163 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import { ArrowRight, FileDown } from "lucide-react";
+import type { Prodotto } from "@/data/types";
+import { REGOLE_PARAMETRI, UNITA_PARAMETRI } from "@/data/prodotti";
+import { Viewer3D } from "@/3d/Viewer3D";
+import { LocalLink as Link } from "@/components/ui/LocalLink";
+import { configDefault, finiturePer, flangePer, misurePer, unaSolaFlangia } from "@/lib/configurazione";
+import { intlLocale } from "@/i18n/locales";
+
+const GRUPPI = [
+  ["interno", "trattamento", "interno"],
+  ["esterno", "trattamento", "esterno"],
+  ["esterno", "verniciatura", "verniciatura"],
+  ["esterno", "rivestimento", "rivestimento"],
+] as const;
+
+/**
+ * Scheda di un prodotto (pagine famiglia): dati, misure, flange compatibili, finiture, anteprima 3D
+ * con le quote e i due download (disegno e scheda, generati dalla parte B). Nessuna immagine.
+ */
+export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel = 2 }: { prodotto: Prodotto; configurePath: string; headingLevel?: 2 | 3 }) {
+  const t = await getTranslations("schede");
+  const c = await getTranslations("cfg");
+  const locale = await getLocale();
+  const nf = new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 3 });
+  const H = `h${headingLevel}` as "h2" | "h3";
+  const tOr = (key: string, fallback: string) => (c.has(key) ? c(key) : fallback);
+  const nome = tOr(`prodotti.${p.id}`, p.nome);
+  const misure = misurePer(p);
+  const cfg = configDefault(p);
+  // flange compatibili per gruppo di norma, con le misure in cui ci sono
+  const flangeGruppi = new Map<string, Set<string>>();
+  for (const w of misure) for (const f of flangePer(p, w.id)) flangeGruppi.set(f.famigliaNorma, (flangeGruppi.get(f.famigliaNorma) ?? new Set()).add(f.standard));
+  const parametri = Object.entries(p.parametri).filter(([k]) => k !== "bocche");
+
+  return (
+    <article className="grid gap-10 border-t border-line py-14 lg:grid-cols-12 lg:gap-8 lg:py-20" aria-labelledby={`p-${p.id}`} data-scheda={p.id}>
+      <div className="grid content-start gap-8 lg:col-span-7">
+        <header className="grid gap-3">
+          <H id={`p-${p.id}`} className="text-display-m font-bold">
+            {nome}
+          </H>
+          <p className="annot text-muted">{t("codiceBase", { id: p.id })}</p>
+        </header>
+
+        {/* dati */}
+        <section aria-label={t("dati")}>
+          <h3 className="annot mb-3 uppercase tracking-[0.14em] text-muted">{t("dati")}</h3>
+          <dl className="grid gap-px overflow-hidden border border-line bg-line text-sm">
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-3 bg-surface px-4 py-3">
+              <dt className="text-muted">{t("bocche")}</dt>
+              <dd>{unaSolaFlangia(p) ? t("unaFlangia") : t("dueFlange")}</dd>
+            </div>
+            {parametri.map(([k, v]) => {
+              const r = REGOLE_PARAMETRI[p.id]?.[k];
+              const unita = r?.unita ?? UNITA_PARAMETRI[k] ?? "";
+              const valore =
+                k === "verso"
+                  ? `${c("verso.destrorso")} / ${c("verso.sinistrorso")}`
+                  : r?.tipo === "numero"
+                    ? t("intervallo", { min: nf.format(r.min), max: nf.format(r.max), unita })
+                    : r?.tipo === "scelta"
+                      ? `${r.valori.map((x) => (typeof x === "number" ? nf.format(x) : x)).join(" · ")} ${unita}`
+                      : `${typeof v === "number" ? nf.format(v) : v} ${unita}`;
+              return (
+                <div key={k} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-3 bg-surface px-4 py-3">
+                  <dt className="text-muted">{k === "verso" ? c("verso.titolo") : tOr(`param.${k}`, k)}</dt>
+                  <dd className="tabular">{valore.trim()}</dd>
+                </div>
+              );
+            })}
+          </dl>
+        </section>
+
+        {/* misure */}
+        <section aria-label={t("misure")}>
+          <h3 className="annot mb-3 uppercase tracking-[0.14em] text-muted">{t("misure")}</h3>
+          <div className="overflow-x-auto border border-line">
+            <table className="w-full min-w-[30rem] text-left text-sm tabular">
+              <thead className="bg-surface-2 text-xs uppercase tracking-[0.08em] text-muted">
+                <tr>
+                  <th scope="col" className="px-3 py-2">WR</th>
+                  <th scope="col" className="px-3 py-2">IEC</th>
+                  <th scope="col" className="px-3 py-2">a × b (mm)</th>
+                  <th scope="col" className="px-3 py-2">{t("banda")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {misure.map((w) => (
+                  <tr key={w.id} className="border-t border-line">
+                    <th scope="row" className="px-3 py-2 font-semibold">
+                      {w.id}
+                    </th>
+                    <td className="px-3 py-2">{w.iec}</td>
+                    <td className="px-3 py-2">
+                      {nf.format(w.a)} × {nf.format(w.b)}
+                    </td>
+                    <td className="px-3 py-2">
+                      {nf.format(w.fMin)}–{nf.format(w.fMax)} GHz
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {typeof p.parametri.wr2 === "string" ? <p className="mt-2 text-sm text-muted">{t("latoB", { wr: p.parametri.wr2 })}</p> : null}
+        </section>
+
+        {/* flange compatibili */}
+        <section aria-label={t("flange")}>
+          <h3 className="annot mb-3 uppercase tracking-[0.14em] text-muted">{t("flange")}</h3>
+          <ul className="flex flex-wrap gap-2">
+            {[...flangeGruppi].map(([g, std]) => (
+              <li key={g} className="rounded-full border border-line-strong px-3 py-1 text-sm">
+                <span className="font-mono font-semibold">{g}</span> <span className="text-xs text-muted">{[...std].join(", ")}</span>
+              </li>
+            ))}
+          </ul>
+          <Link href="/flange" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline decoration-accent underline-offset-4">
+            {t("tutteFlange")}
+            <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
+          </Link>
+        </section>
+
+        {/* finiture */}
+        <section aria-label={t("finiture")}>
+          <h3 className="annot mb-3 uppercase tracking-[0.14em] text-muted">{t("finiture")}</h3>
+          <dl className="grid gap-px overflow-hidden border border-line bg-line text-sm">
+            {GRUPPI.map(([zona, tipo, chiave]) => {
+              const opts = finiturePer(zona, tipo, p).filter((o) => !/nessun/.test(o.id));
+              if (!opts.length) return null;
+              return (
+                <div key={chiave} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-3 bg-surface px-4 py-3">
+                  <dt className="text-muted">{c(`finiture.titolo.${chiave}`)}</dt>
+                  <dd>{opts.map((o) => tOr(`finiture.${o.id}`, o.nome)).join(" · ")}</dd>
+                </div>
+              );
+            })}
+          </dl>
+          <p className="mt-2 text-sm text-muted">{c("finiture.regolaFlange")}</p>
+        </section>
+      </div>
+
+      <aside className="grid content-start gap-4 lg:sticky lg:top-24 lg:col-span-5" aria-label={t("anteprima")}>
+        <Viewer3D config={cfg} quote />
+        <div className="flex flex-wrap gap-3">
+          <a href={`/download/disegno/${p.id}.pdf`} className="btn btn-ghost btn-sm" data-download="disegno" data-track="drawing_download" data-source={`scheda_${p.id}`}>
+            <FileDown aria-hidden="true" className="size-4" strokeWidth={1.75} />
+            {c("scaricaDisegno")}
+          </a>
+          <a href={`/download/scheda/${p.id}.pdf`} className="btn btn-ghost btn-sm" data-download="scheda" data-track="datasheet_download" data-source={`scheda_${p.id}`}>
+            <FileDown aria-hidden="true" className="size-4" strokeWidth={1.75} />
+            {c("scaricaScheda")}
+          </a>
+        </div>
+        <a href={`${configurePath}?p=${encodeURIComponent(p.id)}`} className="btn btn-primary self-start">
+          {t("configura")}
+          <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
+        </a>
+      </aside>
+    </article>
+  );
+}

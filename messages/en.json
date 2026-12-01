@@ -78,7 +78,11 @@
     },
     "configurator3d": {
       "title": "3D waveguide configurator | Tecnolambro",
-      "description": "Configure your waveguide in 7 steps with a live 3D model: type, WR size, flanges, length and finish. No online prices, quotation in %quoteTime%."
+      "description": "Configure your waveguide in 5 steps: product, WR size, flanges, finishes and summary. No online prices, quotation in %quoteTime%."
+    },
+    "flanges": {
+      "title": "Waveguide flanges: dimensions and standards | Tecnolambro",
+      "description": "IEC, EIA and MIL flanges for every WR size: dimensions, thickness and holes. Pick the right one in the configurator and request a quote."
     }
   },
   "nav": {
@@ -320,6 +324,62 @@
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "Finishes: bright dipping, painting, heat and galvanic treatments"
         ]
+      },
+      "straight": {
+        "name": "Straight rigid waveguide",
+        "short": "Flange-to-flange straight sections, in the length you need.",
+        "description": "Straight sections of rigid waveguide, flange to flange, in the length you need and with the two flanges chosen separately.",
+        "applications": [
+          "Runs between equipment and antennas",
+          "Satellite ground stations and radar",
+          "Test benches"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "transitions": {
+        "name": "Transitions",
+        "short": "Connect two neighbouring waveguide sizes.",
+        "description": "Rigid waveguide transitions between two neighbouring sizes, with the right flange on each side.",
+        "applications": [
+          "Connecting equipment with different waveguide sizes",
+          "Test benches"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "terminations": {
+        "name": "Terminations",
+        "short": "Close the line on a matched load.",
+        "description": "Rigid waveguide terminations with a single flange: the other end is closed and absorbs the signal.",
+        "applications": [
+          "Test and measurement benches",
+          "Unused equipment ports"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "pressurizers": {
+        "name": "Pressurizers",
+        "short": "Short sections with an air inlet to pressurise the line.",
+        "description": "Rigid waveguide pressurizer sections with a dry-air inlet: they keep moisture and dust out of the line.",
+        "applications": [
+          "Radio links and outdoor lines",
+          "Satellite ground stations"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "spacers": {
+        "name": "Spacers",
+        "short": "Spacers between two flanges of the same size.",
+        "description": "Rigid waveguide spacers with two flanges of the same size, to make up small gaps in the line.",
+        "applications": [
+          "Aligning lines and equipment",
+          "Test benches"
+        ],
+        "specs": [],
+        "materials": []
       }
     },
     "page": {
@@ -1443,12 +1503,12 @@
     "page": {
       "eyebrow": "3D configurator",
       "title": "Configure your waveguide",
-      "intro": "Seven steps, a 3D model that changes with every choice and standard IEC and EIA flanges. At the end you send us the request and we prepare the quotation in 24/48 hours.",
+      "intro": "Five steps, one question per screen: product, size, flanges, finishes and summary. Only compatible combinations can be chosen. At the end you send us the request and we prepare the quotation in 24/48 hours.",
       "drawingTitle": "Have a drawing? Upload it",
       "drawingText": "If the part is not in the catalogue, describe it and attach the drawing or 3D model: it goes into the same quotation request, reply in 24/48 hours."
     },
     "banner": {
-      "title": "New: 3D configurator in 7 steps",
+      "title": "New: configurator in 5 steps",
       "body": "Real flanges, real metal, exploded view. Choose and watch the part change.",
       "cta": "Open the 3D configurator"
     },
@@ -1804,7 +1864,7 @@
     "config": {
       "eyebrow": "3D configurator",
       "title": "Your part in 3D, before you order it.",
-      "text": "Seven steps through type, size, flanges, length and finish: the model changes with every choice and at the end you download the PDF datasheet.",
+      "text": "Five steps: product, size, flanges, finishes and summary. One question at a time, only compatible combinations, and a quote request at the end.",
       "cta": "Open the configurator",
       "hint": "Drag to rotate",
       "imgAlt": "WR-90 twistable flexible waveguide with both flanges, 3D model from the configurator"
@@ -1916,5 +1976,172 @@
     "flangesText": "The flanges we fit on our waveguides: flat, o-ring groove, choke and round, to IEC, UG and CPR standards. In the configurator you choose the flange for each end.",
     "flangeAlt": "{name} brass flange",
     "gasket": "O-ring gasket"
+  },
+  "cfg": {
+    "passiLabel": "Configurator steps",
+    "passoDi": "Step {n} of {tot}: {nome}",
+    "anteprima": "Part preview",
+    "passi": {
+      "prodotto": "Product",
+      "misura": "Size",
+      "flange": "Flanges",
+      "finiture": "Finishes",
+      "riepilogo": "Summary"
+    },
+    "q": {
+      "prodotto": "Which part do you need?",
+      "misura": "Which waveguide size?",
+      "riepilogo": "Your part"
+    },
+    "misuraAiuto": "These are the sizes available for this part. The other values are already set to the most common choices: change them only if you need to.",
+    "misureN": "{n} sizes available",
+    "range": "From {min} to {max} {unita}",
+    "spessore": "thickness",
+    "fori": "{n} holes",
+    "verso": {
+      "titolo": "Twist hand",
+      "aiuto": "Right-hand or left-hand, looking at the part from the flange A side.",
+      "destrorso": "Right-hand",
+      "sinistrorso": "Left-hand"
+    },
+    "flange": {
+      "latoA": "Flange A",
+      "latoB": "Flange B",
+      "unica": "Flange",
+      "aiuto": "Only the flanges that fit this part in {wr}.",
+      "mostraMil": "Also show MIL-DTL-3922 flanges ({n})"
+    },
+    "finiture": {
+      "titolo": {
+        "interno": "Internal treatment",
+        "esterno": "External treatment",
+        "verniciatura": "Paint",
+        "rivestimento": "Coating"
+      },
+      "aiuto": {
+        "interno": "The surface inside the guide, where the signal travels.",
+        "esterno": "The outer surface of the body and flanges.",
+        "verniciatura": "Outside only.",
+        "rivestimento": "Extra outer protection, if needed."
+      },
+      "regolaFlange": "On the flange, paint goes on the outside only: never inside and never on the mating face.",
+      "interno-argentatura": "Silver plating",
+      "interno-nichelatura": "Nickel plating",
+      "interno-stagnatura": "Tin plating",
+      "interno-surtec650": "SURTEC 650 passivation",
+      "interno-nessun-trattamento": "No treatment",
+      "esterno-argentatura": "Silver plating",
+      "esterno-nichelatura": "Nickel plating",
+      "esterno-stagnatura": "Tin plating",
+      "esterno-surtec650": "SURTEC 650 passivation",
+      "esterno-nessun-trattamento": "No treatment",
+      "verniciatura-nessuna": "No paint",
+      "verniciatura-nero": "Black paint",
+      "rivestimento-nessuno": "No coating",
+      "rivestimento-silicone": "Black silicone rubber (MIL-S-23586)"
+    },
+    "codice": "Part code",
+    "codiceNota": "This is a configuration code: the final part number comes with the quotation.",
+    "modifica": "Edit",
+    "quantita": "Quantity",
+    "meno": "One part less",
+    "piu": "One part more",
+    "note": "Notes (optional)",
+    "notePlaceholder": "Operating frequency, environment, lead time…",
+    "scaricaDisegno": "Drawing (PDF)",
+    "scaricaScheda": "Datasheet (PDF)",
+    "copiaLink": "Copy link",
+    "linkCopiato": "Link copied",
+    "richiedi": "Request a quote",
+    "nessunPrezzo": "No prices online: we reply with a quotation.",
+    "indietro": "Back",
+    "avanti": "Next: {nome}",
+    "famiglie": {
+      "straight": "Straight rigid waveguide",
+      "bends": "Bends",
+      "twists": "Twists",
+      "offsets": "Offsets",
+      "twistable": "Twistable flexible waveguide",
+      "seamless": "Seamless flexible waveguide",
+      "transitions": "Transitions",
+      "terminations": "Terminations",
+      "pressurizers": "Pressurizers",
+      "spacers": "Spacers"
+    },
+    "prodotti": {
+      "dritto": "Straight section",
+      "curva-e": "E-plane bend",
+      "curva-h": "H-plane bend",
+      "twist": "Rigid twist",
+      "twistabile": "Twistable flexible",
+      "seamless": "Seamless flexible",
+      "disassato": "Offset",
+      "transizione-137-112": "Transition WR-137 → WR-112",
+      "transizione-112-90": "Transition WR-112 → WR-90",
+      "transizione-90-75": "Transition WR-90 → WR-75",
+      "terminazione": "Termination (load)",
+      "pressurizzatore": "Pressurizer section",
+      "spessore": "Flange spacer"
+    },
+    "param": {
+      "lunghezza": "Length",
+      "angolo": "Angle",
+      "gamba1": "Leg 1 (flange A to bend centre)",
+      "gamba2": "Leg 2 (flange B to bend centre)",
+      "spostamento": "Lateral offset",
+      "spessore": "Thickness",
+      "wr2": "Size on side B"
+    },
+    "stile": {
+      "piana": "plain",
+      "gola": "with gasket groove",
+      "choke": "choke"
+    }
+  },
+  "schede": {
+    "codiceBase": "Reference: {id}",
+    "dati": "Data",
+    "bocche": "Flanges",
+    "unaFlangia": "One (the other end is closed)",
+    "dueFlange": "Two, A and B, chosen separately",
+    "intervallo": "{min} to {max} {unita}",
+    "misure": "Available sizes",
+    "banda": "Band",
+    "latoB": "Side B in {wr}.",
+    "flange": "Compatible flanges",
+    "tutteFlange": "All flanges with dimensions",
+    "finiture": "Finishes",
+    "anteprima": "3D preview and downloads",
+    "configura": "Configure this part"
+  },
+  "flangePage": {
+    "title": "Flanges",
+    "intro": "Every flange for rectangular waveguide, size by size: standard, type, outer dimensions, thickness and holes. In the configurator you can only pick the ones that match the part size.",
+    "regolaTitolo": "Flange painting",
+    "regola": "Paint and colour go on the outside of the flange only: never inside the guide and never on the mating face, which stays bare metal for electrical contact.",
+    "stili": {
+      "piana": "Plain",
+      "gola": "Grooved",
+      "choke": "Choke"
+    },
+    "stiliDesc": {
+      "piana": "flat face, direct contact.",
+      "gola": "groove for a gasket, for pressurised or outdoor lines.",
+      "choke": "choke groove plus gasket groove: electrical contact without metal touching."
+    },
+    "anteprima": "3D preview and downloads",
+    "scaricaDisegno": "Flange drawings (PDF)",
+    "scaricaScheda": "Flange table (PDF)",
+    "perMisura": "Flanges by size",
+    "n": "{n} flanges",
+    "col": {
+      "sigla": "Designation",
+      "norma": "Standard",
+      "stile": "Type",
+      "esterno": "Outer size",
+      "spessore": "Thickness",
+      "fori": "Holes"
+    },
+    "nota": "Nominal dimensions in millimetres, from IEC 60154-2, EIA and MIL-DTL-3922. For threaded holes the nominal screw diameter is shown. Tolerances as per the standard."
   }
 }

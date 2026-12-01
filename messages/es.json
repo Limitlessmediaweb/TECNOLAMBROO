@@ -78,7 +78,11 @@
     },
     "configurator3d": {
       "title": "Configurador 3D de guías de onda | Tecnolambro",
-      "description": "Configure su guía de onda en 7 pasos con el modelo 3D: tipo, tamaño WR, bridas, longitud y acabado. Sin precios en línea, presupuesto en %quoteTime%."
+      "description": "Configure su guía de onda en 5 pasos: producto, tamaño WR, bridas, acabados y resumen. Sin precios en línea, presupuesto en %quoteTime%."
+    },
+    "flanges": {
+      "title": "Bridas para guía de ondas: medidas y normas | Tecnolambro",
+      "description": "Bridas IEC, EIA y MIL para cada tamaño WR: medidas, espesor y agujeros. Elija la adecuada en el configurador y pida presupuesto."
     }
   },
   "nav": {
@@ -320,6 +324,62 @@
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "Acabados: abrillantado, pintura, tratamientos térmicos y galvánicos"
         ]
+      },
+      "straight": {
+        "name": "Guía de ondas rígida recta",
+        "short": "Tramos rectos brida a brida, en la longitud que necesite.",
+        "description": "Tramos rectos de guía de ondas rígida, de brida a brida, en la longitud que necesite y con las dos bridas elegidas por separado.",
+        "applications": [
+          "Tramos entre equipos y antenas",
+          "Estaciones terrenas satelitales y radar",
+          "Bancos de medida"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "transitions": {
+        "name": "Transiciones",
+        "short": "Unen dos tamaños de guía cercanos.",
+        "description": "Transiciones en guía rígida entre dos tamaños cercanos, con la brida adecuada en cada lado.",
+        "applications": [
+          "Conectar equipos con tamaños de guía distintos",
+          "Bancos de medida"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "terminations": {
+        "name": "Terminaciones",
+        "short": "Cierran la línea sobre una carga adaptada.",
+        "description": "Terminaciones en guía rígida con una sola brida: el otro extremo está cerrado y absorbe la señal.",
+        "applications": [
+          "Bancos de medida y ensayo",
+          "Puertos de equipos sin usar"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "pressurizers": {
+        "name": "Presurizadores",
+        "short": "Tramos cortos con entrada de aire para presurizar la línea.",
+        "description": "Tramos presurizadores en guía rígida, con entrada de aire seco: mantienen la humedad y el polvo fuera de la línea.",
+        "applications": [
+          "Radioenlaces y líneas al aire libre",
+          "Estaciones terrenas satelitales"
+        ],
+        "specs": [],
+        "materials": []
+      },
+      "spacers": {
+        "name": "Espaciadores",
+        "short": "Espaciadores entre dos bridas del mismo tamaño.",
+        "description": "Espaciadores en guía rígida con dos bridas del mismo tamaño, para recuperar pequeñas distancias en la línea.",
+        "applications": [
+          "Alinear líneas y equipos",
+          "Bancos de medida"
+        ],
+        "specs": [],
+        "materials": []
       }
     },
     "page": {
@@ -1443,12 +1503,12 @@
     "page": {
       "eyebrow": "Configurador 3D",
       "title": "Configure su guía de onda",
-      "intro": "Siete pasos, un modelo 3D que cambia con cada elección y bridas estándar IEC y EIA. Al final nos envía la solicitud y preparamos el presupuesto en 24/48 horas.",
+      "intro": "Cinco pasos, una pregunta por pantalla: producto, tamaño, bridas, acabados y resumen. Solo se pueden elegir combinaciones compatibles. Al final nos envía la solicitud y preparamos el presupuesto en 24/48 horas.",
       "drawingTitle": "¿Tiene un plano? Súbalo",
       "drawingText": "Si la pieza no está en catálogo, descríbala y adjunte el plano o el modelo 3D: entra en la misma solicitud de presupuesto, respuesta en 24/48 horas."
     },
     "banner": {
-      "title": "Nuevo: configurador 3D en 7 pasos",
+      "title": "Nuevo: configurador en 5 pasos",
       "body": "Bridas reales, metal real, vista explosionada. Elija y vea cómo cambia la pieza.",
       "cta": "Abrir el configurador 3D"
     },
@@ -1804,7 +1864,7 @@
     "config": {
       "eyebrow": "Configurador 3D",
       "title": "Su pieza en 3D, antes de pedirla.",
-      "text": "Siete pasos entre tipo, tamaño, bridas, longitud y acabado: el modelo cambia con cada elección y al final descarga la ficha técnica en PDF.",
+      "text": "Cinco pasos: producto, tamaño, bridas, acabados y resumen. Una pregunta cada vez, solo combinaciones compatibles y al final la solicitud de presupuesto.",
       "cta": "Abrir el configurador",
       "hint": "Arrastre para girar",
       "imgAlt": "Guía de onda flexible twistable WR-90 con ambas bridas, modelo 3D del configurador"
@@ -1916,5 +1976,172 @@
     "flangesText": "Las bridas que montamos en nuestras guías: planas, con ranura para junta tórica, choke y redondas, según normas IEC, UG y CPR. En el configurador elegís la brida de cada extremo.",
     "flangeAlt": "Brida {name} de latón",
     "gasket": "Junta tórica"
+  },
+  "cfg": {
+    "passiLabel": "Pasos del configurador",
+    "passoDi": "Paso {n} de {tot}: {nome}",
+    "anteprima": "Vista previa de la pieza",
+    "passi": {
+      "prodotto": "Producto",
+      "misura": "Tamaño",
+      "flange": "Bridas",
+      "finiture": "Acabados",
+      "riepilogo": "Resumen"
+    },
+    "q": {
+      "prodotto": "¿Qué pieza necesita?",
+      "misura": "¿Qué tamaño de guía?",
+      "riepilogo": "Su pieza"
+    },
+    "misuraAiuto": "Estos son los tamaños disponibles para esta pieza. Los demás valores ya están en las opciones más habituales: cámbielos solo si lo necesita.",
+    "misureN": "{n} tamaños disponibles",
+    "range": "De {min} a {max} {unita}",
+    "spessore": "espesor",
+    "fori": "{n} agujeros",
+    "verso": {
+      "titolo": "Sentido de la torsión",
+      "aiuto": "Dextrógiro o levógiro, mirando la pieza desde el lado de la brida A.",
+      "destrorso": "Dextrógiro",
+      "sinistrorso": "Levógiro"
+    },
+    "flange": {
+      "latoA": "Brida A",
+      "latoB": "Brida B",
+      "unica": "Brida",
+      "aiuto": "Solo las bridas que se montan en esta pieza en {wr}.",
+      "mostraMil": "Mostrar también las bridas MIL-DTL-3922 ({n})"
+    },
+    "finiture": {
+      "titolo": {
+        "interno": "Tratamiento interior",
+        "esterno": "Tratamiento exterior",
+        "verniciatura": "Pintura",
+        "rivestimento": "Recubrimiento"
+      },
+      "aiuto": {
+        "interno": "La superficie dentro de la guía, por donde pasa la señal.",
+        "esterno": "La superficie exterior del cuerpo y de las bridas.",
+        "verniciatura": "Solo en el exterior.",
+        "rivestimento": "Protección exterior adicional, si hace falta."
+      },
+      "regolaFlange": "En la brida la pintura va solo por fuera: nunca por dentro ni en la cara de acoplamiento.",
+      "interno-argentatura": "Plateado",
+      "interno-nichelatura": "Niquelado",
+      "interno-stagnatura": "Estañado",
+      "interno-surtec650": "Pasivado SURTEC 650",
+      "interno-nessun-trattamento": "Sin tratamiento",
+      "esterno-argentatura": "Plateado",
+      "esterno-nichelatura": "Niquelado",
+      "esterno-stagnatura": "Estañado",
+      "esterno-surtec650": "Pasivado SURTEC 650",
+      "esterno-nessun-trattamento": "Sin tratamiento",
+      "verniciatura-nessuna": "Sin pintura",
+      "verniciatura-nero": "Pintura negra",
+      "rivestimento-nessuno": "Sin recubrimiento",
+      "rivestimento-silicone": "Goma de silicona negra (MIL-S-23586)"
+    },
+    "codice": "Código de la pieza",
+    "codiceNota": "Es un código de configuración: el código definitivo llega con la oferta.",
+    "modifica": "Cambiar",
+    "quantita": "Cantidad",
+    "meno": "Una pieza menos",
+    "piu": "Una pieza más",
+    "note": "Notas (opcionales)",
+    "notePlaceholder": "Frecuencia de trabajo, entorno, plazos…",
+    "scaricaDisegno": "Plano (PDF)",
+    "scaricaScheda": "Ficha técnica (PDF)",
+    "copiaLink": "Copiar enlace",
+    "linkCopiato": "Enlace copiado",
+    "richiedi": "Solicitar presupuesto",
+    "nessunPrezzo": "Sin precios en línea: le respondemos con la oferta.",
+    "indietro": "Atrás",
+    "avanti": "Siguiente: {nome}",
+    "famiglie": {
+      "straight": "Guía de ondas rígida recta",
+      "bends": "Codos",
+      "twists": "Torsiones",
+      "offsets": "Desplazamientos",
+      "twistable": "Guía de ondas flexible torsionable",
+      "seamless": "Guía de ondas flexible sin costura",
+      "transitions": "Transiciones",
+      "terminations": "Terminaciones",
+      "pressurizers": "Presurizadores",
+      "spacers": "Espaciadores"
+    },
+    "prodotti": {
+      "dritto": "Tramo recto",
+      "curva-e": "Codo plano E",
+      "curva-h": "Codo plano H",
+      "twist": "Torsión rígida",
+      "twistabile": "Flexible torsionable",
+      "seamless": "Flexible sin costura",
+      "disassato": "Desplazamiento",
+      "transizione-137-112": "Transición WR-137 → WR-112",
+      "transizione-112-90": "Transición WR-112 → WR-90",
+      "transizione-90-75": "Transición WR-90 → WR-75",
+      "terminazione": "Terminación (carga)",
+      "pressurizzatore": "Tramo presurizador",
+      "spessore": "Espaciador entre bridas"
+    },
+    "param": {
+      "lunghezza": "Longitud",
+      "angolo": "Ángulo",
+      "gamba1": "Tramo 1 (de la brida A al centro del codo)",
+      "gamba2": "Tramo 2 (de la brida B al centro del codo)",
+      "spostamento": "Desplazamiento lateral",
+      "spessore": "Espesor",
+      "wr2": "Tamaño lado B"
+    },
+    "stile": {
+      "piana": "plana",
+      "gola": "con ranura para junta",
+      "choke": "choke"
+    }
+  },
+  "schede": {
+    "codiceBase": "Referencia: {id}",
+    "dati": "Datos",
+    "bocche": "Bridas",
+    "unaFlangia": "Una (el otro extremo está cerrado)",
+    "dueFlange": "Dos, A y B, elegidas por separado",
+    "intervallo": "de {min} a {max} {unita}",
+    "misure": "Tamaños disponibles",
+    "banda": "Banda",
+    "latoB": "Lado B en {wr}.",
+    "flange": "Bridas compatibles",
+    "tutteFlange": "Todas las bridas con sus medidas",
+    "finiture": "Acabados",
+    "anteprima": "Vista 3D y descargas",
+    "configura": "Configurar esta pieza"
+  },
+  "flangePage": {
+    "title": "Bridas",
+    "intro": "Todas las bridas para guía rectangular, tamaño por tamaño: norma, tipo, medidas exteriores, espesor y agujeros. En el configurador solo se pueden elegir las del tamaño de la pieza.",
+    "regolaTitolo": "Pintura de las bridas",
+    "regola": "La pintura y el color van solo en el exterior de la brida: nunca dentro de la guía ni en la cara de acoplamiento, que queda en metal desnudo para el contacto eléctrico.",
+    "stili": {
+      "piana": "Plana",
+      "gola": "Con ranura",
+      "choke": "Choke"
+    },
+    "stiliDesc": {
+      "piana": "cara lisa, acoplamiento directo.",
+      "gola": "ranura para junta, para guías presurizadas o al aire libre.",
+      "choke": "ranura choke y ranura para junta: contacto eléctrico sin tocar el metal."
+    },
+    "anteprima": "Vista 3D y descargas",
+    "scaricaDisegno": "Planos de las bridas (PDF)",
+    "scaricaScheda": "Tabla de bridas (PDF)",
+    "perMisura": "Bridas por tamaño",
+    "n": "{n} bridas",
+    "col": {
+      "sigla": "Designación",
+      "norma": "Norma",
+      "stile": "Tipo",
+      "esterno": "Exterior",
+      "spessore": "Espesor",
+      "fori": "Agujeros"
+    },
+    "nota": "Medidas nominales en milímetros, según IEC 60154-2, EIA y MIL-DTL-3922. Para los agujeros roscados se indica el diámetro nominal del tornillo. Tolerancias según la norma."
   }
 }

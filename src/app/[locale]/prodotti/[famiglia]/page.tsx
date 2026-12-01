@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowRight, Check, FileDown, FilePlus2 } from "lucide-react";
+import { ArrowRight, Check, FilePlus2 } from "lucide-react";
 import { routing, type Locale } from "@/i18n/routing";
-import { VISIBLE_FAMILIES, familyBySlug, familyModel, familySlug } from "@/data/families";
+import { VISIBLE_FAMILIES, familyBySlug, familySlug } from "@/data/families";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbsFor } from "@/lib/page";
 import { familyTexts } from "@/lib/families-text";
@@ -15,14 +15,12 @@ import { QuoteLink, ShopLink, localizedHref } from "@/components/ui/TrackedLink"
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Stagger } from "@/components/motion/Stagger";
 import { MagneticButton } from "@/components/motion/MagneticButton";
-import { ExplodedPart } from "@/components/domain/ExplodedPart";
 import { ProductGrid } from "@/components/sections/ProductsSection";
 import { SpecTables } from "@/components/tables/SpecTables";
 import { RigidGeometryTable } from "@/components/tables/RigidGeometryTable";
-import { FamilyGallery } from "@/components/sections/PeopleAndPhotos";
 import { AddCustomButton } from "@/components/request/AddCustomButton";
-import { FamilyDemo3D } from "@/components/configurator/FamilyDemo3D";
-import { TYPE_PARAM } from "@/data/configurator/defaults";
+import { SchedaProdotto } from "@/components/schede/SchedaProdotto";
+import { PRODOTTI_ATTIVI } from "@/lib/configurazione";
 
 type Props = PageProps<"/[locale]/prodotti/[famiglia]">;
 
@@ -64,17 +62,15 @@ export default async function FamilyPage({ params }: Props) {
   const t = await getTranslations("products");
   const page = await getTranslations("products.page");
   const nav = await getTranslations("nav");
-  const wr = await getTranslations("wrPage");
   const name = t(`items.${family.key}.name`);
   const applications = visibleTexts(t.raw(`items.${family.key}.applications`) as string[]);
   // scheda tecnica: caratteristiche e materiali (i segnaposto [DA COMPLETARE …] si vedono solo in anteprima)
   const specs = visibleTexts(t.raw(`items.${family.key}.specs`) as string[]);
-  const materials = visibleTexts(t.raw(`items.${family.key}.materials`) as string[]);
   const href = { pathname: "/prodotti/[famiglia]" as const, params: { famiglia: familySlug(family, locale) } };
   const { names } = await familyTexts();
   const shopPath = await localizedHref("/configuratore");
-  const shopQuery = family.partType ? { tipo: TYPE_PARAM[family.partType] } : undefined;
-  const model = familyModel(family);
+  const prodotti = PRODOTTI_ATTIVI.filter((p) => p.famiglia === family.key);
+  const shopQuery = prodotti.length ? { famiglia: family.key } : undefined;
   const COMPOSE: Record<string, string> = { bends: "composeBends", twists: "composeTwists", offsets: "composeOffsets" };
   const composeLabel = COMPOSE[family.key] ? page(COMPOSE[family.key]) : nav("shop");
 
@@ -96,33 +92,35 @@ export default async function FamilyPage({ params }: Props) {
         intro={<p>{t(`items.${family.key}.description`)}</p>}
       >
         <div className="flex flex-wrap gap-3">
-          {family.partType ? (
+          {prodotti.length ? (
             <MagneticButton>
               <ShopLink source={`family_${family.key}`} query={shopQuery} hash="configura" className="btn btn-primary">
                 {composeLabel}
               </ShopLink>
             </MagneticButton>
           ) : null}
-          <QuoteLink source={`family_${family.key}`} href={{ pathname: "/contatti", query: { famiglia: family.key }, hash: "preventivo" }} className={family.partType ? "btn btn-ghost" : "btn btn-primary"}>
+          <QuoteLink source={`family_${family.key}`} href={{ pathname: "/contatti", query: { famiglia: family.key }, hash: "preventivo" }} className={prodotti.length ? "btn btn-ghost" : "btn btn-primary"}>
             {nav("quote")}
             <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
           </QuoteLink>
         </div>
       </PageHeader>
 
-      <FamilyGallery family={family.key} familyName={name} />
+      {/* schede dei prodotti della famiglia: dati, misure, flange, finiture, 3D con quote, download */}
+      <div className="container-site">
+        {prodotti.map((p) => (
+          <SchedaProdotto key={p.id} prodotto={p} configurePath={shopPath} headingLevel={2} />
+        ))}
+      </div>
 
-      {specs.length || materials.length ? (
+      {specs.length ? (
         <section className="section-y border-t border-line" aria-labelledby="specs-title" data-family-specs>
           <div className="container-site grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
             <h2 id="specs-title" className="text-display-m font-bold lg:col-span-4">
               {page("specsTitle")}
             </h2>
             <div className="grid gap-10 sm:grid-cols-2 lg:col-span-8">
-              {[
-                [page("featuresTitle"), specs],
-                [page("materialsTitle"), materials],
-              ].map(([label, list]) =>
+              {[[page("featuresTitle"), specs]].map(([label, list]) =>
                 (list as string[]).length ? (
                   <div key={label as string}>
                     <h3 className="annot uppercase tracking-[0.14em] text-muted">{label as string}</h3>
@@ -140,31 +138,6 @@ export default async function FamilyPage({ params }: Props) {
                 ) : null,
               )}
             </div>
-          </div>
-        </section>
-      ) : null}
-
-      <ExplodedPart
-        family={family.drawing}
-        twist={family.key === "twistable"}
-        locale={locale}
-        title={page("drawingLabel", { name })}
-        caption={page("drawingCaption")}
-        labels={{ flange: page("partFlange"), body: page("partBody"), gasket: page("partGasket") }}
-      />
-
-      {model && !family.table ? (
-        <section className="section-y border-t border-line" aria-labelledby="demo-title">
-          <div className="container-site">
-            <h2 id="demo-title" className="mb-3 text-display-m font-bold">
-              {page("demoTitle")}
-            </h2>
-            <p className="mb-6 max-w-[60ch] text-muted">{page("demoBody")}</p>
-            <a href={`/schede/${locale}/${family.key}.pdf`} download className="btn btn-ghost btn-sm mb-8" data-track="datasheet_download" data-source={`family_${family.key}`}>
-              <FileDown aria-hidden="true" className="size-4" strokeWidth={1.75} />
-              {wr("datasheet")}
-            </a>
-            <FamilyDemo3D type={model} shopPath={shopPath} name={name} ctaLabel={composeLabel} />
           </div>
         </section>
       ) : null}

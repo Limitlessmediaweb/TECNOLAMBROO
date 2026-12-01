@@ -1,15 +1,21 @@
 import type { PartType } from "./configurator/types";
 
 /**
- * Famiglie spente dal sito (30/11/2026): transizione, terminazione e pressurizzatore.
- * Unico punto di controllo: da qui spariscono da card in home, /prodotti, configuratore (tipi, codici,
- * datasheet, 3D) e sitemap, perché tutto il sito legge i prodotti da src/data/catalogo.ts che le filtra.
- * Le vecchie URL (/prodotti#transizione, /configuratore?tipo=transizione, …) portano a /prodotti (next.config.ts).
- * Per riaccenderne una basta toglierla da questa lista. Il codice resta tutto.
+ * TUTTE LE FAMIGLIE ACCESE (02/12/2026): rigida dritta, curve, twist, disassati, flessibili twistabile e
+ * seamless, transizioni, terminazioni, pressurizzatori, spessori. Unico punto di controllo.
+ *
+ * Per spegnerne una: metterla in FAMIGLIE_SPENTE (chiave famiglia del sito) e il suo tipo in TIPI_SPENTI.
+ * Le famiglie spente spariscono da configuratore, schede, /prodotti e sitemap.
  */
-export const FAMIGLIE_SPENTE: readonly PartType[] = ["transition", "termination", "pressure"];
+export const FAMIGLIE_ATTIVE: readonly string[] = ["straight", "bends", "twists", "offsets", "twistable", "seamless", "transitions", "terminations", "pressurizers", "spacers"];
+export const FAMIGLIE_SPENTE: readonly string[] = [];
 
-export const familyActive = (type: PartType): boolean => !FAMIGLIE_SPENTE.includes(type);
+/** La famiglia del sito (src/data/prodotti.ts → famiglia) è accesa? */
+export const famigliaAttiva = (id: string): boolean => FAMIGLIE_ATTIVE.includes(id) && !FAMIGLIE_SPENTE.includes(id);
 
-/** Valore di ?tipo= del configuratore e ancora in /prodotti delle famiglie spente (per i redirect). */
-export const PARAM_SPENTI: Record<string, string> = { transition: "transizione", termination: "terminazione", pressure: "pressurizzatore" };
+/** Tipi del vecchio catalogo (src/data/catalogo.ts) spenti: nessuno. */
+export const TIPI_SPENTI: readonly PartType[] = [];
+export const familyActive = (type: PartType): boolean => !TIPI_SPENTI.includes(type);
+
+/** Prima del 02/12 servivano ai redirect delle famiglie spente: ora vuoto. */
+export const PARAM_SPENTI: Record<string, string> = {};

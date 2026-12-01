@@ -36,6 +36,7 @@ export const routing = defineRouting({
     "/privacy": Record<Locale, string>;
     "/termini": Record<Locale, string>;
     "/cookie": Record<Locale, string>;
+    "/flange": Record<Locale, string>;
     "/configuratore": Record<Locale, string>;
     "/shop/richiesta": Record<Locale, string>;
     "/shop/richiesta/inviata": Record<Locale, string>;

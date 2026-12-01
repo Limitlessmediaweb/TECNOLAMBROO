@@ -18,6 +18,7 @@ const STATIC: { href: StaticPathname; priority: number; changeFrequency: "monthl
   { href: "/", priority: 1, changeFrequency: "monthly" },
   { href: "/prodotti", priority: 0.9, changeFrequency: "monthly" },
   { href: "/configuratore", priority: 0.9, changeFrequency: "monthly" },
+  { href: "/flange", priority: 0.7, changeFrequency: "monthly" },
   { href: "/su-misura", priority: 0.9, changeFrequency: "monthly" },
   { href: "/azienda", priority: 0.7, changeFrequency: "yearly" },
   { href: "/contatti", priority: 0.8, changeFrequency: "yearly" },

@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/ui/Bits";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageMessages } from "@/components/ui/PageMessages";
 import { localizedHref } from "@/components/ui/TrackedLink";
-import { PremiumConfigurator } from "@/components/configurator/premium/PremiumConfigurator";
+import { ConfiguratoreLazy } from "@/components/configuratore/ConfiguratoreLazy";
 import { DrawingUpload } from "@/components/configurator/premium/DrawingUpload";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/configuratore">): Promise<Metadata> {
@@ -15,9 +15,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/configur
 }
 
 /**
- * Configuratore 3D premium: 7 passi (tipo, misura WR, flangia 1, flangia 2, lunghezza, finitura,
- * quantità con allegati e note) con il modello 3D che si aggiorna a ogni scelta. Nessun prezzo:
- * alla fine il pezzo entra nella richiesta di preventivo.
+ * Configuratore semplice (02/12/2026): 5 step (prodotto, misura, flange, finiture, riepilogo), una domanda
+ * per schermata, solo combinazioni compatibili, anteprima 3D sempre visibile. Nessun prezzo: alla fine il
+ * pezzo entra nella richiesta di preventivo. Il configuratore si carica a parte (ConfiguratoreLazy).
  */
 export default async function ConfiguratorPage({ params }: PageProps<"/[locale]/configuratore">) {
   const { locale } = await params;
@@ -26,7 +26,7 @@ export default async function ConfiguratorPage({ params }: PageProps<"/[locale]/
   const requestPath = await localizedHref("/shop/richiesta");
 
   return (
-    <PageMessages namespaces={["premium", "configurator"]}>
+    <PageMessages namespaces={["premium", "configurator", "cfg"]}>
       <JsonLd data={await breadcrumbsFor(locale as Locale, [{ name: t("eyebrow"), href: "/configuratore" }])} />
       <section className="container-site pb-16 pt-8 lg:pt-10">
         <Breadcrumbs items={[{ label: t("eyebrow") }]} />
@@ -34,7 +34,7 @@ export default async function ConfiguratorPage({ params }: PageProps<"/[locale]/
           <h1 className="text-display-m font-extrabold uppercase wdth-wide">{t("title")}</h1>
           <p className="text-lead text-muted">{t("intro")}</p>
         </header>
-        <PremiumConfigurator requestPath={requestPath} />
+        <ConfiguratoreLazy requestPath={requestPath} />
       </section>
 
       {/* Hai un disegno? Il pezzo fuori catalogo entra nella stessa richiesta */}
