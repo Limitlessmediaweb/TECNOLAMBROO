@@ -13,6 +13,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { ambienteSenzaBlocchi, entro } from "./ambiente";
 import type { Configurazione } from "@/data/types";
 import { CATALOGO } from "./dati";
 import { aspettoZone, creaMateriali } from "./materiali";
@@ -109,6 +110,9 @@ function ombraATerra(): THREE.Mesh {
 function creaMotore(cat: Catalogo) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(pixelRatio());
+  // niente controlli sincroni sugli shader: con il controllo acceso la pagina resta ferma finché il
+  // driver video non ha finito di compilare (era la causa dei blocchi del sito, vedi DUBBI-B.md)
+  renderer.debug.checkShaderErrors = false;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -120,18 +124,24 @@ function creaMotore(cat: Catalogo) {
   const scene = new THREE.Scene();
   const sfondo = new THREE.Color(SFONDO);
   scene.background = sfondo;
-  // luce da studio pulita: ambiente generato una volta sola per tutta la pagina
-  const pmrem = new THREE.PMREMGenerator(renderer);
+  // luce da studio pulita: ambiente generato una volta sola per tutta la pagina, senza fermarla
+  // (gli shader si compilano in parallelo: vedi ambiente.ts)
   const stanza = new RoomEnvironment();
-  const ambiente = pmrem.fromScene(stanza, 0.04);
-  scene.environment = ambiente.texture;
   scene.environmentIntensity = 0.82;
-  stanza.traverse((o) => {
-    const mesh = o as THREE.Mesh;
-    mesh.geometry?.dispose?.();
-    (mesh.material as THREE.Material | undefined)?.dispose?.();
-  });
-  pmrem.dispose();
+  const ambientePronto: Promise<void> = ambienteSenzaBlocchi(renderer, stanza, 0.04)
+    .then((ambiente) => {
+      scene.environment = ambiente.texture;
+    })
+    .catch(() => {
+      // senza ambiente resta la luce diretta
+    })
+    .finally(() => {
+      stanza.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        mesh.geometry?.dispose?.();
+        (mesh.material as THREE.Material | undefined)?.dispose?.();
+      });
+    });
   const luce = new THREE.DirectionalLight(0xffffff, 1.1);
   scene.add(luce);
   const ombra = ombraATerra();
@@ -194,8 +204,20 @@ function creaMotore(cat: Catalogo) {
   };
 
   /* ------------------------------------------------------ render on demand */
+  /** vero mentre gli shader del pezzo appena composto si stanno compilando (in parallelo, pagina libera) */
+  let inCompilazione = false;
+  const compila = () => {
+    inCompilazione = true;
+    const fatto = () => {
+      inCompilazione = false;
+      richiedi();
+    };
+    // prima l'ambiente (i programmi dei materiali dipendono da lui), poi gli shader del pezzo
+    ambientePronto.then(() => entro(renderer.compileAsync(scene, camera))).then(fatto, fatto);
+  };
   const disegna = () => {
     frame = 0;
+    if (inCompilazione) return;
     let ancora = false;
     if (anim.ms) {
       const k = Math.min(1, (performance.now() - anim.inizio) / anim.ms);
@@ -392,7 +414,10 @@ function creaMotore(cat: Catalogo) {
       }
       const cambiaPezzo = !stato || JSON.stringify(stato.config) !== JSON.stringify(s.config) || stato.quote !== s.quote || (s.quote && stato.vista !== s.vista);
       const cambiaVista = !stato || stato.vista !== s.vista;
-      if (cambiaPezzo) ultimoEsito = componi(s);
+      if (cambiaPezzo) {
+        ultimoEsito = componi(s);
+        compila();
+      }
       const esito = ultimoEsito;
       const primaVolta = nuovo || !stato;
       stato = s;
@@ -428,7 +453,8 @@ function creaMotore(cat: Catalogo) {
      * Immagine PNG di una configurazione (miniature): stessa scena, sfondo trasparente.
      * Funziona anche senza visore attivo; se ce n'è uno, dopo lo scatto torna com'era.
      */
-    scatta(config: Configurazione, opz: { larghezza: number; altezza: number; vista?: VistaVisore; quote?: boolean; trasparente?: boolean }): string {
+    async scatta(config: Configurazione, opz: { larghezza: number; altezza: number; vista?: VistaVisore; quote?: boolean; trasparente?: boolean }): Promise<string> {
+      await ambientePronto;
       const prima = { titolare, stato };
       const finto: Titolare = { el: document.createElement("div") };
       if (titolare) stacca();

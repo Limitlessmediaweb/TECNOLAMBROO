@@ -285,6 +285,14 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
       scene.resize(stage.clientWidth, stage.clientHeight);
       const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
       io.observe(root);
+      // 02/12/2026 (blocchi): gli shader si compilano in parallelo, la pagina resta libera; il primo
+      // fotogramma parte quando sono pronti (intanto si vedono testo e foto, come prima)
+      await scene.prepare();
+      if (disposed) {
+        ro.disconnect();
+        io.disconnect();
+        return;
+      }
 
       let kill: (() => void) | null = null;
       if (!calm) {
@@ -311,9 +319,23 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
 
       const t0 = performance.now();
       let first = true;
+      // 02/12/2026 (velocità): a scroll fermo la scena non gira più a 60 fotogrammi al secondo.
+      // Dopo 2 s senza scorrere scende a ~20 (il segnale continua a pulsare), dopo 30 s si ferma
+      // sull'ultimo fotogramma; riparte appena si scorre di nuovo.
+      let ultimoStato = Number.NaN;
+      let fermoDa = t0;
+      let ultimoDisegno = 0;
       const tick = (now: number) => {
         raf = requestAnimationFrame(tick);
         if (!visible || document.hidden || !scene || window.__sjHold) return;
+        const stato = calm ? Math.min(panels.length - 1, Math.floor(scrollProgress() * panels.length)) : (window.__sjSeek ?? state.p);
+        if (window.__sjSeek !== undefined || window.__sjTime !== undefined || !(Math.abs(stato - ultimoStato) < 1e-5)) {
+          ultimoStato = stato;
+          fermoDa = now;
+        }
+        const fermo = now - fermoDa;
+        if (!first && (fermo > 30000 || (fermo > 2000 && now - ultimoDisegno < 46))) return;
+        ultimoDisegno = now;
         window.__sjFrames = (window.__sjFrames ?? 0) + 1;
         const time = (now - t0) / 1000;
         if (calm) {

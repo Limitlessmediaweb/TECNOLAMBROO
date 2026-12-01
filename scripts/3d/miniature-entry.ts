@@ -8,7 +8,7 @@ import { prendiMotore } from "@/3d/motore";
 declare global {
   interface Window {
     __voci: { id: string; file: string; nome: string }[];
-    __scatta: (id: string, larghezza: number, altezza: number) => string;
+    __scatta: (id: string, larghezza: number, altezza: number) => Promise<string>;
   }
 }
 
