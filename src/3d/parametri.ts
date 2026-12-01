@@ -16,7 +16,8 @@ const SINONIMI: Record<string, string[]> = {
   gambaA: ["gambaA", "gamba1", "leg1", "trattoA"],
   gambaB: ["gambaB", "gamba2", "leg2", "trattoB"],
   piano: ["piano", "plane"],
-  rotazione: ["rotazione", "rotation", "angoloTwist", "twist"],
+  // nei dati veri l'angolo del twist si chiama «angolo»
+  rotazione: ["rotazione", "rotation", "angoloTwist", "twist", "angolo"],
   torsione: ["torsione"],
   passo: ["passo", "pitch", "passoOnda"],
   altezzaOnda: ["altezzaOnda", "onda", "corrugazione"],
@@ -85,10 +86,21 @@ const semplice = (s: string) =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "");
 
+/**
+ * Piano di una curva o di un disassato dal testo: "curva-h", "Curva piano H", "h-plane" → "H".
+ * Conta solo «piano E/H», «E/H-plane» o una E/H finale dopo un trattino: una «e» congiunzione no.
+ */
+export function pianoDi(testo: string): "E" | "H" | undefined {
+  const f = semplice(testo);
+  if (/piano[\s-]?h($|[^a-z])|h[\s-]?plane|[-_]h$|^h$/.test(f)) return "H";
+  if (/piano[\s-]?e($|[^a-z])|e[\s-]?plane|[-_]e$|^e$/.test(f)) return "E";
+  return undefined;
+}
+
 /** Riconosce la famiglia dal testo di Prodotto.famiglia (italiano o inglese). */
 export function famigliaDi(testo: string): { famiglia: Famiglia; piano?: "E" | "H"; riconosciuta: boolean } {
   const f = semplice(testo);
-  const piano: "E" | "H" | undefined = /(^|[^a-z])h($|[^a-z])|piano-?h|h-?plane/.test(f) ? "H" : /(^|[^a-z])e($|[^a-z])|piano-?e|e-?plane/.test(f) ? "E" : undefined;
+  const piano = pianoDi(testo);
   const esito = (famiglia: Famiglia) => ({ famiglia, piano, riconosciuta: true });
   if (/twistab/.test(f)) return esito("twistabile");
   if (/fless|flex|seamless/.test(f)) return esito("flessibile");

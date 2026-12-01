@@ -82,7 +82,22 @@ for (const v of voci) {
   }
   indice.push(riga);
 }
+// i due PDF d'insieme di tutte le flange: /download/disegno/flange.pdf e /download/scheda/flange.pdf
+if (!voci.some((v) => v.id === M.ID_ELENCO)) {
+  try {
+    const e = await M.pdfElencoFlange({ logo, data });
+    writeFileSync(join(OUT, "disegno", `${M.ID_ELENCO}.pdf`), e.disegno);
+    writeFileSync(join(OUT, "scheda", `${M.ID_ELENCO}.pdf`), e.scheda);
+    peso += e.disegno.length + e.scheda.length;
+    indice.push({ id: M.ID_ELENCO, tipo: "elenco", nome: "Tutte le flange", disegno: `/download/disegno/${M.ID_ELENCO}.pdf`, scheda: `/download/scheda/${M.ID_ELENCO}.pdf`, pagine: e.pagine });
+  } catch (e) {
+    errori.push(`elenco flange: ${e?.message ?? e}`);
+    console.error(`✗ elenco flange: ${e?.stack ?? e}`);
+  }
+}
+const senzaPdf = M.nonDisegnabili();
+if (senzaPdf.length) console.log(`flange senza PDF (manca lo spessore o una misura): ${senzaPdf.join(", ")}`);
 const giorno = `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, "0")}-${String(data.getDate()).padStart(2, "0")}`;
-writeFileSync(join(OUT, "indice.json"), JSON.stringify({ generato: giorno, voci: indice, errori }, null, 2) + "\n");
-console.log(`genera:pdf · ${voci.length} voci (${voci.filter((v) => v.tipo === "prodotto").length} prodotti, ${voci.filter((v) => v.tipo === "flangia").length} flange) · ${indice.length * 2 - errori.length} PDF · ${(peso / 1024).toFixed(0)} kB · ${((Date.now() - t0) / 1000).toFixed(1)} s${errori.length ? ` · ${errori.length} ERRORI` : ""}`);
+writeFileSync(join(OUT, "indice.json"), JSON.stringify({ generato: giorno, voci: indice, flangeSenzaPdf: senzaPdf, errori }, null, 2) + "\n");
+console.log(`genera:pdf · ${voci.length} voci (${voci.filter((v) => v.tipo === "prodotto").length} prodotti, ${voci.filter((v) => v.tipo === "flangia").length} flange) · ${indice.length * 2 - errori.length} PDF (compresi i due elenchi «flange») · ${(peso / 1024).toFixed(0)} kB · ${((Date.now() - t0) / 1000).toFixed(1)} s${errori.length ? ` · ${errori.length} ERRORI` : ""}`);
 if (errori.length && STRICT) process.exit(1);

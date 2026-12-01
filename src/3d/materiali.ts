@@ -20,6 +20,23 @@ const METALLI: Record<string, { colore: string; ruvido: number }> = {
   alluminio: { colore: "#b4bac0", ruvido: 0.42 },
 };
 
+/** «Nessun trattamento», «Nessuna verniciatura», «Nessun rivestimento»: scelte che non cambiano nulla. */
+export function finituraNulla(f: Pick<OpzioneFinitura, "id" | "nome">): boolean {
+  return /nessun|^none$|senza/i.test(f.nome) || /nessun|-none$|^none$/i.test(f.id);
+}
+
+/** Colore dei trattamenti galvanici quando il dato non lo indica (colore fisico del riporto). */
+function coloreTrattamento(f: OpzioneFinitura): { colore: string; ruvido: number } | null {
+  const t = `${f.id} ${f.nome}`.toLowerCase();
+  if (f.colore) return { colore: f.colore, ruvido: 0.26 };
+  if (/argent|silver/.test(t)) return { colore: "#e8eaec", ruvido: 0.24 };
+  if (/nichel|nickel/.test(t)) return { colore: "#cdc8b9", ruvido: 0.26 };
+  if (/stagn|tin/.test(t)) return { colore: "#d5d8da", ruvido: 0.34 };
+  if (/surtec|passiv|cromat/.test(t)) return { colore: "#cfd2c0", ruvido: 0.38 };
+  if (/dorat|gold/.test(t)) return { colore: "#e2c27a", ruvido: 0.22 };
+  return null;
+}
+
 export interface Aspetto {
   colore: string;
   metallo: number;
@@ -36,8 +53,9 @@ export interface AspettoZone {
 /** Aspetto delle quattro zone per una configurazione: usato dal visore e (per i colori) dalle schede PDF. */
 export function aspettoZone(config: Configurazione, cat: Catalogo): AspettoZone {
   const prodotto = prodottoDi(cat, config.prodottoId);
-  const nomeMetallo = String(config.parametri.materiale ?? prodotto?.parametri.materiale ?? "alluminio").toLowerCase();
-  const base = METALLI[nomeMetallo] ?? METALLI.alluminio;
+  // senza indicazione il metallo di base è l'ottone (le guide sono in ottone/rame o alluminio)
+  const nomeMetallo = String(config.parametri.materiale ?? prodotto?.parametri.materiale ?? "ottone").toLowerCase();
+  const base = METALLI[nomeMetallo] ?? (/allum|^al/.test(nomeMetallo) ? METALLI.alluminio : /rame|^cu/.test(nomeMetallo) ? METALLI.rame : METALLI.ottone);
   const avvisi: string[] = [];
   const faccia: Aspetto = { colore: base.colore, metallo: 1, ruvido: Math.max(0.22, base.ruvido - 0.1) };
   let esterno: Aspetto = { colore: base.colore, metallo: 1, ruvido: base.ruvido + 0.08 };
@@ -52,18 +70,22 @@ export function aspettoZone(config: Configurazione, cat: Catalogo): AspettoZone 
 
   for (const id of config.finitureEsterne) {
     const f = trova(id, "esterne");
-    if (!f) continue;
+    if (!f || finituraNulla(f)) continue;
     if (f.zona !== "esterno") {
       avvisi.push(`«${f.nome}» è una finitura interna: ignorata sull'esterno`);
       continue;
     }
     if (f.tipo === "verniciatura") esterno = { colore: f.colore ?? "#cbd0cc", metallo: 0, ruvido: 0.5 };
     else if (f.tipo === "rivestimento") gomma = { colore: f.colore ?? gomma.colore, metallo: 0, ruvido: 0.7 };
-    else esterno = { colore: f.colore ?? base.colore, metallo: 1, ruvido: f.colore ? 0.3 : 0.16 };
+    else {
+      const t = coloreTrattamento(f);
+      // trattamento senza colore proprio (es. brillantatura): stesso metallo, più lucido
+      esterno = t ? { colore: t.colore, metallo: 1, ruvido: t.ruvido + 0.06 } : { colore: base.colore, metallo: 1, ruvido: 0.16 };
+    }
   }
   for (const id of config.finitureInterne) {
     const f = trova(id, "interne");
-    if (!f) continue;
+    if (!f || finituraNulla(f)) continue;
     if (f.tipo === "verniciatura" || f.tipo === "rivestimento") {
       avvisi.push(`«${f.nome}»: la verniciatura non va mai all'interno, ignorata`);
       continue;
@@ -72,7 +94,8 @@ export function aspettoZone(config: Configurazione, cat: Catalogo): AspettoZone 
       avvisi.push(`«${f.nome}» è una finitura esterna: ignorata all'interno`);
       continue;
     }
-    interno = { colore: f.colore ?? base.colore, metallo: 1, ruvido: 0.24 };
+    const t = coloreTrattamento(f);
+    interno = { colore: t?.colore ?? base.colore, metallo: 1, ruvido: t?.ruvido ?? 0.24 };
   }
   return { interno, esterno, faccia, gomma, avvisi };
 }

@@ -1,17 +1,42 @@
 /**
  * UNICO punto in cui il motore 3D prende i dati. Oggi: dati di prova in __fixtures__.
  * Domani (unione con la parte A): cambiare SOLO i quattro import qui sotto con
- *   src/data/prodotti.ts · src/data/flange.ts · src/data/finiture.ts · src/data/wr.ts
- * Il resto del codice in src/3d/ non va toccato. Vedi DUBBI-B.md, «Passaggio ai dati veri».
+ *   @/data/prodotti · @/data/flange · @/data/finiture · @/data/wr   (stessi nomi: PRODOTTI, FLANGE, FINITURE, WR)
+ * Il resto del codice in src/3d/ non va toccato: `catalogoDa` accetta già la forma dei dati veri
+ * (misura con `id` al posto di `wr`, parete `null`, flange con forma / latoB / quote E-F-G-H).
+ * Vedi DUBBI-B.md, «Passaggio ai dati veri».
  */
-import type { Configurazione, Flangia, OpzioneFinitura, Prodotto } from "@/data/types";
+import type { Configurazione, Flangia, Mm, OpzioneFinitura, Prodotto } from "@/data/types";
 import { PRODOTTI } from "./__fixtures__/prodotti";
 import { FLANGE } from "./__fixtures__/flange";
 import { FINITURE } from "./__fixtures__/finiture";
 import { WR } from "./__fixtures__/wr";
 import { PREFISSO_FLANGIA, type Catalogo, type SezioneWR } from "./tipi";
 
-export const CATALOGO: Catalogo = { prodotti: PRODOTTI, flange: FLANGE, finiture: FINITURE, wr: WR };
+/** Una misura come la dà la parte A (`id`) o come nei dati di prova (`wr`); la parete può mancare. */
+export type MisuraGrezza = { id?: string; wr?: string; a: Mm; b: Mm; parete?: Mm | null };
+
+/**
+ * Spessore di parete nominale EIA (MIL-DTL-85) quando il dato non c'è: 0.040" fino a WR-62,
+ * 0.050" WR-75/90, 0.064" fino a WR-229, 0.080" fino a WR-430, 0.125" oltre. Finisce negli avvisi.
+ */
+export function pareteNominale(a: Mm): Mm {
+  if (a <= 16) return 1.02;
+  if (a <= 23) return 1.27;
+  if (a <= 60) return 1.63;
+  if (a <= 110) return 2.03;
+  return 3.18;
+}
+
+export function catalogoDa(d: { prodotti: readonly Prodotto[]; flange: readonly Flangia[]; finiture: readonly OpzioneFinitura[]; wr: readonly MisuraGrezza[] }): Catalogo {
+  const wr = d.wr.map((s): SezioneWR => {
+    const manca = s.parete === null || s.parete === undefined || !(s.parete > 0);
+    return { wr: s.wr ?? s.id ?? "", a: s.a, b: s.b, parete: manca ? pareteNominale(s.a) : (s.parete as number), pareteDerivata: manca };
+  });
+  return { prodotti: d.prodotti, flange: d.flange, finiture: d.finiture, wr };
+}
+
+export const CATALOGO: Catalogo = catalogoDa({ prodotti: PRODOTTI, flange: FLANGE, finiture: FINITURE, wr: WR });
 
 /** "WR-90", "WR90", "wr 90" → stessa chiave. */
 const chiave = (wr: string) => wr.toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -29,11 +54,21 @@ export function finituraDi(cat: Catalogo, id: string): OpzioneFinitura | undefin
   return cat.finiture.find((f) => f.id === id);
 }
 
+/** Una flangia si può disegnare solo se ha lo spessore e almeno una misura nota. */
+export function flangiaDisegnabile(cat: Catalogo, f: Flangia): boolean {
+  return f.spessore > 0 && Boolean(f.lato || f.diametroEsterno) && f.perWR.some((m) => sezioneDi(cat, m));
+}
+
 /** Flange del prodotto montabili sulla misura data. */
 export function flangePer(cat: Catalogo, prodotto: Prodotto, wr: string): Flangia[] {
   return prodotto.flangeCompatibili
     .map((id) => flangiaDi(cat, id))
-    .filter((f): f is Flangia => Boolean(f) && f!.perWR.some((x) => chiave(x) === chiave(wr)));
+    .filter((f): f is Flangia => Boolean(f) && flangiaDisegnabile(cat, f!) && f!.perWR.some((x) => chiave(x) === chiave(wr)));
+}
+
+/** Pezzo con una sola flangia (terminazioni): parametro `bocche: 1` o famiglia delle terminazioni. */
+export function unaSolaFlangia(prodotto: Prodotto): boolean {
+  return Number(prodotto.parametri.bocche) === 1 || /termin|carico|load/i.test(prodotto.famiglia);
 }
 
 /** Configurazione di partenza di un prodotto: WR-90 se c'è, prima flangia compatibile, nessuna finitura. */
@@ -44,7 +79,7 @@ export function configurazioneBase(cat: Catalogo, prodotto: Prodotto, wr?: strin
   // transizione: la flangia B è della misura del lato B (parametro wr2)
   const wr2 = typeof prodotto.parametri.wr2 === "string" ? prodotto.parametri.wr2 : undefined;
   const flangeB = wr2 ? flangePer(cat, prodotto, wr2) : flange;
-  return { prodottoId: prodotto.id, wr: scelta, parametri: {}, flangiaA: flange[0]?.id, flangiaB: flangeB[0]?.id, finitureInterne: [], finitureEsterne: [] };
+  return { prodottoId: prodotto.id, wr: scelta, parametri: {}, flangiaA: flange[0]?.id, flangiaB: unaSolaFlangia(prodotto) ? undefined : flangeB[0]?.id, finitureInterne: [], finitureEsterne: [] };
 }
 
 /** Configurazione per vedere una flangia da sola. */
@@ -55,12 +90,18 @@ export function configurazioneFlangia(cat: Catalogo, flangia: Flangia): Configur
 
 export type Voce = { id: string; tipo: "prodotto" | "flangia"; nome: string; config: Configurazione };
 
-/** Tutti i pezzi e tutte le flange, con la configurazione di partenza: miniature, PDF e pagina di prova. */
+/**
+ * Tutti i pezzi e tutte le flange disegnabili, con la configurazione di partenza: miniature, PDF e
+ * pagina di prova. Le flange senza spessore o senza misure sono in `flangeNonDisegnabili`.
+ */
 export function elenco(cat: Catalogo = CATALOGO): Voce[] {
   return [
-    ...cat.prodotti.map((p) => ({ id: p.id, tipo: "prodotto" as const, nome: p.nome, config: configurazioneBase(cat, p) })),
-    ...cat.flange.map((f) => ({ id: f.id, tipo: "flangia" as const, nome: f.nome, config: configurazioneFlangia(cat, f) })),
+    ...cat.prodotti.filter((p) => p.misureWR.some((m) => sezioneDi(cat, m))).map((p) => ({ id: p.id, tipo: "prodotto" as const, nome: p.nome, config: configurazioneBase(cat, p) })),
+    ...cat.flange.filter((f) => flangiaDisegnabile(cat, f)).map((f) => ({ id: f.id, tipo: "flangia" as const, nome: f.nome, config: configurazioneFlangia(cat, f) })),
   ];
+}
+export function flangeNonDisegnabili(cat: Catalogo = CATALOGO): Flangia[] {
+  return cat.flange.filter((f) => !flangiaDisegnabile(cat, f));
 }
 
 /** Nome del file dei download: l'id com'è, senza i caratteri non ammessi nei nomi di file. */

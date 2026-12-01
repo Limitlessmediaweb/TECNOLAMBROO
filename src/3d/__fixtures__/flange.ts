@@ -3,14 +3,17 @@
  * Fonte delle quote: SPINNER TD-00077 Issue G (già usata in src/data/flanges.ts) e MIL-DTL-3922.
  * I dati veri arrivano da src/data/flange.ts (parte A).
  *
- * COME IL 3D LEGGE UNA Flangia (vedi src/3d/geometria/flangia.ts e DUBBI-B.md, punto 1):
- *  - solo `diametroEsterno`            → tonda; ogni gruppo di `fori` = n fori equidistanti sul cerchio
- *                                        di diametro `interasse`;
- *  - `lato` e standard non rettangolare → quadrata di lato `lato`;
- *  - `lato` e standard CPR / PDR / UDR  → rettangolare: lato lungo = `lato`, lato corto = lato − (a − b);
+ * COME IL 3D LEGGE UNA Flangia con i soli campi del contratto (vedi src/3d/geometria/flangia.ts, caso B,
+ * e DUBBI-B.md):
+ *  - solo `diametroEsterno`              → tonda; ogni gruppo di `fori` = n fori equidistanti sul cerchio
+ *                                          di diametro `interasse`;
+ *  - `lato`                              → quadrata di lato `lato`;
+ *  - `lato` e id/standard CPR, PDR, UDR  → rettangolare: lato corto = `lato` (come nei dati della parte A),
+ *                                          lato lungo = lato + (a − b);
  *  - fori di quadrate e rettangolari: gruppo 0 = fori sulle due file orizzontali, `interasse` = distanza
  *    tra le due file; gruppo 1 (facoltativo) = fori sulle due colonne verticali, `interasse` = distanza
  *    tra le due colonne. Un solo gruppo da 4 = i quattro fori agli angoli di un quadrato.
+ * I dati veri della parte A hanno in più forma, latoB e semi-interassi E/F/G/H: il 3D usa quelli (caso A).
  */
 import type { Flangia } from "@/data/types";
 
@@ -101,7 +104,7 @@ export const FLANGE: Flangia[] = [
     nome: "CPR 90 F",
     standard: "CPR",
     perWR: ["WR-90"],
-    lato: 53.18,
+    lato: 40.48,
     spessore: 6.35,
     fori: [
       { n: 4, diametro: 4.29, interasse: 29.36 },
@@ -115,7 +118,7 @@ export const FLANGE: Flangia[] = [
     nome: "IEC-PDR 100",
     standard: "PDR",
     perWR: ["WR-90"],
-    lato: 53.2,
+    lato: 40.5,
     spessore: 7.5,
     fori: [
       { n: 4, diametro: 4, interasse: 29.36 },
@@ -142,7 +145,7 @@ export const FLANGE: Flangia[] = [
     nome: "CPR 137 G",
     standard: "CPR",
     perWR: ["WR-137"],
-    lato: 68.26,
+    lato: 49.21,
     spessore: 6.35,
     fori: [
       { n: 4, diametro: 5.03, interasse: 36.52 },
@@ -167,7 +170,7 @@ export const FLANGE: Flangia[] = [
     nome: "CPR 229 F",
     standard: "CPR",
     perWR: ["WR-229"],
-    lato: 98.43,
+    lato: 69.85,
     spessore: 9.65,
     fori: [
       { n: 6, diametro: 6.53, interasse: 53.34 },

@@ -20,6 +20,8 @@ export interface SezioneWR {
   b: Mm;
   /** spessore di parete della guida rigida */
   parete: Mm;
+  /** la parete non era nei dati: è il valore nominale EIA (va negli avvisi) */
+  pareteDerivata?: boolean;
 }
 
 /** Tutto ciò che il motore 3D legge dai dati (di prova oggi, veri domani). */

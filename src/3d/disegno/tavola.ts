@@ -6,7 +6,7 @@
  * La geometria è quella del visore 3D (modello.ts), proiettata da proiezione.ts.
  */
 import type { Configurazione, Flangia } from "@/data/types";
-import { finituraDi, flangePer, flangiaDi, prodottoDi, sezioneDi } from "../dati";
+import { configurazioneFlangia, finituraDi, flangePer, flangiaDi, flangiaDisegnabile, prodottoDi, sezioneDi } from "../dati";
 import { schemaFlangia } from "../geometria/flangia";
 import { costruisciModello, liberaModello } from "../modello";
 import { famigliaDi, fmt, Parametri } from "../parametri";
@@ -30,6 +30,11 @@ export interface Tavola {
 export interface DatiTavola {
   /** gg/mm/aaaa */
   data: string;
+  /**
+   * Codice da stampare nel cartiglio e nella scheda. Senza, si usa «id · misura».
+   * Dopo l'unione con la parte A: passare `codicePezzo` di src/lib/configurazione.ts (vedi scripts/3d/pdf-entry.ts).
+   */
+  codice?: (config: Configurazione) => string;
 }
 
 const NERO = "#111820";
@@ -123,12 +128,18 @@ function cornice(out: Primitiva[], W: number, H: number) {
 
 type Intestazione = { nome: string; codice: string; wr: string; famiglia: string };
 
-function intestazione(config: Configurazione, cat: Catalogo, m: Modello): Intestazione {
+function intestazione(config: Configurazione, m: Modello, dati: DatiTavola): Intestazione {
   if (config.prodottoId.startsWith(PREFISSO_FLANGIA)) {
     const id = config.prodottoId.slice(PREFISSO_FLANGIA.length);
     return { nome: `Flangia ${m.nome}`, codice: id, wr: m.wr, famiglia: "flangia" };
   }
-  return { nome: m.nome, codice: `${m.id} · ${m.wr}`, wr: m.wr, famiglia: m.famiglia };
+  let codice = `${m.id} · ${m.wr}`;
+  try {
+    codice = dati.codice?.(config) || codice;
+  } catch {
+    // un codice che non si calcola non deve fermare il PDF
+  }
+  return { nome: m.nome, codice, wr: m.wr, famiglia: m.famiglia };
 }
 
 /* ------------------------------------------------------------------ DISEGNO */
@@ -138,7 +149,7 @@ export function tavolaDisegno(config: Configurazione, cat: Catalogo, dati: DatiT
   const H = 210;
   const out: Primitiva[] = [];
   const m = costruisciModello(config, cat);
-  const ints = intestazione(config, cat, m);
+  const ints = intestazione(config, m, dati);
   cornice(out, W, H);
 
   // celle: a sinistra lato (sopra) e alto (sotto, allineata); a destra fronte, isometrica, cartiglio
@@ -250,7 +261,7 @@ export function tavolaScheda(config: Configurazione, cat: Catalogo, dati: DatiTa
   const H = 297;
   const out: Primitiva[] = [];
   const m = costruisciModello(config, cat);
-  const ints = intestazione(config, cat, m);
+  const ints = intestazione(config, m, dati);
   const mar = 14;
   let y = 14;
 
@@ -376,4 +387,89 @@ export function tavolaScheda(config: Configurazione, cat: Catalogo, dati: DatiTa
   out.push({ t: "testo", x: W - mar, y: H - 11, testo: dati.data, corpo: 2.5, colore: GRIGIO, allinea: "dx" });
   liberaModello(m);
   return { larghezza: W, altezza: H, titolo: `Scheda tecnica ${ints.nome} ${ints.wr}`, primitive: out };
+}
+
+/* ------------------------------------------------------- ELENCO DELLE FLANGE */
+
+/** Id riservato dei due PDF d'insieme: /download/disegno/flange.pdf e /download/scheda/flange.pdf. */
+export const ID_ELENCO_FLANGE = "flange";
+
+/**
+ * Tutte le flange in due documenti a più pagine: le viste frontali (griglia) e la tabella delle misure.
+ * Sono i PDF collegati dalla pagina /flange.
+ */
+export function tavoleElencoFlange(cat: Catalogo, dati: DatiTavola): { disegno: Tavola[]; scheda: Tavola[] } {
+  const flange = cat.flange.filter((f) => flangiaDisegnabile(cat, f));
+
+  // DISEGNO: 12 viste frontali per pagina
+  const W = 297;
+  const H = 210;
+  const col = 4;
+  const rig = 3;
+  const perPagina = col * rig;
+  const pagine = Math.max(1, Math.ceil(flange.length / perPagina));
+  const disegno: Tavola[] = [];
+  for (let pag = 0; pag < pagine; pag++) {
+    const out: Primitiva[] = [];
+    cornice(out, W, H);
+    out.push({ t: "logo", x: 10, y: 9.5, w: 44, h: 5.6 });
+    out.push({ t: "testo", x: W - 10, y: 14, testo: `FLANGE · VISTE FRONTALI · pagina ${pag + 1} di ${pagine}`, corpo: 2.6, colore: GRIGIO, grassetto: true, allinea: "dx" });
+    out.push({ t: "linea", x1: 7, y1: 18, x2: W - 7, y2: 18, spessore: 0.2, colore: NERO });
+    const cw = (W - 14) / col;
+    const ch = (H - 7 - 18 - 8) / rig;
+    flange.slice(pag * perPagina, (pag + 1) * perPagina).forEach((fl, i) => {
+      const cella: Cella = { x: 7 + (i % col) * cw, y: 18 + Math.floor(i / col) * ch, w: cw, h: ch };
+      out.push({ t: "rett", x: cella.x, y: cella.y, w: cella.w, h: cella.h, bordo: TENUE, spessore: 0.13 });
+      const d = descriviFlangia(fl, cat);
+      try {
+        const m = costruisciModello(configurazioneFlangia(cat, fl), cat);
+        const pr = proietta(m.parti, "fronte", { pixelMax: 520 });
+        liberaModello(m);
+        const k = Math.min((cella.w - 12) / Math.max(pr.max[0] - pr.min[0], 1), (cella.h - 24) / Math.max(pr.max[1] - pr.min[1], 1));
+        const cx = cella.x + cella.w / 2;
+        const cy = cella.y + (cella.h - 13) / 2 + 2;
+        const mx = (pr.min[0] + pr.max[0]) / 2;
+        const my = (pr.min[1] + pr.max[1]) / 2;
+        for (const [x1, y1, x2, y2] of pr.segmenti) out.push({ t: "linea", x1: cx + (x1 - mx) * k, y1: cy - (y1 - my) * k, x2: cx + (x2 - mx) * k, y2: cy - (y2 - my) * k, spessore: 0.25, colore: NERO });
+      } catch {
+        out.push({ t: "testo", x: cella.x + cella.w / 2, y: cella.y + cella.h / 2, testo: "non disegnabile", corpo: 2.4, colore: GRIGIO, allinea: "centro" });
+      }
+      out.push({ t: "testo", x: cella.x + 2, y: cella.y + cella.h - 9.6, testo: `${fl.nome} · ${fl.perWR.join(", ")}`, corpo: 2.7, colore: NERO, grassetto: true, larghezzaMax: cella.w - 4 });
+      out.push({ t: "testo", x: cella.x + 2, y: cella.y + cella.h - 5.6, testo: `${d.forma} · sp. ${fmt(fl.spessore)}`, corpo: 2.2, colore: GRIGIO, larghezzaMax: cella.w - 4 });
+      out.push({ t: "testo", x: cella.x + 2, y: cella.y + cella.h - 2, testo: d.fori, corpo: 2.2, colore: GRIGIO, larghezzaMax: cella.w - 4 });
+    });
+    out.push({ t: "testo", x: 9, y: H - 3, testo: `Misure in mm · quote nominali senza tolleranze · viste non in scala tra loro · ${dati.data}`, corpo: 2, colore: GRIGIO });
+    disegno.push({ larghezza: W, altezza: H, titolo: "Flange: viste frontali", primitive: out });
+  }
+
+  // SCHEDA: tabella delle misure
+  const w = 210;
+  const h = 297;
+  const mar = 12;
+  const passo = 5.1;
+  const righePerPagina = Math.floor((h - 34 - 20) / passo);
+  const pagineT = Math.max(1, Math.ceil(flange.length / righePerPagina));
+  const colonne: [string, number, number][] = [["Sigla", mar, 34], ["Norma", mar + 35, 34], ["Misura", mar + 70, 26], ["Forma e ingombro", mar + 97, 42], ["Sp.", mar + 140, 9], ["Fori", mar + 150, w - mar * 2 - 150]];
+  const scheda: Tavola[] = [];
+  for (let pag = 0; pag < pagineT; pag++) {
+    const out: Primitiva[] = [];
+    out.push({ t: "logo", x: mar, y: 12, w: 50, h: 6.4 });
+    out.push({ t: "testo", x: w - mar, y: 16.6, testo: `FLANGE · TABELLA DELLE MISURE · pagina ${pag + 1} di ${pagineT}`, corpo: 2.6, colore: GRIGIO, grassetto: true, allinea: "dx" });
+    out.push({ t: "linea", x1: mar, y1: 22, x2: w - mar, y2: 22, spessore: 0.5, colore: BLU });
+    let y = 29;
+    for (const [nome, x] of colonne) out.push({ t: "testo", x, y, testo: nome.toUpperCase(), corpo: 2.3, colore: BLU, grassetto: true });
+    out.push({ t: "linea", x1: mar, y1: y + 1.6, x2: w - mar, y2: y + 1.6, spessore: 0.2, colore: NERO });
+    for (const fl of flange.slice(pag * righePerPagina, (pag + 1) * righePerPagina)) {
+      y += passo;
+      const d = descriviFlangia(fl, cat);
+      const celle = [fl.nome, fl.standard, fl.perWR.join(", "), d.forma, fmt(fl.spessore), d.fori];
+      celle.forEach((testo, i) => out.push({ t: "testo", x: colonne[i][1], y, testo, corpo: 2.5, colore: i === 0 ? NERO : "#2c3846", grassetto: i === 0, larghezzaMax: colonne[i][2] - 1.5 }));
+      out.push({ t: "linea", x1: mar, y1: y + 1.5, x2: w - mar, y2: y + 1.5, spessore: 0.08, colore: TENUE });
+    }
+    out.push({ t: "linea", x1: mar, y1: h - 16, x2: w - mar, y2: h - 16, spessore: 0.2, colore: TENUE });
+    out.push({ t: "testo", x: mar, y: h - 11, testo: "Misure in mm · quote nominali senza tolleranze · verniciatura solo sull'esterno, mai all'interno né sulla faccia di accoppiamento", corpo: 2.3, colore: GRIGIO });
+    out.push({ t: "testo", x: w - mar, y: h - 11, testo: dati.data, corpo: 2.3, colore: GRIGIO, allinea: "dx" });
+    scheda.push({ larghezza: w, altezza: h, titolo: "Flange: tabella delle misure", primitive: out });
+  }
+  return { disegno, scheda };
 }

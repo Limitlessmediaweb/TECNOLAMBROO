@@ -6,11 +6,12 @@
  */
 import * as THREE from "three";
 import type { Configurazione, Flangia } from "@/data/types";
-import { flangiaDi, prodottoDi, sezioneDi } from "./dati";
+import { flangiaDi, prodottoDi, sezioneDi, unaSolaFlangia } from "./dati";
 import { aggiungiFlangia, matriceFlangia, schemaFlangia, type SchemaFlangia } from "./geometria/flangia";
 import { cerchio, Pezzo } from "./geometria/maglia";
 import { contornoDi, nastro, Percorso, profiloRaccordato, profiloRettangolo, type Profilo, type Rif } from "./geometria/percorso";
-import { famigliaDi, fmt, Parametri } from "./parametri";
+import { finituraNulla } from "./materiali";
+import { famigliaDi, fmt, Parametri, pianoDi } from "./parametri";
 import { PREFISSO_FLANGIA, type Catalogo, type Modello, type Parte, type Quota, type SezioneWR, type Vista } from "./tipi";
 
 const V3 = THREE.Vector3;
@@ -380,21 +381,25 @@ export function costruisciModello(config: Configurazione, cat: Catalogo): Modell
   const f = famigliaDi(prodotto.famiglia);
   if (!f.riconosciuta) avvisi.push(`famiglia «${prodotto.famiglia}» non riconosciuta: disegnata come guida diritta`);
   const sezB = (f.famiglia === "transizione" && sezioneDi(cat, P.testo("wr2") ?? "")) || sez;
-  const rivestimenti = config.finitureEsterne.map((id) => cat.finiture.find((x) => x.id === id)).filter((x) => x?.tipo === "rivestimento" && x.zona === "esterno");
+  const rivestimenti = config.finitureEsterne.map((id) => cat.finiture.find((x) => x.id === id)).filter((x) => x && x.tipo === "rivestimento" && x.zona === "esterno" && !finituraNulla(x));
+  const versoDato = config.verso ?? P.testo("verso");
   const c: Contesto = {
     sez,
     P,
     flA: schema(config.flangiaA, "A", sez),
-    flB: schema(config.flangiaB, "B", sezB),
+    flB: unaSolaFlangia(prodotto) ? undefined : schema(config.flangiaB, "B", sezB),
     parete: P.opz("parete") ?? sez.parete,
     m,
     parti: [],
     quote: [],
     avvisi,
     rivestito: rivestimenti.length > 0,
-    verso: config.verso === "sinistrorso" ? -1 : 1,
+    verso: versoDato && /sinistr|^lh$|ccw|antiorar/i.test(versoDato) ? -1 : 1,
   };
-  const piano = (P.testo("piano")?.toUpperCase() === "H" ? "H" : P.testo("piano") ? "E" : (f.piano ?? "E")) as "E" | "H";
+  if (sez.pareteDerivata && !P.ha("parete")) avvisi.push(`spessore di parete di ${sez.wr} non fornito: usato il nominale EIA ${fmt(sez.parete)} mm`);
+  // piano di curve e disassati: parametro «piano», altrimenti dall'id ("curva-h"), dalla famiglia o dal nome
+  const pianoDato = P.testo("piano");
+  const piano: "E" | "H" = pianoDato ? (pianoDato.toUpperCase() === "H" ? "H" : "E") : (pianoDi(prodotto.id) ?? f.piano ?? pianoDi(prodotto.nome) ?? "E");
 
   switch (f.famiglia) {
     case "curva":

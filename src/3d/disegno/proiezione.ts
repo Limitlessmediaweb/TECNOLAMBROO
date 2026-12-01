@@ -75,7 +75,7 @@ export function proietta(parti: readonly Parte[], vista: Vista, opz: { pixelMax?
 
   // 2. mappa di profondità
   const lato = Math.max(maxX - minX, maxY - minY, 1e-3);
-  const k = (opz.pixelMax ?? 1500) / lato; // pixel per mm
+  const k = (opz.pixelMax ?? 1100) / lato; // pixel per mm
   const bordo = 3;
   const W = Math.ceil((maxX - minX) * k) + bordo * 2;
   const H = Math.ceil((maxY - minY) * k) + bordo * 2;

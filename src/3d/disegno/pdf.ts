@@ -38,9 +38,14 @@ export interface OpzioniPdf {
   data: Date;
 }
 
-export async function tavolaInPdf(tavola: Tavola, opz: OpzioniPdf): Promise<Uint8Array> {
+export function tavolaInPdf(tavola: Tavola, opz: OpzioniPdf): Promise<Uint8Array> {
+  return tavoleInPdf([tavola], opz);
+}
+
+/** Più tavole = più pagine dello stesso PDF. */
+export async function tavoleInPdf(tavole: Tavola[], opz: OpzioniPdf): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
-  doc.setTitle(tavola.titolo);
+  doc.setTitle(tavole[0]?.titolo ?? "Tecnolambro");
   doc.setAuthor("Tecnolambro S.r.l.");
   doc.setCreator("tecnolambro-site · npm run genera:pdf");
   doc.setProducer("pdf-lib");
@@ -56,6 +61,11 @@ export async function tavolaInPdf(tavola: Tavola, opz: OpzioniPdf): Promise<Uint
       logo = null;
     }
   }
+  for (const tavola of tavole) disegnaPagina(doc, tavola, normale, grassetto, logo);
+  return doc.save({ useObjectStreams: true });
+}
+
+function disegnaPagina(doc: PDFDocument, tavola: Tavola, normale: PDFFont, grassetto: PDFFont, logo: PDFImage | null) {
   const H = tavola.altezza;
   const page = doc.addPage([tavola.larghezza * MM, H * MM]);
   const Y = (y: number) => (H - y) * MM;
@@ -89,7 +99,6 @@ export async function tavolaInPdf(tavola: Tavola, opz: OpzioniPdf): Promise<Uint
       page.drawText(a.testo, { x, y: Y(p.y), size: a.corpo, font, color: colore(p.colore) });
     }
   }
-  return doc.save({ useObjectStreams: true });
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
