@@ -7,7 +7,8 @@ export default function robots(): MetadataRoute.Robots {
     return { rules: [{ userAgent: "*", disallow: "/" }] };
   }
   return {
-    rules: [{ userAgent: "*", allow: "/" }],
+    // /dev/ = pagine di prova (es. /dev/3d): mai nei motori, in nessuna lingua
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/dev/", "/*/dev/"] }],
     sitemap: `${ENV.siteUrl}/sitemap.xml`,
     host: ENV.siteUrl,
   };
