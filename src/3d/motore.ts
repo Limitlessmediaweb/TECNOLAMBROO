@@ -463,7 +463,16 @@ function creaMotore(cat: Catalogo) {
     },
     /** Numeri per i controlli di memoria: tutto deve tornare uguale dopo ogni cambio di pezzo. */
     info() {
-      return { geometrie: renderer.info.memory.geometries, texture: renderer.info.memory.textures, programmi: renderer.info.programs?.length ?? 0, fotogrammi, triangoli: modello?.triangoli ?? 0 };
+      return {
+        geometrie: renderer.info.memory.geometries,
+        texture: renderer.info.memory.textures,
+        programmi: renderer.info.programs?.length ?? 0,
+        fotogrammi,
+        triangoli: modello?.triangoli ?? 0,
+        pixelRatio: renderer.getPixelRatio(),
+        /** colore e metallicità delle zone in scena: interno, esterno, faccia, gomma */
+        zone: (materiali as THREE.MeshStandardMaterial[]).map((m) => ({ nome: m.name, colore: `#${m.color.getHexString()}`, metallo: m.metalness })),
+      };
     },
     /** Testi delle quote in scena (per i test). */
     quoteInScena(): string[] {

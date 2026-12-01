@@ -14,7 +14,7 @@ import { Viewer3D } from "../Viewer3D";
 declare global {
   interface Window {
     /** per gli script (miniature, controlli): apre un pezzo, carica il motore */
-    __tl3dProva?: { voci: Voce[]; apri: (id: string) => void; motore: () => Promise<NonNullable<Window["__tl3d"]>> };
+    __tl3dProva?: { voci: Voce[]; catalogo: typeof CATALOGO; apri: (id: string) => void; imposta: (c: Configurazione) => void; motore: () => Promise<NonNullable<Window["__tl3d"]>> };
   }
 }
 
@@ -36,6 +36,8 @@ export function Prova3D() {
   useEffect(() => {
     window.__tl3dProva = {
       voci,
+      catalogo: CATALOGO,
+      imposta: (c) => setConfig(c),
       apri: (id) => {
         const v = voci.find((x) => x.id === id);
         if (v) {
