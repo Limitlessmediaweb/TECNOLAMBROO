@@ -168,24 +168,34 @@ export function passoValido(p: Prodotto | undefined, cfg: Configurazione, passo:
 
 const corto = (s: string) => s.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
 
+/** Sigle brevi dei prodotti nel codice (solo per il codice di configurazione). */
+const SIGLA: Record<string, string> = { dritto: "DR", "curva-e": "CE", "curva-h": "CH", twist: "TW", disassato: "DS", twistabile: "FT", seamless: "FS", terminazione: "TE", pressurizzatore: "PR", spessore: "SP" };
+const siglaProdotto = (id: string) => SIGLA[id] ?? (id.startsWith("transizione") ? "TT" : corto(id).slice(0, 4));
+/** Lettera del trattamento (I = interno, E = esterno): S argento, N nichel, T stagno, P SURTEC 650, U nessuno. */
+const TRATT: Record<string, string> = { argentatura: "S", nichelatura: "N", stagnatura: "T", surtec650: "P", "nessun-trattamento": "U" };
+
 /**
- * Codice del pezzo, a blocchi: TL-<prodotto>-<misura>[-<misura B>]-<flangia A>[-<flangia B>]-<parametri>[-RH|LH]-<finiture>.
- * È un codice di configurazione (non di magazzino): il codice definitivo arriva con l'offerta.
+ * Codice del pezzo, a blocchi: TL-<prodotto>-<misura>[-<misura B>]-<flangia A>[-<flangia B>]-<parametri>[-RH|LH]-I<int>E<est>[K][SR].
+ * Esempio: TL-TW-WR90-UBR100-UBR100-A90-L100-RH-ISES. È un codice di configurazione (non di magazzino):
+ * il codice definitivo arriva con l'offerta.
  */
 export function codicePezzo(cfg: Configurazione): string {
-  const p = prodotto(cfg.prodottoId);
-  const parts = ["TL", p ? corto(p.id) : "X", corto(cfg.wr)];
+  const parts = ["TL", siglaProdotto(cfg.prodottoId), corto(cfg.wr)];
   const w2 = wrLatoB(cfg);
   if (w2 !== cfg.wr) parts.push(corto(w2));
   if (cfg.flangiaA) parts.push(corto(cfg.flangiaA));
   if (cfg.flangiaB) parts.push(corto(cfg.flangiaB));
+  const lettere: Record<string, string> = { lunghezza: "L", angolo: "A", gamba1: "G", gamba2: "G", spostamento: "S", spessore: "T" };
   for (const [k, v] of Object.entries(cfg.parametri)) {
-    if (k === "wr2") continue;
-    parts.push(typeof v === "number" ? `${k.slice(0, 1).toUpperCase()}${String(v).replace(".", "")}` : corto(String(v)).slice(0, 4));
+    if (k === "wr2" || typeof v !== "number") continue;
+    parts.push(`${lettere[k] ?? k.slice(0, 1).toUpperCase()}${String(v).replace(".", "")}`);
   }
   if (cfg.verso) parts.push(cfg.verso === "destrorso" ? "RH" : "LH");
-  const fin = [...cfg.finitureInterne, ...cfg.finitureEsterne].map((id) => finitura(id)).filter((f): f is OpzioneFinitura => Boolean(f) && !/nessun/.test(f!.id));
-  if (fin.length) parts.push(fin.map((f) => corto(f.id).slice(0, 3)).join(""));
+  const tr = (lista: string[], zona: string) => TRATT[lista.find((id) => id.startsWith(`${zona}-`))?.slice(zona.length + 1) ?? ""] ?? "";
+  let fin = `I${tr(cfg.finitureInterne, "interno")}E${tr(cfg.finitureEsterne, "esterno")}`;
+  if (cfg.finitureEsterne.includes("verniciatura-nero")) fin += "K";
+  if (cfg.finitureEsterne.includes("rivestimento-silicone")) fin += "SR";
+  parts.push(fin);
   return parts.join("-");
 }
 

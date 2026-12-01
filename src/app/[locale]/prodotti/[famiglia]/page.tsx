@@ -222,7 +222,7 @@ export default async function FamilyPage({ params }: Props) {
           <h2 id="others-title" className="mb-10 text-display-m font-bold">
             {page("others")}
           </h2>
-          <ProductGrid exclude={family.key} />
+          <ProductGrid exclude={family.key} images={false} />
         </div>
       </section>
     </PageMessages>

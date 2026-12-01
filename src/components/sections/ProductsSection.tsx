@@ -27,7 +27,8 @@ function sizeRange(sizes: readonly string[]): string | null {
   return sizes.length === 1 ? sizes[0] : `${sizes[0]} - ${sizes[sizes.length - 1]}`;
 }
 
-export async function ProductGrid({ exclude, headingLevel = 3 }: { exclude?: FamilyKey; headingLevel?: 2 | 3 }) {
+/** `images={false}`: card senza immagini né disegni (schede prodotto, 02/12/2026). */
+export async function ProductGrid({ exclude, headingLevel = 3, images = true }: { exclude?: FamilyKey; headingLevel?: 2 | 3; images?: boolean }) {
   const t = await getTranslations("products.items");
   const s = await getTranslations("productsSection");
   const page = await getTranslations("products.page");
@@ -49,6 +50,7 @@ export async function ProductGrid({ exclude, headingLevel = 3 }: { exclude?: Fam
                   featured && "bg-[color-mix(in_srgb,var(--c-accent)_8%,var(--c-surface))]",
                 )}
               >
+                {images ? (
                 <div className={cn("relative -mx-2 mb-5", featured ? "lg:my-auto lg:origin-center lg:scale-[1.3] lg:py-10" : "")}>
                   {(() => {
                     const render = familyRender(family);
@@ -59,6 +61,7 @@ export async function ProductGrid({ exclude, headingLevel = 3 }: { exclude?: Fam
                     ) : null;
                   })()}
                 </div>
+                ) : null}
                 <H className="text-display-s font-bold">
                   <Link
                     href={{ pathname: "/prodotti/[famiglia]", params: { famiglia: familySlug(family, locale) } }}
