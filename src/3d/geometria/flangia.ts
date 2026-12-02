@@ -27,6 +27,7 @@ import * as THREE from "three";
 import type { Flangia } from "@/data/types";
 import type { SezioneWR } from "../tipi";
 import { cerchio, rettangolo, Pezzo, type P2 } from "./maglia";
+import { disegnoDi, foriDi, type Choke, type Gola } from "../disegni-interni";
 
 export type FormaFlangia = "tonda" | "quadrata" | "rettangolare";
 export type Foro = { x: number; y: number; d: number };
@@ -47,6 +48,38 @@ export interface SchemaFlangia {
   piatti?: number;
   /** quote NON presenti nei dati e ricavate qui */
   derivati: string[];
+  /** raggio degli angoli (0 = vivi) */
+  raggioAngoli?: number;
+  /** gola per la guarnizione e cava choke, dai nostri disegni (src/3d/disegni-interni.ts) */
+  gola?: Gola;
+  choke?: Choke;
+  /** le misure vengono da un nostro disegno */
+  daDisegno?: { file: string; pagina: number };
+}
+
+/** Caso 0: la flangia ha un nostro disegno: si usano SOLO le sue quote. */
+function schemaDaDisegno(id: string): SchemaFlangia | undefined {
+  const d = disegnoDi(id);
+  if (!d) return undefined;
+  const fori = foriDi(d);
+  const xs = [...new Set(fori.map((f) => Math.abs(f.x)))].sort((p, q) => q - p);
+  const ys = [...new Set(fori.map((f) => Math.abs(f.y)))].sort((p, q) => q - p);
+  const tonda = d.forma === "tonda";
+  return {
+    forma: d.forma,
+    larghezza: d.lungoA,
+    altezza: tonda ? d.lungoA : d.lungoB,
+    spessore: d.spessore,
+    fori,
+    interasseX: tonda ? 0 : 2 * (xs[0] ?? 0),
+    interasseY: tonda ? 0 : 2 * (ys[0] ?? 0),
+    cerchioFori: tonda ? (d.fori[0]?.cerchio ?? 0) : 0,
+    derivati: d.dubbi,
+    raggioAngoli: d.raggioAngoli,
+    gola: d.gola,
+    choke: d.choke,
+    daDisegno: { file: d.fonte.file, pagina: d.fonte.pagina },
+  };
 }
 
 /** Campi in più dei dati completi (parte A, FlangiaDati). */
@@ -109,6 +142,8 @@ function schemaCompleto(fl: Completa, sez: SezioneWR): SchemaFlangia {
 }
 
 export function schemaFlangia(fl: Flangia, sez: SezioneWR): SchemaFlangia {
+  const disegno = schemaDaDisegno(fl.id);
+  if (disegno) return disegno;
   const completa = fl as Completa;
   if (completa.forma || completa.quote) return schemaCompleto(completa, sez);
   const derivati: string[] = [];
@@ -160,8 +195,39 @@ export function schemaFlangia(fl: Flangia, sez: SezioneWR): SchemaFlangia {
   return { ...base, forma: rett ? "rettangolare" : "quadrata", larghezza, altezza: lato, fori, interasseX, interasseY, cerchioFori: 0 };
 }
 
+/** Rettangolo con angoli raggiati (r = 0: vivi). */
+export function rettangoloRaggiato(w: number, h: number, r: number, lati = 6): P2[] {
+  if (!(r > 0)) return rettangolo(w, h);
+  const rr = Math.min(r, w / 2 - 0.01, h / 2 - 0.01);
+  const out: P2[] = [];
+  const centri: [number, number, number][] = [
+    [w / 2 - rr, -h / 2 + rr, -Math.PI / 2],
+    [w / 2 - rr, h / 2 - rr, 0],
+    [-w / 2 + rr, h / 2 - rr, Math.PI / 2],
+    [-w / 2 + rr, -h / 2 + rr, Math.PI],
+  ];
+  for (const [cx, cy, a0] of centri) for (let i = 0; i <= lati; i++) {
+    const a = a0 + (i / lati) * (Math.PI / 2);
+    out.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+  }
+  return out;
+}
+
+/** Contorni (interno, esterno) di gola e choke: dalla più interna alla più esterna. */
+export function caveFlangia(s: SchemaFlangia): { nome: "choke" | "gola"; interno: P2[]; esterno: P2[]; prof: number; tonda: boolean }[] {
+  const cave: { nome: "choke" | "gola"; interno: P2[]; esterno: P2[]; prof: number; tonda: boolean }[] = [];
+  if (s.choke) cave.push({ nome: "choke", interno: cerchio(0, 0, s.choke.dInt / 2, LATI_TONDA), esterno: cerchio(0, 0, s.choke.dEst / 2, LATI_TONDA), prof: s.choke.prof, tonda: true });
+  const g = s.gola;
+  if (g?.tipo === "anello") cave.push({ nome: "gola", interno: cerchio(0, 0, g.dInt / 2, LATI_TONDA), esterno: cerchio(0, 0, g.dEst / 2, LATI_TONDA), prof: g.prof, tonda: true });
+  if (g?.tipo === "rett") {
+    const larg = (g.estA - g.intA) / 2;
+    cave.push({ nome: "gola", interno: rettangoloRaggiato(g.intA, g.intB, Math.max(0, g.r - larg)), esterno: rettangoloRaggiato(g.estA, g.estB, g.r), prof: g.prof, tonda: false });
+  }
+  return cave;
+}
+
 export function contornoFlangia(s: SchemaFlangia): P2[] {
-  if (s.forma !== "tonda") return rettangolo(s.larghezza, s.altezza);
+  if (s.forma !== "tonda") return rettangoloRaggiato(s.larghezza, s.altezza, s.raggioAngoli ?? 0);
   const giro = cerchio(0, 0, s.larghezza / 2, LATI_TONDA);
   if (!s.piatti) return giro;
   // due piatti paralleli al lato largo della guida: il cerchio viene tagliato a ±piatti/2
@@ -188,9 +254,24 @@ export function aggiungiFlangia(pezzo: Pezzo, s: SchemaFlangia, apertura: { a: n
   const porta = (x: number, y: number, k: 0 | 1) => new THREE.Vector3(x, y, z(k));
   const nel = (nx: number, ny: number) => new THREE.Vector3(nx, ny, 0);
 
-  pezzo.piano("faccia", contorno, [foroGuida, ...viti], (x, y) => new THREE.Vector3(x, y, 0), new THREE.Vector3(0, 0, 1));
+  const cave = caveFlangia(s).filter((c) => c.prof > 0 && c.prof < t);
+  const suFaccia = (x: number, y: number) => new THREE.Vector3(x, y, 0);
+  const suZ = new THREE.Vector3(0, 0, 1);
+  if (!cave.length) pezzo.piano("faccia", contorno, [foroGuida, ...viti], suFaccia, suZ);
+  else {
+    // faccia: anello esterno fino alla cava più esterna, poi le isole tra una cava e l'altra
+    pezzo.piano("faccia", contorno, [cave[cave.length - 1].esterno, ...viti], suFaccia, suZ);
+    cave.forEach((c, i) => pezzo.piano("faccia", c.interno, [i ? cave[i - 1].esterno : foroGuida], suFaccia, suZ));
+    for (const c of cave) {
+      const fondo = (x: number, y: number) => new THREE.Vector3(x, y, -c.prof);
+      pezzo.piano("faccia", c.esterno, [c.interno], fondo, suZ);
+      const tra = (x: number, y: number, k: 0 | 1) => new THREE.Vector3(x, y, k === 0 ? 0 : -c.prof);
+      pezzo.parete("faccia", c.esterno, tra, nel, -1, c.tonda);
+      pezzo.parete("faccia", c.interno, tra, nel, 1, c.tonda);
+    }
+  }
   pezzo.piano(opzioni.dueFacce ? "faccia" : "esterno", contorno, [foroGuida, ...viti], (x, y) => new THREE.Vector3(x, y, -t), new THREE.Vector3(0, 0, -1));
-  pezzo.parete("esterno", contorno, porta, nel, 1, s.forma === "tonda");
+  pezzo.parete("esterno", contorno, porta, nel, 1, s.forma === "tonda" || (s.raggioAngoli ?? 0) > 0);
   pezzo.parete("interno", foroGuida, porta, nel, -1, false);
   for (const v of viti) pezzo.parete("faccia", v, porta, nel, -1, true);
 }

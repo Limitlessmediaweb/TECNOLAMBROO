@@ -7,10 +7,10 @@
  * Vedi DUBBI-B.md, «Passaggio ai dati veri».
  */
 import type { Configurazione, Flangia, Mm, OpzioneFinitura, Prodotto } from "@/data/types";
-import { PRODOTTI } from "./__fixtures__/prodotti";
-import { FLANGE } from "./__fixtures__/flange";
-import { FINITURE } from "./__fixtures__/finiture";
-import { WR } from "./__fixtures__/wr";
+import { PRODOTTI } from "@/data/prodotti";
+import { FLANGE } from "@/data/flange";
+import { FINITURE } from "@/data/finiture";
+import { WR } from "@/data/wr";
 import { PREFISSO_FLANGIA, type Catalogo, type SezioneWR } from "./tipi";
 
 /** Una misura come la dà la parte A (`id`) o come nei dati di prova (`wr`); la parete può mancare. */

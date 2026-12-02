@@ -7,7 +7,8 @@
  */
 import type { Configurazione, Flangia } from "@/data/types";
 import { configurazioneFlangia, finituraDi, flangePer, flangiaDi, flangiaDisegnabile, prodottoDi, sezioneDi } from "../dati";
-import { schemaFlangia } from "../geometria/flangia";
+import { schemaFlangia, type SchemaFlangia } from "../geometria/flangia";
+import { disegnoDi } from "../disegni-interni";
 import { costruisciModello, liberaModello } from "../modello";
 import { famigliaDi, fmt, Parametri } from "../parametri";
 import { disegnaQuota } from "../quote";
@@ -142,6 +143,59 @@ function intestazione(config: Configurazione, m: Modello, dati: DatiTavola): Int
   return { nome: m.nome, codice, wr: m.wr, famiglia: m.famiglia };
 }
 
+/* ------------------------------------------------------------------ SEZIONE */
+
+/**
+ * Sezione A-A di una flangia sul piano y = 0 (lungo il lato largo della guida): piastra, foro della
+ * guida, gola e cava choke con le loro quote. Disegnata direttamente dallo schema (stesse misure del 3D).
+ */
+function posaSezione(out: Primitiva[], cella: Cella, s: SchemaFlangia, a: number, scala: number) {
+  const W = s.larghezza;
+  const t = s.spessore;
+  const cx = cella.x + cella.w / 2;
+  const cy = cella.y + cella.h / 2 - 2;
+  const X = (x: number) => cx + x * scala;
+  const Z = (z: number) => cy - (z + t / 2) * scala;
+  const rett = (x1: number, x2: number, z1: number, z2: number, riempi: string) =>
+    out.push({ t: "rett", x: X(Math.min(x1, x2)), y: Z(Math.max(z1, z2)), w: Math.abs(x2 - x1) * scala, h: Math.abs(z2 - z1) * scala, riempi, bordo: NERO, spessore: 0.3 });
+  // piastra (due metà ai lati del foro della guida)
+  rett(-W / 2, -a / 2, 0, -t, "#d9dee5");
+  rett(a / 2, W / 2, 0, -t, "#d9dee5");
+  // tratteggio a 45° sulle due metà
+  for (const [x0, x1] of [[-W / 2, -a / 2], [a / 2, W / 2]] as const) {
+    for (let k = x0 - t; k < x1; k += 1.6 / scala + 0.4) {
+      const xa = Math.max(x0, k);
+      const xb = Math.min(x1, k + t);
+      if (xb <= xa) continue;
+      out.push({ t: "linea", x1: X(xa), y1: Z(-(xa - k)), x2: X(xb), y2: Z(-(xb - k)), spessore: 0.1, colore: GRIGIO });
+    }
+  }
+  // cave: anello → x tra raggio interno ed esterno; rettangolare → metà dei lati lungo a
+  const cave: { nome: string; x1: number; x2: number; prof: number }[] = [];
+  if (s.choke) cave.push({ nome: "choke", x1: s.choke.dInt / 2, x2: s.choke.dEst / 2, prof: Math.min(s.choke.prof, t - 0.01) });
+  if (s.gola?.tipo === "anello") cave.push({ nome: "gola", x1: s.gola.dInt / 2, x2: s.gola.dEst / 2, prof: s.gola.prof });
+  if (s.gola?.tipo === "rett") cave.push({ nome: "gola", x1: s.gola.intA / 2, x2: s.gola.estA / 2, prof: s.gola.prof });
+  let riga = 0;
+  for (const c of cave) {
+    for (const sg of [1, -1]) rett(sg * c.x1, sg * c.x2, 0, -c.prof, "#ffffff");
+    const testo = s.gola?.tipo === "rett" && c.nome === "gola"
+      ? `gola ${fmt(s.gola.intA)}×${fmt(s.gola.intB)} / ${fmt(s.gola.estA)}×${fmt(s.gola.estB)} · prof. ${fmt(c.prof)}`
+      : `${c.nome} Ø${fmt(c.x1 * 2)} / Ø${fmt(c.x2 * 2)} · prof. ${fmt(c.prof)}`;
+    out.push({ t: "linea", x1: X((c.x1 + c.x2) / 2), y1: Z(-c.prof / 2), x2: X((c.x1 + c.x2) / 2), y2: Z(0) - 8 - riga * 4.5, spessore: 0.13, colore: BLU });
+    out.push({ t: "testo", x: X((c.x1 + c.x2) / 2) + 1, y: Z(0) - 8.6 - riga * 4.5, testo: testo, corpo: CORPO_QUOTA, colore: BLU, sfondo: true });
+    riga++;
+  }
+  // quote: ingombro, foro guida, spessore
+  const yq = Z(-t) + 6;
+  out.push({ t: "linea", x1: X(-W / 2), y1: yq, x2: X(W / 2), y2: yq, spessore: 0.13, colore: BLU });
+  out.push({ t: "testo", x: cx, y: yq + 3.6, testo: `${s.forma === "tonda" ? "Ø" : ""}${fmt(W)}`, corpo: CORPO_QUOTA, colore: BLU, allinea: "centro", sfondo: true });
+  out.push({ t: "testo", x: cx, y: Z(-t / 2) + 1, testo: `a ${fmt(a)}`, corpo: 2.2, colore: GRIGIO, allinea: "centro" });
+  out.push({ t: "linea", x1: X(W / 2) + 4, y1: Z(0), x2: X(W / 2) + 4, y2: Z(-t), spessore: 0.13, colore: BLU });
+  out.push({ t: "testo", x: X(W / 2) + 5.5, y: Z(-t / 2) + 1, testo: fmt(t), corpo: CORPO_QUOTA, colore: BLU, sfondo: true });
+  out.push({ t: "testo", x: cella.x + 1.5, y: cella.y + 4, testo: "SEZIONE A-A (sul lato largo della guida)", corpo: 2.3, colore: GRIGIO, grassetto: true });
+  if (!cave.length) out.push({ t: "testo", x: cella.x + 1.5, y: cella.y + 8, testo: "flangia piana: né gola né choke", corpo: 2, colore: GRIGIO });
+}
+
 /* ------------------------------------------------------------------ DISEGNO */
 
 export function tavolaDisegno(config: Configurazione, cat: Catalogo, dati: DatiTavola): Tavola {
@@ -184,7 +238,14 @@ export function tavolaDisegno(config: Configurazione, cat: Catalogo, dati: DatiT
     viste = (["lato", "alto", "fronte"] as const).map((n) => preparaVista(m, n, FRECCIA / scala[1], true));
   }
   posaVista(out, viste[0], lato, scala[1], "VISTA LATERALE");
-  posaVista(out, viste[1], alto, scala[1], "VISTA DALL'ALTO");
+  const soloFlangia = config.prodottoId.startsWith(PREFISSO_FLANGIA) ? flangiaDi(cat, config.prodottoId.slice(PREFISSO_FLANGIA.length)) : undefined;
+  const sezW = soloFlangia ? sezioneDi(cat, config.wr) : undefined;
+  if (soloFlangia && sezW) {
+    const sch = schemaFlangia(soloFlangia, sezW);
+    const [testoK, k] = SCALE.find(([, f]) => sch.larghezza * f <= alto.w - 40 && sch.spessore * f <= alto.h - 50) ?? SCALE[SCALE.length - 1];
+    posaSezione(out, alto, sch, sezW.a, k);
+    out.push({ t: "testo", x: alto.x + alto.w - 2, y: alto.y + 4, testo: `scala ${testoK}`, corpo: 2.3, colore: GRIGIO, allinea: "dx" });
+  } else posaVista(out, viste[1], alto, scala[1], "VISTA DALL'ALTO");
   posaVista(out, viste[2], fronte, scala[1], "VISTA FRONTALE (FLANGIA A)");
   const vIso = preparaVista(m, "iso", 1, false);
   const kIso = Math.min((iso.w - 8) / Math.max(vIso.max[0] - vIso.min[0], 1), (iso.h - 10) / Math.max(vIso.max[1] - vIso.min[1], 1));
@@ -218,7 +279,8 @@ export function tavolaDisegno(config: Configurazione, cat: Catalogo, dati: DatiT
   casella(meta, cy + 30, "UNITÀ", "Misure in mm", cw / 2);
 
   // righe di nota
-  out.push({ t: "testo", x: 9, y: H - 3, testo: "Misure in mm · quote nominali senza tolleranze · disegno generato dalle misure del pezzo, non sostituisce il disegno di officina", corpo: 2, colore: GRIGIO });
+  const dis = soloFlangia ? disegnoDi(soloFlangia.id) : undefined;
+  out.push({ t: "testo", x: 9, y: H - 3, testo: dis ? `Misure in mm · quote dal disegno ${dis.fonte.file.split("/").pop()} (pag. ${dis.fonte.pagina}) · non sostituisce il disegno di officina` : "Misure in mm · quote nominali senza tolleranze · disegno generato dalle misure del pezzo, non sostituisce il disegno di officina", corpo: 2, colore: GRIGIO });
   if (m.avvisi.length) out.push({ t: "testo", x: sx + 1.5, y: H - 10, testo: `Da verificare: ${m.avvisi.join(" · ")}`, corpo: 1.9, colore: GRIGIO, larghezzaMax: larghSx - 4 });
   liberaModello(m);
   return { larghezza: W, altezza: H, titolo: `Disegno ${ints.nome} ${ints.wr}`, primitive: out };
@@ -304,17 +366,22 @@ export function tavolaScheda(config: Configurazione, cat: Catalogo, dati: DatiTa
   if (eFlangia) {
     const fl = flangiaDi(cat, config.prodottoId.slice(PREFISSO_FLANGIA.length))!;
     const d = descriviFlangia(fl, cat);
+    const dis = disegnoDi(fl.id);
+    const sch = schemaFlangia(fl, sez);
     y -= 9;
     titolo("Dati");
     riga("Standard", fl.standard, stretta);
     riga("Per le misure", fl.perWR.join(", "), stretta);
     riga("Sezione della guida a × b", `${fmt(sez.a)} × ${fmt(sez.b)} mm (${sez.wr})`, stretta);
-    riga("Fonte", fl.fonte, stretta);
+    riga("Fonte delle quote", dis ? `${dis.fonte.file} · pag. ${dis.fonte.pagina}` : `${fl.fonte} (non verificata sui disegni interni)`, stretta);
     y = Math.max(y, 82);
     titolo("Misure");
-    riga("Forma e ingombro", `${d.forma} mm`);
-    riga("Spessore", `${fmt(fl.spessore)} mm`);
+    riga("Forma e ingombro", `${d.forma} mm${sch.raggioAngoli ? ` · angoli R${fmt(sch.raggioAngoli)}` : ""}`);
+    riga("Spessore", `${fmt(sch.spessore)} mm`);
     riga("Fori", `${d.fori} mm`);
+    const g = sch.gola;
+    if (g) riga("Gola per guarnizione", g.tipo === "anello" ? `Ø${fmt(g.dInt)} / Ø${fmt(g.dEst)} · prof. ${fmt(g.prof)} mm` : `${fmt(g.intA)} × ${fmt(g.intB)} / ${fmt(g.estA)} × ${fmt(g.estB)} · R${fmt(g.r)} · prof. ${fmt(g.prof)} mm`);
+    if (sch.choke) riga("Cava choke", `Ø${fmt(sch.choke.dInt)} / Ø${fmt(sch.choke.dEst)} · prof. ${fmt(sch.choke.prof)} mm`);
     if (fl.note) riga("Note", fl.note);
     titolo("Montata su");
     const prodotti = cat.prodotti.filter((p) => p.flangeCompatibili.includes(fl.id));
@@ -323,9 +390,10 @@ export function tavolaScheda(config: Configurazione, cat: Catalogo, dati: DatiTa
     for (const f of cat.finiture.filter((x) => x.zona === "esterno")) riga(f.nome, `${f.tipo} · solo esterno`);
     y += 6;
     out.push({ t: "testo", x: mar, y, testo: "Verniciatura e colore solo sull'esterno della flangia: mai all'interno, mai sulla faccia frontale di accoppiamento.", corpo: 2.7, colore: NERO, grassetto: true, larghezzaMax: colonna });
-    if (fl.daVerificare?.length || m.avvisi.length) {
+    const verifiche = dis ? [...dis.dubbi] : [...(fl.daVerificare ?? []), ...m.avvisi];
+    if (verifiche.length) {
       titolo("Da verificare");
-      for (const a of [...new Set([...(fl.daVerificare ?? []), ...m.avvisi])]) riga("•", a, colonna, 0.04);
+      for (const a of [...new Set(verifiche)]) riga("•", a, colonna, 0.04);
     }
   } else {
     const prodotto = prodottoDi(cat, config.prodottoId)!;

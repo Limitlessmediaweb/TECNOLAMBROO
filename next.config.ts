@@ -84,7 +84,7 @@ const nextConfig: NextConfig = {
   env: { TL_DEMO: DEMO ? "true" : "false" },
   // Il catalogo (catalogo/catalogo.csv) si legge alla build; incluso anche nelle funzioni che rendono
   // pagine al volo (404, menu), dove serve per sapere se mostrare Catalogo e Trattamenti.
-  outputFileTracingIncludes: { "/**": ["./catalogo/catalogo.csv"] },
+  outputFileTracingIncludes: { "/**": ["./catalogo/catalogo.csv"], "/api/dev-disegni/[nome]": ["./docs/disegni-interni/png/**"] },
   // Pagine tolte o rinominate (versione 2 del 7/10/2026 e versione finale del 27/11/2026): redirect permanenti 301.
   async redirects() {
     const family: [string, string][] = [
