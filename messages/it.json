@@ -2161,5 +2161,41 @@
       "fori": "Fori"
     },
     "nota": "Misure nominali in millimetri, dalle norme IEC 60154-2, EIA e MIL-DTL-3922. Per i fori filettati è indicato il diametro nominale della vite. Le tolleranze sono quelle della norma."
+  },
+  "homePapa": {
+    "hero": {
+      "eyebrow": "Tecnolambro · Microwave Components",
+      "title": "Guidiamo le microonde",
+      "text": "Guide d’onda e componenti a microonde, progettati e prodotti in Italia dal 1987",
+      "ctaQuote": "Richiedi preventivo",
+      "ctaConfig": "Configura un pezzo",
+      "imgAlt": "Guida d’onda flessibile dorata Tecnolambro"
+    },
+    "products": {
+      "eyebrow": "Prodotti",
+      "title": "Prodotti principali",
+      "text": "Le famiglie del catalogo Tecnolambro, standard e su misura.",
+      "flangeTitle": "Flange con modello 3D e disegno",
+      "flangeText": "Modelli rifatti dalle quote dei nostri disegni. Ogni scheda ha il disegno tecnico e la scheda PDF.",
+      "hintMouse": "Passa sopra per il 3D",
+      "hintTouch": "Tocca per il 3D",
+      "open": "Apri la scheda",
+      "allFlange": "Tutte le flange"
+    },
+    "why": {
+      "eyebrow": "Perché Tecnolambro",
+      "title": "Perché Tecnolambro",
+      "p1k": "Dal 1987",
+      "p1v": "progettiamo, costruiamo e collaudiamo guide d’onda",
+      "p2v": "sistema qualità e sistema ambientale certificati",
+      "p3k": "Progettazione e produzione in Italia",
+      "p3v": "a Miradolo Terme (PV)",
+      "p4k": "Standard e su misura",
+      "p4v": "pezzi da catalogo o costruiti sul vostro disegno"
+    },
+    "cta": {
+      "title": "Richiedi un preventivo",
+      "text": "Diteci il pezzo, la misura e la quantità: vi rispondiamo noi."
+    }
   }
 }

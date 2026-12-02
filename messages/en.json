@@ -2161,5 +2161,41 @@
       "fori": "Holes"
     },
     "nota": "Nominal dimensions in millimetres, from IEC 60154-2, EIA and MIL-DTL-3922. For threaded holes the nominal screw diameter is shown. Tolerances as per the standard."
+  },
+  "homePapa": {
+    "hero": {
+      "eyebrow": "Tecnolambro · Microwave Components",
+      "title": "We guide microwaves",
+      "text": "Waveguides and microwave components, designed and made in Italy since 1987",
+      "ctaQuote": "Request a quote",
+      "ctaConfig": "Configure a part",
+      "imgAlt": "Tecnolambro gold-plated flexible waveguide"
+    },
+    "products": {
+      "eyebrow": "Products",
+      "title": "Main products",
+      "text": "The Tecnolambro catalogue families, standard and custom.",
+      "flangeTitle": "Flanges with 3D model and drawing",
+      "flangeText": "Models rebuilt from the dimensions of our own drawings. Each page has the technical drawing and the PDF datasheet.",
+      "hintMouse": "Hover for 3D",
+      "hintTouch": "Tap for 3D",
+      "open": "Open the page",
+      "allFlange": "All flanges"
+    },
+    "why": {
+      "eyebrow": "Why Tecnolambro",
+      "title": "Why Tecnolambro",
+      "p1k": "Since 1987",
+      "p1v": "we design, build and test waveguides",
+      "p2v": "certified quality and environmental management systems",
+      "p3k": "Designed and made in Italy",
+      "p3v": "in Miradolo Terme (PV)",
+      "p4k": "Standard and custom",
+      "p4v": "catalogue parts or parts built to your drawing"
+    },
+    "cta": {
+      "title": "Request a quote",
+      "text": "Tell us the part, the size and the quantity: we will get back to you."
+    }
   }
 }

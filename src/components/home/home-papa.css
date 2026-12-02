@@ -1,0 +1,319 @@
+/*
+ * Home in 4 blocchi (components/home/HomePapa.tsx): hero A, card delle flange con 3D, «Perché Tecnolambro».
+ * Riusa la palette e le classi di home-next.css. Bottoni e badge ISO copiati da journey.css (stessi valori),
+ * così l'hero A non deve caricare tutto il CSS del percorso 3D.
+ */
+
+.sj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.15;
+  text-decoration: none;
+  transition:
+    background-color 0.3s var(--ease-out-quart),
+    border-color 0.3s var(--ease-out-quart),
+    translate 0.3s var(--ease-out-quart),
+    box-shadow 0.3s var(--ease-out-quart);
+}
+.sj-btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: translate 0.3s var(--ease-out-quart);
+}
+.sj-btn:hover {
+  translate: 0 -2px;
+}
+.sj-btn:hover svg {
+  translate: 0.25rem 0;
+}
+.sj-btn:focus-visible {
+  outline: 2px solid var(--sj-ice);
+  outline-offset: 3px;
+}
+.sj-btn--primary {
+  background: var(--sj-blue);
+  color: #fff;
+  box-shadow: 0 14px 44px rgb(0 112 189 / 0.42);
+}
+.sj-btn--primary:hover {
+  background: var(--sj-blue-hi);
+  box-shadow: 0 18px 54px rgb(0 112 189 / 0.55);
+}
+.sj-iso-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--sj-line);
+  border-radius: 999px;
+  color: var(--sj-ink);
+  letter-spacing: 0.08em;
+  transition: border-color 0.2s, color 0.2s;
+}
+.sj-iso-badge:hover {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+.sj-iso-badge svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: var(--c-accent);
+}
+
+/* ------------------------------------------------------------------ hero A */
+
+.hxa {
+  display: grid;
+  gap: clamp(1.75rem, 5vw, 4rem);
+  align-items: center;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding: calc(4rem + clamp(2rem, 6vw, 4.5rem)) var(--hx-gutter) clamp(1rem, 4vw, 3rem);
+}
+@media (min-width: 64rem) {
+  .hxa {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    min-height: min(52rem, 100svh);
+    padding-top: calc(4.5rem + 2rem);
+  }
+}
+.hxa-title {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.3rem, 9vw, 3.6rem);
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.hxa-text {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--sj-muted);
+  text-wrap: pretty;
+}
+.hxa-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(1.5rem, 4vw, 2.25rem);
+}
+.hxa-btn-ghost {
+  border-color: rgb(241 245 248 / 0.38);
+  color: var(--sj-ink);
+}
+.hxa-btn-ghost:hover {
+  border-color: var(--sj-ice);
+}
+@media (max-width: 26rem) {
+  .hxa-cta .sj-btn {
+    flex: 1 1 100%;
+  }
+}
+.hxa-foto {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 34rem);
+  overflow: hidden;
+  border-radius: 0.6rem;
+  border: 1px solid var(--sj-line);
+  aspect-ratio: 1;
+  background: #8a9a9b;
+}
+@media (max-width: 63.99rem) {
+  .hxa-foto {
+    width: min(100%, 26rem);
+    aspect-ratio: 4 / 3;
+  }
+}
+.hxa-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ------------------------------------------------------------------ flange con 3D */
+
+.hx-flange {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+.hx-flange-head .hx-lead {
+  margin-top: 0.5rem;
+}
+.hx-subtitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  line-height: 1.15;
+}
+.hx-cards--flange {
+  margin-top: 1.5rem;
+}
+@media (min-width: 64rem) {
+  .hx-cards--flange {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.hx-fcard {
+  display: grid;
+  border: 1px solid var(--sj-line);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: rgb(12 24 34 / 0.6);
+  transition: border-color 0.3s var(--ease-out-quart);
+}
+.hx-fcard:hover,
+.hx-fcard[data-attiva="1"] {
+  border-color: rgb(143 208 255 / 0.6);
+}
+.hx-fcard-art {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #f2f4f6;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.hx-fcard[data-attiva="1"] .hx-fcard-art {
+  cursor: grab;
+  touch-action: none;
+}
+.hx-fcard-art:focus-visible {
+  outline: 2px solid var(--sj-ice);
+  outline-offset: -2px;
+}
+.hx-fcard-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8%;
+}
+.hx-fcard[data-attiva="1"] .hx-fcard-img {
+  visibility: hidden;
+}
+.hx-fcard-scena {
+  position: absolute;
+  inset: 0;
+}
+.hx-fcard-scena canvas {
+  display: block;
+}
+.hx-fcard-hint {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(7 13 19 / 0.78);
+  color: #fff;
+  font-size: 0.8125rem;
+  pointer-events: none;
+}
+.hx-fcard-hint svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+.hx-hint-touch {
+  display: none;
+}
+@media (hover: none), (pointer: coarse) {
+  .hx-hint-mouse {
+    display: none;
+  }
+  .hx-hint-touch {
+    display: inline;
+  }
+}
+.hx-fcard-body {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem 1.15rem;
+  color: inherit;
+  text-decoration: none;
+}
+.hx-fcard-body:focus-visible {
+  outline: 2px solid var(--sj-ice);
+  outline-offset: -2px;
+}
+.hx-fcard-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--sj-ice);
+}
+.hx-fcard-open svg {
+  width: 1rem;
+  height: 1rem;
+}
+.hx-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+
+/* ------------------------------------------------------------------ perché */
+
+.hx-why {
+  display: grid;
+  gap: 1px;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  border: 1px solid var(--sj-line);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: var(--sj-line);
+}
+@media (min-width: 40rem) {
+  .hx-why {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 80rem) {
+  .hx-why {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.hx-why li {
+  padding: 1.25rem 1.25rem 1.4rem;
+  background: var(--sj-bg);
+}
+.hx-why-k {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--sj-ice);
+}
+.hx-why-v {
+  margin-top: 0.4rem;
+  color: var(--sj-muted);
+  line-height: 1.45;
+}
+
+@media (min-width: 64rem) {
+  .hxa-title {
+    font-size: clamp(3.4rem, 5.4vw, 5.5rem);
+  }
+}

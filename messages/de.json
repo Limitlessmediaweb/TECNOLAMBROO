@@ -2161,5 +2161,41 @@
       "fori": "Bohrungen"
     },
     "nota": "Nennmaße in Millimetern nach IEC 60154-2, EIA und MIL-DTL-3922. Bei Gewindebohrungen ist der Nenndurchmesser der Schraube angegeben. Toleranzen nach Norm."
+  },
+  "homePapa": {
+    "hero": {
+      "eyebrow": "Tecnolambro · Microwave Components",
+      "title": "Wir führen Mikrowellen",
+      "text": "Hohlleiter und Mikrowellenkomponenten, seit 1987 in Italien entwickelt und gefertigt",
+      "ctaQuote": "Angebot anfordern",
+      "ctaConfig": "Teil konfigurieren",
+      "imgAlt": "Vergoldeter flexibler Hohlleiter von Tecnolambro"
+    },
+    "products": {
+      "eyebrow": "Produkte",
+      "title": "Wichtigste Produkte",
+      "text": "Die Produktfamilien des Tecnolambro-Katalogs, Standard und nach Maß.",
+      "flangeTitle": "Flansche mit 3D-Modell und Zeichnung",
+      "flangeText": "Modelle nach den Maßen unserer eigenen Zeichnungen. Jede Seite enthält die technische Zeichnung und das PDF-Datenblatt.",
+      "hintMouse": "Mit der Maus für 3D",
+      "hintTouch": "Tippen für 3D",
+      "open": "Seite öffnen",
+      "allFlange": "Alle Flansche"
+    },
+    "why": {
+      "eyebrow": "Warum Tecnolambro",
+      "title": "Warum Tecnolambro",
+      "p1k": "Seit 1987",
+      "p1v": "entwickeln, bauen und prüfen wir Hohlleiter",
+      "p2v": "zertifiziertes Qualitäts- und Umweltmanagementsystem",
+      "p3k": "Entwicklung und Fertigung in Italien",
+      "p3v": "in Miradolo Terme (PV)",
+      "p4k": "Standard und nach Maß",
+      "p4v": "Katalogteile oder nach Ihrer Zeichnung gefertigt"
+    },
+    "cta": {
+      "title": "Angebot anfordern",
+      "text": "Nennen Sie uns Teil, Größe und Menge: Wir melden uns bei Ihnen."
+    }
   }
 }

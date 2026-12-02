@@ -25,7 +25,7 @@ const FORMATS = ["STEP", "IGES", "STL", "PDF", "DWG", "DXF"];
  * Sfondo fotografico di una sezione o di un riquadro (public/foto/sfondi, 29/11/2026), con velo scuro
  * sopra (CSS .hx-bg::after) perché il testo resti leggibile. Lazy: si scarica solo vicino allo schermo.
  */
-function Backdrop({ src, position }: { src: string; position?: string }) {
+export function Backdrop({ src, position }: { src: string; position?: string }) {
   return (
     <span className="hx-bg" aria-hidden="true">
       <Image src={src} alt="" fill sizes="100vw" loading="lazy" style={position ? { objectPosition: position } : undefined} />
@@ -38,7 +38,7 @@ function Backdrop({ src, position }: { src: string; position?: string }) {
  * taglio per tutte), poi la foto vera (public/foto/prodotti-home/<tipo>.webp), poi il render 3D del
  * configuratore (public/render/home-<tipo>.webp). Senza nessuna resta il disegno a linee.
  */
-function cardImage(type: PartType): { src: string; kind: "studio" | "photo" | "render" } | null {
+export function cardImage(type: PartType): { src: string; kind: "studio" | "photo" | "render" } | null {
   const studio = STUDIO_PART[type];
   if (studio && publicExists(studio)) return { src: studio, kind: "studio" };
   const photo = `/foto/prodotti-home/${type}.webp`;

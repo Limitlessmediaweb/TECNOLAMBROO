@@ -2161,5 +2161,41 @@
       "fori": "孔"
     },
     "nota": "标称尺寸，单位毫米，依据 IEC 60154-2、EIA 和 MIL-DTL-3922。螺纹孔给出螺钉公称直径。公差按标准执行。"
+  },
+  "homePapa": {
+    "hero": {
+      "eyebrow": "Tecnolambro · Microwave Components",
+      "title": "我们引导微波",
+      "text": "波导与微波元件，自 1987 年起在意大利设计和制造",
+      "ctaQuote": "索取报价",
+      "ctaConfig": "配置零件",
+      "imgAlt": "Tecnolambro 镀金软波导"
+    },
+    "products": {
+      "eyebrow": "产品",
+      "title": "主要产品",
+      "text": "Tecnolambro 目录中的产品系列，标准件与定制件。",
+      "flangeTitle": "带 3D 模型和图纸的法兰",
+      "flangeText": "模型按我们自己图纸上的尺寸重建。每个页面都有技术图纸和 PDF 数据表。",
+      "hintMouse": "鼠标悬停查看 3D",
+      "hintTouch": "点击查看 3D",
+      "open": "打开页面",
+      "allFlange": "全部法兰"
+    },
+    "why": {
+      "eyebrow": "为什么选择 Tecnolambro",
+      "title": "为什么选择 Tecnolambro",
+      "p1k": "始于 1987 年",
+      "p1v": "我们设计、制造并测试波导",
+      "p2v": "质量管理体系和环境管理体系均已认证",
+      "p3k": "在意大利设计和生产",
+      "p3v": "位于 Miradolo Terme (PV)",
+      "p4k": "标准件与定制件",
+      "p4v": "目录零件或按您的图纸制造"
+    },
+    "cta": {
+      "title": "索取报价",
+      "text": "告诉我们零件、尺寸和数量，我们会回复您。"
+    }
   }
 }

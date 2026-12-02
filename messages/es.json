@@ -2161,5 +2161,41 @@
       "fori": "Agujeros"
     },
     "nota": "Medidas nominales en milímetros, según IEC 60154-2, EIA y MIL-DTL-3922. Para los agujeros roscados se indica el diámetro nominal del tornillo. Tolerancias según la norma."
+  },
+  "homePapa": {
+    "hero": {
+      "eyebrow": "Tecnolambro · Microwave Components",
+      "title": "Guiamos las microondas",
+      "text": "Guías de onda y componentes de microondas, diseñados y fabricados en Italia desde 1987",
+      "ctaQuote": "Solicitar presupuesto",
+      "ctaConfig": "Configurar una pieza",
+      "imgAlt": "Guía de onda flexible dorada Tecnolambro"
+    },
+    "products": {
+      "eyebrow": "Productos",
+      "title": "Productos principales",
+      "text": "Las familias del catálogo Tecnolambro, estándar y a medida.",
+      "flangeTitle": "Bridas con modelo 3D y plano",
+      "flangeText": "Modelos rehechos a partir de las cotas de nuestros planos. Cada ficha incluye el plano técnico y la ficha en PDF.",
+      "hintMouse": "Pasa el ratón para el 3D",
+      "hintTouch": "Toca para el 3D",
+      "open": "Abrir la ficha",
+      "allFlange": "Todas las bridas"
+    },
+    "why": {
+      "eyebrow": "Por qué Tecnolambro",
+      "title": "Por qué Tecnolambro",
+      "p1k": "Desde 1987",
+      "p1v": "diseñamos, fabricamos y probamos guías de onda",
+      "p2v": "sistemas de calidad y medioambiental certificados",
+      "p3k": "Diseño y fabricación en Italia",
+      "p3v": "en Miradolo Terme (PV)",
+      "p4k": "Estándar y a medida",
+      "p4v": "piezas de catálogo o fabricadas según su plano"
+    },
+    "cta": {
+      "title": "Solicitar un presupuesto",
+      "text": "Díganos la pieza, la medida y la cantidad: le respondemos nosotros."
+    }
   }
 }
