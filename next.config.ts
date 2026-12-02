@@ -167,8 +167,11 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // inlineCss provato il 03/12/2026 e tolto: il CSS finiva due volte nella pagina (style + dati RSC), FCP peggiore
   images: {
     formats: ["image/avif", "image/webp"],
+    // 60: foto dell'hero A (più leggera su telefono); 75: tutte le altre (valore predefinito)
+    qualities: [60, 75],
   },
   turbopack: {
     rules: {

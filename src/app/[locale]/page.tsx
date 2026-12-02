@@ -20,7 +20,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
   return (
-    <div className="hx" data-tone="dark" data-hero="a">
+    <div className="hx" data-tone="dark" data-hero="a" data-gsap-dopo>
       <HeroA />
       <HomePapa />
     </div>

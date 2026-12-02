@@ -88,7 +88,7 @@
 }
 .hxa-title {
   margin-top: 1rem;
-  font-family: var(--font-display);
+  font-family: var(--font-titolo), var(--font-display);
   font-weight: 800;
   font-size: clamp(2.3rem, 9vw, 3.6rem);
   overflow-wrap: normal;
@@ -137,8 +137,9 @@
 }
 @media (max-width: 63.99rem) {
   .hxa-foto {
-    width: min(100%, 26rem);
-    aspect-ratio: 4 / 3;
+    width: min(64%, 20rem);
+    aspect-ratio: 1;
+    justify-self: start;
   }
 }
 .hxa-foto img {
@@ -316,4 +317,9 @@
   .hxa-title {
     font-size: clamp(3.4rem, 5.4vw, 5.5rem);
   }
+}
+
+.hxa-foto picture {
+  display: block;
+  height: 100%;
 }

@@ -13,6 +13,19 @@ export const archivo = localFont({
   display: "swap",
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
   adjustFontFallback: "Arial",
+  // niente preload (03/12/2026): sopra la piega della home basta il font del titolo qui sotto, 6 KB invece di 72
+  preload: false,
+});
+
+/**
+ * Titolo dell'hero A: Archivo statico 800 (istanza del variabile a wdth 100), solo latino, 6 KB, con preload.
+ * Creato con fontTools da archivo-var-latin.woff2 (varLib.instancer + subset).
+ */
+export const archivoTitolo = localFont({
+  src: [{ path: "./fonts/archivo-800-titolo.woff2", weight: "800", style: "normal" }],
+  variable: "--font-titolo",
+  display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 /** IBM Plex Sans variabile: wght 400-600. */
@@ -36,4 +49,4 @@ export const plexMono = localFont({
   adjustFontFallback: false,
 });
 
-export const fontVariables = `${archivo.variable} ${plexSans.variable} ${plexMono.variable}`;
+export const fontVariables = `${archivo.variable} ${archivoTitolo.variable} ${plexSans.variable} ${plexMono.variable}`;

@@ -13,8 +13,22 @@ type Cleanup = void | (() => void);
 let kitPromise: Promise<GsapKit> | null = null;
 /** Carica (una volta) GSAP + plugin registrati. */
 export function loadGsap(): Promise<GsapKit> {
-  kitPromise ??= import("./gsap-core");
+  kitPromise ??= dopoIlCaricamento().then(() => import("./gsap-core"));
   return kitPromise;
+}
+
+/**
+ * Pagine leggere (home con hero A, `data-gsap-dopo` nella pagina, 03/12/2026): GSAP arriva solo dopo
+ * l'evento load e un momento libero, così non compete con la foto dell'hero e i font (LCP su telefono).
+ * Le animazioni sopra la piega di quella pagina non dipendono da GSAP.
+ */
+function dopoIlCaricamento(): Promise<void> {
+  if (typeof document === "undefined" || !document.querySelector("[data-gsap-dopo]")) return Promise.resolve();
+  return new Promise((ok) => {
+    const libero = () => ("requestIdleCallback" in window ? window.requestIdleCallback(() => ok(), { timeout: 2000 }) : setTimeout(ok, 600));
+    if (document.readyState === "complete") libero();
+    else window.addEventListener("load", libero, { once: true });
+  });
 }
 
 /** Condizioni usate con gsap.matchMedia() in tutti i componenti */

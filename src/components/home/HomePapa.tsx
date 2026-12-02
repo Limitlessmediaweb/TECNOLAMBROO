@@ -1,4 +1,6 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { LocalLink as Link } from "@/components/ui/LocalLink";
@@ -208,12 +210,16 @@ export async function HomePapa() {
   );
 }
 
+/** Foto dell'hero per telefono, letta alla build (la home è statica). */
+const FOTO_TELEFONO = `data:image/avif;base64,${readFileSync(join(process.cwd(), "public", "foto", "hero-a", "flessibile-dorata-480.avif")).toString("base64")}`;
+
 /**
  * Hero A «leggera»: titolo, sottotitolo, due bottoni e a destra una foto statica (WebP/AVIF da
  * next/image, con priorità). Niente 3D né animazioni sopra la piega.
  */
 export async function HeroA() {
   const t = await getTranslations("homePapa.hero");
+  const { props: fotoComputer } = getImageProps({ src: "/foto/hero-a/flessibile-dorata.webp", alt: t("imgAlt"), width: 1200, height: 1200, quality: 60, sizes: "36vw", fetchPriority: "high", loading: "eager" });
   return (
     <section className="hxa" aria-labelledby="hxa-title">
       <div className="hxa-copy">
@@ -233,7 +239,13 @@ export async function HeroA() {
         </div>
       </div>
       <div className="hxa-foto">
-        <Image src="/foto/hero-a/flessibile-dorata.webp" alt={t("imgAlt")} width={1200} height={1200} priority fetchPriority="high" sizes="(min-width: 64rem) 40vw, (min-width: 40rem) 60vw, 82vw" />
+        <picture>
+          {/* telefono e tablet: foto piccola (AVIF 480 px, 5 KB) dentro l'HTML, si vede insieme al testo senza
+              aspettare la rete (LCP). Computer: next/image normale, AVIF/WebP alla misura giusta. */}
+          <source media="(max-width: 63.99rem)" type="image/avif" srcSet={FOTO_TELEFONO} />
+          {/* eslint-disable-next-line jsx-a11y/alt-text -- props (alt incluso) da getImageProps */}
+          <img {...fotoComputer} />
+        </picture>
       </div>
     </section>
   );
