@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { LocalLink as Link } from "@/components/ui/LocalLink";
 import { localizedHref } from "@/components/ui/TrackedLink";
+import { InlineScript } from "@/components/ui/InlineScript";
 import type { Locale } from "@/i18n/routing";
 import { CERTIFICATIONS } from "@/data/certifications";
 import { COMPANY, whatsappHref } from "@/data/site";
@@ -222,6 +223,8 @@ export async function HeroA() {
   const { props: fotoComputer } = getImageProps({ src: "/foto/hero-a/flessibile-dorata.webp", alt: t("imgAlt"), width: 1200, height: 1200, quality: 60, sizes: "36vw", fetchPriority: "high", loading: "eager" });
   return (
     <section className="hxa" aria-labelledby="hxa-title">
+      {/* header scuro già al primo disegno (DarkHeaderSync lo farebbe solo dopo l'idratazione: niente lampo chiaro) */}
+      <InlineScript html={'document.documentElement.dataset.darkHeader="on"'} />
       <div className="hxa-copy">
         <p className="hx-eyebrow">{t("eyebrow")}</p>
         <h1 id="hxa-title" className="hxa-title">
