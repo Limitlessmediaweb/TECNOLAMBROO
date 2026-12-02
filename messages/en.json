@@ -1539,7 +1539,6 @@
       "final": "How many pieces do you need?",
       "item_cover": "Which cover do you need?",
       "item_gasket": "Which gasket do you need?",
-      "item_castbend": "Which cast bend do you need?",
       "item_shim": "Which shim do you need?",
       "item_coax": "Which waveguide-to-coax transition do you need?"
     },
@@ -1735,16 +1734,10 @@
         "short": "Silicone 60 ShA",
         "tag": "GASKET"
       },
-      "castbend": {
-        "name": "Cast bend",
-        "short": "Compact cast bend, on request"
-      },
       "coverDesc": "{w} × {h} mm · height {t} mm · blue LDPE",
       "gasketDesc": "{w} × {h} mm · section {s} mm · silicone 60 ShA",
       "other": "Other sizes and other flanges: on request.",
       "onRequest": "On request",
-      "castBody": "Cast bends are made on request. Choose size and plane: we reply with the drawing and the quotation.",
-      "castNo3d": "For this part the 3D model and the dimensions come with the quotation.",
       "shim": {
         "name": "Shim",
         "short": "0.2 mm sheet between flanges",
@@ -2096,7 +2089,10 @@
       "piana": "plain",
       "gola": "with gasket groove",
       "choke": "choke"
-    }
+    },
+    "suRichiestaTitolo": "Drawing available on request",
+    "suRichiestaTesto": "The 3D appears when you pick a flange with a verified drawing. The part drawing and datasheet come with the quotation.",
+    "flangia3d": "3D of flange {nome}, with dimensions from our drawings."
   },
   "schede": {
     "codiceBase": "Reference: {id}",
@@ -2112,7 +2108,29 @@
     "tutteFlange": "All flanges with dimensions",
     "finiture": "Finishes",
     "anteprima": "3D preview and downloads",
-    "configura": "Configure this part"
+    "configura": "Configure this part",
+    "suRichiestaTitolo": "Drawing available on request",
+    "suRichiestaTesto": "For this part, drawing and datasheet come with the quotation.",
+    "richiedi": "Request a quote",
+    "scaricaDisegno": "Technical drawing (PDF)",
+    "scaricaScheda": "Datasheet (PDF)",
+    "flangia": "Flange {sigla}",
+    "norma": "Standard",
+    "perGuida": "For waveguide",
+    "ingombro": "Outline",
+    "spessore": "Thickness",
+    "fori": "Holes",
+    "gola": "Gasket groove",
+    "choke": "Choke groove",
+    "tipo": "Type",
+    "tipoPiana": "Flat",
+    "tipoGola": "With groove",
+    "tipoChoke": "Choke",
+    "montataSu": "Fitted on",
+    "apri": "Details",
+    "tutte": "All flanges",
+    "quoteNota": "Dimensions in mm from our drawings. The approved drawing governs production.",
+    "codice": "Code"
   },
   "flangePage": {
     "title": "Flanges",

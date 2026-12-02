@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, FileDown, Link2, Minus, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Link2, Minus, Plus } from "lucide-react";
 import { useClientLocale, useT } from "@/lib/client-i18n";
 import { cn } from "@/lib/cn";
 import { addItem } from "@/lib/request";
@@ -11,6 +11,9 @@ import type { Configurazione, OpzioneFinitura, Prodotto } from "@/data/types";
 import { REGOLE_PARAMETRI, UNITA_PARAMETRI, type RegolaParametro } from "@/data/prodotti";
 import type { FlangiaDati } from "@/data/flange";
 import { Viewer3D } from "@/3d/Viewer3D";
+import { CATALOGO, configurazioneFlangia } from "@/3d/dati";
+import { flangiaVerificata } from "@/3d/verificati";
+import { DisegnoSuRichiesta } from "@/components/schede/RichiediPezzo";
 import {
   FAMIGLIE_CON_PRODOTTI,
   PRODOTTI_ATTIVI,
@@ -106,6 +109,7 @@ export default function ConfiguratoreSemplice({ requestPath }: { requestPath: st
   const nomeFinitura = (f: OpzioneFinitura) => tOr(t, `finiture.${f.id}`, f.nome);
   const mm = (v: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(v);
   const codice = useMemo(() => codicePezzo(cfg), [cfg]);
+  const flangia3d = [cfg.flangiaA, cfg.flangiaB].filter(flangiaVerificata).map((id) => flangia(id)).find(Boolean);
   const valido = PASSI.map((_, i) => passoValido(p, cfg, i));
 
   const vai = (n: number) => {
@@ -421,14 +425,6 @@ export default function ConfiguratoreSemplice({ requestPath }: { requestPath: st
           <textarea id={`${uid}-note`} rows={3} className="input resize-y" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("notePlaceholder")} maxLength={3000} />
         </div>
         <div className="flex flex-wrap gap-3">
-          <a href={`/download/disegno/${p.id}.pdf`} className="btn btn-ghost btn-sm" data-download="disegno">
-            <FileDown aria-hidden="true" className="size-4" strokeWidth={1.75} />
-            {t("scaricaDisegno")}
-          </a>
-          <a href={`/download/scheda/${p.id}.pdf`} className="btn btn-ghost btn-sm" data-download="scheda">
-            <FileDown aria-hidden="true" className="size-4" strokeWidth={1.75} />
-            {t("scaricaScheda")}
-          </a>
           <button type="button" className="btn btn-ghost btn-sm" onClick={copiaLink}>
             <Link2 aria-hidden="true" className="size-4" strokeWidth={1.75} />
             {copiato ? t("linkCopiato") : t("copiaLink")}
@@ -484,7 +480,18 @@ export default function ConfiguratoreSemplice({ requestPath }: { requestPath: st
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]">
         {/* anteprima 3D: sopra su telefono, a lato su PC */}
         <aside className="grid gap-3 lg:sticky lg:top-24 lg:order-2" aria-label={t("anteprima")}>
-          <Viewer3D config={cfg} />
+          {/* 3D solo per le flange rifatte dai nostri disegni e senza dubbi (src/3d/verificati.ts):
+              il pezzo intero non ha ancora quote verificate, quindi si vede la flangia scelta */}
+          {flangia3d ? (
+            <>
+              <Viewer3D config={configurazioneFlangia(CATALOGO, flangia3d)} vista="iso" />
+              <p className="text-xs text-muted">{t("flangia3d", { nome: flangia3d.nome })}</p>
+            </>
+          ) : (
+            <DisegnoSuRichiesta titolo={t("suRichiestaTitolo")} testo={t("suRichiestaTesto")}>
+              {null}
+            </DisegnoSuRichiesta>
+          )}
           <p className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
             <span className="font-semibold">{nomeProdotto(p)}</span>
             <span className="font-mono text-xs text-muted">{cfg.wr}</span>

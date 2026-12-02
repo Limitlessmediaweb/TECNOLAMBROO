@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { FileDown } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 import { intlLocale } from "@/i18n/locales";
 import { pageMetadata, breadcrumbsFor } from "@/lib/page";
@@ -9,7 +8,9 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Viewer3D } from "@/3d/Viewer3D";
 import { FLANGE, flangiaUsabile } from "@/data/flange";
 import { WR } from "@/data/wr";
-import { configDefault, prodotto } from "@/lib/configurazione";
+import { CATALOGO, configurazioneFlangia } from "@/3d/dati";
+import { flangiaVerificata } from "@/3d/verificati";
+import { LocalLink as Link } from "@/components/ui/LocalLink";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/flange">): Promise<Metadata> {
   const { locale } = await params;
@@ -26,8 +27,9 @@ export default async function FlangePage({ params }: PageProps<"/[locale]/flange
   const t = await getTranslations("flangePage");
   const nf = new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 2 });
   const misure = WR.filter((w) => FLANGE.some((f) => flangiaUsabile(f) && f.perWR.includes(w.id)));
-  const dritto = prodotto("dritto");
-  const esempio = dritto ? { ...configDefault(dritto, "WR-90"), flangiaA: "UBR-100", flangiaB: "UBR-100" } : null;
+  // esempio: una flangia rifatta dai nostri disegni e verificata (src/3d/verificati.ts)
+  const ubr = FLANGE.find((f) => f.id === "UBR-100");
+  const esempio = ubr && flangiaVerificata(ubr.id) ? configurazioneFlangia(CATALOGO, ubr) : null;
 
   return (
     <>
@@ -56,16 +58,6 @@ export default async function FlangePage({ params }: PageProps<"/[locale]/flange
         </div>
         <aside className="grid content-start gap-4 lg:col-span-5" aria-label={t("anteprima")}>
           {esempio ? <Viewer3D config={esempio} quote vista="fronte" /> : null}
-          <div className="flex flex-wrap gap-3">
-            <a href="/download/disegno/flange.pdf" className="btn btn-ghost btn-sm" data-download="disegno">
-              <FileDown aria-hidden="true" className="size-4" strokeWidth={1.75} />
-              {t("scaricaDisegno")}
-            </a>
-            <a href="/download/scheda/flange.pdf" className="btn btn-ghost btn-sm" data-download="scheda">
-              <FileDown aria-hidden="true" className="size-4" strokeWidth={1.75} />
-              {t("scaricaScheda")}
-            </a>
-          </div>
         </aside>
       </section>
 
@@ -102,7 +94,10 @@ export default async function FlangePage({ params }: PageProps<"/[locale]/flange
                       return (
                         <tr key={f.id} className="border-t border-line" data-flangia={f.id}>
                           <th scope="row" className="px-3 py-2 font-mono font-semibold">
-                            {f.nome}
+                            <Link href={{ pathname: "/flange/[id]", params: { id: f.id } }} className="underline decoration-line-strong underline-offset-4 hover:decoration-accent">
+                              {f.nome}
+                            </Link>
+                            {flangiaVerificata(f.id) ? <span className="ml-2 rounded-full bg-accent/10 px-2 py-0.5 font-sans text-[0.6875rem] font-semibold text-accent">3D</span> : null}
                           </th>
                           <td className="px-3 py-2">{f.standard}</td>
                           <td className="px-3 py-2">{t(`stili.${f.stile}`)}</td>

@@ -1539,7 +1539,6 @@
       "final": "¿Cuántas piezas necesita?",
       "item_cover": "¿Qué tapa necesita?",
       "item_gasket": "¿Qué junta necesita?",
-      "item_castbend": "¿Qué codo de fundición necesita?",
       "item_shim": "¿Qué shim necesitas?",
       "item_coax": "¿Qué transición guía-coaxial necesitas?"
     },
@@ -1735,16 +1734,10 @@
         "short": "Silicona 60 ShA",
         "tag": "JUNTA"
       },
-      "castbend": {
-        "name": "Codo de fundición",
-        "short": "Codo compacto fundido, bajo pedido"
-      },
       "coverDesc": "{w} × {h} mm · altura {t} mm · LDPE azul",
       "gasketDesc": "{w} × {h} mm · sección {s} mm · silicona 60 ShA",
       "other": "Otros tamaños y otras bridas: bajo pedido.",
       "onRequest": "Bajo pedido",
-      "castBody": "El codo de fundición se fabrica bajo pedido. Elija tamaño y plano: le respondemos con el plano y el presupuesto.",
-      "castNo3d": "Para esta pieza el modelo 3D y las cotas llegan con el presupuesto.",
       "shim": {
         "name": "Shim",
         "short": "Lámina de 0,2 mm entre bridas",
@@ -2096,7 +2089,10 @@
       "piana": "plana",
       "gola": "con ranura para junta",
       "choke": "choke"
-    }
+    },
+    "suRichiestaTitolo": "Plano disponible bajo pedido",
+    "suRichiestaTesto": "El 3D aparece al elegir una brida con plano verificado. El plano y la ficha de la pieza llegan con el presupuesto.",
+    "flangia3d": "3D de la brida {nome}, con las cotas de nuestros planos."
   },
   "schede": {
     "codiceBase": "Referencia: {id}",
@@ -2112,7 +2108,29 @@
     "tutteFlange": "Todas las bridas con sus medidas",
     "finiture": "Acabados",
     "anteprima": "Vista 3D y descargas",
-    "configura": "Configurar esta pieza"
+    "configura": "Configurar esta pieza",
+    "suRichiestaTitolo": "Plano disponible bajo pedido",
+    "suRichiestaTesto": "Para esta pieza, el plano y la ficha técnica llegan junto con el presupuesto.",
+    "richiedi": "Solicitar presupuesto",
+    "scaricaDisegno": "Plano técnico (PDF)",
+    "scaricaScheda": "Ficha técnica (PDF)",
+    "flangia": "Brida {sigla}",
+    "norma": "Norma",
+    "perGuida": "Para guía",
+    "ingombro": "Dimensiones exteriores",
+    "spessore": "Espesor",
+    "fori": "Agujeros",
+    "gola": "Ranura para junta",
+    "choke": "Ranura choke",
+    "tipo": "Tipo",
+    "tipoPiana": "Plana",
+    "tipoGola": "Con ranura",
+    "tipoChoke": "Choke",
+    "montataSu": "Montada en",
+    "apri": "Ficha",
+    "tutte": "Todas las bridas",
+    "quoteNota": "Cotas en mm de nuestros planos. Para la producción vale el plano aprobado.",
+    "codice": "Código"
   },
   "flangePage": {
     "title": "Bridas",

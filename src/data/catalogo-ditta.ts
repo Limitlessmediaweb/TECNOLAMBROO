@@ -109,18 +109,6 @@ export const GASKETS: readonly GasketRow[] = [
   { code: "TLG-CPR284G-HALF", wr: "WR-284", flange: "CPR284G", w: 88.6, h: 50.6, section: 1.76, profile: "half" },
 ];
 
-/* ---------------------------------------------------------------- cast bend */
-
-/**
- * Curve fuse compatte ("cast bend", a gradini). A oggi non ci sono quote nostre pubblicabili: la
- * famiglia è "su richiesta". Misure viste nel materiale: WR-284 piano E (alluminio) e WR-229 (solo
- * file CorelDRAW, da confermare).
- */
-export const CAST_BEND_SIZES: readonly { wr: string; planes: readonly Plane[] }[] = [
-  { wr: "WR-284", planes: ["E"] },
-  { wr: "WR-229", planes: ["E", "H"] },
-];
-
 /* ======================================================================
  * Famiglie in guida rigida aggiunte il 26/11/2026 (datasheet di catalogo nella cartella
  * "DATASHEET CURVE Disass TRANS GUIDA CAVO ECC ECC"). Ogni riga = un datasheet nostro.

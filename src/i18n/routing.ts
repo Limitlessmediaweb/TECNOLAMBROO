@@ -37,6 +37,7 @@ export const routing = defineRouting({
     "/termini": Record<Locale, string>;
     "/cookie": Record<Locale, string>;
     "/flange": Record<Locale, string>;
+    "/flange/[id]": Record<Locale, string>;
     "/configuratore": Record<Locale, string>;
     "/shop/richiesta": Record<Locale, string>;
     "/shop/richiesta/inviata": Record<Locale, string>;
@@ -46,4 +47,4 @@ export const routing = defineRouting({
 export type AppPathname = keyof typeof routing.pathnames;
 
 /** Rotte senza parametri, usabili come stringa nei link. */
-export type StaticPathname = Exclude<AppPathname, "/prodotti/[famiglia]" | "/prodotti/guida-flessibile/[wr]">;
+export type StaticPathname = Exclude<AppPathname, "/prodotti/[famiglia]" | "/prodotti/guida-flessibile/[wr]" | "/flange/[id]">;

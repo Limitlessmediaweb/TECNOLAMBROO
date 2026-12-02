@@ -1539,7 +1539,6 @@
       "final": "Wie viele Stück benötigen Sie?",
       "item_cover": "Welche Abdeckung benötigen Sie?",
       "item_gasket": "Welche Dichtung benötigen Sie?",
-      "item_castbend": "Welchen Gussbogen benötigen Sie?",
       "item_shim": "Welchen Shim brauchen Sie?",
       "item_coax": "Welchen Hohlleiter-Koax-Übergang brauchen Sie?"
     },
@@ -1735,16 +1734,10 @@
         "short": "Silikon 60 ShA",
         "tag": "DICHTUNG"
       },
-      "castbend": {
-        "name": "Gussbogen",
-        "short": "Kompakter gegossener Bogen, auf Anfrage"
-      },
       "coverDesc": "{w} × {h} mm · Höhe {t} mm · LDPE blau",
       "gasketDesc": "{w} × {h} mm · Querschnitt {s} mm · Silikon 60 ShA",
       "other": "Andere Größen und andere Flansche: auf Anfrage.",
       "onRequest": "Auf Anfrage",
-      "castBody": "Gussbögen fertigen wir auf Anfrage. Wählen Sie Größe und Ebene: Wir antworten mit Zeichnung und Angebot.",
-      "castNo3d": "Für dieses Teil kommen 3D-Modell und Maße mit dem Angebot.",
       "shim": {
         "name": "Shim",
         "short": "0,2-mm-Blech zwischen den Flanschen",
@@ -2096,7 +2089,10 @@
       "piana": "glatt",
       "gola": "mit Dichtungsnut",
       "choke": "Choke"
-    }
+    },
+    "suRichiestaTitolo": "Zeichnung auf Anfrage",
+    "suRichiestaTesto": "Das 3D erscheint, wenn Sie einen Flansch mit geprüfter Zeichnung wählen. Zeichnung und Datenblatt des Teils kommen mit dem Angebot.",
+    "flangia3d": "3D des Flansches {nome}, mit den Maßen aus unseren Zeichnungen."
   },
   "schede": {
     "codiceBase": "Referenz: {id}",
@@ -2112,7 +2108,29 @@
     "tutteFlange": "Alle Flansche mit Maßen",
     "finiture": "Oberflächen",
     "anteprima": "3D-Vorschau und Downloads",
-    "configura": "Dieses Teil konfigurieren"
+    "configura": "Dieses Teil konfigurieren",
+    "suRichiestaTitolo": "Zeichnung auf Anfrage",
+    "suRichiestaTesto": "Für dieses Teil erhalten Sie Zeichnung und Datenblatt zusammen mit dem Angebot.",
+    "richiedi": "Angebot anfordern",
+    "scaricaDisegno": "Technische Zeichnung (PDF)",
+    "scaricaScheda": "Datenblatt (PDF)",
+    "flangia": "Flansch {sigla}",
+    "norma": "Norm",
+    "perGuida": "Für Hohlleiter",
+    "ingombro": "Außenmaße",
+    "spessore": "Dicke",
+    "fori": "Bohrungen",
+    "gola": "Dichtungsnut",
+    "choke": "Choke-Nut",
+    "tipo": "Typ",
+    "tipoPiana": "Flach",
+    "tipoGola": "Mit Nut",
+    "tipoChoke": "Choke",
+    "montataSu": "Verbaut an",
+    "apri": "Details",
+    "tutte": "Alle Flansche",
+    "quoteNota": "Maße in mm aus unseren Zeichnungen. Für die Fertigung gilt die freigegebene Zeichnung.",
+    "codice": "Code"
   },
   "flangePage": {
     "title": "Flansche",

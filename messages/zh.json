@@ -1539,7 +1539,6 @@
       "final": "需要多少件？",
       "item_cover": "您需要哪种法兰盖？",
       "item_gasket": "您需要哪种密封垫？",
-      "item_castbend": "您需要哪种铸造弯头？",
       "item_shim": "您需要哪种垫片？",
       "item_coax": "您需要哪种波导同轴转换？"
     },
@@ -1735,16 +1734,10 @@
         "short": "硅胶 60 ShA",
         "tag": "密封垫"
       },
-      "castbend": {
-        "name": "铸造弯头",
-        "short": "紧凑型铸造弯头，按需定制"
-      },
       "coverDesc": "{w} × {h} mm · 高 {t} mm · 蓝色 LDPE",
       "gasketDesc": "{w} × {h} mm · 截面 {s} mm · 硅胶 60 ShA",
       "other": "其他规格和其他法兰：按需定制。",
       "onRequest": "按需定制",
-      "castBody": "铸造弯头按需定制。请选择规格和平面：我们将回复图纸和报价。",
-      "castNo3d": "该零件的 3D 模型和尺寸将随报价提供。",
       "shim": {
         "name": "垫片",
         "short": "法兰之间的 0.2 mm 薄片",
@@ -2096,7 +2089,10 @@
       "piana": "平面",
       "gola": "带密封槽",
       "choke": "扼流"
-    }
+    },
+    "suRichiestaTitolo": "图纸可按需提供",
+    "suRichiestaTesto": "选择带有已验证图纸的法兰时会显示 3D。零件图纸和技术资料随报价一并提供。",
+    "flangia3d": "法兰 {nome} 的 3D，尺寸取自我们的图纸。"
   },
   "schede": {
     "codiceBase": "参考：{id}",
@@ -2112,7 +2108,29 @@
     "tutteFlange": "全部法兰及尺寸",
     "finiture": "表面处理",
     "anteprima": "3D 预览与下载",
-    "configura": "配置此部件"
+    "configura": "配置此部件",
+    "suRichiestaTitolo": "图纸可按需提供",
+    "suRichiestaTesto": "此零件的图纸和技术资料将随报价一并提供。",
+    "richiedi": "索取报价",
+    "scaricaDisegno": "技术图纸 (PDF)",
+    "scaricaScheda": "技术资料 (PDF)",
+    "flangia": "法兰 {sigla}",
+    "norma": "标准",
+    "perGuida": "适用波导",
+    "ingombro": "外形尺寸",
+    "spessore": "厚度",
+    "fori": "孔",
+    "gola": "密封槽",
+    "choke": "扼流槽",
+    "tipo": "类型",
+    "tipoPiana": "平面",
+    "tipoGola": "带密封槽",
+    "tipoChoke": "扼流",
+    "montataSu": "用于",
+    "apri": "详情",
+    "tutte": "全部法兰",
+    "quoteNota": "尺寸单位为毫米，取自我们的图纸。生产以批准的图纸为准。",
+    "codice": "代码"
   },
   "flangePage": {
     "title": "法兰",

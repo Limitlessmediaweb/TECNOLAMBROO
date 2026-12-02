@@ -1,10 +1,11 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowRight, FileDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Prodotto } from "@/data/types";
 import { REGOLE_PARAMETRI, UNITA_PARAMETRI } from "@/data/prodotti";
-import { Viewer3D } from "@/3d/Viewer3D";
+import { DisegnoSuRichiesta, RichiediPezzo } from "@/components/schede/RichiediPezzo";
+import { localizedHref } from "@/components/ui/TrackedLink";
 import { LocalLink as Link } from "@/components/ui/LocalLink";
-import { configDefault, finiturePer, flangePer, misurePer, unaSolaFlangia } from "@/lib/configurazione";
+import { finiturePer, flangePer, misurePer, unaSolaFlangia } from "@/lib/configurazione";
 import { intlLocale } from "@/i18n/locales";
 
 const GRUPPI = [
@@ -15,8 +16,8 @@ const GRUPPI = [
 ] as const;
 
 /**
- * Scheda di un prodotto (pagine famiglia): dati, misure, flange compatibili, finiture, anteprima 3D
- * con le quote e i due download (disegno e scheda, generati dalla parte B). Nessuna immagine.
+ * Scheda di un prodotto (pagine famiglia): dati, misure, flange compatibili, finiture, «Disegno
+ * disponibile su richiesta» con «Richiedi preventivo» (i prodotti non hanno ancora 3D verificato) e «Configura».
  */
 export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel = 2 }: { prodotto: Prodotto; configurePath: string; headingLevel?: 2 | 3 }) {
   const t = await getTranslations("schede");
@@ -27,7 +28,7 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
   const tOr = (key: string, fallback: string) => (c.has(key) ? c(key) : fallback);
   const nome = tOr(`prodotti.${p.id}`, p.nome);
   const misure = misurePer(p);
-  const cfg = configDefault(p);
+  const requestPath = await localizedHref("/shop/richiesta");
   // flange compatibili per gruppo di norma, con le misure in cui ci sono
   const flangeGruppi = new Map<string, Set<string>>();
   for (const w of misure) for (const f of flangePer(p, w.id)) flangeGruppi.set(f.famigliaNorma, (flangeGruppi.get(f.famigliaNorma) ?? new Set()).add(f.standard));
@@ -142,18 +143,11 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
       </div>
 
       <aside className="grid content-start gap-4 lg:sticky lg:top-24 lg:col-span-5" aria-label={t("anteprima")}>
-        <Viewer3D config={cfg} quote />
-        <div className="flex flex-wrap gap-3">
-          <a href={`/download/disegno/${p.id}.pdf`} className="btn btn-ghost btn-sm" data-download="disegno" data-track="drawing_download" data-source={`scheda_${p.id}`}>
-            <FileDown aria-hidden="true" className="size-4" strokeWidth={1.75} />
-            {c("scaricaDisegno")}
-          </a>
-          <a href={`/download/scheda/${p.id}.pdf`} className="btn btn-ghost btn-sm" data-download="scheda" data-track="datasheet_download" data-source={`scheda_${p.id}`}>
-            <FileDown aria-hidden="true" className="size-4" strokeWidth={1.75} />
-            {c("scaricaScheda")}
-          </a>
-        </div>
-        <a href={`${configurePath}?p=${encodeURIComponent(p.id)}`} className="btn btn-primary self-start">
+        {/* prodotti: 3D e PDF non ancora verificati sui nostri disegni (src/3d/verificati.ts) */}
+        <DisegnoSuRichiesta titolo={t("suRichiestaTitolo")} testo={t("suRichiestaTesto")}>
+          <RichiediPezzo code={p.id} detail={`${nome} · ${misure.map((w) => w.id).join(", ")}`} requestPath={requestPath} label={t("richiedi")} source={`scheda_${p.id}`} />
+        </DisegnoSuRichiesta>
+        <a href={`${configurePath}?p=${encodeURIComponent(p.id)}`} className="btn btn-ghost self-start">
           {t("configura")}
           <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
         </a>

@@ -5,6 +5,7 @@ import { LOCALE_META } from "@/i18n/locales";
 import { VISIBLE_FAMILIES, familySlug } from "@/data/families";
 import { SIZES } from "@/data/waveguides";
 import { wrSlug } from "@/lib/wr-page";
+import { FLANGE_VERIFICATE } from "@/3d/verificati";
 
 type Href = Parameters<typeof absoluteUrl>[0];
 
@@ -53,6 +54,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const languages = languagesFor(() => href);
     for (const locale of indexedLocales()) {
       entries.push({ url: absoluteUrl(href, locale), lastModified, changeFrequency: "monthly", priority: 0.7, alternates: { languages } });
+    }
+  }
+
+  // schede delle flange con 3D verificato (le altre restano fuori finché i dubbi non sono chiusi)
+  for (const id of FLANGE_VERIFICATE) {
+    const href = { pathname: "/flange/[id]" as const, params: { id } };
+    const languages = languagesFor(() => href);
+    for (const locale of indexedLocales()) {
+      entries.push({ url: absoluteUrl(href, locale), lastModified, changeFrequency: "monthly", priority: 0.6, alternates: { languages } });
     }
   }
 

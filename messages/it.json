@@ -1539,7 +1539,6 @@
       "final": "Quanti pezzi ti servono?",
       "item_cover": "Quale copertura ti serve?",
       "item_gasket": "Quale guarnizione ti serve?",
-      "item_castbend": "Che cast bend ti serve?",
       "item_shim": "Quale shim ti serve?",
       "item_coax": "Quale transizione guida-cavo ti serve?"
     },
@@ -1735,16 +1734,10 @@
         "short": "Silicone 60 ShA",
         "tag": "GUARNIZIONE"
       },
-      "castbend": {
-        "name": "Cast bend",
-        "short": "Curva fusa compatta, su richiesta"
-      },
       "coverDesc": "{w} × {h} mm · altezza {t} mm · LDPE blu",
       "gasketDesc": "{w} × {h} mm · sezione {s} mm · silicone 60 ShA",
       "other": "Altre misure e altre flange: su richiesta.",
       "onRequest": "Su richiesta",
-      "castBody": "Il cast bend si fa su richiesta. Scegli misura e piano: ti rispondiamo con il disegno e il preventivo.",
-      "castNo3d": "Per questo pezzo il modello 3D e le quote arrivano con il preventivo.",
       "shim": {
         "name": "Shim",
         "short": "Lamierino da 0,2 mm tra le flange",
@@ -2096,7 +2089,10 @@
       "piana": "piana",
       "gola": "con gola per guarnizione",
       "choke": "choke"
-    }
+    },
+    "suRichiestaTitolo": "Disegno disponibile su richiesta",
+    "suRichiestaTesto": "Il 3D compare quando scegli una flangia con disegno verificato. Disegno e scheda del pezzo arrivano con il preventivo.",
+    "flangia3d": "3D della flangia {nome}, con le quote dei nostri disegni."
   },
   "schede": {
     "codiceBase": "Riferimento: {id}",
@@ -2112,7 +2108,29 @@
     "tutteFlange": "Tutte le flange con le misure",
     "finiture": "Finiture",
     "anteprima": "Anteprima 3D e download",
-    "configura": "Configura questo pezzo"
+    "configura": "Configura questo pezzo",
+    "suRichiestaTitolo": "Disegno disponibile su richiesta",
+    "suRichiestaTesto": "Per questo pezzo disegno e scheda tecnica arrivano insieme al preventivo.",
+    "richiedi": "Richiedi preventivo",
+    "scaricaDisegno": "Disegno tecnico (PDF)",
+    "scaricaScheda": "Scheda tecnica (PDF)",
+    "flangia": "Flangia {sigla}",
+    "norma": "Norma",
+    "perGuida": "Per guida",
+    "ingombro": "Ingombro",
+    "spessore": "Spessore",
+    "fori": "Fori",
+    "gola": "Gola per guarnizione",
+    "choke": "Cava choke",
+    "tipo": "Tipo",
+    "tipoPiana": "Piana",
+    "tipoGola": "Con gola",
+    "tipoChoke": "Choke",
+    "montataSu": "Montata su",
+    "apri": "Scheda",
+    "tutte": "Tutte le flange",
+    "quoteNota": "Quote in mm dai nostri disegni. Per la produzione fa fede il disegno approvato.",
+    "codice": "Codice"
   },
   "flangePage": {
     "title": "Flange",
