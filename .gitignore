@@ -77,3 +77,6 @@ next-env.d.ts
 /public/download/disegno/
 /public/download/scheda/
 /public/download/indice.json
+
+# anteprime dei PDF per /dev/confronto (generate in prebuild)
+/public/dev/anteprime-pdf/

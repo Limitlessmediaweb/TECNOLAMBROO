@@ -3,7 +3,9 @@
 import { useMemo, useState } from "react";
 import { CATALOGO, configurazioneFlangia, flangiaDi } from "../dati";
 import { DISEGNI } from "../disegni-interni";
+import { idFile } from "../dati";
 import { urlDisegno, urlMiniatura, urlScheda } from "../percorsi";
+import { DUBBI_APERTI, flangiaVerificata } from "../verificati";
 import { Viewer3D } from "../Viewer3D";
 
 /**
@@ -34,6 +36,18 @@ export function Confronto() {
               {d.sigla} <span className="text-sm font-normal text-[#5a6878]">· id {d.id} · {fl?.perWR.join(", ") ?? "non nel catalogo"}</span>
             </h2>
             {!fl && <p className="text-sm text-red-700">Questa flangia non è nel catalogo della parte A: modello non disponibile.</p>}
+            <p className={`mt-2 inline-block rounded px-2 py-1 text-xs font-semibold ${flangiaVerificata(d.id) ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-900"}`}>
+              {flangiaVerificata(d.id) ? "Pubblicata sul sito: 3D, disegno e scheda" : `Non pubblicata (disegno su richiesta): ${DUBBI_APERTI[d.id] ?? "dubbio aperto"}`}
+            </p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {(["disegno", "scheda"] as const).map((tipo) => (
+                <a key={tipo} href={tipo === "disegno" ? urlDisegno(d.id) : urlScheda(d.id)} target="_blank" rel="noreferrer" className="block rounded border border-[#c3ccd6] bg-white p-2 hover:border-[#0066cc]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/dev/anteprime-pdf/${tipo}-${idFile(d.id)}.webp`} alt={`Prima pagina ${tipo} ${d.sigla}`} className={`mx-auto w-full ${tipo === "disegno" ? "aspect-[297/210]" : "aspect-[210/297] max-h-[420px] w-auto"}`} loading="lazy" />
+                  <span className="mt-1 block text-xs text-[#5a6878]">{tipo === "disegno" ? "Disegno tecnico (PDF, A4 orizzontale)" : "Scheda tecnica (PDF, A4 verticale)"}</span>
+                </a>
+              ))}
+            </div>
             <div className="mt-4 grid gap-4 lg:grid-cols-2">
               <figure className="rounded border border-[#c3ccd6] bg-white p-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

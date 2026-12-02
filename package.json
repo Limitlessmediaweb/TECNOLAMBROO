@@ -35,7 +35,8 @@
     "logo:wordmark": "node scripts/brand/wordmark.mjs",
     "genera:pdf": "node scripts/genera-pdf.mjs",
     "genera:miniature": "node scripts/genera-miniature.mjs",
-    "test:3d": "node scripts/controlli-3d.mjs"
+    "test:3d": "node scripts/controlli-3d.mjs",
+    "genera:render-pdf": "node scripts/genera-render-pdf.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
