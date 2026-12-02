@@ -1,61 +1,19 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { defaultSpec } from "@/data/configurator/defaults";
-import { num } from "@/data/waveguides";
-import type { Viewer } from "@/lib/part3d";
 
 /**
- * Il pezzo 3D vero del configuratore nella home (twistabile WR-90 con le due flange), che ruota da
- * solo e si gira col mouse o col dito. Three.js arriva solo quando la sezione si avvicina allo
- * schermo; fino ad allora (e senza WebGL) resta il fotogramma del configuratore.
+ * Il pezzo del configuratore nella home: IMMAGINE (il fotogramma del configuratore), non più 3D live.
+ *
+ * 02/12/2026 (velocità): prima qui partiva un secondo renderer WebGL (three.js + ambiente PMREM + ombre
+ * VSM + rotazione automatica continua) nella stessa pagina del percorso «Segui il segnale», che ha già
+ * il suo. Regola della parte B: un solo renderer WebGL per pagina, nelle sezioni di passaggio solo
+ * immagini. Il 3D vero, da girare con il dito, è nel configuratore (il pulsante accanto porta lì).
+ * `locale` e `hint` restano nelle props per non toccare chi lo usa; `hint` («trascina per ruotare») non
+ * si mostra più. Per tornare al 3D live: `git show 255f231:src/components/home/HomePart3D.tsx`.
  */
-export function HomePart3D({ poster, alt, locale, hint }: { poster: string; alt: string; locale: string; hint: string }) {
-  const box = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    let viewer: Viewer | null = null;
-    let cancelled = false;
-    const start = () => {
-      import("@/lib/part3d")
-        .then(async ({ mountViewer }) => {
-          const v = await mountViewer(el, defaultSpec("twistable", "WR-90"), (x) => num(x, locale, 0, 1), { autoRotate: true, shadow: true, dims: false });
-          if (cancelled) return v.dispose();
-          viewer = v;
-          setReady(true);
-        })
-        .catch(() => {
-          /* senza WebGL resta il fotogramma */
-        });
-    };
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          start();
-        }
-      },
-      { rootMargin: "150px 0px" },
-    );
-    io.observe(el);
-    return () => {
-      cancelled = true;
-      io.disconnect();
-      viewer?.dispose();
-    };
-  }, [locale]);
-
+export function HomePart3D({ poster, alt }: { poster: string; alt: string; locale?: string; hint?: string }) {
   return (
-    <div className="hx-3d" data-ready={ready ? "1" : undefined}>
+    <div className="hx-3d">
       <Image src={poster} alt={alt} width={1600} height={1000} sizes="(min-width: 64rem) 56vw, 92vw" className="hx-3d-poster" />
-      <div ref={box} className="hx-3d-stage" role="img" aria-label={alt} />
-      <span className="hx-3d-hint" aria-hidden="true">
-        {hint}
-      </span>
     </div>
   );
 }

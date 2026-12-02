@@ -56,6 +56,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // La tua richiesta e la conferma sono pagine noindex: escluse.
+  // La tua richiesta e la conferma sono pagine noindex: escluse. Anche /dev/3d (pagina di prova) resta fuori.
   return entries;
 }

@@ -10,6 +10,7 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { ambienteSenzaBlocchi, entro, triangoloSchermo } from "@/3d/ambiente";
 import { A, B, WALL, FL, L, S, P, LAMBDA_G, CORR_AMP, CORR_PITCH, frameAt, newFrame, sOfP, flexOfP, sstep, smoother, lerp, clamp01, type Frame } from "./path";
 
 export type JourneyScene = {
@@ -18,6 +19,11 @@ export type JourneyScene = {
   /** Vista ferma di un pannello (prefers-reduced-motion): il pezzo ruota piano, la camera non vola */
   renderCalm: (panel: number, t: number) => void;
   resize: (width: number, height: number) => void;
+  /**
+   * Compila gli shader della scena e del bloom SENZA fermare la pagina: da attendere prima del primo
+   * fotogramma. Senza, il primo render aspettava il driver video a pagina bloccata (fino a 2,8 s).
+   */
+  prepare: () => Promise<void>;
   dispose: () => void;
 };
 
@@ -171,7 +177,7 @@ function brushed(seed: number): THREE.CanvasTexture {
 }
 
 /** Studio fotografico in codice: softbox chiari su fondo scuro, per riflessi veri sul metallo */
-function studioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
+async function studioEnvironment(renderer: THREE.WebGLRenderer): Promise<THREE.Texture> {
   const s = new THREE.Scene();
   s.background = new THREE.Color(0x212d38);
   const geos: THREE.BufferGeometry[] = [];
@@ -193,9 +199,8 @@ function studioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
   box(12, 0.8, 0x8fc6f5, 6, [0, 1, -9]); // linea d'orizzonte dietro
   box(1.2, 8, 0xffffff, 9, [-3, 3, -8]); // controluce stretto
   box(14, 14, 0x1b2c3a, 1, [0, -7, 0]); // rimbalzo del pavimento
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const tex = pmrem.fromScene(s, 0.03).texture;
-  pmrem.dispose();
+  // 02/12/2026 (blocchi): shader dell'ambiente compilati in parallelo prima di generarlo
+  const tex = (await ambienteSenzaBlocchi(renderer, s, 0.03)).texture;
   geos.forEach((g) => g.dispose());
   mats.forEach((m) => m.dispose());
   return tex;
@@ -247,13 +252,16 @@ export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: b
   const maxRatio = opts.compact ? 1.5 : 1.75;
   let ratio = Math.min(window.devicePixelRatio || 1, maxRatio);
   renderer.setPixelRatio(ratio);
+  // 02/12/2026 (blocchi): niente controlli sincroni sugli shader. Con il controllo acceso three.js chiede
+  // al driver l'esito della compilazione e la pagina resta ferma finché il driver non ha finito.
+  renderer.debug.checkShaderErrors = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.3, 14000);
-  scene.environment = studioEnvironment(renderer);
+  // la luce d'ambiente arriva in prepare() (senza fermare la pagina), prima del primo fotogramma
 
   /* Fondale: blu-grafite profondo con una fascia d'orizzonte più chiara, come un limbo da studio */
   const backdrop = new THREE.Mesh(
@@ -764,6 +772,31 @@ export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: b
     composer.render();
   }
 
+  async function prepare() {
+    try {
+      scene.environment = await studioEnvironment(renderer);
+    } catch {
+      // senza ambiente restano le luci dirette
+    }
+    const triangolo = triangoloSchermo();
+    try {
+      // la scena si disegna dentro il bersaglio del composer: i programmi dipendono da questo
+      renderer.setRenderTarget(target);
+      const dellaScena = renderer.compileAsync(scene, camera);
+      // i passaggi del bloom usano un triangolo a tutto schermo senza luci: stessa situazione qui
+      const passaggi = new THREE.Scene();
+      for (const m of [bloom.materialHighPassFilter, ...bloom.separableBlurMaterials, bloom.compositeMaterial, bloom.blendMaterial]) passaggi.add(new THREE.Mesh(triangolo, m));
+      const delBloom = renderer.compileAsync(passaggi, new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1));
+      renderer.setRenderTarget(null);
+      // al massimo 4 s: su un dispositivo senza compilazione in parallelo si prosegue comunque
+      await entro(Promise.all([dellaScena, delBloom]));
+    } catch {
+      renderer.setRenderTarget(null);
+    } finally {
+      triangolo.dispose();
+    }
+  }
+
   function dispose() {
     scene.traverse((o) => {
       const mesh = o as THREE.Mesh;
@@ -778,7 +811,10 @@ export function createJourneyScene(canvas: HTMLCanvasElement, opts: { compact: b
     target.dispose();
     composer.dispose();
     renderer.dispose();
+    // 02/12/2026: senza questo il contesto WebGL restava vivo a ogni andata e ritorno dalla home
+    // (misurati 6 contesti dopo 5 navigazioni)
+    renderer.forceContextLoss();
   }
 
-  return { render, renderCalm, resize, dispose };
+  return { render, renderCalm, resize, prepare, dispose };
 }

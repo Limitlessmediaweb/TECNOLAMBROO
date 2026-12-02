@@ -72,3 +72,8 @@ next-env.d.ts
 
 # originali delle foto convertite da npm run foto (le WebP stanno in public/foto/)
 /foto-originali/
+
+# PDF di disegni e schede: generati a ogni build da `npm run genera:pdf` (prebuild), non si committano
+/public/download/disegno/
+/public/download/scheda/
+/public/download/indice.json

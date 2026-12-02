@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run genera:pdf",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -31,7 +32,10 @@
     "catalogo:ufficiale": "node scripts/catalogo-ufficiale.mjs",
     "foto:home": "node scripts/foto-home.mjs",
     "render:home": "node scripts/render-home.mjs",
-    "logo:wordmark": "node scripts/brand/wordmark.mjs"
+    "logo:wordmark": "node scripts/brand/wordmark.mjs",
+    "genera:pdf": "node scripts/genera-pdf.mjs",
+    "genera:miniature": "node scripts/genera-miniature.mjs",
+    "test:3d": "node scripts/controlli-3d.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

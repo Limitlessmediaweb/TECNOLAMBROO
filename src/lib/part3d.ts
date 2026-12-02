@@ -8,6 +8,7 @@
  * indicativa, quote della tabella TLFX per la flessibile. Il disegno definitivo arriva con il preventivo.
  */
 import * as THREE from "three";
+import { ambienteSenzaBlocchi, entro } from "@/3d/ambiente";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { DIM_BY_WR, SIZE_BY_WR, rigidOuter } from "@/data/waveguides";
 import { BRASS } from "@/data/brand";
@@ -790,6 +791,8 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // 02/12/2026 (blocchi): niente controlli sincroni sugli shader (vedi il primo fotogramma più sotto)
+  renderer.debug.checkShaderErrors = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -805,7 +808,8 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   const studio = studioScene();
-  const env = pmrem.fromScene(studio, 0.03);
+  // 02/12/2026 (blocchi): shader dell'ambiente compilati in parallelo prima di generarlo
+  const env = await ambienteSenzaBlocchi(renderer, studio, 0.03);
   scene.environment = env.texture;
   const key = new THREE.DirectionalLight(0xffffff, 1.5);
   key.castShadow = shadows;
@@ -1042,7 +1046,10 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (
   const rotating = () => Boolean(opts.autoRotate) && !reduced && !touching && focus === "all" && onScreen && !document.hidden && !camAnim.active;
   let frame = 0;
   let last = performance.now();
+  /** falso finché gli shader non sono compilati: prima non si disegna */
+  let pronto = false;
   const tick = () => {
+    if (!pronto) return;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       const now = performance.now();
@@ -1173,6 +1180,15 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (
   camera.aspect = w0 / h0;
   camera.updateProjectionMatrix();
   setSpec(spec);
+  // 02/12/2026 (blocchi): il primo fotogramma aspettava a pagina ferma la compilazione degli shader
+  // (1,3–1,7 s su telefono). Ora si compilano in parallelo e si disegna quando sono pronti (max 4 s).
+  try {
+    await entro(renderer.compileAsync(scene, camera));
+  } catch {
+    // senza compilazione in parallelo si disegna subito, come prima
+  }
+  pronto = true;
+  tick();
 
   return {
     setSpec,
@@ -1380,6 +1396,7 @@ export async function renderThumbnail(spec: PartSpec, width = 480, height = 320)
   const { RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js");
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   renderer.setSize(width, height, false);
+  renderer.debug.checkShaderErrors = false;
   renderer.setPixelRatio(1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1438,6 +1455,7 @@ export type SheetView = {
 export async function renderSheetView(spec: PartSpec, fmt: (v: number) => string, width = 2400, height = 1120): Promise<SheetView> {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1);
+  renderer.debug.checkShaderErrors = false;
   renderer.setSize(width, height, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
