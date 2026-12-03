@@ -9,14 +9,14 @@ import { urlMiniatura } from "@/3d/percorsi";
 export type CardFlangia = { id: string; nome: string; tipo: string; meta: string; href: string; config: Configurazione };
 
 /**
- * Card delle flange in home: miniatura WebP che diventa 3D al passaggio del mouse (PC) o al tocco
+ * Card 3D in home (flange e, dal 03/12/2026, anche le famiglie di prodotto): miniatura WebP che diventa 3D al passaggio del mouse (PC) o al tocco
  * (telefono). UN SOLO contesto WebGL per tutta la pagina (src/3d/motore.ts): il canvas si sposta
  * sulla card attiva, la card che lo cede torna alla sua miniatura.
  * three.js arriva con import dinamico solo quando la sezione entra nello schermo; appena caricato il
  * motore viene creato nel tempo libero del browser (renderer, ambiente e shader compilati in anticipo),
  * così il primo passaggio del mouse non blocca la pagina.
  */
-export function FlangeCards3D({ cards, hintMouse, hintTouch, open }: { cards: CardFlangia[]; hintMouse: string; hintTouch: string; open: string }) {
+export function FlangeCards3D({ cards, hintMouse, hintTouch, open, track = "home_flange_click", className = "hx-cards--flange" }: { cards: CardFlangia[]; hintMouse: string; hintTouch: string; open: string; track?: string; className?: string }) {
   const sezione = useRef<HTMLUListElement>(null);
   const motore = useRef<Motore | null>(null);
   const caricamento = useRef<Promise<Motore> | null>(null);
@@ -72,15 +72,15 @@ export function FlangeCards3D({ cards, hintMouse, hintTouch, open }: { cards: Ca
   };
 
   return (
-    <ul className="hx-cards hx-cards--flange" ref={sezione} data-count={cards.length}>
+    <ul className={`hx-cards ${className}`} ref={sezione} data-count={cards.length}>
       {cards.map((c) => (
-        <FlangeCard key={c.id} card={c} attiva={attiva === c.id} onAttiva={attiva3d} hintMouse={hintMouse} hintTouch={hintTouch} open={open} />
+        <FlangeCard key={c.id} card={c} attiva={attiva === c.id} onAttiva={attiva3d} hintMouse={hintMouse} hintTouch={hintTouch} open={open} track={track} />
       ))}
     </ul>
   );
 }
 
-function FlangeCard({ card, attiva, onAttiva, hintMouse, hintTouch, open }: { card: CardFlangia; attiva: boolean; onAttiva: (c: CardFlangia, el: HTMLElement | null) => void; hintMouse: string; hintTouch: string; open: string }) {
+function FlangeCard({ card, attiva, onAttiva, hintMouse, hintTouch, open, track }: { card: CardFlangia; attiva: boolean; onAttiva: (c: CardFlangia, el: HTMLElement | null) => void; hintMouse: string; hintTouch: string; open: string; track: string }) {
   const scena = useRef<HTMLDivElement>(null);
   return (
     <li className="hx-fcard" data-flangia={card.id} data-attiva={attiva ? "1" : "0"}>
@@ -105,7 +105,7 @@ function FlangeCard({ card, attiva, onAttiva, hintMouse, hintTouch, open }: { ca
           </span>
         ) : null}
       </div>
-      <a href={card.href} className="hx-fcard-body" data-track="home_flange_click" data-source={card.id}>
+      <a href={card.href} className="hx-fcard-body" data-track={track} data-source={card.id}>
         <span className="hx-card-name">{card.nome}</span>
         <span className="hx-card-short">{card.tipo}</span>
         <span className="hx-card-meta">

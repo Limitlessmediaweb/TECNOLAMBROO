@@ -1,8 +1,8 @@
-import Image, { getImageProps } from "next/image";
+import { getImageProps } from "next/image";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowRight, ArrowUpRight, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, FileUp, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { LocalLink as Link } from "@/components/ui/LocalLink";
 import { localizedHref } from "@/components/ui/TrackedLink";
 import { InlineScript } from "@/components/ui/InlineScript";
@@ -12,11 +12,12 @@ import { COMPANY, whatsappHref } from "@/data/site";
 import { FLANGE } from "@/data/flange";
 import { productFamilies } from "@/lib/product-families";
 import type { PartType } from "@/data/configurator/types";
-import { CATALOGO, configurazioneFlangia } from "@/3d/dati";
+import { CATALOGO, configurazioneBase, configurazioneFlangia, prodottoDi } from "@/3d/dati";
 import { disegnoDi } from "@/3d/disegni-interni";
 import { flangiaVerificata } from "@/3d/verificati";
-import { PartGlyph } from "./PartGlyph";
-import { Backdrop, cardImage } from "./HomeNext";
+import { PhotoSlot } from "@/components/ui/PhotoSlot";
+import { Backdrop } from "./HomeNext";
+import { HomePart3D } from "./HomePart3D";
 import { FlangeCards3D, type CardFlangia } from "./FlangeCards3D";
 import "./home-next.css";
 import "./home-papa.css";
@@ -26,11 +27,25 @@ const MAX_FAMIGLIE = 6;
 const SALTA: PartType[] = ["spacer"];
 /** Una flangia per tipo, tutte con 3D verificato: piana, con gola, con choke. */
 const FLANGE_HOME = ["UBR-100", "PBR-100", "CBR-100"];
+/** Famiglia del catalogo → pezzo del motore 3D (src/data/prodotti.ts) mostrato nella card. */
+const PEZZO_3D: Partial<Record<PartType, string>> = {
+  straight: "dritto",
+  twistable: "twistabile",
+  seamless: "seamless",
+  bend: "curva-e",
+  twist: "twist",
+  offset: "disassato",
+  transition: "transizione-112-90",
+  termination: "terminazione",
+  pressure: "pressurizzatore",
+};
+const FORMATI = ["STEP", "IGES", "STL", "PDF", "DWG", "DXF"];
 
 /**
- * Home per l'anteprima di papà (03/12/2026), in 4 blocchi:
- *   1) hero (A leggera o B «Segui il segnale», scelta in page.tsx)  2) prodotti principali
- *   3) perché Tecnolambro  4) richiedi un preventivo.
+ * Home per l'anteprima di papà (03/12/2026):
+ *   1) hero (A leggera o B «Segui il segnale», scelta in page.tsx)  2) prodotti principali, tutti con il 3D
+ *   3) configuratore 3D  4) su misura  5) settori  6) perché Tecnolambro con le foto dell'officina
+ *   7) richiedi un preventivo.
  * Qui i blocchi 2–4. Tutto scuro come la scena (data-tone="dark": header scuro con blur).
  * Solo dati già presenti nel sito: nessun numero nuovo.
  */
@@ -41,6 +56,23 @@ export async function HomePapa() {
   const types = await getTranslations("configurator.types");
   const ts = await getTranslations("schede");
   const famiglie = productFamilies(locale).filter((c) => !SALTA.includes(c.type)).slice(0, MAX_FAMIGLIE);
+
+  // famiglie di prodotto: stessa card delle flange (miniatura che diventa 3D al passaggio o al tocco)
+  const prodotti: CardFlangia[] = [];
+  for (const c of famiglie) {
+    const pezzo = prodottoDi(CATALOGO, PEZZO_3D[c.type] ?? "");
+    if (!pezzo) continue;
+    prodotti.push({
+      id: pezzo.id,
+      nome: types(`${c.type}.name`),
+      tipo: types(`${c.type}.short`),
+      meta: `${c.range} · ${tn("products.sizes", { count: c.sizes.length })}`,
+      href: await localizedHref(c.href),
+      config: configurazioneBase(CATALOGO, pezzo),
+    });
+  }
+
+  const settori = tn.raw("sectors.items") as { title: string; text: string }[];
 
   const cards: CardFlangia[] = [];
   for (const id of FLANGE_HOME) {
@@ -75,34 +107,7 @@ export async function HomePapa() {
           </h2>
           <p className="hx-lead">{t("products.text")}</p>
         </header>
-        <ul className="hx-cards" data-count={famiglie.length}>
-          {famiglie.map((c) => {
-            const img = cardImage(c.type);
-            return (
-              <li key={c.type}>
-                <Link href={c.href} className="hx-card" data-track="home_family_click" data-source={c.type}>
-                  <span className="hx-card-art" data-kind={img?.kind}>
-                    {img ? (
-                      <Image src={img.src} alt={tn("products.imgAlt", { name: types(`${c.type}.name`) })} fill sizes="(min-width: 80rem) 18vw, (min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 88px" loading="lazy" />
-                    ) : (
-                      <PartGlyph type={c.type} />
-                    )}
-                  </span>
-                  <span className="hx-card-body">
-                    <span className="hx-card-name">{types(`${c.type}.name`)}</span>
-                    <span className="hx-card-short">{types(`${c.type}.short`)}</span>
-                    <span className="hx-card-meta">
-                      <span>{c.range}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{tn("products.sizes", { count: c.sizes.length })}</span>
-                    </span>
-                  </span>
-                  <ArrowUpRight className="hx-card-arrow" aria-hidden="true" strokeWidth={1.5} />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <FlangeCards3D cards={prodotti} hintMouse={t("products.hintMouse")} hintTouch={t("products.hintTouch")} open={t("products.openFamily")} track="home_family_click" className="hx-cards--flange hx-cards--prodotti" />
 
         {cards.length ? (
           <div className="hx-flange">
@@ -126,7 +131,74 @@ export async function HomePapa() {
         </p>
       </section>
 
-      {/* 3) Perché Tecnolambro */}
+      {/* 3) Configuratore 3D */}
+      <section className="hx-section hx-config hx-band" aria-labelledby="hx-config">
+        <Backdrop src="/foto/sfondi/bg-segnale.webp" />
+        <div className="hx-config-copy">
+          <p className="hx-eyebrow">{tn("config.eyebrow")}</p>
+          <h2 id="hx-config" className="hx-title hx-title--xl">
+            {tn("config.title")}
+          </h2>
+          <p className="hx-lead">{tn("config.text")}</p>
+          <Link href="/configuratore" className="sj-btn sj-btn--primary hx-btn" data-track="cta_shop_click" data-source="home_config">
+            {tn("config.cta")}
+            <ArrowRight aria-hidden="true" strokeWidth={1.75} />
+          </Link>
+        </div>
+        <div className="hx-config-stage">
+          <HomePart3D poster={locale === "it" ? "/home/configuratore.webp" : "/home/configurator-en.webp"} alt={tn("config.imgAlt")} />
+        </div>
+      </section>
+
+      {/* 4) Su misura */}
+      <section className="hx-section hx-custom" aria-labelledby="hx-custom">
+        <div className="hx-custom-inner">
+          <FileUp className="hx-custom-icon" aria-hidden="true" strokeWidth={1.25} />
+          <div>
+            <p className="hx-eyebrow">{tn("custom.eyebrow")}</p>
+            <h2 id="hx-custom" className="hx-title">
+              {tn("custom.title")}
+            </h2>
+            <p className="hx-lead">{tn("custom.text")}</p>
+            <p className="hx-formats">
+              <span className="sr-only">{tn("custom.formatsLabel")}: </span>
+              {FORMATI.map((f) => (
+                <span key={f}>{f}</span>
+              ))}
+            </p>
+            <div className="hx-cta-row">
+              <Link href={{ pathname: "/configuratore", hash: "disegno" }} className="sj-btn sj-btn--primary hx-btn" data-track="cta_drawing_click" data-source="home_custom">
+                {tn("custom.cta")}
+                <ArrowRight aria-hidden="true" strokeWidth={1.75} />
+              </Link>
+              <Link href="/su-misura" className="hx-link">
+                {tn("custom.more")}
+                <ArrowRight aria-hidden="true" strokeWidth={1.75} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5) Settori */}
+      <section className="hx-section" aria-labelledby="hx-sectors">
+        <header className="hx-head">
+          <p className="hx-eyebrow">{tn("sectors.eyebrow")}</p>
+          <h2 id="hx-sectors" className="hx-title">
+            {tn("sectors.title")}
+          </h2>
+        </header>
+        <ul className="hx-why">
+          {settori.map((p) => (
+            <li key={p.title}>
+              <p className="hx-why-k">{p.title}</p>
+              <p className="hx-why-v">{p.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 6) Perché Tecnolambro */}
       <section className="hx-section" aria-labelledby="hx-why">
         <header className="hx-head">
           <p className="hx-eyebrow">{t("why.eyebrow")}</p>
@@ -154,9 +226,21 @@ export async function HomePapa() {
             <ArrowRight aria-hidden="true" strokeWidth={1.75} />
           </Link>
         </div>
+        {/* foto vere dell'officina (public/foto/officina) */}
+        <div className="hx-photos">
+          <div>
+            <PhotoSlot id="cnc" alt={tn("about.photos.cncAlt")} caption={tn("about.photos.cnc")} sizes="(min-width: 48rem) 62vw, 92vw" />
+          </div>
+          <div>
+            <PhotoSlot id="montaggio-flange" alt={tn("about.photos.flangesAlt")} caption={tn("about.photos.flanges")} sizes="(min-width: 48rem) 36vw, 92vw" />
+          </div>
+          <div>
+            <PhotoSlot id="collaudo" alt={tn("about.photos.testAlt")} caption={tn("about.photos.test")} sizes="(min-width: 48rem) 36vw, 92vw" />
+          </div>
+        </div>
       </section>
 
-      {/* 4) Richiedi un preventivo */}
+      {/* 7) Richiedi un preventivo */}
       <section className="hx-section hx-cta" aria-labelledby="hx-cta">
         <div className="hx-cta-inner hx-has-bg">
           <Backdrop src="/foto/sfondi/bg-rame.webp" />
