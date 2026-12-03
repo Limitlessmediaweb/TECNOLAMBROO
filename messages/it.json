@@ -78,7 +78,7 @@
     },
     "configurator3d": {
       "title": "Configuratore 3D di guide d’onda | Tecnolambro",
-      "description": "Configura la tua guida d’onda in 5 passi: prodotto, misura WR, flange, finiture e riepilogo. Nessun prezzo online, preventivo in %quoteTime%."
+      "description": "Configura la tua guida d’onda in 7 passi con il modello 3D: tipo, misura WR, flange, lunghezza e finitura. Nessun prezzo online, preventivo in %quoteTime%."
     },
     "flanges": {
       "title": "Flange per guida d’onda: misure e norme | Tecnolambro",
@@ -1503,12 +1503,12 @@
     "page": {
       "eyebrow": "Configuratore 3D",
       "title": "Configura la tua guida d’onda",
-      "intro": "Cinque passi, una domanda per schermata: prodotto, misura, flange, finiture e riepilogo. Si possono scegliere solo combinazioni compatibili. Alla fine ci mandi la richiesta: il preventivo lo facciamo noi, in 24/48 ore.",
+      "intro": "Sette passi, un modello 3D che cambia a ogni scelta e le flange standard IEC ed EIA. Alla fine ci mandi la richiesta: il preventivo lo facciamo noi, in 24/48 ore.",
       "drawingTitle": "Hai un disegno? Caricalo",
       "drawingText": "Se il pezzo non è a catalogo, descrivilo e allega il disegno o il modello 3D: entra nella stessa richiesta di preventivo, risposta in 24/48 ore."
     },
     "banner": {
-      "title": "Nuovo: configuratore in 5 passi",
+      "title": "Nuovo: configuratore 3D in 7 passi",
       "body": "Flange vere, metallo vero, vista esplosa. Scegli e guarda il pezzo cambiare.",
       "cta": "Apri il configuratore 3D"
     },
@@ -1857,7 +1857,7 @@
     "config": {
       "eyebrow": "Configuratore 3D",
       "title": "Il vostro pezzo in 3D, prima di ordinarlo.",
-      "text": "Cinque passi: prodotto, misura, flange, finiture e riepilogo. Una domanda per volta, solo combinazioni compatibili, e alla fine la richiesta di preventivo.",
+      "text": "Sette passi tra tipo, misura, flange, lunghezza e finitura: il modello cambia a ogni scelta e alla fine scaricate il datasheet in PDF.",
       "cta": "Apri il configuratore",
       "hint": "Trascinate per ruotare",
       "imgAlt": "Guida d’onda flessibile twistabile WR-90 con le due flange, modello 3D del configuratore"

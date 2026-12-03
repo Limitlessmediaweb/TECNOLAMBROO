@@ -78,7 +78,7 @@
     },
     "configurator3d": {
       "title": "Configurador 3D de guías de onda | Tecnolambro",
-      "description": "Configure su guía de onda en 5 pasos: producto, tamaño WR, bridas, acabados y resumen. Sin precios en línea, presupuesto en %quoteTime%."
+      "description": "Configure su guía de onda en 7 pasos con el modelo 3D: tipo, tamaño WR, bridas, longitud y acabado. Sin precios en línea, presupuesto en %quoteTime%."
     },
     "flanges": {
       "title": "Bridas para guía de ondas: medidas y normas | Tecnolambro",
@@ -1503,12 +1503,12 @@
     "page": {
       "eyebrow": "Configurador 3D",
       "title": "Configure su guía de onda",
-      "intro": "Cinco pasos, una pregunta por pantalla: producto, tamaño, bridas, acabados y resumen. Solo se pueden elegir combinaciones compatibles. Al final nos envía la solicitud y preparamos el presupuesto en 24/48 horas.",
+      "intro": "Siete pasos, un modelo 3D que cambia con cada elección y bridas estándar IEC y EIA. Al final nos envía la solicitud y preparamos el presupuesto en 24/48 horas.",
       "drawingTitle": "¿Tiene un plano? Súbalo",
       "drawingText": "Si la pieza no está en catálogo, descríbala y adjunte el plano o el modelo 3D: entra en la misma solicitud de presupuesto, respuesta en 24/48 horas."
     },
     "banner": {
-      "title": "Nuevo: configurador en 5 pasos",
+      "title": "Nuevo: configurador 3D en 7 pasos",
       "body": "Bridas reales, metal real, vista explosionada. Elija y vea cómo cambia la pieza.",
       "cta": "Abrir el configurador 3D"
     },
@@ -1857,7 +1857,7 @@
     "config": {
       "eyebrow": "Configurador 3D",
       "title": "Su pieza en 3D, antes de pedirla.",
-      "text": "Cinco pasos: producto, tamaño, bridas, acabados y resumen. Una pregunta cada vez, solo combinaciones compatibles y al final la solicitud de presupuesto.",
+      "text": "Siete pasos entre tipo, tamaño, bridas, longitud y acabado: el modelo cambia con cada elección y al final descarga la ficha técnica en PDF.",
       "cta": "Abrir el configurador",
       "hint": "Arrastre para girar",
       "imgAlt": "Guía de onda flexible twistable WR-90 con ambas bridas, modelo 3D del configurador"

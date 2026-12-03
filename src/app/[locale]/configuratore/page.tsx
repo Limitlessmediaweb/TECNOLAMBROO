@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/ui/Bits";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageMessages } from "@/components/ui/PageMessages";
 import { localizedHref } from "@/components/ui/TrackedLink";
-import { ConfiguratoreLazy } from "@/components/configuratore/ConfiguratoreLazy";
+import { PremiumConfigurator } from "@/components/configurator/premium/PremiumConfigurator";
 import { DrawingUpload } from "@/components/configurator/premium/DrawingUpload";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/configuratore">): Promise<Metadata> {
@@ -15,9 +15,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/configur
 }
 
 /**
- * Configuratore semplice (02/12/2026): 5 step (prodotto, misura, flange, finiture, riepilogo), una domanda
- * per schermata, solo combinazioni compatibili, anteprima 3D sempre visibile. Nessun prezzo: alla fine il
- * pezzo entra nella richiesta di preventivo. Il configuratore si carica a parte (ConfiguratoreLazy).
+ * Configuratore 3D completo (ripristinato il 03/12/2026 dal ramo tecno-B-3d): tutti i prodotti con il modello
+ * 3D che si aggiorna a ogni scelta, vista esplosa e quote. Le flange con disegno verificato hanno la loro
+ * scheda in /flange/[id]. Nessun prezzo: alla fine il pezzo entra nella richiesta di preventivo.
  */
 export default async function ConfiguratorPage({ params }: PageProps<"/[locale]/configuratore">) {
   const { locale } = await params;
@@ -34,7 +34,7 @@ export default async function ConfiguratorPage({ params }: PageProps<"/[locale]/
           <h1 className="text-display-m font-extrabold uppercase wdth-wide">{t("title")}</h1>
           <p className="text-lead text-muted">{t("intro")}</p>
         </header>
-        <ConfiguratoreLazy requestPath={requestPath} />
+        <PremiumConfigurator requestPath={requestPath} />
       </section>
 
       {/* Hai un disegno? Il pezzo fuori catalogo entra nella stessa richiesta */}

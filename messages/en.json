@@ -78,7 +78,7 @@
     },
     "configurator3d": {
       "title": "3D waveguide configurator | Tecnolambro",
-      "description": "Configure your waveguide in 5 steps: product, WR size, flanges, finishes and summary. No online prices, quotation in %quoteTime%."
+      "description": "Configure your waveguide in 7 steps with a live 3D model: type, WR size, flanges, length and finish. No online prices, quotation in %quoteTime%."
     },
     "flanges": {
       "title": "Waveguide flanges: dimensions and standards | Tecnolambro",
@@ -1503,12 +1503,12 @@
     "page": {
       "eyebrow": "3D configurator",
       "title": "Configure your waveguide",
-      "intro": "Five steps, one question per screen: product, size, flanges, finishes and summary. Only compatible combinations can be chosen. At the end you send us the request and we prepare the quotation in 24/48 hours.",
+      "intro": "Seven steps, a 3D model that changes with every choice and standard IEC and EIA flanges. At the end you send us the request and we prepare the quotation in 24/48 hours.",
       "drawingTitle": "Have a drawing? Upload it",
       "drawingText": "If the part is not in the catalogue, describe it and attach the drawing or 3D model: it goes into the same quotation request, reply in 24/48 hours."
     },
     "banner": {
-      "title": "New: configurator in 5 steps",
+      "title": "New: 3D configurator in 7 steps",
       "body": "Real flanges, real metal, exploded view. Choose and watch the part change.",
       "cta": "Open the 3D configurator"
     },
@@ -1857,7 +1857,7 @@
     "config": {
       "eyebrow": "3D configurator",
       "title": "Your part in 3D, before you order it.",
-      "text": "Five steps: product, size, flanges, finishes and summary. One question at a time, only compatible combinations, and a quote request at the end.",
+      "text": "Seven steps through type, size, flanges, length and finish: the model changes with every choice and at the end you download the PDF datasheet.",
       "cta": "Open the configurator",
       "hint": "Drag to rotate",
       "imgAlt": "WR-90 twistable flexible waveguide with both flanges, 3D model from the configurator"
