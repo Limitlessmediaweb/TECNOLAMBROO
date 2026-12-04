@@ -348,6 +348,7 @@ const FINISH_LOOK: Record<Finish, { color: string; metalness: number; roughness:
   painted: { color: "#2b3442", metalness: 0.05, roughness: 0.5, clearcoat: 0.45, name: "Verniciatura" },
   surtec: { color: "#c5ccd2", metalness: 1, roughness: 0.36, iridescence: 0.35, name: "Surtec 650" },
   tin: { color: "#d4d6d3", metalness: 1, roughness: 0.3, name: "Stagnatura" },
+  other: { color: "#b08a52", metalness: 1, roughness: 0.46, name: "Altro" },
 };
 
 function materials(spec: PartSpec) {

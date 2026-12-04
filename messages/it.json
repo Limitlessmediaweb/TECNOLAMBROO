@@ -134,7 +134,8 @@
     "hoursWeek": "%officeDays%: ufficio %officeHours%, officina dalle %workshopOpens%",
     "hoursWeekend": "%closedDays%: chiuso",
     "missing": "manca: {what}",
-    "whatsappLabel": "Scrivici su WhatsApp"
+    "whatsappLabel": "Scrivici su WhatsApp",
+    "lengthStdNote": "Misure standard che possono variare leggermente a discrezione di Tecnolambro."
   },
   "intro": {
     "skip": "Salta",
@@ -1042,7 +1043,7 @@
     },
     "sheetTitle": "Scheda tecnica",
     "sheetFooter": "Richiedi un preventivo: tecnolambro.it/shop · %phone%",
-    "indicative": "Dati indicativi: i valori definitivi sono nel preventivo."
+    "indicative": "Misure standard che possono variare leggermente a discrezione di Tecnolambro."
   },
   "configurator": {
     "typeTitle": "Tipo di pezzo",
@@ -1079,12 +1080,12 @@
     "viewerLabel": "Modello 3D di {code}. Trascina per ruotare; la rotella scorre la pagina.",
     "viewerHint": "Trascina per ruotare · la rotella scorre la pagina",
     "error3d": "Il modello 3D non si è caricato. Il disegno resta disponibile.",
-    "drawingNote": "Disegno indicativo – il disegno definitivo arriva con il preventivo",
+    "drawingNote": "Disegno generato dal configuratore Tecnolambro",
     "drawingDate": "Data",
     "drawingScale": "Non in scala",
     "drawingMaterial": "Materiale",
     "drawingTitleBlock": "Tecnolambro Microwave Components",
-    "drawingAlt": "Disegno tecnico indicativo di {code}: vista laterale con le quote principali e sezione della guida.",
+    "drawingAlt": "Disegno tecnico di {code}: vista laterale con le quote principali.",
     "sideView": "Vista laterale",
     "section": "Sezione",
     "dimsUnknown": "Quote su richiesta",
@@ -1175,7 +1176,8 @@
       "painted": "Verniciata",
       "silver": "Argentata",
       "surtec": "Surtec 650",
-      "tin": "Stagnata"
+      "tin": "Stagnata",
+      "other": "Altro"
     },
     "paintedHint": "Colore e tipo di vernice li definiamo insieme nel preventivo.",
     "treatment": "Trattamento",
@@ -1228,7 +1230,9 @@
     "miniPreview": "Torna all’anteprima del pezzo",
     "addShort": "Aggiungi",
     "freqPlaceholder": "Es. {value}",
-    "otherRef": "ALTRA"
+    "otherRef": "ALTRA",
+    "finishIn": "Tratt. interno",
+    "finishOut": "Tratt. esterno"
   },
   "request": {
     "title": "La tua richiesta",
@@ -1414,7 +1418,7 @@
     "higher": "Frequenza più alta",
     "indexTitle": "Guida flessibile per misura",
     "indexBody": "Una pagina per ogni misura: banda, dimensioni, dati elettrici e flange.",
-    "indicative": "Dati indicativi: i valori definitivi sono nel preventivo.",
+    "indicative": "Misure standard che possono variare leggermente a discrezione di Tecnolambro.",
     "datasheet": "Scarica la scheda tecnica (PDF)"
   },
   "applications": {
@@ -1527,7 +1531,7 @@
       "flange1": "Flangia 1",
       "flange2": "Flangia 2",
       "length": "Lunghezza",
-      "finish": "Finitura",
+      "finish": "Trattamenti",
       "final": "Quantità",
       "item": "Modello"
     },
@@ -1540,7 +1544,7 @@
       "length_bend": "Che angolo e che gambe?",
       "length_twist": "Di quanto ruota e quanto è lungo?",
       "length_offset": "Di quanto si sposta e quanto è lungo?",
-      "finish": "Che finitura?",
+      "finish": "Che trattamento, dentro e fuori?",
       "final": "Quanti pezzi ti servono?",
       "item_cover": "Quale copertura ti serve?",
       "item_gasket": "Quale guarnizione ti serve?",
@@ -1553,7 +1557,7 @@
       "flange1": "Nel 3D è quella con l’etichetta FLANGIA 1. Le consigliate per questa misura sono in evidenza.",
       "flange2": "Nel 3D è quella con l’etichetta FLANGIA 2.",
       "length": "La quota nel 3D si aggiorna mentre scegli.",
-      "finish": "Il metallo del modello cambia come il pezzo vero.",
+      "finish": "Scegli un trattamento per l’interno e uno per l’esterno. Il metallo del modello 3D mostra l’esterno.",
       "final": "Puoi allegare il tuo disegno o il file 3D e scrivere una nota.",
       "item": "Sono i codici a catalogo. Per le altre misure scrivici: le facciamo su richiesta."
     },
@@ -1648,7 +1652,8 @@
       "planeE": "Piano E",
       "planeH": "Piano H",
       "offset": "Spostamento X",
-      "offsetTooShort": "Per questo spostamento serve un pezzo più lungo."
+      "offsetTooShort": "Per questo spostamento serve un pezzo più lungo.",
+      "stdNote": "Misure standard che possono variare leggermente a discrezione di Tecnolambro."
     },
     "finish": {
       "bright": {
@@ -1681,7 +1686,19 @@
       "tin": {
         "name": "Stagnatura",
         "note": "Strato di stagno protettivo"
-      }
+      },
+      "other": {
+        "name": "Altro",
+        "note": "Scrivilo nelle note"
+      },
+      "inside": "Trattamento interno",
+      "outside": "Trattamento esterno",
+      "insideHint": "Dentro la guida, dove passa il segnale.",
+      "outsideHint": "Fuori: corpo e flange.",
+      "paintNo": "La verniciatura non si fa all’interno: dentro la guida passa il segnale.",
+      "paintRule": "La flangia si vernicia solo all’esterno: mai all’interno né sulla faccia frontale di accoppiamento, che resta metallo nudo.",
+      "surtecNote": "Surtec 650 è per pezzi in alluminio.",
+      "otherNote": "Descrivi il trattamento nelle note dell’ultimo passo."
     },
     "final": {
       "qty": "Quantità",
@@ -1696,12 +1713,13 @@
       "remove": "Togli {name}",
       "notes": "Note",
       "notesPlaceholder": "Es. pressurizzazione, colore della vernice, sigla di un’altra flangia…",
-      "add": "Aggiungi alla richiesta di preventivo",
+      "add": "Aggiungi e configura un altro pezzo",
       "added": "Aggiunto alla tua richiesta.",
       "goRequest": "Vai alla richiesta",
       "another": "Configura un altro pezzo",
       "noPrice": "Nessun prezzo online: ti rispondiamo noi con il preventivo.",
-      "attached": "{n} allegati"
+      "attached": "{n} allegati",
+      "continue": "Continua: i tuoi dati e invio"
     },
     "summary": {
       "title": "La tua configurazione",
@@ -1769,7 +1787,7 @@
       "electricalSource": "Dati di catalogo {code}",
       "onRequestTitle": "Su richiesta",
       "onRequestBody": "Per questa configurazione i dati elettrici (VSWR, perdite, potenza) si comunicano con l’offerta.",
-      "note": "Dati indicativi, da confermare in offerta. Il disegno definitivo arriva con il preventivo.",
+      "note": "Configurazione generata dal sito Tecnolambro.",
       "dateLabel": "Data",
       "brass": "Ottone",
       "rows": {
@@ -2095,8 +2113,8 @@
       "gola": "con gola per guarnizione",
       "choke": "choke"
     },
-    "suRichiestaTitolo": "Disegno disponibile su richiesta",
-    "suRichiestaTesto": "Il 3D compare quando scegli una flangia con disegno verificato. Disegno e scheda del pezzo arrivano con il preventivo.",
+    "suRichiestaTitolo": "Richiedi il disegno",
+    "suRichiestaTesto": "Scegli la flangia e mandaci la richiesta: rispondiamo entro 24/48 ore.",
     "flangia3d": "3D della flangia {nome}, con le quote dei nostri disegni."
   },
   "schede": {
@@ -2114,8 +2132,8 @@
     "finiture": "Finiture",
     "anteprima": "Anteprima 3D e download",
     "configura": "Configura questo pezzo",
-    "suRichiestaTitolo": "Disegno disponibile su richiesta",
-    "suRichiestaTesto": "Per questo pezzo disegno e scheda tecnica arrivano insieme al preventivo.",
+    "suRichiestaTitolo": "Richiedi il disegno",
+    "suRichiestaTesto": "Mandaci la richiesta con le flange che ti servono: rispondiamo entro 24/48 ore.",
     "richiedi": "Richiedi preventivo",
     "scaricaDisegno": "Disegno tecnico (PDF)",
     "scaricaScheda": "Scheda tecnica (PDF)",

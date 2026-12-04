@@ -36,7 +36,9 @@ export type RawProduct = {
 function showTbc(): boolean {
   // Versione finale: le righe «da confermare» non si vedono da nessuna parte, nemmeno in anteprima,
   // salvo con NEXT_PUBLIC_CATALOGO_DA_CONFERMARE="1" esplicito (es. per un controllo con il titolare).
-  return process.env.NEXT_PUBLIC_CATALOGO_DA_CONFERMARE === "1";
+  // 04/12/2026: tutte le famiglie e tutte le misure del catalogo sono visibili (ogni ordine è una richiesta
+  // di preventivo, la fattibilità si valuta lì). Nessun badge «da confermare» sul sito.
+  return true;
 }
 /** In questa build si vedono anche le righe da confermare (anteprima). */
 export const SHOW_TBC = showTbc();

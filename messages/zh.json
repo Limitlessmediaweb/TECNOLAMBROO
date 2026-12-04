@@ -134,7 +134,8 @@
     "hoursWeek": "%officeDays%：办公室 %officeHours%，车间 %workshopOpens% 起",
     "hoursWeekend": "%closedDays%：休息",
     "missing": "缺少：{what}",
-    "whatsappLabel": "通过 WhatsApp 联系我们"
+    "whatsappLabel": "通过 WhatsApp 联系我们",
+    "lengthStdNote": "标准尺寸，Tecnolambro 可酌情略作调整。"
   },
   "intro": {
     "skip": "跳过",
@@ -1042,7 +1043,7 @@
     },
     "sheetTitle": "技术参数表",
     "sheetFooter": "询价：tecnolambro.it/shop · %phone%",
-    "indicative": "参考数据：最终数值以报价为准。"
+    "indicative": "标准尺寸，Tecnolambro 可酌情略作调整。"
   },
   "configurator": {
     "typeTitle": "部件类型",
@@ -1079,12 +1080,12 @@
     "viewerLabel": "{code} 的3D模型。拖动可旋转，滚轮用于滚动页面。",
     "viewerHint": "拖动旋转 · 滚轮滚动页面",
     "error3d": "3D模型未能加载。图纸仍可使用。",
-    "drawingNote": "参考图纸 – 最终图纸随报价提供",
+    "drawingNote": "由 Tecnolambro 配置器生成的图纸",
     "drawingDate": "日期",
     "drawingScale": "未按比例",
     "drawingMaterial": "材料",
     "drawingTitleBlock": "Tecnolambro Microwave Components",
-    "drawingAlt": "{code} 的参考技术图纸：带主要尺寸的侧视图及波导截面。",
+    "drawingAlt": "{code} 的技术图纸：带主要尺寸的侧视图。",
     "sideView": "侧视图",
     "section": "截面",
     "dimsUnknown": "尺寸按需提供",
@@ -1175,7 +1176,8 @@
       "painted": "喷漆",
       "silver": "镀银",
       "surtec": "Surtec 650",
-      "tin": "镀锡"
+      "tin": "镀锡",
+      "other": "其他"
     },
     "paintedHint": "颜色和涂料类型将在报价中与您确定。",
     "treatment": "工艺处理",
@@ -1228,7 +1230,9 @@
     "miniPreview": "返回部件预览",
     "addShort": "加入",
     "freqPlaceholder": "例如 {value}",
-    "otherRef": "其他"
+    "otherRef": "其他",
+    "finishIn": "内部处理",
+    "finishOut": "外部处理"
   },
   "request": {
     "title": "您的询价单",
@@ -1414,7 +1418,7 @@
     "higher": "较高频率",
     "indexTitle": "按规格查看软波导",
     "indexBody": "每个规格一个页面：频段、尺寸、电气数据和法兰。",
-    "indicative": "参考数据：最终数值以报价为准。",
+    "indicative": "标准尺寸，Tecnolambro 可酌情略作调整。",
     "datasheet": "下载技术参数表（PDF）"
   },
   "applications": {
@@ -1540,7 +1544,7 @@
       "length_bend": "弯角和直段长度是多少？",
       "length_twist": "旋转角度和长度是多少？",
       "length_offset": "偏移量和长度是多少？",
-      "finish": "选择哪种表面处理？",
+      "finish": "内外分别做什么处理？",
       "final": "需要多少件？",
       "item_cover": "您需要哪种法兰盖？",
       "item_gasket": "您需要哪种密封垫？",
@@ -1553,7 +1557,7 @@
       "flange1": "在 3D 模型中带有“法兰 1”标签。该规格的推荐法兰已突出显示。",
       "flange2": "在 3D 模型中带有“法兰 2”标签。",
       "length": "3D 模型中的尺寸标注会随选择更新。",
-      "finish": "模型的金属外观与实物一致地变化。",
+      "finish": "内部和外部各选一种处理。3D 模型显示外部。",
       "final": "可以附上您的图纸或 3D 文件，并填写备注。",
       "item": "以下为目录中的型号。其他规格可按需定制，请与我们联系。"
     },
@@ -1648,7 +1652,8 @@
       "planeE": "E 面",
       "planeH": "H 面",
       "offset": "偏移量 X",
-      "offsetTooShort": "该偏移量需要更长的零件。"
+      "offsetTooShort": "该偏移量需要更长的零件。",
+      "stdNote": "标准尺寸，Tecnolambro 可酌情略作调整。"
     },
     "finish": {
       "bright": {
@@ -1681,7 +1686,19 @@
       "tin": {
         "name": "镀锡",
         "note": "防护锡层"
-      }
+      },
+      "other": {
+        "name": "其他",
+        "note": "请在备注中说明"
+      },
+      "inside": "内部处理",
+      "outside": "外部处理",
+      "insideHint": "波导内部，信号经过的地方。",
+      "outsideHint": "外部：本体和法兰。",
+      "paintNo": "内部从不喷漆：信号在内部传输。",
+      "paintRule": "法兰只在外部喷漆：内部和对接面从不喷漆，保持裸金属。",
+      "surtecNote": "Surtec 650 用于铝制零件。",
+      "otherNote": "请在最后一步的备注中说明处理方式。"
     },
     "final": {
       "qty": "数量",
@@ -1696,12 +1713,13 @@
       "remove": "移除 {name}",
       "notes": "备注",
       "notesPlaceholder": "例如：充气加压、漆色、其他法兰型号……",
-      "add": "加入询价单",
+      "add": "添加并配置另一个零件",
       "added": "已加入您的询价单。",
       "goRequest": "前往询价单",
       "another": "配置另一个零件",
       "noPrice": "不提供在线价格：我们将回复报价。",
-      "attached": "{n} 个附件"
+      "attached": "{n} 个附件",
+      "continue": "继续：填写信息并发送"
     },
     "summary": {
       "title": "您的配置",
@@ -1769,7 +1787,7 @@
       "electricalSource": "目录数据 {code}",
       "onRequestTitle": "按需提供",
       "onRequestBody": "该配置的电气数据（驻波比、损耗、功率）将随报价提供。",
-      "note": "数据仅供参考，以报价确认为准。最终图纸随报价提供。",
+      "note": "由 Tecnolambro 网站生成的配置。",
       "dateLabel": "日期",
       "brass": "黄铜",
       "rows": {
@@ -2095,8 +2113,8 @@
       "gola": "带密封槽",
       "choke": "扼流"
     },
-    "suRichiestaTitolo": "图纸可按需提供",
-    "suRichiestaTesto": "选择带有已验证图纸的法兰时会显示 3D。零件图纸和技术资料随报价一并提供。",
+    "suRichiestaTitolo": "索取图纸",
+    "suRichiestaTesto": "选择法兰并发送询价：我们将在 24/48 小时内回复。",
     "flangia3d": "法兰 {nome} 的 3D，尺寸取自我们的图纸。"
   },
   "schede": {
@@ -2114,8 +2132,8 @@
     "finiture": "表面处理",
     "anteprima": "3D 预览与下载",
     "configura": "配置此部件",
-    "suRichiestaTitolo": "图纸可按需提供",
-    "suRichiestaTesto": "此零件的图纸和技术资料将随报价一并提供。",
+    "suRichiestaTitolo": "索取图纸",
+    "suRichiestaTesto": "请发送您需要的法兰及询价：我们将在 24/48 小时内回复。",
     "richiedi": "索取报价",
     "scaricaDisegno": "技术图纸 (PDF)",
     "scaricaScheda": "技术资料 (PDF)",

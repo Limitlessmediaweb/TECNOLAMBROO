@@ -96,7 +96,7 @@ export const TYPE_PARAM: Record<PartType, string> = {
   pressure: "pressurizzatore",
   spacer: "spessore",
 };
-const FINISH_PARAM: Record<Finish, string> = { raw: "grezza", bright: "brillantata", silver: "argentata", painted: "verniciata", surtec: "surtec650", tin: "stagnata" };
+const FINISH_PARAM: Record<Finish, string> = { raw: "grezza", bright: "brillantata", silver: "argentata", painted: "verniciata", surtec: "surtec650", tin: "stagnata", other: "altro" };
 const TREATMENT_PARAM: Record<Treatment, string> = { none: "nessuno", galvanic: "galvanico", thermal: "termico" };
 
 const invert = <T extends string>(m: Record<T, string>) => Object.fromEntries(Object.entries(m).map(([k, v]) => [v, k])) as Record<string, T>;
@@ -129,6 +129,7 @@ export function specToParams(spec: PartSpec): URLSearchParams {
     p.set("f1", spec.f1);
     p.set("f2", spec.f2);
     p.set("fin", FINISH_PARAM[spec.finish]);
+    if (spec.finishIn) p.set("fint", FINISH_PARAM[spec.finishIn]);
     p.set("tr", TREATMENT_PARAM[spec.treatment]);
     if (spec.jacket) p.set("guaina", "si");
     if (spec.wr2) p.set("wr2", spec.wr2.replace("WR-", ""));
@@ -167,6 +168,8 @@ export function specFromParams(p: URLSearchParams): PartSpec | null {
   if (f2 && /^[A-Za-z0-9-]{2,20}$/.test(f2)) spec.f2 = f2;
   const fin = FINISH_FROM[p.get("fin") ?? ""];
   if (fin && ALL_FINISHES.includes(fin)) spec.finish = fin;
+  const fint = FINISH_FROM[p.get("fint") ?? ""];
+  if (fint && ALL_FINISHES.includes(fint) && fint !== "painted") spec.finishIn = fint;
   if (spec.type === "transition") {
     const w2 = p.get("wr2");
     if (w2 && transitionPartners(spec.wr).includes(`WR-${w2}`)) spec.wr2 = `WR-${w2}`;

@@ -12,7 +12,7 @@
  */
 import prodotti from "@/data/prodotti.json";
 import { SIZE_BY_WR, cutoffGHz } from "@/data/waveguides";
-import { isFlexible, type Finish, type PartSpec, type PartType } from "@/data/configurator/types";
+import { finishInOf, isFlexible, type Finish, type PartSpec, type PartType } from "@/data/configurator/types";
 
 export type SheetRow = { it: string; en: string; value: string };
 export type SheetData = { product: { it: string; en: string }; config: SheetRow[]; tech: SheetRow[] };
@@ -44,6 +44,7 @@ const FINISH: Record<Finish, [string, string]> = {
   surtec: ["Surtec 650", "Surtec 650"],
   raw: ["Grezzo", "Untreated"],
   tin: ["Stagnatura", "Tin plating"],
+  other: ["Altro (vedi note)", "Other (see notes)"],
 };
 const bi = ([a, b]: [string, string]) => (a === b ? a : `${a} / ${b}`);
 
@@ -110,7 +111,8 @@ export function sheetData({ spec, code, f1, f2, qty }: FieldInput): SheetData {
     { it: "Flangia 1", en: "Flange 1", value: f1 },
     f2 ? { it: "Flangia 2", en: "Flange 2", value: f2 } : null,
     { it: "Materiale", en: "Material", value: bi(material) },
-    { it: "Trattamento", en: "Finish", value: bi(FINISH[spec.finish]) },
+    { it: "Trattamento interno", en: "Inside finish", value: bi(FINISH[finishInOf(spec)]) },
+    { it: "Trattamento esterno", en: "Outside finish", value: bi(FINISH[spec.finish]) },
     flex ? { it: "Guaina", en: "Jacket", value: spec.jacket ? "Sì / Yes" : "No" } : null,
     { it: "Quantità", en: "Quantity", value: `${qty} pz / pcs` },
   ];

@@ -134,7 +134,8 @@
     "hoursWeek": "%officeDays%: oficina %officeHours%, taller desde las %workshopOpens%",
     "hoursWeekend": "%closedDays%: cerrado",
     "missing": "falta: {what}",
-    "whatsappLabel": "Escríbanos por WhatsApp"
+    "whatsappLabel": "Escríbanos por WhatsApp",
+    "lengthStdNote": "Medidas estándar que pueden variar ligeramente a criterio de Tecnolambro."
   },
   "intro": {
     "skip": "Saltar",
@@ -1042,7 +1043,7 @@
     },
     "sheetTitle": "Ficha técnica",
     "sheetFooter": "Solicite un presupuesto: tecnolambro.it/shop · %phone%",
-    "indicative": "Datos orientativos: los valores definitivos figuran en el presupuesto."
+    "indicative": "Medidas estándar que pueden variar ligeramente a criterio de Tecnolambro."
   },
   "configurator": {
     "typeTitle": "Tipo de pieza",
@@ -1079,12 +1080,12 @@
     "viewerLabel": "Modelo 3D de {code}. Arrastre para girar; la rueda desplaza la página.",
     "viewerHint": "Arrastre para girar · la rueda desplaza la página",
     "error3d": "El modelo 3D no se ha cargado. El plano sigue disponible.",
-    "drawingNote": "Plano orientativo – el plano definitivo se entrega con el presupuesto",
+    "drawingNote": "Plano generado por el configurador Tecnolambro",
     "drawingDate": "Fecha",
     "drawingScale": "Sin escala",
     "drawingMaterial": "Material",
     "drawingTitleBlock": "Tecnolambro Microwave Components",
-    "drawingAlt": "Plano técnico orientativo de {code}: vista lateral con las cotas principales y sección de la guía de ondas.",
+    "drawingAlt": "Plano técnico de {code}: vista lateral con las cotas principales.",
     "sideView": "Vista lateral",
     "section": "Sección",
     "dimsUnknown": "Cotas a petición",
@@ -1175,7 +1176,8 @@
       "painted": "Pintado",
       "silver": "Plateada",
       "surtec": "Surtec 650",
-      "tin": "Estañada"
+      "tin": "Estañada",
+      "other": "Otro"
     },
     "paintedHint": "El color y el tipo de pintura los acordamos en el presupuesto.",
     "treatment": "Tratamiento",
@@ -1228,7 +1230,9 @@
     "miniPreview": "Volver a la vista previa de la pieza",
     "addShort": "Añadir",
     "freqPlaceholder": "Ej.: {value}",
-    "otherRef": "OTRA"
+    "otherRef": "OTRA",
+    "finishIn": "Trat. interior",
+    "finishOut": "Trat. exterior"
   },
   "request": {
     "title": "Su solicitud",
@@ -1414,7 +1418,7 @@
     "higher": "Frecuencia más alta",
     "indexTitle": "Guía de ondas flexible por tamaño",
     "indexBody": "Una página por tamaño: banda, dimensiones, datos eléctricos y bridas.",
-    "indicative": "Datos orientativos: los valores definitivos figuran en el presupuesto.",
+    "indicative": "Medidas estándar que pueden variar ligeramente a criterio de Tecnolambro.",
     "datasheet": "Descargar la ficha técnica (PDF)"
   },
   "applications": {
@@ -1527,7 +1531,7 @@
       "flange1": "Brida 1",
       "flange2": "Brida 2",
       "length": "Longitud",
-      "finish": "Acabado",
+      "finish": "Tratamientos",
       "final": "Cantidad",
       "item": "Modelo"
     },
@@ -1540,7 +1544,7 @@
       "length_bend": "¿Qué ángulo y qué tramos?",
       "length_twist": "¿Cuánto gira y qué longitud tiene?",
       "length_offset": "¿Cuánto se desplaza y qué longitud tiene?",
-      "finish": "¿Qué acabado?",
+      "finish": "¿Qué tratamiento, dentro y fuera?",
       "final": "¿Cuántas piezas necesita?",
       "item_cover": "¿Qué tapa necesita?",
       "item_gasket": "¿Qué junta necesita?",
@@ -1553,7 +1557,7 @@
       "flange1": "En el 3D es la que lleva la etiqueta BRIDA 1. Las recomendadas para este tamaño están destacadas.",
       "flange2": "En el 3D es la que lleva la etiqueta BRIDA 2.",
       "length": "La cota del 3D se actualiza mientras elige.",
-      "finish": "El metal del modelo cambia como la pieza real.",
+      "finish": "Elija un tratamiento para el interior y otro para el exterior. El modelo 3D muestra el exterior.",
       "final": "Puede adjuntar su plano o archivo 3D y escribir una nota.",
       "item": "Son los códigos de catálogo. Para otros tamaños, escríbanos: los hacemos bajo pedido."
     },
@@ -1648,7 +1652,8 @@
       "planeE": "Plano E",
       "planeH": "Plano H",
       "offset": "Desplazamiento X",
-      "offsetTooShort": "Para este desplazamiento hace falta una pieza más larga."
+      "offsetTooShort": "Para este desplazamiento hace falta una pieza más larga.",
+      "stdNote": "Medidas estándar que pueden variar ligeramente a criterio de Tecnolambro."
     },
     "finish": {
       "bright": {
@@ -1681,7 +1686,19 @@
       "tin": {
         "name": "Estañado",
         "note": "Capa protectora de estaño"
-      }
+      },
+      "other": {
+        "name": "Otro",
+        "note": "Descríbalo en las notas"
+      },
+      "inside": "Tratamiento interior",
+      "outside": "Tratamiento exterior",
+      "insideHint": "Dentro de la guía, por donde pasa la señal.",
+      "outsideHint": "Fuera: cuerpo y bridas.",
+      "paintNo": "La pintura nunca se aplica en el interior: por ahí pasa la señal.",
+      "paintRule": "La brida se pinta solo por fuera: nunca por dentro ni en la cara de acoplamiento, que queda en metal desnudo.",
+      "surtecNote": "Surtec 650 es para piezas de aluminio.",
+      "otherNote": "Describa el tratamiento en las notas del último paso."
     },
     "final": {
       "qty": "Cantidad",
@@ -1696,12 +1713,13 @@
       "remove": "Quitar {name}",
       "notes": "Notas",
       "notesPlaceholder": "P. ej. presurización, color de la pintura, designación de otra brida…",
-      "add": "Añadir a la solicitud de presupuesto",
+      "add": "Añadir y configurar otra pieza",
       "added": "Añadido a su solicitud.",
       "goRequest": "Ir a la solicitud",
       "another": "Configurar otra pieza",
       "noPrice": "Sin precios en línea: le respondemos con el presupuesto.",
-      "attached": "{n} adjuntos"
+      "attached": "{n} adjuntos",
+      "continue": "Continuar: sus datos y envío"
     },
     "summary": {
       "title": "Su configuración",
@@ -1769,7 +1787,7 @@
       "electricalSource": "Datos de catálogo {code}",
       "onRequestTitle": "Bajo pedido",
       "onRequestBody": "Para esta configuración los datos eléctricos (VSWR, pérdidas, potencia) se comunican con la oferta.",
-      "note": "Datos orientativos, a confirmar en la oferta. El plano definitivo llega con el presupuesto.",
+      "note": "Configuración generada en el sitio de Tecnolambro.",
       "dateLabel": "Fecha",
       "brass": "Latón",
       "rows": {
@@ -2095,8 +2113,8 @@
       "gola": "con ranura para junta",
       "choke": "choke"
     },
-    "suRichiestaTitolo": "Plano disponible bajo pedido",
-    "suRichiestaTesto": "El 3D aparece al elegir una brida con plano verificado. El plano y la ficha de la pieza llegan con el presupuesto.",
+    "suRichiestaTitolo": "Solicite el plano",
+    "suRichiestaTesto": "Elija la brida y envíenos la solicitud: respondemos en 24/48 horas.",
     "flangia3d": "3D de la brida {nome}, con las cotas de nuestros planos."
   },
   "schede": {
@@ -2114,8 +2132,8 @@
     "finiture": "Acabados",
     "anteprima": "Vista 3D y descargas",
     "configura": "Configurar esta pieza",
-    "suRichiestaTitolo": "Plano disponible bajo pedido",
-    "suRichiestaTesto": "Para esta pieza, el plano y la ficha técnica llegan junto con el presupuesto.",
+    "suRichiestaTitolo": "Solicite el plano",
+    "suRichiestaTesto": "Envíenos la solicitud con las bridas que necesita: respondemos en 24/48 horas.",
     "richiedi": "Solicitar presupuesto",
     "scaricaDisegno": "Plano técnico (PDF)",
     "scaricaScheda": "Ficha técnica (PDF)",

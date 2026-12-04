@@ -2,9 +2,10 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type DragEvent, type ReactNode } from "react";
 import NextLink from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, FileDown, Link2, Minus, Plus, RotateCcw, Star, Upload, X } from "lucide-react";
 import { useClientLocale, useT } from "@/lib/client-i18n";
-import { BEND_ANGLES, FINISHES_BY_MATERIAL, TWIST_ROTATIONS, TYPE_DEF, hasFlange2, isFlexible, type Finish, type Material, type PartSpec, type PartType, type Plane } from "@/data/configurator/types";
+import { BEND_ANGLES, TREATMENT_LIST, TWIST_ROTATIONS, TYPE_DEF, finishInOf, hasFlange2, isFlexible, type Finish, type PartSpec, type PartType, type Plane } from "@/data/configurator/types";
 import { defaultSpec, specFromParams, specToParams } from "@/data/configurator/defaults";
 import { SHOW_TBC, catalogFlanges, catalogProduct, catalogSizes, defaultFlanges, firstSize, flangeAllowed, transitionPartners, typeInCatalog } from "@/data/catalogo";
 import { FREE_LENGTH, SIZES, SIZE_BY_WR, bestSizeFor, iecNumber, num, range, sizesFor, standardLengths } from "@/data/waveguides";
@@ -73,6 +74,7 @@ const SWATCH: Record<Finish, string> = {
   surtec: "linear-gradient(135deg,#eef2f5,#c5ccd2 55%,#8e979f)",
   raw: "linear-gradient(135deg,#d2ad74,#b08a52 55%,#7a5c33)",
   tin: "linear-gradient(135deg,#f4f5f3,#d4d6d3 55%,#9fa29e)",
+  other: "repeating-linear-gradient(135deg,#d9dde1 0 6px,#b9c0c6 6px 12px)",
 };
 
 /** Limiti geometrici: sotto o sopra questi il pezzo non si può costruire così (si passa da "su disegno"). */
@@ -186,6 +188,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   const uid = useId();
   const text = usePartText();
   const root = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   const [spec, setSpecState] = useState<PartSpec>(() => withCatalog({ ...defaultSpec("twistable", firstSize("twistable")), length: 300, finish: "bright" }).spec);
   const [step, setStep] = useState(0);
@@ -254,8 +257,15 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   /** transizione: misura del lato 2 */
   const size2 = spec.type === "transition" && spec.wr2 ? SIZE_BY_WR.get(spec.wr2) : undefined;
   const rigidNew = isRigidNew(spec.type) ? spec.type : null;
-  const material: Material = flex ? "cu" : (spec.material ?? "cu");
-  const finishes = FINISHES_BY_MATERIAL[material];
+  const finIn = finishInOf(spec);
+  /** sceglie il trattamento interno o esterno; Surtec 650 → corpo in alluminio */
+  const chooseFinish = (zone: "in" | "out", f: Finish) => {
+    if (zone === "in" && f === "painted") return;
+    const next = zone === "in" ? { finishIn: f } : { finish: f, finishIn: finIn };
+    const out = zone === "out" ? f : spec.finish;
+    const inn = zone === "in" ? f : finIn;
+    patch({ ...next, material: out === "surtec" || inn === "surtec" ? "al" : undefined });
+  };
   const id = steps[Math.min(step, steps.length - 1)];
   const mm = (v: number) => num(v, locale, 0, 2);
   const flangeName = (fid: string) => (fid === OTHER_FLANGE ? t("flange.other") : flangeLabel(fid));
@@ -277,10 +287,10 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
     setSame(cat.same);
     setSpec((s) => {
       const next = { ...cat.spec };
-      // la finitura resta se il materiale la prevede
-      next.material = isFlexible(k.type) ? undefined : s.material;
-      const allowed = FINISHES_BY_MATERIAL[next.material ?? "cu"];
-      next.finish = allowed.includes(s.finish) ? s.finish : allowed[0];
+      // i trattamenti scelti restano passando da un tipo all'altro
+      next.finish = s.finish;
+      next.finishIn = s.finishIn;
+      next.material = s.finish === "surtec" || s.finishIn === "surtec" ? "al" : undefined;
       if ("plane" in k) next.plane = k.plane;
       if (isFlexible(k.type) && s.jacket) next.jacket = 1;
       if (isFlexible(k.type) && isFlexible(s.type) && s.length) next.length = s.length;
@@ -388,25 +398,26 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   };
 
   /* ----------------------------------------------------------- azioni */
-  const add = async () => {
-    if (!allOk) return;
+  const add = async (): Promise<boolean> => {
+    if (!allOk) return false;
     if (acc) {
       const size = acc === "castbend" ? cast.wr : (accWr ?? "");
       const detail = acc === "castbend" ? `${t("acc.castbend.name")} · ${size} · ${t(`length.plane${cast.plane}`)} · ${t("acc.onRequest")}` : `${t(`acc.${acc}.name`)} · ${size} · ${accFlangeName}`;
       addItem({ kind: acc === "castbend" ? "custom" : "ready", code, detail, qty, notes: notes.trim() || (acc === "castbend" ? detail : undefined) });
       setAdded(true);
       track("request_add", { kind: acc, source: "premium" });
-      return;
+      return true;
     }
     const detail = `${text.detail(spec)}${flex ? ` · ${spec.jacket ? t("finish.jacketOn") : t("finish.jacketOff")}` : ""}`;
     // con allegati o note la riga resta separata (i file sono di questo pezzo)
-    const itemId = addItem({ kind: "configured", spec, code, detail, qty, notes: notes.trim() || (files.length ? t("final.attached", { n: files.length }) : undefined) });
+    const itemId: string = addItem({ kind: "configured", spec, code, detail, qty, notes: notes.trim() || (files.length ? t("final.attached", { n: files.length }) : undefined) });
     if (files.length) {
       await saveItemFiles(itemId, files);
       track("quote_3d_upload", { source: "premium_configurator", files: files.length });
     }
     setAdded(true);
     track("request_add", { kind: "configured", type: spec.type, size: spec.wr, source: "premium" });
+    return true;
   };
   const again = () => {
     setAdded(false);
@@ -484,11 +495,8 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
     const { w, h } = flangeOutline(f);
     return f.shape === "round" ? t("flange.descRound", { w: mm(w), n: f.holes, c: mm(f.C) }) : t("flange.desc", { w: mm(w), h: mm(h), n: f.holes, d: mm(f.hole), c: mm(f.C) });
   };
-  const tbcBadge = (
-    <span className="inline-flex items-center rounded-full border border-[var(--c-warning,#b45309)] px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-[var(--c-warning,#b45309)]" data-tbc>
-      {t("catalog.tbc")}
-    </span>
-  );
+  /** nessun badge «da confermare» sul sito (decisione 04/12/2026) */
+  const tbcBadge = null;
   /** flange del catalogo per questo tipo, misura e lato: consigliate per prime, poi le altre; sotto quelle non previste */
   const flangeList = (which: 1 | 2) => {
     const value = which === 1 ? spec.f1 : spec.f2;
@@ -698,6 +706,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
                 {t("length.other")}
               </button>
             </div>
+            {flex ? <p className="annot text-muted" data-length-note>{t("length.stdNote")}</p> : null}
             {isFree ? (
               <>
                 <input
@@ -775,40 +784,53 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
     ),
     finish: (
       <>
-        {flex ? null : (
-          <div className="grid gap-2">
-            <p className="field-label">{t("finish.material")}</p>
-            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t("finish.material")}>
-              {(["cu", "al"] as const).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  role="radio"
-                  aria-checked={material === m}
-                  onClick={() => patch({ material: m === "al" ? "al" : undefined, finish: FINISHES_BY_MATERIAL[m].includes(spec.finish) ? spec.finish : FINISHES_BY_MATERIAL[m][0] })}
-                  className={pill(material === m)}
-                  data-material={m}
-                >
-                  {t(`finish.${m}`)}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-        <div role="radiogroup" aria-label={t("steps.finish")} className="grid gap-2.5">
-          {finishes.map((f) => (
-            <button key={f} type="button" role="radio" aria-checked={spec.finish === f} onClick={() => patch({ finish: f })} className={card(spec.finish === f)} data-finish={f}>
-              <span aria-hidden="true" className="size-10 shrink-0 rounded-full border border-line-strong shadow-inner" style={{ background: SWATCH[f] }} />
-              <span className="grid gap-0.5">
-                <span className="font-semibold leading-tight">
-                  {t(`finish.${f}.name`)}
+        {(["in", "out"] as const).map((zone) => {
+          const value = zone === "in" ? finIn : spec.finish;
+          return (
+            <fieldset key={zone} className="grid gap-2.5" data-finish-zone={zone}>
+              <legend className="mb-1 grid gap-0.5">
+                <span className="font-semibold">
+                  <span className="mr-2 font-mono text-xs text-primary-ink">{zone === "in" ? "A" : "B"}</span>
+                  {t(zone === "in" ? "finish.inside" : "finish.outside")}
                 </span>
-                <span className="text-xs text-muted">{t(`finish.${f}.note`)}</span>
-              </span>
-              {dot(spec.finish === f)}
-            </button>
-          ))}
-        </div>
+                <span className="text-xs text-muted">{t(zone === "in" ? "finish.insideHint" : "finish.outsideHint")}</span>
+              </legend>
+              <div role="radiogroup" aria-label={t(zone === "in" ? "finish.inside" : "finish.outside")} className="grid gap-2 sm:grid-cols-2">
+                {TREATMENT_LIST.map((f) => {
+                  const blocked = zone === "in" && f === "painted";
+                  return (
+                    <button
+                      key={f}
+                      type="button"
+                      role="radio"
+                      aria-checked={value === f}
+                      aria-disabled={blocked || undefined}
+                      disabled={blocked}
+                      title={blocked ? t("finish.paintNo") : undefined}
+                      onClick={() => chooseFinish(zone, f)}
+                      className={cn(card(value === f, blocked), "gap-3 p-3")}
+                      data-finish={f}
+                    >
+                      <span aria-hidden="true" className="size-8 shrink-0 rounded-full border border-line-strong shadow-inner" style={{ background: SWATCH[f] }} />
+                      <span className="grid min-w-0 gap-0.5">
+                        <span className="font-semibold leading-tight">{t(`finish.${f}.name`)}</span>
+                        <span className="text-xs text-muted">{blocked ? t("finish.paintNo") : t(`finish.${f}.note`)}</span>
+                      </span>
+                      {dot(value === f)}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          );
+        })}
+        {spec.finish === "painted" ? (
+          <p className="border-l-2 border-accent bg-surface-2 px-3 py-2 text-sm" role="note" data-paint-rule>
+            {t("finish.paintRule")}
+          </p>
+        ) : null}
+        {spec.finish === "surtec" || finIn === "surtec" ? <p className="annot text-muted">{t("finish.surtecNote")}</p> : null}
+        {spec.finish === "other" || finIn === "other" ? <p className="annot text-primary-ink">{t("finish.otherNote")}</p> : null}
         {flex ? (
           <div className="grid gap-2">
             <p className="field-label">{t("finish.jacket")}</p>
@@ -900,10 +922,16 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
             </div>
           </div>
         ) : (
-          <button type="button" className="btn btn-primary w-full" onClick={add} disabled={!allOk} data-add-premium>
-            <Plus aria-hidden="true" className="size-4" strokeWidth={1.75} />
-            {t("final.add")}
-          </button>
+          <div className="grid gap-2">
+            <button type="button" className="btn btn-primary w-full" onClick={async () => { if (await add()) router.push(requestPath); }} disabled={!allOk} data-continue-request>
+              {t("final.continue")}
+              <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
+            </button>
+            <button type="button" className="btn btn-ghost w-full" onClick={add} disabled={!allOk} data-add-premium>
+              <Plus aria-hidden="true" className="size-4" strokeWidth={1.75} />
+              {t("final.add")}
+            </button>
+          </div>
         )}
         <p className="text-center text-sm text-muted">{t("final.noPrice")}</p>
       </>
@@ -926,7 +954,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
     flange1: f1Name,
     flange2: f2Name,
     length: lengthText,
-    finish: `${flex ? "" : `${t(`finish.${material}`)} · `}${t(`finish.${spec.finish}.name`)}${flex && spec.jacket ? ` · ${t("finish.jacketOn")}` : ""}`,
+    finish: `${t("finish.inside")}: ${t(`finish.${finIn}.name`)} · ${t("finish.outside")}: ${t(`finish.${spec.finish}.name`)}${flex && spec.jacket ? ` · ${t("finish.jacketOn")}` : ""}`,
     final: `${qty} ${t("final.pieces")}${files.length ? ` · ${t("final.attached", { n: files.length })}` : ""}`,
   };
   const question = id === "item" ? t(`q.item_${acc ?? "cover"}`) : id === "length" && geo !== "length" ? t(`q.length_${geo}`) : t(`q.${id}`);
@@ -1054,7 +1082,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
             <p className="text-sm text-muted">{t(`hint.${id}`)}</p>
           </header>
           <div className="grid min-w-0 gap-4">{body[id]}</div>
-          <div className="flex items-center justify-between gap-3 border-t border-line pt-5">
+          <div className="sticky bottom-0 z-10 -mx-5 -mb-5 flex items-center justify-between gap-3 border-t border-line bg-surface/95 px-5 py-4 backdrop-blur-sm sm:-mx-6 sm:-mb-6 sm:px-6" data-step-nav>
             <button type="button" className="btn btn-ghost" onClick={() => go(step - 1)} disabled={step === 0} data-prev>
               <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={1.75} />
               {t("back")}

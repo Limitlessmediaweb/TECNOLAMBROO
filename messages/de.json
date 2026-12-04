@@ -134,7 +134,8 @@
     "hoursWeek": "%officeDays%: Büro %officeHours%, Werkstatt ab %workshopOpens% Uhr",
     "hoursWeekend": "%closedDays%: geschlossen",
     "missing": "fehlt: {what}",
-    "whatsappLabel": "Schreiben Sie uns auf WhatsApp"
+    "whatsappLabel": "Schreiben Sie uns auf WhatsApp",
+    "lengthStdNote": "Standardmaße, die nach Ermessen von Tecnolambro leicht abweichen können."
   },
   "intro": {
     "skip": "Überspringen",
@@ -1042,7 +1043,7 @@
     },
     "sheetTitle": "Datenblatt",
     "sheetFooter": "Angebot anfordern: tecnolambro.it/shop · %phone%",
-    "indicative": "Richtwerte: Die endgültigen Werte stehen im Angebot."
+    "indicative": "Standardmaße, die nach Ermessen von Tecnolambro leicht abweichen können."
   },
   "configurator": {
     "typeTitle": "Teiletyp",
@@ -1079,12 +1080,12 @@
     "viewerLabel": "3D-Modell von {code}. Ziehen zum Drehen; das Mausrad scrollt die Seite.",
     "viewerHint": "Ziehen zum Drehen · das Mausrad scrollt die Seite",
     "error3d": "Das 3D-Modell wurde nicht geladen. Die Zeichnung ist weiterhin verfügbar.",
-    "drawingNote": "Unverbindliche Zeichnung – die endgültige Zeichnung erhalten Sie mit dem Angebot",
+    "drawingNote": "Zeichnung aus dem Tecnolambro-Konfigurator",
     "drawingDate": "Datum",
     "drawingScale": "Nicht maßstäblich",
     "drawingMaterial": "Werkstoff",
     "drawingTitleBlock": "Tecnolambro Microwave Components",
-    "drawingAlt": "Unverbindliche technische Zeichnung von {code}: Seitenansicht mit den Hauptmaßen und Hohlleiterquerschnitt.",
+    "drawingAlt": "Technische Zeichnung von {code}: Seitenansicht mit den Hauptmaßen.",
     "sideView": "Seitenansicht",
     "section": "Schnitt",
     "dimsUnknown": "Maße auf Anfrage",
@@ -1175,7 +1176,8 @@
       "painted": "Lackiert",
       "silver": "Versilbert",
       "surtec": "Surtec 650",
-      "tin": "Verzinnt"
+      "tin": "Verzinnt",
+      "other": "Andere"
     },
     "paintedHint": "Farbe und Lackart legen wir gemeinsam im Angebot fest.",
     "treatment": "Behandlung",
@@ -1228,7 +1230,9 @@
     "miniPreview": "Zurück zur Teilevorschau",
     "addShort": "Hinzufügen",
     "freqPlaceholder": "z. B. {value}",
-    "otherRef": "ANDERE"
+    "otherRef": "ANDERE",
+    "finishIn": "Oberfläche innen",
+    "finishOut": "Oberfläche außen"
   },
   "request": {
     "title": "Ihre Anfrage",
@@ -1414,7 +1418,7 @@
     "higher": "Höhere Frequenz",
     "indexTitle": "Flexibler Hohlleiter nach Größe",
     "indexBody": "Eine Seite pro Größe: Band, Abmessungen, elektrische Daten und Flansche.",
-    "indicative": "Richtwerte: Die endgültigen Werte stehen im Angebot.",
+    "indicative": "Standardmaße, die nach Ermessen von Tecnolambro leicht abweichen können.",
     "datasheet": "Datenblatt herunterladen (PDF)"
   },
   "applications": {
@@ -1527,7 +1531,7 @@
       "flange1": "Flansch 1",
       "flange2": "Flansch 2",
       "length": "Länge",
-      "finish": "Oberfläche",
+      "finish": "Oberflächen",
       "final": "Menge",
       "item": "Modell"
     },
@@ -1540,7 +1544,7 @@
       "length_bend": "Welcher Winkel und welche Schenkel?",
       "length_twist": "Welche Drehung und welche Länge?",
       "length_offset": "Welcher Versatz und welche Länge?",
-      "finish": "Welche Oberfläche?",
+      "finish": "Welche Oberfläche, innen und außen?",
       "final": "Wie viele Stück benötigen Sie?",
       "item_cover": "Welche Abdeckung benötigen Sie?",
       "item_gasket": "Welche Dichtung benötigen Sie?",
@@ -1553,7 +1557,7 @@
       "flange1": "Im 3D-Modell trägt er das Etikett FLANSCH 1. Die für diese Größe empfohlenen sind hervorgehoben.",
       "flange2": "Im 3D-Modell trägt er das Etikett FLANSCH 2.",
       "length": "Das Maß im 3D-Modell ändert sich bei der Auswahl.",
-      "finish": "Das Metall des Modells ändert sich wie beim echten Teil.",
+      "finish": "Wählen Sie eine Oberfläche für innen und eine für außen. Das 3D-Modell zeigt die Außenseite.",
       "final": "Sie können Ihre Zeichnung oder 3D-Datei anhängen und eine Notiz schreiben.",
       "item": "Das sind die Katalogcodes. Andere Größen fertigen wir auf Anfrage: Schreiben Sie uns."
     },
@@ -1648,7 +1652,8 @@
       "planeE": "E-Ebene",
       "planeH": "H-Ebene",
       "offset": "Versatz X",
-      "offsetTooShort": "Für diesen Versatz ist ein längeres Teil nötig."
+      "offsetTooShort": "Für diesen Versatz ist ein längeres Teil nötig.",
+      "stdNote": "Standardmaße, die nach Ermessen von Tecnolambro leicht abweichen können."
     },
     "finish": {
       "bright": {
@@ -1681,7 +1686,19 @@
       "tin": {
         "name": "Verzinnung",
         "note": "Schützende Zinnschicht"
-      }
+      },
+      "other": {
+        "name": "Andere",
+        "note": "Bitte in den Notizen angeben"
+      },
+      "inside": "Oberfläche innen",
+      "outside": "Oberfläche außen",
+      "insideHint": "Im Hohlleiter, wo das Signal läuft.",
+      "outsideHint": "Außen: Körper und Flansche.",
+      "paintNo": "Innen wird nie lackiert: dort läuft das Signal.",
+      "paintRule": "Flansche werden nur außen lackiert: nie innen und nie auf der Dichtfläche, die blankes Metall bleibt.",
+      "surtecNote": "Surtec 650 ist für Aluminiumteile.",
+      "otherNote": "Beschreiben Sie die Oberfläche in den Notizen im letzten Schritt."
     },
     "final": {
       "qty": "Menge",
@@ -1696,12 +1713,13 @@
       "remove": "{name} entfernen",
       "notes": "Notizen",
       "notesPlaceholder": "Z. B. Druckbeaufschlagung, Lackfarbe, Bezeichnung eines anderen Flansches…",
-      "add": "Zur Angebotsanfrage hinzufügen",
+      "add": "Hinzufügen und weiteres Teil konfigurieren",
       "added": "Zu Ihrer Anfrage hinzugefügt.",
       "goRequest": "Zur Anfrage",
       "another": "Weiteres Teil konfigurieren",
       "noPrice": "Keine Online-Preise: Wir antworten mit dem Angebot.",
-      "attached": "{n} Anhänge"
+      "attached": "{n} Anhänge",
+      "continue": "Weiter: Ihre Daten und Senden"
     },
     "summary": {
       "title": "Ihre Konfiguration",
@@ -1769,7 +1787,7 @@
       "electricalSource": "Katalogdaten {code}",
       "onRequestTitle": "Auf Anfrage",
       "onRequestBody": "Für diese Konfiguration werden die elektrischen Daten (VSWR, Verluste, Leistung) mit dem Angebot mitgeteilt.",
-      "note": "Richtwerte, im Angebot zu bestätigen. Die endgültige Zeichnung kommt mit dem Angebot.",
+      "note": "Konfiguration auf der Tecnolambro-Website erstellt.",
       "dateLabel": "Datum",
       "brass": "Messing",
       "rows": {
@@ -2095,8 +2113,8 @@
       "gola": "mit Dichtungsnut",
       "choke": "Choke"
     },
-    "suRichiestaTitolo": "Zeichnung auf Anfrage",
-    "suRichiestaTesto": "Das 3D erscheint, wenn Sie einen Flansch mit geprüfter Zeichnung wählen. Zeichnung und Datenblatt des Teils kommen mit dem Angebot.",
+    "suRichiestaTitolo": "Zeichnung anfragen",
+    "suRichiestaTesto": "Flansch wählen und Anfrage senden: Antwort innerhalb von 24/48 Stunden.",
     "flangia3d": "3D des Flansches {nome}, mit den Maßen aus unseren Zeichnungen."
   },
   "schede": {
@@ -2114,8 +2132,8 @@
     "finiture": "Oberflächen",
     "anteprima": "3D-Vorschau und Downloads",
     "configura": "Dieses Teil konfigurieren",
-    "suRichiestaTitolo": "Zeichnung auf Anfrage",
-    "suRichiestaTesto": "Für dieses Teil erhalten Sie Zeichnung und Datenblatt zusammen mit dem Angebot.",
+    "suRichiestaTitolo": "Zeichnung anfragen",
+    "suRichiestaTesto": "Senden Sie uns Ihre Anfrage mit den gewünschten Flanschen: Antwort innerhalb von 24/48 Stunden.",
     "richiedi": "Angebot anfordern",
     "scaricaDisegno": "Technische Zeichnung (PDF)",
     "scaricaScheda": "Datenblatt (PDF)",

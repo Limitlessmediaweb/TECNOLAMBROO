@@ -11,8 +11,8 @@ import type { FamilyKey } from "@/data/families";
  */
 export type PartType = "twistable" | "seamless" | "bend" | "twist" | "offset" | "custom" | "straight" | "transition" | "termination" | "pressure" | "spacer";
 export type Plane = "E" | "H";
-/** grezzo · brillantatura · argentatura · verniciatura · Surtec 650 · stagnatura */
-export type Finish = "raw" | "bright" | "silver" | "painted" | "surtec" | "tin";
+/** grezzo · brillantatura · argentatura · verniciatura · Surtec 650 · stagnatura · altro (nelle note) */
+export type Finish = "raw" | "bright" | "silver" | "painted" | "surtec" | "tin" | "other";
 /** materiale del corpo: ottone/rame (cu) o alluminio (al) */
 export type Material = "cu" | "al";
 export type Treatment = "none" | "galvanic" | "thermal";
@@ -25,7 +25,10 @@ export type PartSpec = {
   /** flange (id da data/flanges.ts o "other") */
   f1: string;
   f2: string;
+  /** trattamento ESTERNO (è quello che si vede nel 3D) */
   finish: Finish;
+  /** trattamento INTERNO; assente = uguale all'esterno (mai verniciatura) */
+  finishIn?: Finish;
   treatment: Treatment;
   /** lunghezza totale in mm: flessibili, twist, disassati */
   length?: number;
@@ -92,7 +95,18 @@ export const FINISHES_BY_MATERIAL: Readonly<Record<Material, readonly Finish[]>>
   cu: ["bright", "painted", "tin", "silver", "raw"],
   al: ["surtec", "silver", "raw"],
 };
-export const ALL_FINISHES: readonly Finish[] = ["bright", "silver", "painted", "surtec", "tin", "raw"];
+export const ALL_FINISHES: readonly Finish[] = ["bright", "silver", "painted", "surtec", "tin", "raw", "other"];
+/**
+ * Trattamenti del configuratore (decisione del titolare, 04/12/2026), uguali per interno ed esterno:
+ * brillantatura, argentatura, verniciatura, stagnatura, Surtec 650 (alluminio), grezzo, altro.
+ * REGOLA: la verniciatura va SOLO all'esterno; sulla flangia mai all'interno né sulla faccia frontale.
+ */
+export const TREATMENT_LIST: readonly Finish[] = ["bright", "silver", "painted", "tin", "surtec", "raw", "other"];
+/** trattamento interno effettivo (la verniciatura interna non esiste: si torna al grezzo) */
+export const finishInOf = (s: Pick<PartSpec, "finish" | "finishIn">): Finish => {
+  const f = s.finishIn ?? (s.finish === "painted" ? "raw" : s.finish);
+  return f === "painted" ? "raw" : f;
+};
 /** Finiture che per quel materiale si fanno su richiesta. */
 export const FINISH_ON_REQUEST: Readonly<Record<Material, readonly Finish[]>> = { cu: ["silver"], al: [] };
 export const TREATMENTS: readonly Treatment[] = ["none", "galvanic", "thermal"];

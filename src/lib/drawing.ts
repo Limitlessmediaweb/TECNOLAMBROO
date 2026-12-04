@@ -66,7 +66,6 @@ export function drawingSvg(input: DrawingInput): string {
   const size = SIZE_BY_WR.get(spec.wr) ?? SIZE_BY_WR.get("WR-90")!;
   const flex = isFlexible(spec.type);
   const dim = DIM_BY_WR.get(size.wr);
-  const known = flex ? Boolean(dim && dim.A && dim.B && dim.C && dim.D) : true;
   const generic = Boolean(input.generic);
   const v = (x: number | null | undefined, d = 2) => (x == null ? "—" : num(x, loc, 0, d));
   const out: string[] = [];
@@ -249,32 +248,7 @@ export function drawingSvg(input: DrawingInput): string {
     if (flex && !generic && dim?.P && spec.type === "twistable") t(560, cy - bh / 2 - 10, `P = ${v(dim.P)}`, { size: 12, color: Pl.muted });
   }
 
-  /* ------------------------------------------------------------- sezione */
-  t(40, 360, L.section.toUpperCase(), { size: 13, color: Pl.muted, weight: 600 });
-  const scx = 290, scy = 512;
-  if (flex) {
-    const A = dim?.A ?? size.a * 1.22, B = dim?.B ?? size.b * 1.36, C = dim?.C ?? A * 0.86, D = dim?.D ?? B * 0.68, r = dim?.r ?? 3, R = dim?.R ?? 5;
-    const s = Math.min(300 / A, 170 / B);
-    const ow = A * s, oh = B * s, iw = C * s, ih = D * s;
-    const isGen = generic || !known;
-    out.push(`<rect x="${scx - ow / 2}" y="${scy - oh / 2}" width="${ow}" height="${oh}" rx="${Math.min(R * s, oh / 2)}" fill="${spec.type === "seamless" ? Pl.line : Pl.fill}" stroke="${Pl.ink}" stroke-width="1.8"/>`);
-    out.push(`<rect x="${scx - iw / 2}" y="${scy - ih / 2}" width="${iw}" height="${ih}" rx="${Math.min(r * s, ih / 2)}" fill="${Pl.paper}" stroke="${Pl.accent}" stroke-width="1.4" stroke-dasharray="6 4"/>`);
-    dimLine([scx - ow / 2, scy + oh / 2 + 34], [scx + ow / 2, scy + oh / 2 + 34], isGen ? "A" : `A = ${v(dim?.A)}`, 18);
-    dimLine([scx - iw / 2, scy - oh / 2 - 26], [scx + iw / 2, scy - oh / 2 - 26], isGen ? "C" : `C = ${v(dim?.C)}`, -8, Pl.accent);
-    dimLine([scx + ow / 2 + 30, scy - oh / 2], [scx + ow / 2 + 30, scy + oh / 2], isGen ? "B" : `B = ${v(dim?.B)}`, -14);
-    dimLine([scx - ow / 2 - 30, scy - ih / 2], [scx - ow / 2 - 30, scy + ih / 2], isGen ? "D" : `D = ${v(dim?.D)}`, 14, Pl.accent);
-    t(scx, 684, isGen ? (generic ? "r, R · P   (mm)" : L.dimsUnknown) : `r = ${v(dim?.r)} · R = ${v(dim?.R)} · P = ${v(dim?.P)} · ± ${v(dim?.tol)}   (mm)`, { anchor: "middle", size: 12, color: Pl.muted });
-  } else {
-    const o = rigidOuter(size);
-    const s = Math.min(300 / o.w, 170 / o.h);
-    const ow = o.w * s, oh = o.h * s, iw = size.a * s, ih = size.b * s;
-    out.push(`<rect x="${scx - ow / 2}" y="${scy - oh / 2}" width="${ow}" height="${oh}" fill="${Pl.fill}" stroke="${Pl.ink}" stroke-width="1.8"/>`);
-    out.push(`<rect x="${scx - iw / 2}" y="${scy - ih / 2}" width="${iw}" height="${ih}" fill="${Pl.paper}" stroke="${Pl.ink}" stroke-width="1.4"/>`);
-    dimLine([scx - iw / 2, scy + oh / 2 + 34], [scx + iw / 2, scy + oh / 2 + 34], `a = ${v(size.a)}`, 18);
-    dimLine([scx + ow / 2 + 30, scy - ih / 2], [scx + ow / 2 + 30, scy + ih / 2], `b = ${v(size.b)}`, -14);
-    const s2 = spec.type === "transition" && spec.wr2 ? SIZE_BY_WR.get(spec.wr2) : undefined;
-    t(scx, 684, s2 ? `1: ${size.wr} · ${size.iec}  →  2: ${s2.wr} · ${s2.iec} (${v(s2.a)} × ${v(s2.b)})   (mm)` : `${size.wr} · ${size.iec} · ${size.wg}   (mm)`, { anchor: "middle", size: 12, color: Pl.muted });
-  }
+  /* vista in sezione tolta il 04/12/2026: sul disegno resta la vista laterale con le quote vere */
 
   /* ------------------------------------------------------------- cartiglio */
   const bx = 600, by = 556, bw = 386, bh2 = 137;

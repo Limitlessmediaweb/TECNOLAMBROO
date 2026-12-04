@@ -1,6 +1,6 @@
 import { SIZE_BY_WR, iecNumber } from "@/data/waveguides";
 import { OTHER_FLANGE, flangeById } from "@/data/flanges";
-import { isFlexible, type Finish, type PartSpec } from "@/data/configurator/types";
+import { finishInOf, isFlexible, type Finish, type PartSpec } from "@/data/configurator/types";
 import { FLANGE_LETTER } from "@/data/catalogo-ditta";
 
 /**
@@ -17,9 +17,14 @@ import { FLANGE_LETTER } from "@/data/catalogo-ditta";
  * sigle delle flange per esteso. AL = corpo in alluminio, STG = stagnatura [sigle provvisorie].
  */
 const FAMILY: Record<string, string> = { twistable: "TFTG", seamless: "TGF", twist: "TWR", offset: "TDS", straight: "TGR", termination: "TR", pressure: "TGP", spacer: "TSP", transition: "TTG" };
-const FINISH_CODE: Record<Finish, string> = { bright: "BRL", silver: "ARG", painted: "VRN", surtec: "S650", raw: "GRZ", tin: "STG" };
+const FINISH_CODE: Record<Finish, string> = { bright: "BRL", silver: "ARG", painted: "VRN", surtec: "S650", raw: "GRZ", tin: "STG", other: "ALT" };
+/** coda delle finiture: esterna, e l'interna con «I» davanti solo se diversa (es. VRN-IARG) */
+const finTail = (spec: PartSpec): string[] => {
+  const inside = finishInOf(spec);
+  return [FINISH_CODE[spec.finish] ?? "", inside !== spec.finish ? `I${FINISH_CODE[inside]}` : ""];
+};
 /** Sigle di finitura riconosciute in coda al codice (per toglierle dal cartiglio). */
-export const FINISH_SUFFIX = /-(AL-)?(BRL|ARG|VRN|S650|GRZ|STG)(-G)?$/;
+export const FINISH_SUFFIX = /-(AL-)?(BRL|ARG|VRN|S650|GRZ|STG|ALT)(-I(BRL|ARG|S650|GRZ|STG|ALT))?(-G)?$/;
 
 const n = (v: number | null | undefined) => String(Math.round((v ?? 0) * 10) / 10);
 
@@ -96,15 +101,15 @@ function readableParts(spec: PartSpec): CodeParts {
     const n2 = s2 ? iecNumber(s2) : "XX";
     const swap = Number(n2) < Number(iec);
     const sizes = swap ? [n2, iec] : [iec, n2];
-    const tail = [spec.material === "al" ? "AL" : "", FINISH_CODE[spec.finish] ?? ""].filter(Boolean);
+    const tail = [spec.material === "al" ? "AL" : "", ...finTail(spec)].filter(Boolean);
     return { family, sizes, geometry: n(spec.length), flanges: swap ? [...flanges].reverse() : flanges, tail };
   } else if (spec.type === "termination") {
-    const tail = [spec.material === "al" ? "AL" : "", FINISH_CODE[spec.finish] ?? ""].filter(Boolean);
+    const tail = [spec.material === "al" ? "AL" : "", ...finTail(spec)].filter(Boolean);
     return { family: FAMILY.termination, sizes: [iec], geometry: n(spec.length), flanges: [flanges[0]], tail };
   } else {
     family = FAMILY[spec.type] ?? "TL";
     geometry = n(spec.length);
   }
-  const tail = [spec.material === "al" ? "AL" : "", FINISH_CODE[spec.finish] ?? "", isFlexible(spec.type) && spec.jacket ? "G" : ""].filter(Boolean);
+  const tail = [spec.material === "al" ? "AL" : "", ...finTail(spec), isFlexible(spec.type) && spec.jacket ? "G" : ""].filter(Boolean);
   return { family, sizes: [iec], geometry, flanges, tail };
 }
