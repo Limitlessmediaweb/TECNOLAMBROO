@@ -19,28 +19,28 @@ const HOST_REDIRECTS =
     : [];
 
 /**
- * CSP in due parti. Quella applicata contiene solo direttive che non possono rompere il sito
- * (niente iframe esterni, plugin, <base> o form verso altri domini). Quella "Report-Only" è la
- * politica completa: non blocca nulla, segnala in console cosa bloccherebbe. Da provare sulla
- * preview Vercel (configuratore 3D, upload su Blob, statistiche) e poi spostare nella CSP applicata.
+ * CSP completa, APPLICATA dal 04/12/2026: prima era solo "Report-Only"; i test Playwright su tutte le
+ * pagine, configuratore e invio con allegato non hanno mostrato violazioni, quindi ora blocca davvero.
+ * Sulle preview Vercel permette anche vercel.live (la barra commenti di Vercel), in produzione no.
  * 'unsafe-inline' sugli script resta finché lo script del tema e il JSON-LD non hanno nonce o hash.
  */
-const CSP_ENFORCED = ["base-uri 'self'", "object-src 'none'", "frame-ancestors 'self'", "form-action 'self'", "upgrade-insecure-requests"].join("; ");
-const CSP_REPORT_ONLY = [
+const VERCEL_LIVE = process.env.VERCEL_ENV === "preview" ? " https://vercel.live https://*.pusher.com wss://*.pusher.com" : "";
+const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://plausible.io",
+  `script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://plausible.io${VERCEL_LIVE}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob:${VERCEL_LIVE}`,
   "font-src 'self' data:",
-  "connect-src 'self' blob: data: https://vitals.vercel-insights.com https://plausible.io https://vercel.com https://*.blob.vercel-storage.com",
+  `connect-src 'self' blob: data: https://vitals.vercel-insights.com https://plausible.io https://vercel.com https://*.blob.vercel-storage.com${VERCEL_LIVE}`,
   "media-src 'self' blob:",
   "worker-src 'self' blob:",
-  "frame-src 'none'",
+  VERCEL_LIVE ? "frame-src https://vercel.live" : "frame-src 'none'",
   "manifest-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'self'",
   "form-action 'self'",
+  "upgrade-insecure-requests",
 ].join("; ");
 
 /**
@@ -161,8 +161,7 @@ const nextConfig: NextConfig = {
           // "interest-cohort" non esiste più: Chrome segnalava un errore in console su ogni pagina.
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-          { key: "Content-Security-Policy", value: CSP_ENFORCED },
-          { key: "Content-Security-Policy-Report-Only", value: CSP_REPORT_ONLY },
+          { key: "Content-Security-Policy", value: CSP },
         ],
       },
     ];

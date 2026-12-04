@@ -54,8 +54,9 @@ const page = await ctx.newPage();
 const errors = [];
 await visit(page, "/prodotti", errors);
 const families = [...new Set(await page.$$eval('a[href^="/prodotti/"]', (as) => as.map((a) => a.getAttribute("href").split("#")[0])))].filter((h) => h.split("/").length === 3);
-check(families.length >= 11, `famiglie in /prodotti: ${families.length}`);
-const PAGES = ["/", "/prodotti", ...families, "/configuratore", "/flange", "/su-misura", "/azienda", "/contatti", "/privacy", "/cookie", "/termini", "/shop/richiesta", "/en", "/en/products", "/de", "/es", "/zh"];
+// le famiglie senza misure confermate (oggi i disassati) non compaiono nell'elenco ma hanno la pagina
+check(families.length >= 9, `famiglie in /prodotti: ${families.length}`);
+const PAGES = ["/", "/prodotti", ...families, "/prodotti/disassati", "/configuratore", "/flange", "/su-misura", "/azienda", "/contatti", "/privacy", "/cookie", "/termini", "/shop/richiesta", "/en", "/en/products", "/de", "/es", "/zh"];
 const links = new Set();
 const tels = new Set();
 for (const p of PAGES) {
@@ -133,7 +134,7 @@ for (const w of WIDTHS) {
     const btn = p.getByRole("button", { name: /apri il menu/i });
     await btn.click();
     await p.waitForTimeout(500);
-    const nav = p.locator('[role="dialog"], dialog[open], nav[aria-label]').filter({ has: p.locator('a[href="/configuratore"]') }).first();
+    const nav = p.locator('dialog[open] a[href="/configuratore"], [role="dialog"] a[href="/configuratore"]').first();
     check(await nav.isVisible(), `${w}: menu aperto con il link al configuratore`);
     check((await p.locator('a[href^="tel:"]:visible').count()) >= 3, `${w}: 3 telefoni nel menu`);
     await p.screenshot({ path: join(OUT, `${w}_menu.png`) });
@@ -167,7 +168,7 @@ for (const w of WIDTHS) {
     await p.locator('input[type="file"]').first().setInputFiles({ name: "disegno-prova.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4\n% prova\n") });
     await p.locator("[data-privacy]").check();
     await p.waitForTimeout(3200); // il modulo scarta gli invii più veloci di 3 s (antispam)
-    const [resp] = await Promise.all([p.waitForResponse((r) => r.url().includes("/api/quote") && r.request().method() === "POST"), p.locator("[data-submit]").click()]);
+    const [resp] = await Promise.all([p.waitForResponse((r) => r.url().includes("/api/quote") && r.request().method() === "POST"), p.locator('button[type="submit"]:visible').first().click()]);
     const body = await resp.json().catch(() => ({}));
     check(resp.status() === 200 && body.ok && body.number, `${w}: invio preventivo con allegato → ${resp.status()} ${body.number ?? JSON.stringify(body)}`);
     await p.waitForURL(/inviata|sent/, { timeout: 10000 }).catch(() => fail(`${w}: nessuna pagina di conferma`));
@@ -184,7 +185,7 @@ for (const w of WIDTHS) {
 // ---------------------------------------------------------------- antispam: invio troppo veloce
 console.log("\n# Antispam");
 const c2 = await browser.newContext();
-const quick = await c2.request.post(BASE + "/api/quote", { headers: { origin: BASE, "content-type": "application/json" }, data: { website: "http://spam.example", elapsedMs: 100, items: [], customer: {} } });
+const quick = await c2.request.post(BASE + "/api/quote", { headers: { origin: BASE }, multipart: { payload: JSON.stringify({ website: "http://spam.example", elapsedMs: 100, items: [], customer: {} }) } });
 const qb = await quick.json().catch(() => ({}));
 check(quick.status() === 200 && !existsSync(join(process.cwd(), "test-output", "quote", String(qb.number ?? "x"))), "honeypot pieno: risposta finta, nessuna email");
 await c2.close();

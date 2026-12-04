@@ -1,7 +1,7 @@
 /**
  * WebGL disegnato in SOFTWARE (nessuna accelerazione della scheda video: PC senza driver, GPU in lista
  * nera di Chrome, macchine virtuali, browser headless). Lì ogni scena 3D blocca la pagina per secondi
- * (misurato il 05/12/2026: fino a 160 s di blocco sul configuratore), quindi il sito mostra la versione
+ * (misurato il 04/12/2026: fino a 160 s di blocco sul configuratore), quindi il sito mostra la versione
  * statica: foto, disegni e testi restano, il configuratore e il preventivo funzionano lo stesso.
  * Calcolato una volta sola per pagina.
  */
