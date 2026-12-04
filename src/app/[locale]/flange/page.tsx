@@ -8,7 +8,6 @@ import { Viewer3D } from "@/3d/Viewer3D";
 import { FLANGE, flangiaUsabile } from "@/data/flange";
 import { WR } from "@/data/wr";
 import { CATALOGO, configurazioneFlangia } from "@/3d/dati";
-import { flangiaVerificata } from "@/3d/verificati";
 import { LocalLink as Link } from "@/components/ui/LocalLink";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/flange">): Promise<Metadata> {
@@ -17,17 +16,18 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/flange">
 }
 
 /**
- * Flange (02/12/2026): tutte le flange per misura WR con norma, stile, dimensioni, spessore e fori.
- * Dati da src/data/flange.ts (fonte apex-pes.com). Nessuna immagine: anteprima 3D con le quote e download.
+ * Flange: tutte le flange per misura WR con sigla, norma e tipo. Nessuna quota (decisione del titolare,
+ * 05/12/2026): ogni flangia ha la sua scheda con un 3D generico; le misure le dà l'ufficio nel preventivo.
  */
 export default async function FlangePage({ params }: PageProps<"/[locale]/flange">) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("flangePage");
+  const tc = await getTranslations("common");
   const misure = WR.filter((w) => FLANGE.some((f) => flangiaUsabile(f) && f.perWR.includes(w.id)));
-  // esempio: una flangia rifatta dai nostri disegni e verificata (src/3d/verificati.ts)
+  // esempio: una flangia molto usata, in 3D
   const ubr = FLANGE.find((f) => f.id === "UBR-100");
-  const esempio = ubr && flangiaVerificata(ubr.id) ? configurazioneFlangia(CATALOGO, ubr) : null;
+  const esempio = ubr ? configurazioneFlangia(CATALOGO, ubr) : null;
 
   return (
     <>
@@ -55,7 +55,7 @@ export default async function FlangePage({ params }: PageProps<"/[locale]/flange
           </ul>
         </div>
         <aside className="grid content-start gap-4 lg:col-span-5" aria-label={t("anteprima")}>
-          {esempio ? <Viewer3D config={esempio} quote vista="fronte" /> : null}
+          {esempio ? <Viewer3D config={esempio} /> : null}
         </aside>
       </section>
 
@@ -90,7 +90,6 @@ export default async function FlangePage({ params }: PageProps<"/[locale]/flange
                             <Link href={{ pathname: "/flange/[id]", params: { id: f.id } }} className="underline decoration-line-strong underline-offset-4 hover:decoration-accent">
                               {f.nome}
                             </Link>
-                            {flangiaVerificata(f.id) ? <span className="ml-2 rounded-full bg-accent/10 px-2 py-0.5 font-sans text-[0.6875rem] font-semibold text-accent">3D</span> : null}
                           </th>
                           <td className="px-3 py-2">{f.standard}</td>
                           <td className="px-3 py-2">{t(`stili.${f.stile}`)}</td>
@@ -103,7 +102,7 @@ export default async function FlangePage({ params }: PageProps<"/[locale]/flange
             </details>
           );
         })}
-        <p className="mt-4 text-sm text-muted">{t("nota")}</p>
+        <p className="mt-4 text-sm text-muted">{tc("quoteNota")}</p>
       </section>
     </>
   );

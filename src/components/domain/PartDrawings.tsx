@@ -1,13 +1,13 @@
 import { useId, type ReactNode } from "react";
 import { SIZE_BY_WR } from "@/data/waveguides";
-import { intlLocale } from "@/i18n/locales";
 
 /**
  * Disegni tecnici a linee (vista laterale) delle famiglie: guida flessibile (con il simbolo di
  * torsione per la twistabile), curva, twist rigido e disassato.
  * Ogni parte è un <g data-part> con il vettore di esplosione in data-dx/data-dy:
  * ExplodedPart lo usa per separare le parti allo scroll. Le quote stanno in <g data-dim>.
- * Le misure interne riportate (a × b) sono dimensioni standard EIA, non dati Tecnolambro.
+ * Nessuna quota numerica (decisione del titolare, 05/12/2026): solo le lettere L, L1, L2, d che indicano
+ * le misure scelte dal cliente.
  */
 
 export type PartLabels = {
@@ -35,10 +35,6 @@ type DrawingProps = {
 };
 
 const VIEW = "0 0 640 280";
-
-function n(value: number, locale = "it") {
-  return new Intl.NumberFormat(intlLocale(locale), { minimumFractionDigits: 2 }).format(value);
-}
 
 function Part({ dx = 0, dy = 0, label, lx, ly, children }: { dx?: number; dy?: number; label?: string; lx?: number; ly?: number; children: ReactNode }) {
   return (
@@ -120,7 +116,7 @@ function Corrugated({ x1, x2, top, bottom }: { x1: number; x2: number; top: numb
   );
 }
 
-export function PartDrawing({ family, twist = false, compact = false, labels, locale = "it", className, title, size, caption }: DrawingProps) {
+export function PartDrawing({ family, twist = false, compact = false, labels, className, title, size, caption }: DrawingProps) {
   const band = SIZE_BY_WR.get(size ?? "WR-90") ?? SIZE_BY_WR.get("WR-90")!;
   const uid = useId().replace(/[:]/g, "");
   const hatch = `hatch-${uid}`;
@@ -164,7 +160,7 @@ export function PartDrawing({ family, twist = false, compact = false, labels, lo
             <>
               <DimH x1={116} x2={524} y={36} text="L" />
               <text x={320} y={250} textAnchor="middle" className="draw-text" data-dim>
-                {caption ?? `${band.wr} · ${band.iec} · a × b = ${n(band.a, locale)} × ${n(band.b, locale)} mm`}
+                {caption ?? `${band.wr} · ${band.iec}`}
               </text>
             </>
           )}

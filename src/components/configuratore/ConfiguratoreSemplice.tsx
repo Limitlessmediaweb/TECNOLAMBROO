@@ -12,8 +12,6 @@ import { REGOLE_PARAMETRI, UNITA_PARAMETRI, type RegolaParametro } from "@/data/
 import type { FlangiaDati } from "@/data/flange";
 import { Viewer3D } from "@/3d/Viewer3D";
 import { CATALOGO, configurazioneFlangia } from "@/3d/dati";
-import { flangiaVerificata } from "@/3d/verificati";
-import { DisegnoSuRichiesta } from "@/components/schede/RichiediPezzo";
 import {
   FAMIGLIE_CON_PRODOTTI,
   PRODOTTI_ATTIVI,
@@ -62,6 +60,7 @@ function iniziale(): { cfg: Configurazione; daLink: boolean } {
 
 export default function ConfiguratoreSemplice({ requestPath }: { requestPath: string }) {
   const t = useT("cfg");
+  const tCommon = useT("common");
   const locale = useClientLocale();
   const router = useRouter();
   const uid = useId();
@@ -109,7 +108,8 @@ export default function ConfiguratoreSemplice({ requestPath }: { requestPath: st
   const nomeFinitura = (f: OpzioneFinitura) => tOr(t, `finiture.${f.id}`, f.nome);
   const mm = (v: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(v);
   const codice = useMemo(() => codicePezzo(cfg), [cfg]);
-  const flangia3d = [cfg.flangiaA, cfg.flangiaB].filter(flangiaVerificata).map((id) => flangia(id)).find(Boolean);
+  // 3D acceso per tutte le flange (modello generico, senza quote): si vede la flangia scelta
+  const flangia3d = [cfg.flangiaA, cfg.flangiaB].map((id) => flangia(id)).find(Boolean);
   const valido = PASSI.map((_, i) => passoValido(p, cfg, i));
 
   const vai = (n: number) => {
@@ -218,11 +218,8 @@ export default function ConfiguratoreSemplice({ requestPath }: { requestPath: st
     );
   };
 
-  const descFlangia = (f: FlangiaDati) => {
-    const fuori = f.diametroEsterno ? `Ø ${mm(f.diametroEsterno)} mm` : f.lato ? (f.latoB && f.latoB !== f.lato ? `${mm(f.lato)} × ${mm(f.latoB)} mm` : `${mm(f.lato)} mm`) : "";
-    const fori = f.fori.reduce((s, x) => s + x.n, 0);
-    return [f.standard, fuori, `${t("spessore")} ${mm(f.spessore)} mm`, fori ? t("fori", { n: fori }) : ""].filter(Boolean).join(" · ");
-  };
+  /** della flangia si scrive solo la norma: nessuna quota (le dà l'ufficio nel preventivo) */
+  const descFlangia = (f: FlangiaDati) => f.standard;
   const listaFlange = (lato: "A" | "B") => {
     const wr = lato === "A" ? cfg.wr : wrLatoB(cfg);
     const value = lato === "A" ? cfg.flangiaA : cfg.flangiaB;
@@ -480,18 +477,9 @@ export default function ConfiguratoreSemplice({ requestPath }: { requestPath: st
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]">
         {/* anteprima 3D: sopra su telefono, a lato su PC */}
         <aside className="grid gap-3 lg:sticky lg:top-24 lg:order-2" aria-label={t("anteprima")}>
-          {/* 3D solo per le flange rifatte dai nostri disegni e senza dubbi (src/3d/verificati.ts):
-              il pezzo intero non ha ancora quote verificate, quindi si vede la flangia scelta */}
-          {flangia3d ? (
-            <>
-              <Viewer3D config={configurazioneFlangia(CATALOGO, flangia3d)} vista="iso" />
-              <p className="text-xs text-muted">{t("flangia3d", { nome: flangia3d.nome })}</p>
-            </>
-          ) : (
-            <DisegnoSuRichiesta titolo={t("suRichiestaTitolo")} testo={t("suRichiestaTesto")}>
-              {null}
-            </DisegnoSuRichiesta>
-          )}
+          {/* 3D generico della flangia scelta, senza quote */}
+          {flangia3d ? <Viewer3D config={configurazioneFlangia(CATALOGO, flangia3d)} vista="iso" /> : null}
+          <p className="text-xs text-muted">{tCommon("quoteNota")}</p>
           <p className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
             <span className="font-semibold">{nomeProdotto(p)}</span>
             <span className="font-mono text-xs text-muted">{cfg.wr}</span>

@@ -50,11 +50,11 @@
     },
     "shop": {
       "title": "Configure your waveguide part | Tecnolambro",
-      "description": "Build your flexible waveguide: size, length and flanges, with a dimensioned drawing and 3D model. Prices on request, quote in %quoteTime%."
+      "description": "Build your flexible waveguide: size, length and flanges, with a 3D model. Prices on request, quote in %quoteTime%."
     },
     "tables": {
       "title": "Flexible waveguide technical tables | Tecnolambro",
-      "description": "Return loss, VSWR, attenuation, power and dimensions of twistable and seamless flexible waveguide, from WR-22 to WR-284."
+      "description": "Return loss, VSWR, attenuation and power of twistable and seamless flexible waveguide, from WR-22 to WR-284."
     },
     "request": {
       "title": "Your quote request | Tecnolambro",
@@ -124,7 +124,6 @@
     "home": "Home",
     "opensNewTab": "(opens in a new tab)",
     "photoPlaceholder": "Real photo from the workshop",
-    "draftNote": "Draft to be reviewed before launch.",
     "updated": "Last updated: {date}",
     "readMore": "Read more",
     "allQuestions": "All questions",
@@ -135,12 +134,8 @@
     "hoursWeekend": "%closedDays%: closed",
     "missing": "missing: {what}",
     "whatsappLabel": "Message us on WhatsApp",
-    "lengthStdNote": "Standard lengths, which may vary slightly at Tecnolambro’s discretion."
-  },
-  "intro": {
-    "skip": "Skip",
-    "tagline": "MICROWAVE COMPONENTS · SINCE 1987",
-    "label": "Intro animation"
+    "lengthStdNote": "Standard lengths, which may vary slightly at Tecnolambro’s discretion.",
+    "quoteNota": "Dimensions and tolerances are stated in the quotation."
   },
   "hero": {
     "titleA": "We guide microwaves",
@@ -189,11 +184,11 @@
           "Bends in the E and H planes and twists around its own axis",
           "Absorbs vibration and thermal expansion",
           "For each size: return loss, attenuation, CW and peak power in the twistable table",
-          "Standard lengths: 300, 600, 900, 1000 and 1200 mm",
+          "Standard or custom lengths",
           "100% of parts tested before shipping, with electrical and dimensional checks",
           "[DA COMPLETARE – foto/scheda: dimensioni di WR-51 (TLFX-180) e codici TLFX di WR-34 e WR-159]",
           "[DA COMPLETARE – foto/scheda: raggio minimo di curvatura e torsione massima per misura]",
-          "[DA COMPLETARE – foto/scheda: WR-22: vale ancora il limite di lunghezza di 3 piedi?]",
+          "[DA COMPLETARE – foto/scheda: WR-22: vale ancora il limite di lunghezza massima?]",
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
@@ -218,7 +213,7 @@
           "With outer jacket",
           "CW power up to 10 kW",
           "For each size: VSWR, attenuation and power in the seamless table",
-          "Standard lengths: 300, 600, 900, 1000 and 1200 mm",
+          "Standard or custom lengths",
           "100% of parts tested before shipping, with electrical and dimensional checks",
           "[DA COMPLETARE – foto/scheda: VSWR, attenuazione e potenze di WR-34 e WR-159]",
           "[DA COMPLETARE – foto/scheda: come si piega (piani E e H, torsione) e raggio minimo]",
@@ -248,7 +243,7 @@
           "Designed, built and tested in our laboratory",
           "In-house machining: cutting, milling, turning, assembly and joining",
           "100% of parts tested before shipping, with electrical and dimensional checks",
-          "Dimensioned drawing and 3D model straight from the configurator",
+          "3D model straight from the configurator",
           "[DA COMPLETARE – foto/scheda: raggio minimo di curvatura nei piani E e H per ogni misura]",
           "[DA COMPLETARE – foto/scheda: spessore di parete della guida rigida per ogni misura]",
           "[DA COMPLETARE – foto/scheda: VSWR e perdite tipiche]",
@@ -285,7 +280,7 @@
           "Designed, built and tested in our laboratory",
           "In-house machining: cutting, milling, turning, assembly and joining",
           "100% of parts tested before shipping, with electrical and dimensional checks",
-          "Dimensioned drawing and 3D model straight from the configurator",
+          "3D model straight from the configurator",
           "[DA COMPLETARE – foto/scheda: lunghezza standard del twist per ogni misura]",
           "[DA COMPLETARE – foto/scheda: spessore di parete della guida rigida per ogni misura]",
           "[DA COMPLETARE – foto/scheda: VSWR e perdite tipiche]",
@@ -314,7 +309,7 @@
           "Designed, built and tested in our laboratory",
           "In-house machining: cutting, milling, turning, assembly and joining",
           "100% of parts tested before shipping, with electrical and dimensional checks",
-          "Dimensioned drawing and 3D model straight from the configurator",
+          "3D model straight from the configurator",
           "[DA COMPLETARE – foto/scheda: disassamento minimo e massimo per ogni misura]",
           "[DA COMPLETARE – foto/scheda: spessore di parete della guida rigida per ogni misura]",
           "[DA COMPLETARE – foto/scheda: VSWR e perdite tipiche]",
@@ -399,10 +394,10 @@
       "quoteTitle": "Need a different size or version?",
       "quoteBody": "Tell us size, length, flanges and quantity: quote in %quoteTime%. Prices on request: every quote is tailored.",
       "shopTitle": "Configure your part",
-      "shopBody": "Size, length and flanges: dimensioned drawing and 3D model straight away, quote in %quoteTime%.",
+      "shopBody": "Size, length and flanges: 3D model straight away, quote in %quoteTime%.",
       "others": "Other families",
       "demoTitle": "The part in 3D",
-      "demoBody": "The standard WR-90 part: rotate it, check the dimensions and the drawing, then customize it in the configurator.",
+      "demoBody": "The standard WR-90 part: rotate it, look at it from every side, then customize it in the configurator.",
       "composeBends": "Build your bend",
       "composeTwists": "Build your twist",
       "composeOffsets": "Build your offset",
@@ -432,12 +427,11 @@
     "colSize": "Size",
     "colIec": "IEC",
     "colBand": "Band",
-    "colInside": "Inside a × b (mm)",
     "cta": "Configure this size",
     "ctaCustom": "Request a part to your drawing",
     "decrease": "Decrease frequency",
     "increase": "Increase frequency",
-    "standardNote": "Bands from the Tecnolambro tables; inner a × b dimensions are EIA standard values.",
+    "standardNote": "Bands from the Tecnolambro tables.",
     "colWg": "WG"
   },
   "process": {
@@ -502,7 +496,7 @@
   },
   "shopSection": {
     "title": "Configure the part, request a quote.",
-    "body": "Choose type, size, length and flanges: see the dimensioned drawing and the 3D model straight away. Prices on request: every quote is tailored.",
+    "body": "Choose type, size, length and flanges: see the 3D model straight away. Prices on request: every quote is tailored.",
     "points": [
       "Quote in %quoteTime%",
       "PDF drawing and 3D model to download",
@@ -518,7 +512,7 @@
     "items": {
       "sizes": {
         "q": "Which waveguide sizes do you make?",
-        "a": "We make {families}. Twistable and seamless flexible waveguide comes in {count} sizes: {sizes}. Electrical data and dimensions are in the technical tables; for your exact frequency use the frequency finder."
+        "a": "We make {families}. Twistable and seamless flexible waveguide comes in {count} sizes: {sizes}. Electrical data are in the technical tables; dimensions and tolerances are stated in the quotation. For your exact frequency use the frequency finder."
       },
       "custom": {
         "q": "Do you build parts to customer drawings?",
@@ -799,7 +793,7 @@
         {
           "h": "2. Data we collect",
           "p": [
-            "Data entered in the quote request: company, first and last name, email, phone (optional), country, VAT number (optional), requested parts with quantities and notes.",
+            "Data entered in the quote request: company, first and last name, email, phone (optional), country, VAT number (optional), requested parts with quantities and notes. If you write one, also your free-text message.",
             "Files uploaded with the request (drawings and models in PDF, DWG, DXF, STEP, IGES or STL). Drawings may contain personal data, for example the designer’s name in the title block.",
             "Browsing data: IP address and technical information logged by the server for security and operation. Only with your consent, aggregate visit statistics without cookies (see section 7).",
             "Together with the request we receive the page it was sent from and the website language. Only with your consent, and only if you reached the website through a campaign link (utm_*, gclid or fbclid parameters in the address), do we also receive the landing page, the referring website and the campaign parameters: they help us understand how you found us.",
@@ -828,7 +822,7 @@
           "h": "5. Who receives the data",
           "p": [
             "Data is processed by authorised Tecnolambro staff and, only where necessary, by suppliers acting as processors: website hosting, form and email delivery service, tax advisers, couriers for shipping.",
-            "Providers: Vercel Inc. (website hosting and, with your consent, aggregate statistics) and Resend (sending the quote request emails), based in the United States: transfers are based on the standard contractual clauses approved by the European Commission. As an alternative to Resend, emails may be sent through Aruba S.p.A. (Italy)."
+            "Providers: Vercel Inc. (website hosting, storage of uploaded files and, with your consent, aggregate statistics), based in the United States: transfers are based on the standard contractual clauses approved by the European Commission. Aruba S.p.A. (Italy): mailboxes and sending of the quote request emails."
           ]
         },
         {
@@ -980,7 +974,7 @@
     "stockNote": "Material in stock: shipped within 48 hours.",
     "choiceLabel": "How do you want to start",
     "choiceMeasure": "Know the size? Build the part",
-    "choiceMeasureBody": "Type, size, geometry and flanges: the 3D model and the dimensioned drawing update as you choose.",
+    "choiceMeasureBody": "Type, size, geometry and flanges: the 3D model updates as you choose.",
     "choiceMeasureCta": "Open the configurator",
     "choiceDrawing": "Have a drawing? Upload it",
     "choiceDrawingBody": "STEP, IGES, STL, PDF, DWG or DXF: our engineering office reviews it and we reply with a quote.",
@@ -995,26 +989,20 @@
   },
   "tables": {
     "title": "Technical tables",
-    "intro": "Electrical characteristics and dimensions of Tecnolambro flexible waveguide, size by size.",
+    "intro": "Electrical characteristics of Tecnolambro flexible waveguide, size by size.",
     "tabsLabel": "Technical tables",
     "tabTwist": "Twistable",
     "tabSeamless": "Seamless",
-    "tabDims": "Dimensions",
     "captionTwist": "Twistable flexible waveguide: electrical characteristics",
     "captionSeamless": "Seamless flexible waveguide: electrical characteristics",
-    "captionDims": "Flexible waveguide dimensions, TLFX codes",
     "size": "Size",
     "freq": "Frequency (GHz)",
-    "rl": "Return loss (dB)",
+    "rlMin": "Return loss min. (dB)",
     "att": "Attenuation (dB/m)",
     "power": "Power",
     "cw": "CW (W)",
     "peak": "Peak (kW)",
-    "vswr600": "VSWR (600 mm)",
-    "code": "Code",
-    "dimsGroup": "Dimensions (mm)",
-    "tol": "Tolerance (mm)",
-    "vswrMax": "VSWR max",
+    "vswrMax": "VSWR (max)",
     "onRequest": "On request",
     "filterLabel": "Highlight sizes for a frequency (GHz)",
     "filterPlaceholder": "E.g. 10.5",
@@ -1026,26 +1014,11 @@
     "configureLabel": "Configure {type} {size}",
     "download": "Download datasheet (PDF)",
     "downloading": "Preparing the PDF…",
-    "material": "Material: brass {material}",
-    "notes": [
-      "** Insertion loss in dB per 1 foot, silver-plated.",
-      "*** VSWR for a 2-foot section.",
-      "Standard lengths L: 300, 600, 900, 1000, 1200 mm.",
-      "* TLFX-400: maximum length L 3 feet."
-    ],
     "verify": "Values to be checked with the Tecnolambro technical office.",
     "scrollHint": "The table scrolls sideways.",
-    "drawingTitle": "Flexible waveguide: dimensions",
-    "legend": {
-      "AB": "A × B corrugation outer size",
-      "CD": "C × D corrugation root",
-      "P": "P corrugation pitch",
-      "rR": "r, R corner radii",
-      "L": "L length"
-    },
     "sheetTitle": "Datasheet",
     "sheetFooter": "Request a quote: tecnolambro.it/shop · %phone%",
-    "indicative": "Standard lengths, which may vary slightly at Tecnolambro’s discretion."
+    "stdNote": "Values valid for standard lengths; the data for your length are stated in the quotation."
   },
   "configurator": {
     "typeTitle": "Part type",
@@ -1064,8 +1037,8 @@
     "band": "Band",
     "flanges": "Flanges",
     "electrical": "Electrical data",
-    "rl": "Return loss {len} mm",
-    "vswr600": "VSWR 600 mm",
+    "rl": "Return loss",
+    "vswr600": "VSWR (max)",
     "att": "Attenuation",
     "cw": "CW power",
     "peak": "Peak power",
@@ -1081,16 +1054,15 @@
     "loading3d": "Loading the 3D model…",
     "viewerLabel": "3D model of {code}. Drag to rotate; the wheel scrolls the page.",
     "viewerHint": "Drag to rotate · the wheel scrolls the page",
-    "error3d": "3D preview not available on this device. The drawing is still available.",
+    "error3d": "3D preview not available on this device.",
     "drawingNote": "Drawing generated by the Tecnolambro configurator",
     "drawingDate": "Date",
     "drawingScale": "Not to scale",
     "drawingMaterial": "Material",
     "drawingTitleBlock": "Tecnolambro Microwave Components",
-    "drawingAlt": "Technical drawing of {code}: side view with the main dimensions.",
+    "drawingAlt": "Schematic drawing of {code}: side view, without dimensions.",
     "sideView": "Side view",
     "section": "Section",
-    "dimsUnknown": "Dimensions on request",
     "downloadError": "The file wasn’t generated. Try again; your configuration is still here.",
     "types": {
       "twistable": {
@@ -1194,7 +1166,7 @@
     "customTitle": "Your part to drawing",
     "customBody": "Describe the part and upload the drawing or 3D model: we’ll assess it and send you a quote in %quoteTime%.",
     "customDescription": "Part description",
-    "customPlaceholder": "E.g. H-plane 45° bend with UG-39/U flanges, 300 mm exit",
+    "customPlaceholder": "E.g. H-plane 45° bend with UG-39/U flanges",
     "customDescriptionError": "Describe the part in a few words.",
     "customFiles": "Upload drawing or 3D",
     "customFilesHint": "STEP/STP, IGES/IGS, STL, PDF, DWG, DXF. Up to 20 MB per file.",
@@ -1211,7 +1183,6 @@
       "side": "Side"
     },
     "viewTools": "Model views",
-    "dims": "Dimensions",
     "exploded": "Exploded",
     "resetView": "Reset view",
     "ar": "View in your room (AR)",
@@ -1382,7 +1353,7 @@
   "wrPage": {
     "title": "{wr} flexible waveguide",
     "metaTitle": "{wr} flexible waveguide {band} GHz | Tecnolambro",
-    "metaDescription": "{wr} flexible waveguide ({iec}, {wg}) for {band} GHz, twistable and seamless: dimensions, electrical data, flanges. Quote in %quoteTime%.",
+    "metaDescription": "{wr} flexible waveguide ({iec}, {wg}) for {band} GHz, twistable and seamless: electrical data and flanges. Quote in %quoteTime%.",
     "intro": "The {wr} flexible waveguide ({iec} · {wg}) covers {band} GHz. We build it twistable and seamless, with the flanges and length you need.",
     "category": "Flexible waveguide",
     "configureTwistable": "Configure twistable",
@@ -1391,24 +1362,17 @@
     "specsTitle": "Size data",
     "band": "Operating band",
     "designations": "Designations",
-    "inner": "Inner section a × b",
-    "innerNote": "Inner section a × b: standard EIA values. The other dimensions come from the Tecnolambro dimension table.",
     "code": "Code",
-    "outer": "Overall A × B",
-    "root": "Corrugation root C × D",
-    "pitch": "Pitch P",
-    "tol": "Tolerance",
-    "length": "Standard length",
     "material": "Material",
     "brass": "Brass",
     "electricalTitle": "Electrical data",
     "twistable": "Twistable",
     "seamless": "Seamless",
-    "rl": "Return loss {len} mm",
+    "rlMin": "Return loss (min.)",
     "att": "Attenuation",
     "cw": "CW power",
     "peak": "Peak power",
-    "vswr600": "VSWR 600 mm",
+    "vswrMax": "VSWR (max)",
     "onRequest": "Electrical data on request.",
     "tablesLink": "All technical tables",
     "flangesTitle": "Flanges",
@@ -1419,8 +1383,8 @@
     "lower": "Lower frequency",
     "higher": "Higher frequency",
     "indexTitle": "Flexible waveguide by size",
-    "indexBody": "One page per size: band, dimensions, electrical data and flanges.",
-    "indicative": "Standard lengths, which may vary slightly at Tecnolambro’s discretion.",
+    "indexBody": "One page per size: band, electrical data and flanges.",
+    "stdNote": "Values valid for standard lengths; the data for your length are stated in the quotation.",
     "datasheet": "Download the datasheet (PDF)"
   },
   "applications": {
@@ -1558,7 +1522,7 @@
       "size": "If you know the frequency, type it in: we highlight the right size.",
       "flange1": "In the 3D view it carries the FLANGE 1 label. The ones recommended for this size are highlighted.",
       "flange2": "In the 3D view it carries the FLANGE 2 label.",
-      "length": "The dimension in the 3D view updates as you choose.",
+      "length": "The 3D model updates as you choose.",
       "finish": "Choose one finish for the inside and one for the outside. The 3D model shows the outside.",
       "final": "You can attach your drawing or 3D file and add a note.",
       "item": "These are the catalogue codes. For other sizes, write to us: we make them on request."
@@ -1624,8 +1588,6 @@
       "otherHint": "Write its designation in the notes of the last step.",
       "same": "Same as flange 1",
       "source": "Designations to IEC and EIA standards for {size}.",
-      "desc": "{w} × {h} mm · {n} holes Ø {d} · thickness {c} mm",
-      "descRound": "Ø {w} mm · {n} holes · thickness {c} mm",
       "styles": {
         "plain": "Plain",
         "groove": "O-ring groove",
@@ -1637,8 +1599,7 @@
         "round": "round"
       },
       "closed": "Closed (termination)",
-      "compat": "Fits {size}",
-      "no3d": "Dimensions and 3D of this flange come from our own drawings: for now we show only the designation and compatibility."
+      "compat": "Fits {size}"
     },
     "length": {
       "label": "Length L",
@@ -1738,7 +1699,6 @@
       "tools": "3D view tools",
       "exploded": "Exploded view",
       "assembled": "Reassemble",
-      "dims": "Dimensions",
       "reset": "Initial view",
       "snapshot": "Save image",
       "flange1": "FLANGE 1",
@@ -1747,8 +1707,7 @@
       "bodyFlex": "CORRUGATED WAVEGUIDE",
       "jacket": "RUBBER JACKET",
       "jacketOpt": "JACKET (ON REQUEST)",
-      "flange": "FLANGE",
-      "no3d": "3D preview not available for this flange yet: we will show it as soon as we have our own drawing. You can still complete the configuration and request a quote."
+      "flange": "FLANGE"
     },
     "acc": {
       "group": "Accessories and parts on request",
@@ -1762,13 +1721,13 @@
         "short": "Silicone 60 ShA",
         "tag": "GASKET"
       },
-      "coverDesc": "{w} × {h} mm · height {t} mm · blue LDPE",
-      "gasketDesc": "{w} × {h} mm · section {s} mm · silicone 60 ShA",
+      "coverDesc": "Blue LDPE",
+      "gasketDesc": "Silicone 60 ShA",
       "other": "Other sizes and other flanges: on request.",
       "onRequest": "On request",
       "shim": {
         "name": "Shim",
-        "short": "0.2 mm sheet between flanges",
+        "short": "Thin sheet between flanges",
         "tag": "SHIM"
       },
       "coax": {
@@ -1776,7 +1735,7 @@
         "short": "From waveguide to N connector",
         "tag": "WG-COAX"
       },
-      "shimDesc": "AISI 301 steel · 0.2 mm thick",
+      "shimDesc": "AISI 301 steel",
       "coaxDesc": "N female connector · {mat}"
     },
     "sheet": {
@@ -1786,7 +1745,6 @@
       "title": "Configuration datasheet",
       "codeLabel": "Configuration code",
       "view3d": "3D view",
-      "drawing": "Dimensioned drawing",
       "dataTitle": "Configuration data",
       "electricalTitle": "Electrical and mechanical data",
       "electricalSource": "Catalogue data {code}",
@@ -1797,7 +1755,6 @@
       "brass": "Brass",
       "rows": {
         "waveguide": "Waveguide",
-        "inner": "Inner a × b",
         "band": "Band",
         "material": "Material",
         "size2": "Waveguide side 2"
@@ -1808,8 +1765,6 @@
         "rl": "Return loss",
         "vswr": "VSWR max",
         "cw": "CW power",
-        "rE": "Min. E-plane radius",
-        "rH": "Min. H-plane radius",
         "twist": "Max twist",
         "pMax": "Max pressure",
         "pOp": "Operating pressure"
@@ -1819,148 +1774,6 @@
       "tbc": "To be confirmed",
       "sizeOff": "Not in our catalogue for this type",
       "flangeOff": "Not in our catalogue for this part in {size}: not selectable"
-    }
-  },
-  "journey": {
-    "aria": "The journey of the signal inside a Tecnolambro waveguide",
-    "scroll": "Scroll and follow the signal",
-    "skip": "Go to the configurator",
-    "hudTitle": "Chapter",
-    "signal": "Signal",
-    "c1": "Entry",
-    "c2": "Flange",
-    "c3": "Rigid waveguide",
-    "c4": "Bend",
-    "c5": "Twist",
-    "c6": "Flexible",
-    "c7": "Your part",
-    "heroEyebrow": "Microwave components · Made in Italy",
-    "heroTitle": "We guide microwaves",
-    "heroText": "Follow the signal: step inside a Tecnolambro waveguide and see what each part does.",
-    "fact1k": "Since 1987",
-    "fact1v": "we design, build and test",
-    "fact2k": "100%",
-    "fact2v": "of parts tested before shipping",
-    "fact3k": "24/48 hours",
-    "fact3v": "and the quote is with you",
-    "iso": "ISO 9001 and ISO 14001 certified",
-    "heroPhotoAlt": "Gold and silver plated Tecnolambro flexible waveguides, fanned out",
-    "enterTitle": "Into the flange.",
-    "enterText": "The signal enters through an opening of 22.86 × 10.16 mm. This is WR-90: the size for frequencies from 8.2 to 12.4 GHz.",
-    "enterLegend": "TE10 mode · the lines are the electric field: strongest at the centre, zero at the sides",
-    "rigidTitle": "Rigid waveguide.",
-    "rigidText": "Four walls of polished metal keep the wave on track. The field moves on, crest after crest.",
-    "bendTitle": "The bend.",
-    "bendText": "E-plane or H-plane: the signal turns with the part.",
-    "bendPhotoAlt": "Tecnolambro machining shop with benches and machines",
-    "bendPhotoCap": "Machining shop · our workshop",
-    "twistTitle": "The twist.",
-    "twistText": "The waveguide rotates by 90°. The field rotates with it.",
-    "flexTitle": "The flexible.",
-    "flexText": "Corrugated, it bends and follows your layout. Twistable or seamless.",
-    "videoSoon": "Video coming soon",
-    "videoSoonCap": "The flexible waveguide winding machine at work",
-    "videoSoonAlt": "The flexible waveguide winding machine on the Tecnolambro shop floor",
-    "chainTitle": "A complete line.",
-    "chainText": "Rigid, bend, twist and flexible: flange to flange. Every part is tested before it ships.",
-    "chainPhotoAlt": "Flexible waveguide winding machine with its control panel in the Tecnolambro shop",
-    "chainPhotoCap": "The flexible winding machine · our workshop",
-    "finalTitle": "From signal to part.",
-    "finalText": "Choose type, size and flanges. We take care of the rest.",
-    "ctaConfig": "Configure your part",
-    "ctaQuote": "Request a quote",
-    "ctaNote": "Reply within 24/48 hours",
-    "skipIntro": "Skip intro",
-    "replayIntro": "Replay intro"
-  },
-  "homeNext": {
-    "products": {
-      "eyebrow": "Products",
-      "title": "Product families",
-      "text": "WR sizes and flanges from the Tecnolambro catalogue. Every family can be configured in 3D or quoted on request.",
-      "sizes": "{count, plural, one {# size} other {# sizes}}",
-      "all": "All products",
-      "imgAlt": "{name}, product photo"
-    },
-    "config": {
-      "eyebrow": "3D configurator",
-      "title": "Your part in 3D, before you order it.",
-      "text": "Seven steps through type, size, flanges, length and finish: the model changes with every choice and at the end you download the PDF datasheet.",
-      "cta": "Open the configurator",
-      "hint": "Drag to rotate",
-      "imgAlt": "WR-90 twistable flexible waveguide with both flanges, 3D model from the configurator"
-    },
-    "custom": {
-      "eyebrow": "Custom-built",
-      "title": "Not in the catalogue? We build it from your drawing.",
-      "text": "Upload the file: our engineering office checks it and replies with a quotation in %quoteTime%.",
-      "formatsLabel": "Accepted formats",
-      "cta": "Upload your drawing",
-      "more": "How custom work goes"
-    },
-    "about": {
-      "eyebrow": "About us",
-      "title": "A family company, since 1987.",
-      "text": "We design, build and test waveguides and microwave components in our own workshop in Miradolo Terme (PV), Italy.",
-      "stats": [
-        {
-          "value": "1987",
-          "label": "A family company in Miradolo Terme since 1987"
-        },
-        {
-          "value": "100%",
-          "label": "100% tested: every part is checked before it ships"
-        },
-        {
-          "value": "24/48 h",
-          "label": "Quotation in %quoteTime%"
-        }
-      ],
-      "more": "The company",
-      "photos": {
-        "cnc": "CNC machining",
-        "cncAlt": "CNC milling of a waveguide bend in the Tecnolambro workshop",
-        "flanges": "Flange assembly",
-        "flangesAlt": "Flexible waveguides with flanges fitted",
-        "test": "Testing",
-        "testAlt": "Network analyser on the test bench",
-        "flangesProvisional": "Flexible waveguides with flanges fitted",
-        "workshop": "The shop floor · Miradolo Terme",
-        "workshopAlt": "Workbench with cylinders and fixtures in the Tecnolambro shop",
-        "site": "Our premises in Miradolo Terme",
-        "siteAlt": "Entrance and building of the Tecnolambro premises in Miradolo Terme"
-      }
-    },
-    "sectors": {
-      "eyebrow": "Sectors",
-      "title": "Where our parts work",
-      "items": [
-        {
-          "title": "Radar",
-          "text": "Rigid sections, bends, twists and flexibles between transmitter, antenna and receiver."
-        },
-        {
-          "title": "Telecommunications",
-          "text": "Radio links, ground stations and satellite links."
-        },
-        {
-          "title": "Research",
-          "text": "Laboratories and test benches: single parts, transitions and special geometries."
-        },
-        {
-          "title": "Industry",
-          "text": "Microwave plants and equipment, in series or to the customer’s drawing."
-        }
-      ]
-    },
-    "cta": {
-      "eyebrow": "Quotation",
-      "title": "Have a part in mind?",
-      "text": "Send us the configuration, the code or the drawing: the quotation arrives in %quoteTime%.",
-      "quote": "Request a quotation",
-      "contacts": "All contacts",
-      "phone": "Mobile",
-      "email": "Email"
     }
   },
   "productsPage": {
@@ -1975,8 +1788,8 @@
     "colCode": "Code",
     "colFlanges": "Flanges",
     "plane": "{plane}-plane",
-    "dimsTitle": "WR dimensions",
-    "dimsText": "Internal and external waveguide dimensions and frequency band, size by size.",
+    "wrTitle": "WR sizes",
+    "wrText": "Waveguide designations and frequency band, size by size.",
     "customTitle": "Can’t find the part you need?",
     "customText": "We build it from your drawing: STEP, IGES, STL, PDF, DWG or DXF.",
     "customCta": "Custom-built",
@@ -2120,7 +1933,7 @@
     },
     "suRichiestaTitolo": "Request the drawing",
     "suRichiestaTesto": "Choose the flange and send us your request: we reply within 24/48 hours.",
-    "flangia3d": "3D of flange {nome}, with dimensions from our drawings."
+    "flangia3d": "Indicative 3D model of flange {nome}."
   },
   "schede": {
     "codiceBase": "Reference: {id}",
@@ -2128,28 +1941,17 @@
     "bocche": "Flanges",
     "unaFlangia": "One (the other end is closed)",
     "dueFlange": "Two, A and B, chosen separately",
-    "intervallo": "{min} to {max} {unita}",
     "misure": "Available sizes",
     "banda": "Band",
     "latoB": "Side B in {wr}.",
     "flange": "Compatible flanges",
-    "tutteFlange": "All flanges with dimensions",
     "finiture": "Finishes",
-    "anteprima": "3D preview and downloads",
+    "anteprima": "3D preview",
     "configura": "Configure this part",
-    "suRichiestaTitolo": "Request the drawing",
-    "suRichiestaTesto": "Send us your request with the flanges you need: we reply within 24/48 hours.",
     "richiedi": "Request a quote",
-    "scaricaDisegno": "Technical drawing (PDF)",
-    "scaricaScheda": "Datasheet (PDF)",
     "flangia": "Flange {sigla}",
     "norma": "Standard",
     "perGuida": "For waveguide",
-    "ingombro": "Outline",
-    "spessore": "Thickness",
-    "fori": "Holes",
-    "gola": "Gasket groove",
-    "choke": "Choke groove",
     "tipo": "Type",
     "tipoPiana": "Flat",
     "tipoGola": "With groove",
@@ -2157,12 +1959,14 @@
     "montataSu": "Fitted on",
     "apri": "Details",
     "tutte": "All flanges",
-    "quoteNota": "Dimensions in mm from our drawings. The approved drawing governs production.",
-    "codice": "Code"
+    "codice": "Code",
+    "aScelta": "Made to measure: you specify it",
+    "standard": "Tecnolambro standard",
+    "modelloNota": "The 3D model is indicative."
   },
   "flangePage": {
     "title": "Flanges",
-    "intro": "Every flange for rectangular waveguide, size by size: designation, standard and type. Dimensions, drawing and 3D are published only for flanges redrawn from our own drawings (marked «3D»). In the configurator you can choose only those that fit the part's size.",
+    "intro": "All flanges for rectangular waveguide, size by size: designation, standard and type, each with its 3D model. In the configurator you choose among those of your part’s size.",
     "regolaTitolo": "Flange painting",
     "regola": "Paint and colour go on the outside of the flange only: never inside the guide and never on the mating face, which stays bare metal for electrical contact.",
     "stili": {
@@ -2175,56 +1979,131 @@
       "gola": "groove for a gasket, for pressurised or outdoor lines.",
       "choke": "choke groove plus gasket groove: electrical contact without metal touching."
     },
-    "anteprima": "3D preview and downloads",
-    "scaricaDisegno": "Flange drawings (PDF)",
-    "scaricaScheda": "Flange table (PDF)",
+    "anteprima": "3D preview",
     "perMisura": "Flanges by size",
     "n": "{n} flanges",
     "col": {
       "sigla": "Designation",
       "norma": "Standard",
-      "stile": "Type",
-      "esterno": "Outer size",
-      "spessore": "Thickness",
-      "fori": "Holes"
-    },
-    "nota": "Nominal dimensions in millimetres, from IEC 60154-2, EIA and MIL-DTL-3922. For threaded holes the nominal screw diameter is shown. Tolerances as per the standard."
+      "stile": "Type"
+    }
   },
-  "homePapa": {
+  "homeV5": {
     "hero": {
-      "eyebrow": "Tecnolambro · Microwave Components",
-      "title": "We guide microwaves",
-      "text": "Waveguides and microwave components, designed and made in Italy since 1987",
-      "ctaQuote": "Request a quote",
-      "ctaConfig": "Configure a part",
-      "imgAlt": "Tecnolambro gold-plated flexible waveguide"
+      "eyebrow": "Waveguides and microwave components · since 1987",
+      "title1": "Waveguides built to order.",
+      "title2": "Tested one by one.",
+      "text": "Flexible waveguides, bends, twists, transitions and flanges: designed and built in our own workshop in Italy. You choose the part, we send your quote within %quoteTime%.",
+      "ctaConfig": "Configure your part",
+      "ctaQuote": "Request a quote within %quoteTime%",
+      "made": "Designed and built in Italy",
+      "tag": "Waveguide bend · 3D model",
+      "imgAlt": "Tecnolambro copper waveguide bend with its two flanges"
+    },
+    "stats": {
+      "aria": "Tecnolambro in numbers",
+      "since": "Designing, building and testing waveguides since 1987",
+      "quote": "to receive the quote for your part",
+      "iso": "certifications: {list}",
+      "range": "product families, {sizes} WR sizes and {flanges} flanges"
     },
     "products": {
       "eyebrow": "Products",
-      "title": "Main products",
-      "text": "The Tecnolambro catalogue families, standard and custom.",
-      "flangeTitle": "Flanges with 3D model and drawing",
-      "flangeText": "Models rebuilt from the dimensions of our own drawings. Each page has the technical drawing and the PDF datasheet.",
+      "title": "The whole line, from flange to flexible.",
+      "text": "Standard or custom, in every WR size. Hover a part to see it in 3D.",
+      "sizes": "{count, plural, one {# size} other {# sizes}}",
+      "flangeTitle": "{count} flanges, each with its 3D model",
+      "flangeText": "Plain, gasket-groove and choke flanges to IEC, EIA and MIL standards. Dimensions and tolerances are stated in the quote.",
       "hintMouse": "Hover for 3D",
       "hintTouch": "Tap for 3D",
-      "open": "Open the page",
-      "openFamily": "View the range",
+      "open": "Open the sheet",
+      "openFamily": "See the family",
+      "all": "All products",
       "allFlange": "All flanges"
+    },
+    "config": {
+      "eyebrow": "3D configurator",
+      "title": "Your part in 3D, before you order it.",
+      "text": "A few steps and the part is ready for a quote: the model changes with every choice.",
+      "steps": [
+        "Choose the type of part",
+        "WR size and flanges",
+        "Treatment and finish",
+        "Send the request: quote within %quoteTime%"
+      ],
+      "cta": "Open the configurator",
+      "note": "The 3D model is indicative. Dimensions and tolerances are stated in the quote.",
+      "imgAlt": "Flexible waveguide with its two flanges, 3D model from the configurator"
+    },
+    "custom": {
+      "eyebrow": "Custom",
+      "title": "Not in the catalogue? We build it from your drawing.",
+      "text": "Upload the file: our engineering office checks it and replies with a quote within %quoteTime%.",
+      "formatsLabel": "Accepted formats",
+      "cta": "Upload your drawing",
+      "more": "How we work on custom parts"
+    },
+    "sectors": {
+      "eyebrow": "Sectors",
+      "title": "Where our parts work.",
+      "items": [
+        {
+          "title": "Radar",
+          "text": "Rigid sections, bends, twists and flexible waveguides between transmitter, antenna and receiver."
+        },
+        {
+          "title": "Telecommunications",
+          "text": "Radio links, ground stations and satellite links."
+        },
+        {
+          "title": "Research",
+          "text": "Laboratories and test benches: one-off parts, transitions and special geometries."
+        },
+        {
+          "title": "Industry",
+          "text": "Microwave systems and equipment, in series or to the customer’s drawing."
+        }
+      ]
     },
     "why": {
       "eyebrow": "Why Tecnolambro",
-      "title": "Why Tecnolambro",
-      "p1k": "Since 1987",
-      "p1v": "we design, build and test waveguides",
-      "p2v": "certified quality and environmental management systems",
-      "p3k": "Designed and made in Italy",
-      "p3v": "in Miradolo Terme (PV)",
-      "p4k": "Standard and custom",
-      "p4v": "catalogue parts or parts built to your drawing"
+      "title": "The people who build the part answer the phone.",
+      "text": "We are a family company: design, workshop and testing are under one roof, in Miradolo Terme (Pavia, Italy).",
+      "points": [
+        {
+          "k": "Since 1987",
+          "v": "we design, build and test waveguides"
+        },
+        {
+          "k": "100% tested",
+          "v": "every part is tested before it ships"
+        },
+        {
+          "k": "Certified quality and environment",
+          "v": "ISO 9001:2015 and ISO 14001:2015"
+        },
+        {
+          "k": "Standard and custom",
+          "v": "catalogue parts or parts built to your drawing"
+        }
+      ],
+      "more": "The company",
+      "photos": {
+        "cnc": "CNC machining",
+        "cncAlt": "CNC milling of a waveguide bend in the Tecnolambro workshop",
+        "flanges": "Flange assembly",
+        "flangesAlt": "Flexible waveguides with their flanges fitted",
+        "test": "Testing",
+        "testAlt": "Network analyser on the test bench"
+      }
     },
     "cta": {
-      "title": "Request a quote",
-      "text": "Tell us the part, the size and the quantity: we will get back to you."
+      "title": "Have a part in mind?",
+      "text": "Send us the configuration, the code or the drawing: the quote arrives within %quoteTime%.",
+      "quote": "Request a quote",
+      "config": "Configure your part",
+      "phone": "Phone",
+      "email": "Email"
     }
   }
 }

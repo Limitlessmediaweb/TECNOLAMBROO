@@ -23,7 +23,6 @@ const campo = "min-h-10 rounded border border-[#c3ccd6] bg-white px-2 text-sm te
 export function Prova3D() {
   const voci = useMemo(() => elenco(), []);
   const [config, setConfig] = useState<Configurazione>(voci[0].config);
-  const [quote, setQuote] = useState(true);
   const [vista, setVista] = useState<"iso" | "fronte" | "lato">("iso");
   const [aperti, setAperti] = useState(1);
 
@@ -69,11 +68,8 @@ export function Prova3D() {
         <h1 className="mb-3 text-2xl font-bold">
           {prodotto?.nome ?? flangia?.nome} <span className="font-normal text-[#5a6878]">· {config.wr}</span>
         </h1>
-        <Viewer3D config={config} quote={quote} vista={vista} />
+        <Viewer3D config={config} vista={vista} />
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-          <label className="flex items-center gap-1.5">
-            <input type="checkbox" checked={quote} onChange={(e) => setQuote(e.target.checked)} data-prova-quote /> quote
-          </label>
           {(["iso", "fronte", "lato"] as const).map((v) => (
             <button key={v} type="button" className={`${campo} ${vista === v ? "border-[#0057b8] font-semibold" : ""}`} onClick={() => setVista(v)} data-prova-vista={v}>
               vista={v}

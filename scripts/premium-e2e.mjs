@@ -84,9 +84,10 @@ await page.click('[data-flange="PBR320"]', { force: true });
 await next();
 check((await step()) === "length", "passo Lunghezza");
 await page.click('[data-length="900"]');
-await page.waitForFunction(() => [...document.querySelectorAll(".part3d-dim")].some((e) => /900/.test(e.textContent ?? "")), null, { timeout: 20000 }).catch(() => {});
+// 04/12/2026: sul sito non si mostra nessuna quota, nemmeno nel 3D
+await page.waitForTimeout(600);
 const dim = await page.$$eval(".part3d-dim", (els) => els.map((e) => e.textContent));
-check(dim.some((t) => /L = 900 mm/.test(t)), `quota nel 3D: ${dim.join(" | ")}`);
+check(dim.length === 0, `nessuna quota nel 3D${dim.length ? `: ${dim.join(" | ")}` : ""}`);
 await next();
 check((await step()) === "finish", "passo Finitura");
 // ottone: niente Surtec (solo alluminio)

@@ -9,7 +9,7 @@ import { DISEGNI } from "@/3d/disegni-interni";
 const NOMI = new Set(DISEGNI.map((d) => d.fonte.anteprima.split("/").pop()));
 
 export async function GET(_req: Request, { params }: { params: Promise<{ nome: string }> }) {
-  if (process.env.VERCEL_ENV === "production") return new Response("Not found", { status: 404 });
+  if (process.env.NODE_ENV !== "development") return new Response("Not found", { status: 404 });
   const { nome } = await params;
   if (!NOMI.has(nome)) return new Response("Not found", { status: 404 });
   try {

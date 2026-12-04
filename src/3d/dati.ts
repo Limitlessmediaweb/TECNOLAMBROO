@@ -33,7 +33,14 @@ export function catalogoDa(d: { prodotti: readonly Prodotto[]; flange: readonly 
     const manca = s.parete === null || s.parete === undefined || !(s.parete > 0);
     return { wr: s.wr ?? s.id ?? "", a: s.a, b: s.b, parete: manca ? pareteNominale(s.a) : (s.parete as number), pareteDerivata: manca };
   });
-  return { prodotti: d.prodotti, flange: d.flange, finiture: d.finiture, wr };
+  // flange senza spessore nei dati: nel 3D (generico, senza quote) prendono uno spessore proporzionato al lato
+  const flange = d.flange.map((f) => (f.spessore > 0 ? f : { ...f, spessore: spessoreGenerico(f.lato ?? f.diametroEsterno ?? 0) }));
+  return { prodotti: d.prodotti, flange, finiture: d.finiture, wr };
+}
+
+/** Spessore di una flangia quando il dato manca: circa il 7% del lato, tra 4 e 16 mm. Serve solo alla forma del 3D. */
+export function spessoreGenerico(lato: Mm): Mm {
+  return Math.min(16, Math.max(4, Math.round(lato * 0.07 * 2) / 2));
 }
 
 export const CATALOGO: Catalogo = catalogoDa({ prodotti: PRODOTTI, flange: FLANGE, finiture: FINITURE, wr: WR });

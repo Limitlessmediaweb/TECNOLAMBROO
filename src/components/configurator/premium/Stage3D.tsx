@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState, type MutableRefObject } from "react";
-import { Camera, Expand, LoaderCircle, RotateCcw, Ruler, Shrink } from "lucide-react";
+import { Camera, Expand, LoaderCircle, RotateCcw, Shrink } from "lucide-react";
 import type { PartSpec } from "@/data/configurator/types";
 import type { Accessory, ViewFocus, Viewer, ViewerLabels } from "@/lib/part3d";
-import { useClientLocale, useT } from "@/lib/client-i18n";
-import { num } from "@/data/waveguides";
+import { useT } from "@/lib/client-i18n";
 import { fileSafe } from "@/lib/part";
 import { cn } from "@/lib/cn";
 import { NoFastWebGL, webglLento } from "@/lib/gpu";
 
 /**
- * Palco 3D del configuratore premium: modello procedurale con riflessi da studio, ombra a terra,
- * etichette FLANGIA 1 / FLANGIA 2 ancorate al pezzo, quota della lunghezza e vista esplosa animata.
+ * Palco 3D del configuratore premium: modello procedurale GENERICO con riflessi da studio, ombra a terra,
+ * etichette FLANGIA 1 / FLANGIA 2 ancorate al pezzo e vista esplosa animata. Nessuna quota nel 3D
+ * (decisione del titolare, 04/12/2026): quote e tolleranze le indica l'ufficio nel preventivo.
  * Ruota da solo, si gira con mouse e dito, riparte dopo qualche secondo di pausa. Three.js arriva con
  * import dinamico; ogni scelta aggiorna il modello senza ricaricare la scena.
  */
@@ -37,12 +37,10 @@ export function Stage3D({
   api?: MutableRefObject<StageApi | null>;
 }) {
   const t = useT("premium");
-  const locale = useClientLocale();
   const box = useRef<HTMLDivElement>(null);
   const viewer = useRef<Viewer | null>(null);
   const latest = useRef({ spec, labels, focus, accessory });
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
-  const [dims, setDims] = useState(true);
   const [exploded, setExploded] = useState(false);
   const [triangles, setTriangles] = useState(0);
 
@@ -52,7 +50,7 @@ export function Stage3D({
     const el = box.current;
     (webglLento() ? Promise.reject(new NoFastWebGL()) : import("@/lib/part3d"))
       .then(async ({ mountViewer }) => {
-        const v = await mountViewer(el, latest.current.spec, (x) => num(x, locale, 0, 1), { autoRotate: true, shadow: true, dims: true, labels: latest.current.labels });
+        const v = await mountViewer(el, latest.current.spec, { autoRotate: true, shadow: true, labels: latest.current.labels });
         if (cancelled) return v.dispose();
         viewer.current = v;
         if (latest.current.accessory) v.setSpec(latest.current.spec, latest.current.labels, latest.current.accessory);
@@ -68,7 +66,7 @@ export function Stage3D({
       viewer.current = null;
       if (api) api.current = null;
     };
-  }, [locale, api]);
+  }, [api]);
 
   // ogni scelta aggiorna il 3D (le modifiche rapide, es. una lunghezza digitata, si raggruppano)
   useEffect(() => {
@@ -127,18 +125,6 @@ export function Stage3D({
             >
               {exploded ? <Shrink aria-hidden="true" className="size-4" strokeWidth={1.75} /> : <Expand aria-hidden="true" className="size-4" strokeWidth={1.75} />}
               {exploded ? t("stage.assembled") : t("stage.exploded")}
-            </button>
-            <button
-              type="button"
-              aria-pressed={dims}
-              onClick={() => {
-                setDims(!dims);
-                viewer.current?.setDims(!dims);
-              }}
-              className={on(dims)}
-            >
-              <Ruler aria-hidden="true" className="size-4" strokeWidth={1.75} />
-              {t("stage.dims")}
             </button>
             <span className="ml-auto flex gap-2">
               <button type="button" onClick={() => viewer.current?.setView("iso")} className={cn(on(false), "px-3")} aria-label={t("stage.reset")} title={t("stage.reset")}>

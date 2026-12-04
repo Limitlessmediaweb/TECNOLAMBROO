@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { Minus, Plus, RotateCcw, Ruler } from "lucide-react";
+import { Minus, Plus, RotateCcw } from "lucide-react";
 import type { Configurazione } from "@/data/types";
 import type { Motore, Titolare } from "./motore";
 import { urlMiniatura } from "./percorsi";
 import { NoFastWebGL, webglLento } from "@/lib/gpu";
 
 /**
- * Visore 3D del pezzo configurato (contratto comune): modello generato in codice dalle misure,
- * materiali a zone, quote in mm, viste iso / fronte / lato, zoom e ritorno alla vista iniziale.
+ * Visore 3D del pezzo configurato (contratto comune): modello generato in codice, materiali a zone,
+ * viste iso / fronte / lato, zoom e ritorno alla vista iniziale. Il 3D è generico: NESSUNA quota
+ * (decisione del titolare, 05/12/2026: le misure le dà l'ufficio nel preventivo).
  *
  * Velocità: three.js e il motore arrivano con import dinamico solo quando il visore entra nello
  * schermo; fino ad allora si vede la miniatura. Tutti i visori della pagina condividono UN renderer
@@ -18,18 +19,18 @@ import { NoFastWebGL, webglLento } from "@/lib/gpu";
  */
 type VistaVisore = "iso" | "fronte" | "lato";
 
-const TESTI: Record<string, { iso: string; fronte: string; lato: string; quote: string; reset: string; piu: string; meno: string; riattiva: string; errore: string; aria: string; strumenti: string }> = {
-  it: { iso: "3D", fronte: "Fronte", lato: "Lato", quote: "Quote", reset: "Vista iniziale", piu: "Ingrandisci", meno: "Rimpicciolisci", riattiva: "Tocca per riattivare il 3D", errore: "Il 3D non è disponibile su questo dispositivo.", aria: "Modello 3D", strumenti: "Strumenti del visore" },
-  en: { iso: "3D", fronte: "Front", lato: "Side", quote: "Dimensions", reset: "Reset view", piu: "Zoom in", meno: "Zoom out", riattiva: "Tap to resume 3D", errore: "3D is not available on this device.", aria: "3D model", strumenti: "Viewer tools" },
-  de: { iso: "3D", fronte: "Vorne", lato: "Seite", quote: "Maße", reset: "Ausgangsansicht", piu: "Vergrößern", meno: "Verkleinern", riattiva: "Tippen, um 3D fortzusetzen", errore: "3D ist auf diesem Gerät nicht verfügbar.", aria: "3D-Modell", strumenti: "Werkzeuge" },
-  es: { iso: "3D", fronte: "Frente", lato: "Lado", quote: "Cotas", reset: "Vista inicial", piu: "Acercar", meno: "Alejar", riattiva: "Toca para reactivar el 3D", errore: "El 3D no está disponible en este dispositivo.", aria: "Modelo 3D", strumenti: "Herramientas" },
-  zh: { iso: "3D", fronte: "正面", lato: "侧面", quote: "尺寸", reset: "初始视图", piu: "放大", meno: "缩小", riattiva: "点击恢复 3D", errore: "此设备不支持 3D。", aria: "3D 模型", strumenti: "工具" },
+const TESTI: Record<string, { iso: string; fronte: string; lato: string; reset: string; piu: string; meno: string; riattiva: string; errore: string; aria: string; strumenti: string }> = {
+  it: { iso: "3D", fronte: "Fronte", lato: "Lato", reset: "Vista iniziale", piu: "Ingrandisci", meno: "Rimpicciolisci", riattiva: "Tocca per riattivare il 3D", errore: "Il 3D non è disponibile su questo dispositivo.", aria: "Modello 3D", strumenti: "Strumenti del visore" },
+  en: { iso: "3D", fronte: "Front", lato: "Side", reset: "Reset view", piu: "Zoom in", meno: "Zoom out", riattiva: "Tap to resume 3D", errore: "3D is not available on this device.", aria: "3D model", strumenti: "Viewer tools" },
+  de: { iso: "3D", fronte: "Vorne", lato: "Seite", reset: "Ausgangsansicht", piu: "Vergrößern", meno: "Verkleinern", riattiva: "Tippen, um 3D fortzusetzen", errore: "3D ist auf diesem Gerät nicht verfügbar.", aria: "3D-Modell", strumenti: "Werkzeuge" },
+  es: { iso: "3D", fronte: "Frente", lato: "Lado", reset: "Vista inicial", piu: "Acercar", meno: "Alejar", riattiva: "Toca para reactivar el 3D", errore: "El 3D no está disponible en este dispositivo.", aria: "Modelo 3D", strumenti: "Herramientas" },
+  zh: { iso: "3D", fronte: "正面", lato: "侧面", reset: "初始视图", piu: "放大", meno: "缩小", riattiva: "点击恢复 3D", errore: "此设备不支持 3D。", aria: "3D 模型", strumenti: "工具" },
 };
 
 const nessuno = () => () => {};
 const linguaPagina = () => document.documentElement.lang.slice(0, 2).toLowerCase();
 
-export function Viewer3D({ config, quote = false, vista = "iso" }: { config: Configurazione; quote?: boolean; vista?: "iso" | "fronte" | "lato" }) {
+export function Viewer3D({ config, vista = "iso" }: { config: Configurazione; vista?: "iso" | "fronte" | "lato" }) {
   const lingua = useSyncExternalStore(nessuno, linguaPagina, () => "it");
   const t = TESTI[lingua] ?? TESTI.it;
   const scena = useRef<HTMLDivElement>(null);
@@ -37,13 +38,11 @@ export function Viewer3D({ config, quote = false, vista = "iso" }: { config: Con
   const motore = useRef<Motore | null>(null);
 
   // le props danno il valore di partenza e lo riallineano quando cambiano; i pulsanti lo cambiano sul posto
-  const [dalleProps, setDalleProps] = useState({ vista, quote });
+  const [dalleProps, setDalleProps] = useState({ vista });
   const [vistaOra, setVistaOra] = useState<VistaVisore>(vista);
-  const [quoteOra, setQuoteOra] = useState(quote);
-  if (dalleProps.vista !== vista || dalleProps.quote !== quote) {
-    setDalleProps({ vista, quote });
+  if (dalleProps.vista !== vista) {
+    setDalleProps({ vista });
     setVistaOra(vista);
-    setQuoteOra(quote);
   }
 
   const [visibile, setVisibile] = useState(false);
@@ -74,7 +73,7 @@ export function Viewer3D({ config, quote = false, vista = "iso" }: { config: Con
         const m = prendiMotore();
         motore.current = m;
         if (!titolare.current) titolare.current = { el, onCeduto: (foto) => setCeduto(foto) };
-        const r = m.mostra(titolare.current, { config: configStabile, quote: quoteOra, vista: vistaOra });
+        const r = m.mostra(titolare.current, { config: configStabile, quote: false, vista: vistaOra });
         setErrore(null);
         setEsito({ chiave, triangoli: r.triangoli, avvisi: r.avvisi });
       })
@@ -84,7 +83,7 @@ export function Viewer3D({ config, quote = false, vista = "iso" }: { config: Con
     return () => {
       annullato = true;
     };
-  }, [visibile, ceduto, configStabile, chiave, quoteOra, vistaOra]);
+  }, [visibile, ceduto, configStabile, chiave, vistaOra]);
 
   // smontaggio: il pezzo viene liberato, il renderer resta per il prossimo visore
   useEffect(
@@ -108,7 +107,6 @@ export function Viewer3D({ config, quote = false, vista = "iso" }: { config: Con
       data-prodotto={config.prodottoId}
       data-wr={config.wr}
       data-vista={vistaOra}
-      data-quote={quoteOra ? "1" : "0"}
       data-triangoli={esito?.triangoli ?? 0}
       data-avvisi={esito?.avvisi.join(" | ") ?? ""}
     >
@@ -137,10 +135,6 @@ export function Viewer3D({ config, quote = false, vista = "iso" }: { config: Con
               {t[v]}
             </button>
           ))}
-          <button type="button" className={stile(quoteOra)} aria-pressed={quoteOra} onClick={() => setQuoteOra(!quoteOra)} data-quote-btn>
-            <Ruler aria-hidden="true" className="size-4" strokeWidth={1.75} />
-            {t.quote}
-          </button>
           <span className="ml-auto flex gap-1.5">
             <button type="button" className={stile(false)} onClick={() => motore.current?.zoom(1.25)} aria-label={t.meno} title={t.meno}>
               <Minus aria-hidden="true" className="size-4" strokeWidth={1.75} />

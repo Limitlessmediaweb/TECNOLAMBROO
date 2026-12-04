@@ -50,11 +50,11 @@
     },
     "shop": {
       "title": "Hohlleiter-Teil konfigurieren | Tecnolambro",
-      "description": "Stellen Sie Ihren flexiblen Hohlleiter zusammen: Größe, Länge und Flansche, mit bemaßter Zeichnung und 3D-Modell. Preise auf Anfrage, Angebot in %quoteTimeShort%."
+      "description": "Stellen Sie Ihren flexiblen Hohlleiter zusammen: Größe, Länge und Flansche, mit 3D-Modell. Preise auf Anfrage, Angebot in %quoteTimeShort%."
     },
     "tables": {
       "title": "Technische Tabellen flexibler Hohlleiter | Tecnolambro",
-      "description": "Rückflussdämpfung, VSWR, Dämpfung, Leistung und Abmessungen des flexiblen verdrehbaren und nahtlosen Hohlleiters, von WR-22 bis WR-284."
+      "description": "Rückflussdämpfung, VSWR, Dämpfung und Leistung des flexiblen verdrehbaren und nahtlosen Hohlleiters, von WR-22 bis WR-284."
     },
     "request": {
       "title": "Ihre Angebotsanfrage | Tecnolambro",
@@ -72,9 +72,9 @@
     },
     "catalog": {
       "title": "Produktkatalog | Tecnolambro",
-      "description": "Die Datenblätter der Tecnolambro-Produkte: Werkstoff, Abmessungen, Norm und verfügbare Behandlungen. Anfrage mit bereits eingetragener Artikelnummer.",
+      "description": "Die Datenblätter der Tecnolambro-Produkte: Werkstoff, Größen, Norm und verfügbare Behandlungen. Anfrage mit bereits eingetragener Artikelnummer.",
       "itemTitle": "{name} · {code} | Tecnolambro",
-      "itemDescription": "{name} (Artikelnummer {code}): Werkstoff, Abmessungen, Norm und verfügbare Behandlungen. Fragen Sie bei Tecnolambro an."
+      "itemDescription": "{name} (Artikelnummer {code}): Werkstoff, Größen, Norm und verfügbare Behandlungen. Fragen Sie bei Tecnolambro an."
     },
     "configurator3d": {
       "title": "3D-Konfigurator für Hohlleiter | Tecnolambro",
@@ -124,7 +124,6 @@
     "home": "Startseite",
     "opensNewTab": "(öffnet in neuem Tab)",
     "photoPlaceholder": "Echtes Foto aus der Werkstatt",
-    "draftNote": "Entwurf, vor dem Start zu prüfen.",
     "updated": "Zuletzt aktualisiert: {date}",
     "readMore": "Mehr erfahren",
     "allQuestions": "Alle Fragen",
@@ -135,12 +134,8 @@
     "hoursWeekend": "%closedDays%: geschlossen",
     "missing": "fehlt: {what}",
     "whatsappLabel": "Schreiben Sie uns auf WhatsApp",
-    "lengthStdNote": "Standardmaße, die nach Ermessen von Tecnolambro leicht abweichen können."
-  },
-  "intro": {
-    "skip": "Überspringen",
-    "tagline": "MICROWAVE COMPONENTS · SEIT 1987",
-    "label": "Intro-Animation"
+    "lengthStdNote": "Standardmaße, die nach Ermessen von Tecnolambro leicht abweichen können.",
+    "quoteNota": "Maße und Toleranzen werden im Angebot angegeben."
   },
   "hero": {
     "titleA": "Wir leiten Mikrowellen",
@@ -189,11 +184,11 @@
           "Biegbar in der E- und H-Ebene und um die eigene Achse verdrehbar",
           "Nimmt Vibrationen und Wärmeausdehnung auf",
           "Für jede Größe: Rückflussdämpfung, Dämpfung sowie CW- und Spitzenleistung in der Tabelle für verdrehbare Hohlleiter",
-          "Standardlängen: 300, 600, 900, 1000 und 1200 mm",
+          "Standardlängen oder Längen nach Maß",
           "100 % der Teile vor dem Versand geprüft, elektrisch und maßlich",
           "[DA COMPLETARE – foto/scheda: dimensioni di WR-51 (TLFX-180) e codici TLFX di WR-34 e WR-159]",
           "[DA COMPLETARE – foto/scheda: raggio minimo di curvatura e torsione massima per misura]",
-          "[DA COMPLETARE – foto/scheda: WR-22: vale ancora il limite di lunghezza di 3 piedi?]",
+          "[DA COMPLETARE – foto/scheda: WR-22: vale ancora il limite di lunghezza massima?]",
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
@@ -218,7 +213,7 @@
           "Mit Außenmantel",
           "CW-Leistung bis 10 kW",
           "Für jede Größe: VSWR, Dämpfung und Leistung in der Tabelle für nahtlose Hohlleiter",
-          "Standardlängen: 300, 600, 900, 1000 und 1200 mm",
+          "Standardlängen oder Längen nach Maß",
           "100 % der Teile vor dem Versand geprüft, elektrisch und maßlich",
           "[DA COMPLETARE – foto/scheda: VSWR, attenuazione e potenze di WR-34 e WR-159]",
           "[DA COMPLETARE – foto/scheda: come si piega (piani E e H, torsione) e raggio minimo]",
@@ -248,7 +243,7 @@
           "In unserem Labor konstruiert, gefertigt und geprüft",
           "Eigene Fertigung: Schneiden, Fräsen, Drehen, Montage und Fügen",
           "100 % der Teile vor dem Versand geprüft, elektrisch und maßlich",
-          "Bemaßte Zeichnung und 3D-Modell sofort im Konfigurator",
+          "3D-Modell sofort im Konfigurator",
           "[DA COMPLETARE – foto/scheda: raggio minimo di curvatura nei piani E e H per ogni misura]",
           "[DA COMPLETARE – foto/scheda: spessore di parete della guida rigida per ogni misura]",
           "[DA COMPLETARE – foto/scheda: VSWR e perdite tipiche]",
@@ -285,7 +280,7 @@
           "In unserem Labor konstruiert, gefertigt und geprüft",
           "Eigene Fertigung: Schneiden, Fräsen, Drehen, Montage und Fügen",
           "100 % der Teile vor dem Versand geprüft, elektrisch und maßlich",
-          "Bemaßte Zeichnung und 3D-Modell sofort im Konfigurator",
+          "3D-Modell sofort im Konfigurator",
           "[DA COMPLETARE – foto/scheda: lunghezza standard del twist per ogni misura]",
           "[DA COMPLETARE – foto/scheda: spessore di parete della guida rigida per ogni misura]",
           "[DA COMPLETARE – foto/scheda: VSWR e perdite tipiche]",
@@ -314,7 +309,7 @@
           "In unserem Labor konstruiert, gefertigt und geprüft",
           "Eigene Fertigung: Schneiden, Fräsen, Drehen, Montage und Fügen",
           "100 % der Teile vor dem Versand geprüft, elektrisch und maßlich",
-          "Bemaßte Zeichnung und 3D-Modell sofort im Konfigurator",
+          "3D-Modell sofort im Konfigurator",
           "[DA COMPLETARE – foto/scheda: disassamento minimo e massimo per ogni misura]",
           "[DA COMPLETARE – foto/scheda: spessore di parete della guida rigida per ogni misura]",
           "[DA COMPLETARE – foto/scheda: VSWR e perdite tipiche]",
@@ -399,10 +394,10 @@
       "quoteTitle": "Andere Größe oder Ausführung?",
       "quoteBody": "Nennen Sie Größe, Länge, Flansche und Menge: Angebot innerhalb von %quoteTime%. Preise auf Anfrage: Jedes Angebot ist individuell.",
       "shopTitle": "Teil konfigurieren",
-      "shopBody": "Größe, Länge und Flansche: bemaßte Zeichnung und 3D-Modell sofort, Angebot innerhalb von %quoteTime%.",
+      "shopBody": "Größe, Länge und Flansche: 3D-Modell sofort, Angebot innerhalb von %quoteTime%.",
       "others": "Weitere Familien",
       "demoTitle": "Das Teil in 3D",
-      "demoBody": "Das Standardteil in WR-90: Drehen Sie es, prüfen Sie Maße und Zeichnung und passen Sie es dann im Konfigurator an.",
+      "demoBody": "Das Standardteil in WR-90: Drehen Sie es, betrachten Sie es von allen Seiten und passen Sie es dann im Konfigurator an.",
       "composeBends": "Bogen konfigurieren",
       "composeTwists": "Twist konfigurieren",
       "composeOffsets": "Versatz konfigurieren",
@@ -432,12 +427,11 @@
     "colSize": "Größe",
     "colIec": "IEC",
     "colBand": "Band",
-    "colInside": "Innen a × b (mm)",
     "cta": "Diese Größe konfigurieren",
     "ctaCustom": "Teil nach Zeichnung anfragen",
     "decrease": "Frequenz verringern",
     "increase": "Frequenz erhöhen",
-    "standardNote": "Bänder aus den Tecnolambro-Tabellen; Innenmaße a × b sind EIA-Standardwerte.",
+    "standardNote": "Bänder aus den Tecnolambro-Tabellen.",
     "colWg": "WG"
   },
   "process": {
@@ -502,7 +496,7 @@
   },
   "shopSection": {
     "title": "Teil konfigurieren, Angebot anfordern.",
-    "body": "Wählen Sie Typ, Größe, Länge und Flansche: Sie sehen sofort die bemaßte Zeichnung und das 3D-Modell. Preise auf Anfrage: Jedes Angebot ist individuell.",
+    "body": "Wählen Sie Typ, Größe, Länge und Flansche: Sie sehen sofort das 3D-Modell. Preise auf Anfrage: Jedes Angebot ist individuell.",
     "points": [
       "Angebot in %quoteTime%",
       "PDF-Zeichnung und 3D-Modell zum Download",
@@ -518,7 +512,7 @@
     "items": {
       "sizes": {
         "q": "Welche Hohlleitergrößen fertigen Sie?",
-        "a": "Wir fertigen {families}. Flexibler verdrehbarer und nahtloser Hohlleiter ist in {count} Größen erhältlich: {sizes}. Elektrische Daten und Abmessungen finden Sie in den technischen Tabellen; für Ihre genaue Frequenz nutzen Sie die Frequenzsuche."
+        "a": "Wir fertigen {families}. Flexibler verdrehbarer und nahtloser Hohlleiter ist in {count} Größen erhältlich: {sizes}. Die elektrischen Daten finden Sie in den technischen Tabellen; Maße und Toleranzen werden im Angebot angegeben. Für Ihre genaue Frequenz nutzen Sie die Frequenzsuche."
       },
       "custom": {
         "q": "Fertigen Sie Teile nach Kundenzeichnung?",
@@ -799,7 +793,7 @@
         {
           "h": "2. Welche Daten wir erheben",
           "p": [
-            "In der Angebotsanfrage eingegebene Daten: Unternehmen, Vor- und Nachname, E-Mail, Telefon (optional), Land, USt-IdNr. (optional), angefragte Teile mit Mengen und Notizen.",
+            "In der Angebotsanfrage eingegebene Daten: Unternehmen, Vor- und Nachname, E-Mail, Telefon (optional), Land, USt-IdNr. (optional), angefragte Teile mit Mengen und Notizen. Falls Sie eine schreiben, auch Ihre freie Nachricht.",
             "Mit der Anfrage hochgeladene Dateien (Zeichnungen und Modelle in PDF, DWG, DXF, STEP, IGES oder STL). Zeichnungen können personenbezogene Daten enthalten, zum Beispiel den Namen des Konstrukteurs im Schriftfeld.",
             "Nutzungsdaten: IP-Adresse und technische Informationen, die der Server aus Sicherheits- und Betriebsgründen protokolliert. Nur mit Ihrer Einwilligung aggregierte Besuchsstatistiken ohne Cookies (siehe Abschnitt 7).",
             "Zusammen mit der Anfrage erhalten wir die Seite, von der sie gesendet wurde, und die Sprache der Website. Nur mit Ihrer Einwilligung und nur wenn Sie über einen Kampagnenlink auf die Website gekommen sind (mit utm_*-, gclid- oder fbclid-Parametern in der Adresse), erhalten wir außerdem die Einstiegsseite, die verweisende Website und die Kampagnenparameter: Sie helfen uns zu verstehen, wie Sie uns gefunden haben.",
@@ -828,7 +822,7 @@
           "h": "5. Empfänger der Daten",
           "p": [
             "Die Daten werden von befugten Mitarbeitern von Tecnolambro und, nur soweit erforderlich, von Dienstleistern verarbeitet, die als Auftragsverarbeiter tätig sind: Hosting der Website, Dienst für den Formular- und E-Mail-Versand, Steuerberater, Kurierdienste für den Versand.",
-            "Anbieter: Vercel Inc. (Hosting der Website und, mit Ihrer Einwilligung, aggregierte Statistiken) und Resend (Versand der E-Mails zur Angebotsanfrage), mit Sitz in den USA: Die Übermittlung erfolgt auf Grundlage der von der Europäischen Kommission genehmigten Standardvertragsklauseln. Alternativ zu Resend kann der Versand über Aruba S.p.A. (Italien) erfolgen."
+            "Anbieter: Vercel Inc. (Hosting der Website, Speicherung der hochgeladenen Dateien und, mit Ihrer Einwilligung, aggregierte Statistiken), mit Sitz in den USA: Die Übermittlung erfolgt auf Grundlage der von der Europäischen Kommission genehmigten Standardvertragsklauseln. Aruba S.p.A. (Italien): E-Mail-Postfächer und Versand der E-Mails zur Angebotsanfrage."
           ]
         },
         {
@@ -980,7 +974,7 @@
     "stockNote": "Lagerware: Versand innerhalb von 48 Stunden.",
     "choiceLabel": "Wie möchten Sie beginnen?",
     "choiceMeasure": "Größe bekannt? Teil zusammenstellen",
-    "choiceMeasureBody": "Typ, Größe, Geometrie und Flansche: 3D-Modell und bemaßte Zeichnung aktualisieren sich während Ihrer Auswahl.",
+    "choiceMeasureBody": "Typ, Größe, Geometrie und Flansche: das 3D-Modell aktualisiert sich während Ihrer Auswahl.",
     "choiceMeasureCta": "Konfigurator öffnen",
     "choiceDrawing": "Zeichnung vorhanden? Hochladen",
     "choiceDrawingBody": "STEP, IGES, STL, PDF, DWG oder DXF: Unsere Technikabteilung prüft die Zeichnung und wir antworten mit einem Angebot.",
@@ -995,26 +989,20 @@
   },
   "tables": {
     "title": "Technische Tabellen",
-    "intro": "Elektrische Eigenschaften und Abmessungen des flexiblen Hohlleiters von Tecnolambro, Größe für Größe.",
+    "intro": "Elektrische Eigenschaften des flexiblen Hohlleiters von Tecnolambro, Größe für Größe.",
     "tabsLabel": "Technische Tabellen",
     "tabTwist": "Verdrehbar",
     "tabSeamless": "Nahtlos",
-    "tabDims": "Abmessungen",
     "captionTwist": "Flexibler verdrehbarer Hohlleiter: elektrische Eigenschaften",
     "captionSeamless": "Nahtloser flexibler Hohlleiter: elektrische Eigenschaften",
-    "captionDims": "Abmessungen des flexiblen Hohlleiters, TLFX-Codes",
     "size": "Größe",
     "freq": "Frequenz (GHz)",
-    "rl": "Rückflussdämpfung (dB)",
+    "rlMin": "Rückflussdämpfung min. (dB)",
     "att": "Dämpfung (dB/m)",
     "power": "Leistung",
     "cw": "CW (W)",
     "peak": "Spitze (kW)",
-    "vswr600": "VSWR (600 mm)",
-    "code": "Code",
-    "dimsGroup": "Abmessungen (mm)",
-    "tol": "Toleranz (mm)",
-    "vswrMax": "VSWR max.",
+    "vswrMax": "VSWR (max.)",
     "onRequest": "Auf Anfrage",
     "filterLabel": "Größen für eine Frequenz markieren (GHz)",
     "filterPlaceholder": "z. B. 10,5",
@@ -1026,26 +1014,11 @@
     "configureLabel": "{type} {size} konfigurieren",
     "download": "Datenblatt herunterladen (PDF)",
     "downloading": "PDF wird erstellt…",
-    "material": "Werkstoff: Messing {material}",
-    "notes": [
-      "** Einfügedämpfung in dB pro 1 Fuß, versilbert.",
-      "*** VSWR für einen Abschnitt von 2 Fuß.",
-      "Standardlängen L: 300, 600, 900, 1000, 1200 mm.",
-      "* TLFX-400: maximale Länge L 3 Fuß."
-    ],
     "verify": "Werte sind mit dem technischen Büro von Tecnolambro zu prüfen.",
     "scrollHint": "Die Tabelle lässt sich seitlich scrollen.",
-    "drawingTitle": "Flexibler Hohlleiter: Abmessungen",
-    "legend": {
-      "AB": "A × B Außenmaß der Wellung",
-      "CD": "C × D Wellungsgrund",
-      "P": "P Wellungsteilung",
-      "rR": "r, R Eckenradien",
-      "L": "L Länge"
-    },
     "sheetTitle": "Datenblatt",
     "sheetFooter": "Angebot anfordern: tecnolambro.it/shop · %phone%",
-    "indicative": "Standardmaße, die nach Ermessen von Tecnolambro leicht abweichen können."
+    "stdNote": "Werte gültig für die Standardlängen; die Daten für Ihre Länge werden im Angebot angegeben."
   },
   "configurator": {
     "typeTitle": "Teiletyp",
@@ -1064,8 +1037,8 @@
     "band": "Band",
     "flanges": "Flansche",
     "electrical": "Elektrische Daten",
-    "rl": "Rückflussdämpfung {len} mm",
-    "vswr600": "VSWR 600 mm",
+    "rl": "Rückflussdämpfung",
+    "vswr600": "VSWR (max)",
     "att": "Dämpfung",
     "cw": "CW-Leistung",
     "peak": "Spitzenleistung",
@@ -1081,16 +1054,15 @@
     "loading3d": "3D-Modell wird geladen…",
     "viewerLabel": "3D-Modell von {code}. Ziehen zum Drehen; das Mausrad scrollt die Seite.",
     "viewerHint": "Ziehen zum Drehen · das Mausrad scrollt die Seite",
-    "error3d": "3D-Vorschau auf diesem Gerät nicht verfügbar. Die Zeichnung bleibt verfügbar.",
+    "error3d": "3D-Vorschau auf diesem Gerät nicht verfügbar.",
     "drawingNote": "Zeichnung aus dem Tecnolambro-Konfigurator",
     "drawingDate": "Datum",
     "drawingScale": "Nicht maßstäblich",
     "drawingMaterial": "Werkstoff",
     "drawingTitleBlock": "Tecnolambro Microwave Components",
-    "drawingAlt": "Technische Zeichnung von {code}: Seitenansicht mit den Hauptmaßen.",
+    "drawingAlt": "Schematische Zeichnung von {code}: Seitenansicht, ohne Maße.",
     "sideView": "Seitenansicht",
     "section": "Schnitt",
-    "dimsUnknown": "Maße auf Anfrage",
     "downloadError": "Die Datei wurde nicht erstellt. Bitte erneut versuchen; Ihre Konfiguration bleibt erhalten.",
     "types": {
       "twistable": {
@@ -1194,7 +1166,7 @@
     "customTitle": "Ihr Teil nach Zeichnung",
     "customBody": "Beschreiben Sie das Teil und laden Sie die Zeichnung oder das 3D-Modell hoch: Wir prüfen es und senden Ihnen innerhalb von %quoteTime% ein Angebot.",
     "customDescription": "Teilebeschreibung",
-    "customPlaceholder": "z. B. H-Bogen 45° mit UG-39/U-Flanschen, Ausgang 300 mm",
+    "customPlaceholder": "z. B. H-Bogen 45° mit UG-39/U-Flanschen",
     "customDescriptionError": "Beschreiben Sie das Teil in wenigen Worten.",
     "customFiles": "Zeichnung oder 3D hochladen",
     "customFilesHint": "STEP/STP, IGES/IGS, STL, PDF, DWG, DXF. Bis 20 MB pro Datei.",
@@ -1211,7 +1183,6 @@
       "side": "Seite"
     },
     "viewTools": "Modellansichten",
-    "dims": "Maße",
     "exploded": "Zerlegt",
     "resetView": "Ansicht zurücksetzen",
     "ar": "Im Raum ansehen (AR)",
@@ -1382,7 +1353,7 @@
   "wrPage": {
     "title": "Flexibler Hohlleiter {wr}",
     "metaTitle": "Flexibler Hohlleiter {wr} {band} GHz | Tecnolambro",
-    "metaDescription": "Flexibler Hohlleiter {wr} ({iec}, {wg}) für {band} GHz, verdrehbar und nahtlos: Abmessungen, elektrische Daten, Flansche. Angebot in %quoteTime%.",
+    "metaDescription": "Flexibler Hohlleiter {wr} ({iec}, {wg}) für {band} GHz, verdrehbar und nahtlos: elektrische Daten und Flansche. Angebot in %quoteTime%.",
     "intro": "Der flexible Hohlleiter {wr} ({iec} · {wg}) deckt {band} GHz ab. Wir fertigen ihn verdrehbar und nahtlos, mit den Flanschen und der Länge, die Sie benötigen.",
     "category": "Flexibler Hohlleiter",
     "configureTwistable": "Verdrehbar konfigurieren",
@@ -1391,24 +1362,17 @@
     "specsTitle": "Daten der Größe",
     "band": "Arbeitsband",
     "designations": "Bezeichnungen",
-    "inner": "Innenquerschnitt a × b",
-    "innerNote": "Innenquerschnitt a × b: EIA-Standardwerte. Die übrigen Maße stammen aus der Maßtabelle von Tecnolambro.",
     "code": "Code",
-    "outer": "Außenmaß A × B",
-    "root": "Wellungsgrund C × D",
-    "pitch": "Teilung P",
-    "tol": "Toleranz",
-    "length": "Standardlänge",
     "material": "Werkstoff",
     "brass": "Messing",
     "electricalTitle": "Elektrische Daten",
     "twistable": "Verdrehbar",
     "seamless": "Nahtlos",
-    "rl": "Rückflussdämpfung {len} mm",
+    "rlMin": "Rückflussdämpfung (min.)",
     "att": "Dämpfung",
     "cw": "CW-Leistung",
     "peak": "Spitzenleistung",
-    "vswr600": "VSWR 600 mm",
+    "vswrMax": "VSWR (max.)",
     "onRequest": "Elektrische Daten auf Anfrage.",
     "tablesLink": "Alle technischen Tabellen",
     "flangesTitle": "Flansche",
@@ -1419,8 +1383,8 @@
     "lower": "Niedrigere Frequenz",
     "higher": "Höhere Frequenz",
     "indexTitle": "Flexibler Hohlleiter nach Größe",
-    "indexBody": "Eine Seite pro Größe: Band, Abmessungen, elektrische Daten und Flansche.",
-    "indicative": "Standardmaße, die nach Ermessen von Tecnolambro leicht abweichen können.",
+    "indexBody": "Eine Seite pro Größe: Band, elektrische Daten und Flansche.",
+    "stdNote": "Werte gültig für die Standardlängen; die Daten für Ihre Länge werden im Angebot angegeben.",
     "datasheet": "Datenblatt herunterladen (PDF)"
   },
   "applications": {
@@ -1485,7 +1449,7 @@
   },
   "catalog": {
     "title": "Katalog",
-    "intro": "Die Datenblätter unserer Produkte: Werkstoff, Abmessungen, Norm und verfügbare Behandlungen. Von jedem Datenblatt aus können Sie mit bereits eingetragener Artikelnummer anfragen.",
+    "intro": "Die Datenblätter unserer Produkte: Werkstoff, Größen, Norm und verfügbare Behandlungen. Von jedem Datenblatt aus können Sie mit bereits eingetragener Artikelnummer anfragen.",
     "search": "Suchen",
     "searchHint": "Name, Artikelnummer, Werkstoff, Größe…",
     "category": "Kategorie",
@@ -1496,7 +1460,7 @@
     "reset": "Filter zurücksetzen",
     "code": "Artikelnummer",
     "material": "Werkstoff",
-    "sizes": "Abmessungen",
+    "sizes": "Größen",
     "norm": "Norm",
     "treatments": "Verfügbare Behandlungen",
     "specs": "Eigenschaften",
@@ -1558,7 +1522,7 @@
       "size": "Wenn Sie die Frequenz kennen, geben Sie sie ein: Wir heben die passende Größe hervor.",
       "flange1": "Im 3D-Modell trägt er das Etikett FLANSCH 1. Die für diese Größe empfohlenen sind hervorgehoben.",
       "flange2": "Im 3D-Modell trägt er das Etikett FLANSCH 2.",
-      "length": "Das Maß im 3D-Modell ändert sich bei der Auswahl.",
+      "length": "Das 3D-Modell ändert sich bei der Auswahl.",
       "finish": "Wählen Sie eine Oberfläche für innen und eine für außen. Das 3D-Modell zeigt die Außenseite.",
       "final": "Sie können Ihre Zeichnung oder 3D-Datei anhängen und eine Notiz schreiben.",
       "item": "Das sind die Katalogcodes. Andere Größen fertigen wir auf Anfrage: Schreiben Sie uns."
@@ -1624,8 +1588,6 @@
       "otherHint": "Schreiben Sie die Bezeichnung in die Notizen des letzten Schritts.",
       "same": "Wie Flansch 1",
       "source": "Bezeichnungen nach IEC- und EIA-Normen für {size}.",
-      "desc": "{w} × {h} mm · {n} Bohrungen Ø {d} · Dicke {c} mm",
-      "descRound": "Ø {w} mm · {n} Bohrungen · Dicke {c} mm",
       "styles": {
         "plain": "Glatt",
         "groove": "Mit O-Ring-Nut",
@@ -1637,8 +1599,7 @@
         "round": "rund"
       },
       "closed": "Geschlossen (Abschluss)",
-      "compat": "Passend für {size}",
-      "no3d": "Maße und 3D dieses Flanschs stammen aus unseren eigenen Zeichnungen: vorerst nur Bezeichnung und Kompatibilität."
+      "compat": "Passend für {size}"
     },
     "length": {
       "label": "Länge L",
@@ -1738,7 +1699,6 @@
       "tools": "Werkzeuge der 3D-Ansicht",
       "exploded": "Explosionsansicht",
       "assembled": "Zusammenbauen",
-      "dims": "Maße",
       "reset": "Ausgangsansicht",
       "snapshot": "Bild speichern",
       "flange1": "FLANSCH 1",
@@ -1747,8 +1707,7 @@
       "bodyFlex": "WELLHOHLLEITER",
       "jacket": "GUMMIMANTEL",
       "jacketOpt": "MANTEL (AUF ANFRAGE)",
-      "flange": "FLANSCH",
-      "no3d": "3D-Vorschau für diesen Flansch noch nicht verfügbar: sie folgt, sobald unsere Zeichnung vorliegt. Sie können die Konfiguration abschließen und ein Angebot anfragen."
+      "flange": "FLANSCH"
     },
     "acc": {
       "group": "Zubehör und Teile auf Anfrage",
@@ -1762,13 +1721,13 @@
         "short": "Silikon 60 ShA",
         "tag": "DICHTUNG"
       },
-      "coverDesc": "{w} × {h} mm · Höhe {t} mm · LDPE blau",
-      "gasketDesc": "{w} × {h} mm · Querschnitt {s} mm · Silikon 60 ShA",
+      "coverDesc": "LDPE blau",
+      "gasketDesc": "Silikon 60 ShA",
       "other": "Andere Größen und andere Flansche: auf Anfrage.",
       "onRequest": "Auf Anfrage",
       "shim": {
         "name": "Shim",
-        "short": "0,2-mm-Blech zwischen den Flanschen",
+        "short": "Dünnes Blech zwischen den Flanschen",
         "tag": "SHIM"
       },
       "coax": {
@@ -1776,7 +1735,7 @@
         "short": "Vom Hohlleiter zum N-Stecker",
         "tag": "HL-KOAX"
       },
-      "shimDesc": "Stahl AISI 301 · 0,2 mm dick",
+      "shimDesc": "Stahl AISI 301",
       "coaxDesc": "N-Buchse · {mat}"
     },
     "sheet": {
@@ -1786,7 +1745,6 @@
       "title": "Datenblatt der Konfiguration",
       "codeLabel": "Konfigurationscode",
       "view3d": "3D-Ansicht",
-      "drawing": "Bemaßte Zeichnung",
       "dataTitle": "Daten der Konfiguration",
       "electricalTitle": "Elektrische und mechanische Daten",
       "electricalSource": "Katalogdaten {code}",
@@ -1797,7 +1755,6 @@
       "brass": "Messing",
       "rows": {
         "waveguide": "Hohlleiter",
-        "inner": "Innenmaß a × b",
         "band": "Band",
         "material": "Werkstoff",
         "size2": "Hohlleiter Seite 2"
@@ -1808,8 +1765,6 @@
         "rl": "Rückflussdämpfung",
         "vswr": "VSWR max.",
         "cw": "CW-Leistung",
-        "rE": "Min. Radius E-Ebene",
-        "rH": "Min. Radius H-Ebene",
         "twist": "Max. Verdrehung",
         "pMax": "Max. Druck",
         "pOp": "Betriebsdruck"
@@ -1819,148 +1774,6 @@
       "tbc": "Zu bestätigen",
       "sizeOff": "Für diesen Typ nicht im Katalog",
       "flangeOff": "Für dieses Teil in {size} nicht im Katalog: nicht wählbar"
-    }
-  },
-  "journey": {
-    "aria": "Die Reise des Signals durch einen Tecnolambro-Hohlleiter",
-    "scroll": "Scrollen und dem Signal folgen",
-    "skip": "Zum Konfigurator",
-    "hudTitle": "Kapitel",
-    "signal": "Signal",
-    "c1": "Eintritt",
-    "c2": "Flansch",
-    "c3": "Starrer Hohlleiter",
-    "c4": "Bogen",
-    "c5": "Twist",
-    "c6": "Flexibel",
-    "c7": "Ihr Teil",
-    "heroEyebrow": "Mikrowellenkomponenten · Made in Italy",
-    "heroTitle": "Wir führen Mikrowellen",
-    "heroText": "Folgen Sie dem Signal: Treten Sie in einen Tecnolambro-Hohlleiter ein und sehen Sie, was jedes Teil leistet.",
-    "fact1k": "Seit 1987",
-    "fact1v": "entwickeln, fertigen und prüfen wir",
-    "fact2k": "100%",
-    "fact2v": "der Teile vor dem Versand geprüft",
-    "fact3k": "24/48 Stunden",
-    "fact3v": "bis zu Ihrem Angebot",
-    "iso": "Zertifiziert nach ISO 9001 und ISO 14001",
-    "heroPhotoAlt": "Vergoldete und versilberte flexible Hohlleiter von Tecnolambro, fächerförmig angeordnet",
-    "enterTitle": "Hinein in den Flansch.",
-    "enterText": "Das Signal tritt durch eine Öffnung von 22,86 × 10,16 mm ein. Das ist WR-90: die Größe für Frequenzen von 8,2 bis 12,4 GHz.",
-    "enterLegend": "TE10-Mode · die Linien zeigen das elektrische Feld: in der Mitte am stärksten, an den Seiten null",
-    "rigidTitle": "Starrer Hohlleiter.",
-    "rigidText": "Vier Wände aus blankem Metall halten die Welle auf Kurs. Das Feld wandert weiter, Wellenberg für Wellenberg.",
-    "bendTitle": "Der Bogen.",
-    "bendText": "E-Ebene oder H-Ebene: Das Signal folgt dem Teil um die Kurve.",
-    "bendPhotoAlt": "Fertigungsbereich der Tecnolambro-Werkstatt mit Werkbänken und Maschinen",
-    "bendPhotoCap": "Fertigung · unsere Werkstatt",
-    "twistTitle": "Der Twist.",
-    "twistText": "Der Hohlleiter dreht sich um 90°. Das Feld dreht sich mit.",
-    "flexTitle": "Der Flexible.",
-    "flexText": "Gewellt, biegsam, folgt er Ihrer Anlage. Twistable oder seamless.",
-    "videoSoon": "Video folgt",
-    "videoSoonCap": "Die Wickelmaschine für flexible Hohlleiter in Betrieb",
-    "videoSoonAlt": "Die Wickelmaschine für flexible Hohlleiter in der Tecnolambro-Fertigung",
-    "chainTitle": "Eine komplette Strecke.",
-    "chainText": "Starr, Bogen, Twist und flexibel: Flansch an Flansch. Jedes Teil wird vor dem Versand geprüft.",
-    "chainPhotoAlt": "Wickelmaschine für flexible Hohlleiter mit Schaltschrank in der Tecnolambro-Werkstatt",
-    "chainPhotoCap": "Die Wickelmaschine für Flexible · unsere Werkstatt",
-    "finalTitle": "Vom Signal zum Teil.",
-    "finalText": "Typ, Größe und Flansche wählen. Den Rest übernehmen wir.",
-    "ctaConfig": "Teil konfigurieren",
-    "ctaQuote": "Angebot anfordern",
-    "ctaNote": "Antwort in 24/48 Stunden",
-    "skipIntro": "Intro überspringen",
-    "replayIntro": "Intro erneut ansehen"
-  },
-  "homeNext": {
-    "products": {
-      "eyebrow": "Produkte",
-      "title": "Produktfamilien",
-      "text": "WR-Größen und Flansche aus dem Tecnolambro-Katalog. Jede Familie ist im 3D-Konfigurator einstellbar oder auf Anfrage erhältlich.",
-      "sizes": "{count, plural, one {# Größe} other {# Größen}}",
-      "all": "Alle Produkte",
-      "imgAlt": "{name}, Produktfoto"
-    },
-    "config": {
-      "eyebrow": "3D-Konfigurator",
-      "title": "Ihr Teil in 3D, bevor Sie es bestellen.",
-      "text": "Sieben Schritte durch Typ, Größe, Flansche, Länge und Oberfläche: Das Modell ändert sich mit jeder Wahl, am Ende laden Sie das PDF-Datenblatt herunter.",
-      "cta": "Konfigurator öffnen",
-      "hint": "Zum Drehen ziehen",
-      "imgAlt": "Verdrehbarer flexibler Hohlleiter WR-90 mit beiden Flanschen, 3D-Modell aus dem Konfigurator"
-    },
-    "custom": {
-      "eyebrow": "Sonderanfertigung",
-      "title": "Nicht im Katalog? Wir fertigen nach Ihrer Zeichnung.",
-      "text": "Laden Sie die Datei hoch: Unser Konstruktionsbüro prüft sie und antwortet mit einem Angebot in %quoteTime%.",
-      "formatsLabel": "Akzeptierte Formate",
-      "cta": "Zeichnung hochladen",
-      "more": "So läuft eine Sonderanfertigung"
-    },
-    "about": {
-      "eyebrow": "Unternehmen",
-      "title": "Ein Familienunternehmen, seit 1987.",
-      "text": "Wir konstruieren, fertigen und prüfen Hohlleiter und Mikrowellenkomponenten in unserer Werkstatt in Miradolo Terme (PV), Italien.",
-      "stats": [
-        {
-          "value": "1987",
-          "label": "Familienunternehmen in Miradolo Terme seit 1987"
-        },
-        {
-          "value": "100%",
-          "label": "100 % geprüft: jedes Teil wird vor dem Versand kontrolliert"
-        },
-        {
-          "value": "24/48 h",
-          "label": "Angebot in %quoteTime%"
-        }
-      ],
-      "more": "Das Unternehmen",
-      "photos": {
-        "cnc": "CNC-Bearbeitung",
-        "cncAlt": "CNC-Fräsen eines Hohlleiterbogens in der Tecnolambro-Werkstatt",
-        "flanges": "Flanschmontage",
-        "flangesAlt": "Flexible Hohlleiter mit montierten Flanschen",
-        "test": "Prüfung",
-        "testAlt": "Netzwerkanalysator am Prüfstand",
-        "flangesProvisional": "Flexible Hohlleiter mit montierten Flanschen",
-        "workshop": "Die Werkstatt · Miradolo Terme",
-        "workshopAlt": "Werkbank mit Zylindern und Vorrichtungen in der Tecnolambro-Werkstatt",
-        "site": "Unser Standort in Miradolo Terme",
-        "siteAlt": "Eingang und Halle des Tecnolambro-Standorts in Miradolo Terme"
-      }
-    },
-    "sectors": {
-      "eyebrow": "Branchen",
-      "title": "Wo unsere Teile arbeiten",
-      "items": [
-        {
-          "title": "Radar",
-          "text": "Starre Abschnitte, Bögen, Twists und Flexible zwischen Sender, Antenne und Empfänger."
-        },
-        {
-          "title": "Telekommunikation",
-          "text": "Richtfunk, Bodenstationen und Satellitenverbindungen."
-        },
-        {
-          "title": "Forschung",
-          "text": "Labore und Prüfstände: Einzelteile, Übergänge und Sondergeometrien."
-        },
-        {
-          "title": "Industrie",
-          "text": "Mikrowellenanlagen und -geräte, in Serie oder nach Kundenzeichnung."
-        }
-      ]
-    },
-    "cta": {
-      "eyebrow": "Angebot",
-      "title": "Haben Sie ein bestimmtes Teil im Sinn?",
-      "text": "Senden Sie uns die Konfiguration, den Code oder die Zeichnung: Das Angebot kommt in %quoteTime%.",
-      "quote": "Angebot anfordern",
-      "contacts": "Alle Kontakte",
-      "phone": "Mobil",
-      "email": "E-Mail"
     }
   },
   "productsPage": {
@@ -1975,8 +1788,8 @@
     "colCode": "Code",
     "colFlanges": "Flansche",
     "plane": "{plane}-Ebene",
-    "dimsTitle": "WR-Abmessungen",
-    "dimsText": "Innen- und Außenmaße des Hohlleiters und Frequenzband, Größe für Größe.",
+    "wrTitle": "WR-Größen",
+    "wrText": "Bezeichnungen und Frequenzband des Hohlleiters, Größe für Größe.",
     "customTitle": "Sie finden das gesuchte Teil nicht?",
     "customText": "Wir fertigen es nach Ihrer Zeichnung: STEP, IGES, STL, PDF, DWG oder DXF.",
     "customCta": "Sonderanfertigung",
@@ -2120,7 +1933,7 @@
     },
     "suRichiestaTitolo": "Zeichnung anfragen",
     "suRichiestaTesto": "Flansch wählen und Anfrage senden: Antwort innerhalb von 24/48 Stunden.",
-    "flangia3d": "3D des Flansches {nome}, mit den Maßen aus unseren Zeichnungen."
+    "flangia3d": "Unverbindliches 3D-Modell des Flansches {nome}."
   },
   "schede": {
     "codiceBase": "Referenz: {id}",
@@ -2128,28 +1941,17 @@
     "bocche": "Flansche",
     "unaFlangia": "Einer (das andere Ende ist geschlossen)",
     "dueFlange": "Zwei, A und B, getrennt wählbar",
-    "intervallo": "{min} bis {max} {unita}",
     "misure": "Verfügbare Größen",
     "banda": "Band",
     "latoB": "Seite B in {wr}.",
     "flange": "Passende Flansche",
-    "tutteFlange": "Alle Flansche mit Maßen",
     "finiture": "Oberflächen",
-    "anteprima": "3D-Vorschau und Downloads",
+    "anteprima": "3D-Vorschau",
     "configura": "Dieses Teil konfigurieren",
-    "suRichiestaTitolo": "Zeichnung anfragen",
-    "suRichiestaTesto": "Senden Sie uns Ihre Anfrage mit den gewünschten Flanschen: Antwort innerhalb von 24/48 Stunden.",
     "richiedi": "Angebot anfordern",
-    "scaricaDisegno": "Technische Zeichnung (PDF)",
-    "scaricaScheda": "Datenblatt (PDF)",
     "flangia": "Flansch {sigla}",
     "norma": "Norm",
     "perGuida": "Für Hohlleiter",
-    "ingombro": "Außenmaße",
-    "spessore": "Dicke",
-    "fori": "Bohrungen",
-    "gola": "Dichtungsnut",
-    "choke": "Choke-Nut",
     "tipo": "Typ",
     "tipoPiana": "Flach",
     "tipoGola": "Mit Nut",
@@ -2157,12 +1959,14 @@
     "montataSu": "Verbaut an",
     "apri": "Details",
     "tutte": "Alle Flansche",
-    "quoteNota": "Maße in mm aus unseren Zeichnungen. Für die Fertigung gilt die freigegebene Zeichnung.",
-    "codice": "Code"
+    "codice": "Code",
+    "aScelta": "Nach Maß: Sie geben sie an",
+    "standard": "Tecnolambro-Standard",
+    "modelloNota": "Das 3D-Modell dient zur Veranschaulichung."
   },
   "flangePage": {
     "title": "Flansche",
-    "intro": "Alle Flansche für Rechteckhohlleiter, Größe für Größe: Bezeichnung, Norm und Typ. Maße, Zeichnung und 3D veröffentlichen wir nur für Flansche aus unseren eigenen Zeichnungen (Kennzeichen «3D»). Im Konfigurator sind nur die zur Größe passenden wählbar.",
+    "intro": "Alle Flansche für Rechteckhohlleiter, Größe für Größe: Bezeichnung, Norm und Typ, jeweils mit 3D-Modell. Im Konfigurator wählen Sie unter denen der Größe Ihres Teils.",
     "regolaTitolo": "Lackierung der Flansche",
     "regola": "Lack und Farbe kommen nur außen auf den Flansch: nie in den Hohlleiter und nie auf die Dichtfläche, die für den elektrischen Kontakt blankes Metall bleibt.",
     "stili": {
@@ -2175,56 +1979,131 @@
       "gola": "Nut für eine Dichtung, für Druck- oder Außenleitungen.",
       "choke": "Choke-Nut und Dichtungsnut: elektrischer Kontakt ohne Metallberührung."
     },
-    "anteprima": "3D-Vorschau und Downloads",
-    "scaricaDisegno": "Flanschzeichnungen (PDF)",
-    "scaricaScheda": "Flanschtabelle (PDF)",
+    "anteprima": "3D-Vorschau",
     "perMisura": "Flansche nach Größe",
     "n": "{n} Flansche",
     "col": {
       "sigla": "Bezeichnung",
       "norma": "Norm",
-      "stile": "Typ",
-      "esterno": "Außenmaß",
-      "spessore": "Dicke",
-      "fori": "Bohrungen"
-    },
-    "nota": "Nennmaße in Millimetern nach IEC 60154-2, EIA und MIL-DTL-3922. Bei Gewindebohrungen ist der Nenndurchmesser der Schraube angegeben. Toleranzen nach Norm."
+      "stile": "Typ"
+    }
   },
-  "homePapa": {
+  "homeV5": {
     "hero": {
-      "eyebrow": "Tecnolambro · Microwave Components",
-      "title": "Wir führen Mikrowellen",
-      "text": "Hohlleiter und Mikrowellenkomponenten, seit 1987 in Italien entwickelt und gefertigt",
-      "ctaQuote": "Angebot anfordern",
+      "eyebrow": "Hohlleiter und Mikrowellenkomponenten · seit 1987",
+      "title1": "Hohlleiter nach Maß.",
+      "title2": "Stück für Stück geprüft.",
+      "text": "Flexible Hohlleiter, Bögen, Twists, Übergänge und Flansche: Wir entwickeln und fertigen sie in unserer eigenen Werkstatt in Italien. Sie wählen das Teil, wir senden Ihnen das Angebot innerhalb von %quoteTime%.",
       "ctaConfig": "Teil konfigurieren",
-      "imgAlt": "Vergoldeter flexibler Hohlleiter von Tecnolambro"
+      "ctaQuote": "Angebot in %quoteTime% anfordern",
+      "made": "In Italien entwickelt und gefertigt",
+      "tag": "Hohlleiterbogen · 3D-Modell",
+      "imgAlt": "Tecnolambro Hohlleiterbogen aus Kupfer mit zwei Flanschen"
+    },
+    "stats": {
+      "aria": "Tecnolambro in Zahlen",
+      "since": "Seit 1987 entwickeln, fertigen und prüfen wir Hohlleiter",
+      "quote": "bis zum Angebot für Ihr Teil",
+      "iso": "Zertifizierungen: {list}",
+      "range": "Produktfamilien, {sizes} WR-Größen und {flanges} Flansche"
     },
     "products": {
       "eyebrow": "Produkte",
-      "title": "Wichtigste Produkte",
-      "text": "Die Produktfamilien des Tecnolambro-Katalogs, Standard und nach Maß.",
-      "flangeTitle": "Flansche mit 3D-Modell und Zeichnung",
-      "flangeText": "Modelle nach den Maßen unserer eigenen Zeichnungen. Jede Seite enthält die technische Zeichnung und das PDF-Datenblatt.",
-      "hintMouse": "Mit der Maus für 3D",
-      "hintTouch": "Tippen für 3D",
-      "open": "Seite öffnen",
-      "openFamily": "Produktfamilie ansehen",
+      "title": "Das ganze Programm, vom Flansch bis zum flexiblen Hohlleiter.",
+      "text": "Standard oder nach Maß, in allen WR-Größen. Fahren Sie über ein Teil, um es in 3D zu sehen.",
+      "sizes": "{count, plural, one {# Größe} other {# Größen}}",
+      "flangeTitle": "{count} Flansche, jeder mit 3D-Modell",
+      "flangeText": "Plan-, Nut- und Choke-Flansche nach IEC, EIA und MIL. Maße und Toleranzen werden im Angebot angegeben.",
+      "hintMouse": "Für 3D darüberfahren",
+      "hintTouch": "Für 3D tippen",
+      "open": "Datenblatt öffnen",
+      "openFamily": "Familie ansehen",
+      "all": "Alle Produkte",
       "allFlange": "Alle Flansche"
+    },
+    "config": {
+      "eyebrow": "3D-Konfigurator",
+      "title": "Ihr Teil in 3D, bevor Sie es bestellen.",
+      "text": "Wenige Schritte, und das Teil ist bereit für das Angebot: Das Modell ändert sich mit jeder Auswahl.",
+      "steps": [
+        "Teiletyp wählen",
+        "WR-Größe und Flansche",
+        "Behandlung und Oberfläche",
+        "Anfrage senden: Angebot in %quoteTime%"
+      ],
+      "cta": "Konfigurator öffnen",
+      "note": "Das 3D-Modell ist unverbindlich. Maße und Toleranzen werden im Angebot angegeben.",
+      "imgAlt": "Flexibler Hohlleiter mit zwei Flanschen, 3D-Modell aus dem Konfigurator"
+    },
+    "custom": {
+      "eyebrow": "Nach Maß",
+      "title": "Nicht im Katalog? Wir fertigen nach Ihrer Zeichnung.",
+      "text": "Laden Sie die Datei hoch: Unser technisches Büro prüft sie und antwortet mit dem Angebot innerhalb von %quoteTime%.",
+      "formatsLabel": "Unterstützte Formate",
+      "cta": "Zeichnung hochladen",
+      "more": "So arbeiten wir nach Maß"
+    },
+    "sectors": {
+      "eyebrow": "Branchen",
+      "title": "Wo unsere Teile arbeiten.",
+      "items": [
+        {
+          "title": "Radar",
+          "text": "Starre Abschnitte, Bögen, Twists und flexible Hohlleiter zwischen Sender, Antenne und Empfänger."
+        },
+        {
+          "title": "Telekommunikation",
+          "text": "Richtfunk, Bodenstationen und Satellitenverbindungen."
+        },
+        {
+          "title": "Forschung",
+          "text": "Labore und Messplätze: Einzelstücke, Übergänge und Sondergeometrien."
+        },
+        {
+          "title": "Industrie",
+          "text": "Mikrowellenanlagen und -geräte, in Serie oder nach Kundenzeichnung."
+        }
+      ]
     },
     "why": {
       "eyebrow": "Warum Tecnolambro",
-      "title": "Warum Tecnolambro",
-      "p1k": "Seit 1987",
-      "p1v": "entwickeln, bauen und prüfen wir Hohlleiter",
-      "p2v": "zertifiziertes Qualitäts- und Umweltmanagementsystem",
-      "p3k": "Entwicklung und Fertigung in Italien",
-      "p3v": "in Miradolo Terme (PV)",
-      "p4k": "Standard und nach Maß",
-      "p4v": "Katalogteile oder nach Ihrer Zeichnung gefertigt"
+      "title": "Wer das Teil baut, geht auch ans Telefon.",
+      "text": "Wir sind ein Familienunternehmen: Entwicklung, Werkstatt und Prüfung sind unter einem Dach, in Miradolo Terme (Pavia, Italien).",
+      "points": [
+        {
+          "k": "Seit 1987",
+          "v": "entwickeln, fertigen und prüfen wir Hohlleiter"
+        },
+        {
+          "k": "100 % geprüft",
+          "v": "jedes Teil wird vor dem Versand geprüft"
+        },
+        {
+          "k": "Zertifizierte Qualität und Umwelt",
+          "v": "ISO 9001:2015 und ISO 14001:2015"
+        },
+        {
+          "k": "Standard und nach Maß",
+          "v": "Katalogteile oder Teile nach Ihrer Zeichnung"
+        }
+      ],
+      "more": "Das Unternehmen",
+      "photos": {
+        "cnc": "CNC-Bearbeitung",
+        "cncAlt": "CNC-Fräsen eines Hohlleiterbogens in der Tecnolambro-Werkstatt",
+        "flanges": "Flanschmontage",
+        "flangesAlt": "Flexible Hohlleiter mit montierten Flanschen",
+        "test": "Prüfung",
+        "testAlt": "Netzwerkanalysator am Prüfplatz"
+      }
     },
     "cta": {
-      "title": "Angebot anfordern",
-      "text": "Nennen Sie uns Teil, Größe und Menge: Wir melden uns bei Ihnen."
+      "title": "Haben Sie ein Teil im Kopf?",
+      "text": "Senden Sie uns die Konfiguration, den Code oder die Zeichnung: Das Angebot kommt innerhalb von %quoteTime%.",
+      "quote": "Angebot anfordern",
+      "config": "Teil konfigurieren",
+      "phone": "Telefon",
+      "email": "E-Mail"
     }
   }
 }

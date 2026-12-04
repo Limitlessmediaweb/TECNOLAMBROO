@@ -60,7 +60,7 @@ export function Confronto() {
               <figure className="rounded border border-[#c3ccd6] bg-[#f4f6f8] p-2">
                 {aperto === d.id && fl ? (
                   <div className="h-[420px]">
-                    <Viewer3D config={configurazioneFlangia(CATALOGO, fl)} quote vista="fronte" />
+                    <Viewer3D config={configurazioneFlangia(CATALOGO, fl)} vista="fronte" />
                   </div>
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -69,7 +69,7 @@ export function Confronto() {
                 <figcaption className="mt-2 flex flex-wrap gap-3 text-xs">
                   {fl && (
                     <button type="button" className="rounded bg-[#0057b8] px-3 py-1.5 text-white" onClick={() => setAperto(aperto === d.id ? null : d.id)}>
-                      {aperto === d.id ? "Chiudi 3D" : "Apri 3D (vista frontale con quote)"}
+                      {aperto === d.id ? "Chiudi 3D" : "Apri 3D (vista frontale)"}
                     </button>
                   )}
                   <a className="underline" href={urlDisegno(d.id)} target="_blank" rel="noreferrer">PDF disegno con sezione</a>

@@ -2,7 +2,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import type { Prodotto } from "@/data/types";
 import { REGOLE_PARAMETRI, UNITA_PARAMETRI } from "@/data/prodotti";
-import { DisegnoSuRichiesta, RichiediPezzo } from "@/components/schede/RichiediPezzo";
+import { RichiediPezzo } from "@/components/schede/RichiediPezzo";
+import { Viewer3D } from "@/3d/Viewer3D";
+import { CATALOGO, configurazioneBase, prodottoDi } from "@/3d/dati";
 import { localizedHref } from "@/components/ui/TrackedLink";
 import { LocalLink as Link } from "@/components/ui/LocalLink";
 import { finiturePer, flangePer, misurePer, unaSolaFlangia } from "@/lib/configurazione";
@@ -16,12 +18,22 @@ const GRUPPI = [
 ] as const;
 
 /**
- * Scheda di un prodotto (pagine famiglia): dati, misure, flange compatibili, finiture, «Disegno
- * disponibile su richiesta» con «Richiedi preventivo» (i prodotti non hanno ancora 3D verificato) e «Configura».
+ * Scheda di un prodotto (pagine famiglia): dati, misure WR, flange compatibili, finiture, 3D generico,
+ * «Richiedi preventivo» e «Configura». Decisione del titolare (05/12/2026): NESSUNA quota in mm
+ * (né sezione della guida né intervalli): le misure le indica il cliente o le dà l'ufficio nel preventivo.
  */
+/** Parametri del configuratore (?tipo=…) per aprirlo già sul prodotto della scheda. */
+function linkConfiguratore(id: string): string {
+  const tr = /^transizione-(\d+)-(\d+)$/.exec(id);
+  if (tr) return `tipo=transizione&wr=${tr[1]}&wr2=${tr[2]}`;
+  const TIPO: Record<string, string> = { dritto: "tipo=tratto", "curva-e": "tipo=curva&piano=E", "curva-h": "tipo=curva&piano=H", twist: "tipo=twist", disassato: "tipo=disassato", twistabile: "tipo=twistabile", seamless: "tipo=seamless", terminazione: "tipo=terminazione", pressurizzatore: "tipo=pressurizzatore", spessore: "tipo=spessore" };
+  return TIPO[id] ?? "";
+}
+
 export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel = 2 }: { prodotto: Prodotto; configurePath: string; headingLevel?: 2 | 3 }) {
   const t = await getTranslations("schede");
   const c = await getTranslations("cfg");
+  const tcom = await getTranslations("common");
   const locale = await getLocale();
   const nf = new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 3 });
   const H = `h${headingLevel}` as "h2" | "h3";
@@ -33,6 +45,7 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
   const flangeGruppi = new Map<string, Set<string>>();
   for (const w of misure) for (const f of flangePer(p, w.id)) flangeGruppi.set(f.famigliaNorma, (flangeGruppi.get(f.famigliaNorma) ?? new Set()).add(f.standard));
   const parametri = Object.entries(p.parametri).filter(([k]) => k !== "bocche");
+  const p3d = prodottoDi(CATALOGO, p.id);
 
   return (
     <article className="grid gap-10 border-t border-line py-14 lg:grid-cols-12 lg:gap-8 lg:py-20" aria-labelledby={`p-${p.id}`} data-scheda={p.id}>
@@ -55,11 +68,12 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
             {parametri.map(([k, v]) => {
               const r = REGOLE_PARAMETRI[p.id]?.[k];
               const unita = r?.unita ?? UNITA_PARAMETRI[k] ?? "";
+              // misure in mm: mai un numero. Le sceglie il cliente (configurabili) o sono lo standard nostro.
               const valore =
                 k === "verso"
                   ? `${c("verso.destrorso")} / ${c("verso.sinistrorso")}`
-                  : r?.tipo === "numero"
-                    ? t("intervallo", { min: nf.format(r.min), max: nf.format(r.max), unita })
+                  : unita === "mm"
+                    ? t(r ? "aScelta" : "standard")
                     : r?.tipo === "scelta"
                       ? `${r.valori.map((x) => (typeof x === "number" ? nf.format(x) : x)).join(" · ")} ${unita}`
                       : `${typeof v === "number" ? nf.format(v) : v} ${unita}`;
@@ -77,12 +91,11 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
         <section aria-label={t("misure")}>
           <h3 className="annot mb-3 uppercase tracking-[0.14em] text-muted">{t("misure")}</h3>
           <div className="overflow-x-auto border border-line">
-            <table className="w-full min-w-[30rem] text-left text-sm tabular">
+            <table className="w-full min-w-[22rem] text-left text-sm tabular">
               <thead className="bg-surface-2 text-xs uppercase tracking-[0.08em] text-muted">
                 <tr>
                   <th scope="col" className="px-3 py-2">WR</th>
                   <th scope="col" className="px-3 py-2">IEC</th>
-                  <th scope="col" className="px-3 py-2">a × b (mm)</th>
                   <th scope="col" className="px-3 py-2">{t("banda")}</th>
                 </tr>
               </thead>
@@ -93,9 +106,6 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
                       {w.id}
                     </th>
                     <td className="px-3 py-2">{w.iec}</td>
-                    <td className="px-3 py-2">
-                      {nf.format(w.a)} × {nf.format(w.b)}
-                    </td>
                     <td className="px-3 py-2">
                       {nf.format(w.fMin)}–{nf.format(w.fMax)} GHz
                     </td>
@@ -118,7 +128,7 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
             ))}
           </ul>
           <Link href="/flange" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline decoration-accent underline-offset-4">
-            {t("tutteFlange")}
+            {t("tutte")}
             <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
           </Link>
         </section>
@@ -143,14 +153,17 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
       </div>
 
       <aside className="grid content-start gap-4 lg:sticky lg:top-24 lg:col-span-5" aria-label={t("anteprima")}>
-        {/* prodotti: 3D e PDF non ancora verificati sui nostri disegni (src/3d/verificati.ts) */}
-        <DisegnoSuRichiesta titolo={t("suRichiestaTitolo")} testo={t("suRichiestaTesto")}>
+        {p3d ? <Viewer3D config={configurazioneBase(CATALOGO, p3d)} /> : null}
+        <p className="text-sm text-muted">
+          {t("modelloNota")} {tcom("quoteNota")}
+        </p>
+        <div className="flex flex-wrap gap-3">
           <RichiediPezzo code={p.id} detail={`${nome} · ${misure.map((w) => w.id).join(", ")}`} requestPath={requestPath} label={t("richiedi")} source={`scheda_${p.id}`} />
-        </DisegnoSuRichiesta>
-        <a href={`${configurePath}?p=${encodeURIComponent(p.id)}`} className="btn btn-ghost self-start">
-          {t("configura")}
-          <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
-        </a>
+          <a href={`${configurePath}?${linkConfiguratore(p.id)}`} className="btn btn-ghost">
+            {t("configura")}
+            <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
+          </a>
+        </div>
       </aside>
     </article>
   );

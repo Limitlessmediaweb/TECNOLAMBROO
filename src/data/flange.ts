@@ -298,5 +298,8 @@ export const FLANGE: readonly FlangiaDati[] = [
   {"id":"UGC-400","nome":"UGC 400","standard":"IEC 60154-2","perWR":["WR-22"],"diametroEsterno":19.15,"spessore":3.5,"fori":[],"note":"piana, tonda","fonte":FONTE,"daVerificare":["numero di fori: non pubblicato","interasse = 2 × E (le quote E/F/G/H sono semi-interassi, come in SPINNER TD-00077)"],"stile":"piana","forma":"tonda","latoB":null,"quote":{"E":14.288,"F":9.53,"G":3.302,"H":null},"filetto":"0.112-40 UNC-2B","famigliaNorma":"UGC"},
 ];
 
-/** Una flangia si propone solo se ha lo spessore (le altre restano nei dati, da verificare). */
-export const flangiaUsabile = (f: FlangiaDati): boolean => f.spessore > 0;
+/**
+ * Decisione del titolare (05/12/2026): tutte le flange si propongono, anche quelle senza misure nei dati
+ * (spessore 0). Sul sito non si mostra nessuna quota: il 3D è generico e le misure le dà l'ufficio nel preventivo.
+ */
+export const flangiaUsabile = (f: FlangiaDati): boolean => Boolean(f.id);

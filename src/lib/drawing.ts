@@ -1,13 +1,17 @@
 import { DIM_BY_WR, MATERIAL, SIZE_BY_WR, num, rigidOuter } from "@/data/waveguides";
+// (num serve solo per gli angoli in gradi: nel disegno non c'è nessuna misura in mm)
 import { PRINT } from "@/data/brand";
 import { visualBendRadius } from "@/data/configurator/defaults";
 import { isFlexible, type PartSpec } from "@/data/configurator/types";
 import { intlLocale } from "@/i18n/locales";
 
 /**
- * Disegno tecnico indicativo del pezzo, come stringa SVG (stesso disegno a schermo, nel PDF e nella
- * scheda "Dimensioni"). Vista laterale nel piano di curvatura (non in scala per i pezzi lunghi),
- * sezione in scala con le quote, cartiglio. Solo dati del sito: nessun testo dell'utente.
+ * Disegno SCHEMATICO del pezzo, come stringa SVG (stesso disegno a schermo e nel PDF allegato alla
+ * richiesta). Vista laterale nel piano di curvatura, non in scala, e cartiglio.
+ * Decisione del titolare (04/12/2026): NESSUNA quota, in nessun punto. Niente linee di quota, niente
+ * misure in mm, niente lettere di quota: restano la forma, le sigle delle flange, il piano, gli angoli
+ * in gradi e la frase «Quote e tolleranze vengono indicate nel preventivo».
+ * Solo dati del sito: nessun testo dell'utente.
  */
 export type DrawingLabels = {
   side: string;
@@ -17,7 +21,10 @@ export type DrawingLabels = {
   scale: string;
   material: string;
   titleBlock: string;
-  dimsUnknown: string;
+  /** vecchia etichetta, non più usata */
+  dimsUnknown?: string;
+  /** «Quote e tolleranze vengono indicate nel preventivo» nella lingua del sito */
+  quoteNote?: string;
   /** "destrorso" / "sinistrorso" */
   cw?: string;
   ccw?: string;
@@ -34,7 +41,7 @@ export type DrawingInput = {
   flangeA?: string | null;
   flangeB?: string | null;
   code?: string;
-  /** generic = solo lettere (A, B, C, D, L), per la tabella dimensioni */
+  /** generic = senza le sigle delle flange (pezzo d'esempio) */
   generic?: boolean;
   locale: string;
   labels: DrawingLabels;
@@ -67,7 +74,8 @@ export function drawingSvg(input: DrawingInput): string {
   const flex = isFlexible(spec.type);
   const dim = DIM_BY_WR.get(size.wr);
   const generic = Boolean(input.generic);
-  const v = (x: number | null | undefined, d = 2) => (x == null ? "—" : num(x, loc, 0, d));
+  /** solo per gli angoli in gradi */
+  const deg = (x: number) => num(x, loc, 0, 1);
   const out: string[] = [];
   const t = (x: number, y: number, text: string, o: { size?: number; anchor?: "start" | "middle" | "end"; color?: string; weight?: number; rotate?: number } = {}) =>
     out.push(
@@ -75,24 +83,6 @@ export function drawingSvg(input: DrawingInput): string {
     );
   const line = (a: P, b: P, color = Pl.ink, width = 1.4, dash?: string) =>
     out.push(`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${color}" stroke-width="${width}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`);
-  /** quota tra due punti, con frecce */
-  const dimLine = (a: P, b: P, label: string, labelOffset = -8, color = Pl.muted) => {
-    line(a, b, color, 1);
-    const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
-    const arrow = (p: P, dir: number) => {
-      const s = 9;
-      const back = dir > 0 ? ang : ang + Math.PI;
-      out.push(`<path d="M${(p[0] + Math.cos(back + 0.35) * s).toFixed(1)} ${(p[1] + Math.sin(back + 0.35) * s).toFixed(1)} L${p[0].toFixed(1)} ${p[1].toFixed(1)} L${(p[0] + Math.cos(back - 0.35) * s).toFixed(1)} ${(p[1] + Math.sin(back - 0.35) * s).toFixed(1)}" fill="none" stroke="${color}" stroke-width="1"/>`);
-    };
-    arrow(a, 1);
-    arrow(b, -1);
-    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
-    let deg = (ang * 180) / Math.PI;
-    if (deg > 90) deg -= 180;
-    if (deg < -90) deg += 180;
-    const nx = -Math.sin((deg * Math.PI) / 180), ny = Math.cos((deg * Math.PI) / 180);
-    t(mx + nx * labelOffset, my + ny * labelOffset, label, { anchor: "middle", size: 14, weight: 600, rotate: Math.abs(deg) > 1 ? deg : undefined });
-  };
 
   // cornice
   out.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="${Pl.paper}"/>`);
@@ -168,33 +158,13 @@ export function drawingSvg(input: DrawingInput): string {
     };
     flange(0, fl(input.flangeA) ? `1 · ${fl(input.flangeA)}` : "1", 1);
     flange(sp.length - 1, fl(input.flangeB) ? `2 · ${fl(input.flangeB)}` : "2", -1);
-    // quote
+    // niente quote: solo l'angolo della curva (in gradi) e il piano
     if (spec.type === "bend") {
-      const L1 = spec.leg1 ?? 100;
-      const a = S([0, 0]), b = S([L1, 0]);
-      const off = hw + 26;
-      dimLine([a[0], a[1] + off], [b[0], b[1] + off], generic ? "L1" : `L1 = ${v(L1, 1)}`, 16);
-      const e1 = sp[sp.length - 2], e2 = sp[sp.length - 1];
-      const n2 = norms[norms.length - 1];
-      dimLine([e1[0] + n2[0] * off, e1[1] - n2[1] * off], [e2[0] + n2[0] * off, e2[1] - n2[1] * off], generic ? "L2" : `L2 = ${v(spec.leg2 ?? 100, 1)}`, 16);
       const mid = sp[13];
       const nm = norms[13];
-      const ang = `${v(spec.angle ?? 90, 1)}°`;
-      const rad = spec.radius ? `R ${v(spec.radius, 1)}` : L.radiusStd ?? "R std";
-      t(mid[0] + nm[0] * (hw + 34), mid[1] - nm[1] * (hw + 34), `${ang} · ${rad}`, { anchor: "middle", size: 15, weight: 600, color: Pl.accent });
-      t(box.x0, box.y1 + 4, (spec.plane === "H" ? L.planeH ?? "H-plane" : L.planeE ?? "E-plane"), { size: 12, color: Pl.muted });
-    } else {
-      const Lt = spec.length ?? 150;
-      const X = spec.offset ?? 20;
-      const a = S([0, 0]), b = S([Lt, X]);
-      const yb = Math.max(a[1], b[1]) + hw + 40;
-      dimLine([a[0], yb], [b[0], yb], generic ? "L" : `L = ${v(Lt, 1)}`, 16);
-      const xr = Math.max(a[0], b[0]) + hw * 1.9 + 30;
-      line([b[0] + flT + 4, b[1]], [xr + 6, b[1]], Pl.muted, 0.6);
-      line([a[0], a[1]], [xr + 6, a[1]], Pl.muted, 0.6, "4 3");
-      dimLine([xr, a[1]], [xr, b[1]], generic ? "X" : `X = ${v(X, 1)}`, -14);
-      t(box.x0, box.y1 + 4, (spec.plane === "H" ? L.planeH ?? "H-plane" : L.planeE ?? "E-plane"), { size: 12, color: Pl.muted });
+      t(mid[0] + nm[0] * (hw + 34), mid[1] - nm[1] * (hw + 34), `${deg(spec.angle ?? 90)}°`, { anchor: "middle", size: 15, weight: 600, color: Pl.accent });
     }
+    t(box.x0, box.y1 + 4, (spec.plane === "H" ? L.planeH ?? "H-plane" : L.planeE ?? "E-plane"), { size: 12, color: Pl.muted });
   } else {
     // pezzi dritti: flessibile (corrugata o liscia, lunghezza interrotta) e twist rigido
     const cy = 215, fh = 150, ft = 16;
@@ -236,19 +206,17 @@ export function drawingSvg(input: DrawingInput): string {
       out.push(`<path d="M${cxs - 22} ${cy - bh / 2 - 22} A 26 9 0 1 1 ${cxs + 22} ${cy - bh / 2 - 22}" fill="none" stroke="${Pl.accent}" stroke-width="1.6"/>`);
       out.push(`<path d="M${cxs + 16} ${cy - bh / 2 - 28} L${cxs + 22} ${cy - bh / 2 - 22} L${cxs + 14} ${cy - bh / 2 - 18}" fill="none" stroke="${Pl.accent}" stroke-width="1.6"/>`);
     }
-    if (spec.type === "twist") {
-      const rot = `${v(spec.rotation ?? 90, 1)}° ${spec.direction === "ccw" ? L.ccw ?? "CCW" : L.cw ?? "CW"}`;
-      t(500, cy + bh / 2 + 34, generic ? "θ" : rot, { anchor: "middle", size: 15, weight: 600, color: Pl.accent });
+    if (spec.type === "twist" && !generic) {
+      // rotazione in gradi e senso: non è una quota
+      const rot = `${deg(spec.rotation ?? 90)}° ${spec.direction === "ccw" ? L.ccw ?? "CCW" : L.cw ?? "CW"}`;
+      t(500, cy + bh / 2 + 34, rot, { anchor: "middle", size: 15, weight: 600, color: Pl.accent });
     }
-    line([xL, cy - fh / 2 - 6], [xL, 90], Pl.muted, 0.8);
-    line([xR, cy - fh / 2 - 6], [xR, 90], Pl.muted, 0.8);
-    dimLine([xL, 100], [xR, 100], !generic && spec.length ? `L = ${num(spec.length, loc, 0, 0)} mm` : "L", -8);
     t(xL + ft / 2, cy + fh / 2 + 26, fl(input.flangeA) ? `1 · ${fl(input.flangeA)}` : "1", { size: 13, color: Pl.muted });
     t(xR - ft / 2, cy + fh / 2 + 26, fl(input.flangeB) ? `2 · ${fl(input.flangeB)}` : "2", { anchor: "end", size: 13, color: Pl.muted });
-    if (flex && !generic && dim?.P && spec.type === "twistable") t(560, cy - bh / 2 - 10, `P = ${v(dim.P)}`, { size: 12, color: Pl.muted });
   }
 
-  /* vista in sezione tolta il 04/12/2026: sul disegno resta la vista laterale con le quote vere */
+  /* vista in sezione tolta il 04/12/2026; dal 04/12/2026 anche la vista laterale è senza quote */
+  if (L.quoteNote) t(40, 372, L.quoteNote, { size: 13, color: Pl.muted });
 
   /* ------------------------------------------------------------- cartiglio */
   const bx = 600, by = 556, bw = 386, bh2 = 137;

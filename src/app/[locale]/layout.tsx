@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 }
 
 /** Solo i namespace usati dai componenti client: il resto dei testi resta sul server. */
-const CLIENT_NAMESPACES = ["nav", "common", "bandFinder", "quote", "intro", "request", "consent"] as const;
+const CLIENT_NAMESPACES = ["nav", "common", "bandFinder", "quote", "request", "consent"] as const;
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;

@@ -4,11 +4,16 @@
  * Regola del titolare: nel datasheet compare SOLO ciò che ha un valore reale. Un dato che manca non
  * scrive nessun segnaposto: la riga semplicemente non c'è.
  *
+ * Decisione del titolare (04/12/2026): NESSUNA quota del pezzo nel datasheet. Niente sezione a × b,
+ * niente raggi, ingombri o tolleranze: le dà l'ufficio nel preventivo. Restano prodotto, sigle, banda,
+ * flange (solo sigla), materiali, trattamenti e dati elettrici. Le uniche misure in mm sono i valori
+ * RICHIESTI dal cliente nel configuratore (lunghezza, gambe, spostamento), scritti come «richiesti».
+ *
  * Da dove arrivano i valori:
  *  - blocco «Configurazione»: dalle scelte fatte nel configuratore;
- *  - blocco «Dati tecnici»: dalla tabella normalizzata delle guide (data/waveguides.ts: banda, a × b,
- *    taglio TE10) e da UN solo file di dati, src/data/prodotti.json. Quando arrivano nuovi dati dalla
- *    ditta (DATI-DA-CHIEDERE.md) si scrivono lì e compaiono da soli.
+ *  - blocco «Dati tecnici»: dalla tabella normalizzata delle guide (data/waveguides.ts: banda e taglio
+ *    TE10) e da UN solo file di dati, src/data/prodotti.json (solo i campi che non sono misure).
+ *    Quando arrivano nuovi dati dalla ditta (DATI-DA-CHIEDERE.md) si scrivono lì e compaiono da soli.
  */
 import prodotti from "@/data/prodotti.json";
 import { SIZE_BY_WR, cutoffGHz } from "@/data/waveguides";
@@ -47,6 +52,12 @@ const FINISH: Record<Finish, [string, string]> = {
   other: ["Altro (vedi note)", "Other (see notes)"],
 };
 const bi = ([a, b]: [string, string]) => (a === b ? a : `${a} / ${b}`);
+
+/**
+ * Campi di prodotti.json che sono misure geometriche o tolleranze del pezzo: NON vanno nel datasheet
+ * (in più si salta ogni campo con unità «mm»).
+ */
+const NO_QUOTE = new Set(["rE", "rH", "rEdin", "rHdin", "ingombroGuaina", "tolleranzaLunghezza"]);
 
 /** Numero con la virgola decimale (italiano), senza zeri inutili. */
 export const fmtNum = (v: number, d = 2) => {
@@ -101,13 +112,14 @@ export function sheetData({ spec, code, f1, f2, qty }: FieldInput): SheetData {
   const config: (SheetRow | null)[] = [
     { it: "Tipo di prodotto", en: "Product type", value: bi(PRODUCT[spec.type]) },
     size ? { it: "Guida d’onda", en: "Waveguide", value: size2 ? `${wg(size)} → ${wg(size2)}` : wg(size) } : null,
+    // valori scelti dal cliente nel configuratore: si scrivono come «richiesti», non come specifica del pezzo
     spec.type === "bend"
-      ? { it: "Geometria", en: "Geometry", value: `${fmtNum(spec.angle ?? 90)}° · L1 ${fmtNum(spec.leg1 ?? 0)} mm · L2 ${fmtNum(spec.leg2 ?? 0)} mm · ${plane}` }
+      ? { it: "Geometria richiesta", en: "Requested geometry", value: `${fmtNum(spec.angle ?? 90)}° · L1 ${fmtNum(spec.leg1 ?? 0)} mm · L2 ${fmtNum(spec.leg2 ?? 0)} mm · ${plane}` }
       : spec.length
-        ? { it: spec.type === "spacer" ? "Spessore" : "Lunghezza", en: spec.type === "spacer" ? "Thickness" : "Length", value: `${fmtNum(spec.length)} mm` }
+        ? { it: spec.type === "spacer" ? "Spessore richiesto" : "Lunghezza richiesta", en: spec.type === "spacer" ? "Requested thickness" : "Requested length", value: `${fmtNum(spec.length)} mm` }
         : null,
     spec.type === "twist" ? { it: "Rotazione", en: "Rotation", value: `${fmtNum(spec.rotation ?? 90)}° ${spec.direction === "ccw" ? "sinistrorso / left-hand" : "destrorso / right-hand"}` } : null,
-    spec.type === "offset" ? { it: "Disassamento", en: "Offset", value: `${fmtNum(spec.offset ?? 0)} mm · ${plane}` } : null,
+    spec.type === "offset" ? { it: "Disassamento richiesto", en: "Requested offset", value: `${fmtNum(spec.offset ?? 0)} mm · ${plane}` } : null,
     { it: "Flangia 1", en: "Flange 1", value: f1 },
     f2 ? { it: "Flangia 2", en: "Flange 2", value: f2 } : null,
     { it: "Materiale", en: "Material", value: bi(material) },
@@ -122,14 +134,15 @@ export function sheetData({ spec, code, f1, f2, qty }: FieldInput): SheetData {
   if (size) {
     const both = [size, size2].filter((s): s is NonNullable<typeof size> => Boolean(s));
     tech.push({ it: "Banda di frequenza", en: "Frequency range", value: both.map((s) => `${fmtNum(s.min)} – ${fmtNum(s.max)} GHz`).join(" → ") });
-    tech.push({ it: "Dimensioni interne a × b", en: "Inside dimensions a × b", value: both.map((s) => `${fmtNum(s.a)} × ${fmtNum(s.b)} mm`).join(" → ") });
     tech.push({ it: "Frequenza di taglio TE10", en: "TE10 cut-off frequency", value: both.map((s) => `${fmtNum(cutoffGHz(s))} GHz`).join(" → ") });
   }
   for (const [key, campo] of Object.entries(CAMPI)) {
     const raw = v[key];
     if (raw == null) continue;
+    // nessuna quota del pezzo: via i campi geometrici e tutto ciò che è in millimetri
+    if (NO_QUOTE.has(key) || campo.unita === "mm") continue;
     const text = typeof raw === "number" ? fmtNum(raw) : raw;
-    const unit = campo.unita && (typeof raw === "number" || (campo.unita === "mm" && !/mm/.test(text))) ? ` ${campo.unita}` : "";
+    const unit = campo.unita && typeof raw === "number" ? ` ${campo.unita}` : "";
     tech.push({ it: campo.it, en: campo.en, value: `${text}${unit}` });
   }
   return { product: { it: PRODUCT[spec.type][0], en: PRODUCT[spec.type][1] }, config: config.filter((r): r is SheetRow => Boolean(r)), tech };

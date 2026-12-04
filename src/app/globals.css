@@ -6,6 +6,7 @@
  *   blu logo #0070bd · grigio guida corrugata #a1adb7 · grafite testo #3c404c
  * Neutri tinti di blu (tonalità 207-210), un solo accento per le CTA: il blu del logo più
  * saturo (#0066cc), verificato AA. Tema chiaro predefinito, scuro con gli stessi colori.
+ * Dal 05/12/2026 un secondo accento caldo, il rame dei pezzi (--c-copper), usato nella home e nei dettagli.
  * I valori grezzi stanno su :root / [data-theme]; @theme li espone come utility Tailwind.
  * Nessun colore va scritto a mano nei componenti: si usano solo questi token.
  */
@@ -34,6 +35,8 @@
   --c-accent: #0066cc; /* CTA: 5,45:1 con il testo chiaro */
   --c-accent-hi: #0054a8;
   --c-on-accent: #fbfdfd;
+  --c-copper: #b3541e; /* rame: 5,0:1 con il testo chiaro */
+  --c-copper-ink: #9a4517; /* testo rame su fondo chiaro: 6,0:1 */
   --c-grid: rgb(0 112 189 / 0.05);
   --c-grid-major: rgb(0 112 189 / 0.085);
   --c-todo-bg: #f5d547;
@@ -61,6 +64,8 @@
   --c-accent: #3daef5; /* CTA: 7,7:1 con il testo scuro */
   --c-accent-hi: #6ac3fb;
   --c-on-accent: #09121a;
+  --c-copper: #f0a368; /* rame schiarito per il fondo scuro */
+  --c-copper-ink: #f0a368;
   --c-grid: rgb(85 173 231 / 0.045);
   --c-grid-major: rgb(85 173 231 / 0.075);
   --c-todo-bg: #f5d547;
@@ -87,6 +92,8 @@
   --color-accent: var(--c-accent);
   --color-accent-hi: var(--c-accent-hi);
   --color-on-accent: var(--c-on-accent);
+  --color-copper: var(--c-copper);
+  --color-copper-ink: var(--c-copper-ink);
   --color-error: var(--c-error);
   --color-ok: var(--c-ok);
   --color-scrim: var(--c-scrim);
@@ -548,17 +555,13 @@
   }
 }
 
-/* -------------------------------------------- zone scure: header e intro */
+/* ------------------------------------------------- zone scure: header */
 
 /*
- * Colori scuri per l'header sopra una sezione scura (percorso della home: html[data-sj-header];
- * qualsiasi [data-tone="dark"]: html[data-dark-header], vedi HeaderClient/DarkHeaderSync) e per
- * l'intro animata, che apre sul fondo scuro dell'hero. Lo scrim resta trasparente con il blur.
+ * Colori scuri per l'header sopra una sezione scura: qualsiasi [data-tone="dark"] accende
+ * html[data-dark-header] (vedi HeaderClient/DarkHeaderSync). Lo scrim resta trasparente con il blur.
  */
-html[data-sj-header] body > header,
-html[data-sj-header] header.fixed,
-html[data-dark-header] header.fixed,
-.intro-overlay {
+html[data-dark-header] header.fixed {
   color-scheme: dark;
   --c-bg: #070d13;
   --c-surface: #0f1a24;
@@ -575,31 +578,8 @@ html[data-dark-header] header.fixed,
   --c-on-accent: #09121a;
   --c-scrim: rgb(7 13 19 / 0.55);
   --c-shadow: rgb(0 0 0 / 0.35);
-}
-html[data-sj-header] header.fixed,
-html[data-dark-header] header.fixed {
   color: var(--c-fg);
   border-bottom-color: rgb(169 185 199 / 0.14);
-}
-
-/* ----------------------------------------------------------------- intro */
-
-.intro-overlay {
-  display: none;
-}
-:root[data-intro="play"] .intro-overlay {
-  display: grid;
-}
-/* Rete di sicurezza: se lo script si blocca l'intro sparisce comunque dopo 6 s */
-:root[data-intro="play"] .intro-overlay {
-  animation: intro-failsafe 0.3s 6s forwards;
-}
-@keyframes intro-failsafe {
-  to {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
 }
 
 /* --------------------------------------------------------------- motion */

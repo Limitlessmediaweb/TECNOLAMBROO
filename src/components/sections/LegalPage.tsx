@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 
 type Section = { h: string; p: string[] };
 
-/** Pagina legale (bozza): privacy, termini, cookie. Testi in messages → legal.<ns>. */
+/** Pagina legale: privacy, termini, cookie. Testi in messages → legal.<ns>. */
 export async function LegalPage({ ns, href, locale }: { ns: "privacy" | "terms" | "cookie"; href: StaticPathname; locale: Locale }) {
   const t = await getTranslations(`legal.${ns}`);
   const common = await getTranslations("common");
@@ -22,11 +22,6 @@ export async function LegalPage({ ns, href, locale }: { ns: "privacy" | "terms" 
           <header className="lg:col-span-4">
             <h1 className="text-display-l font-extrabold uppercase wdth-wide">{t("title")}</h1>
             <p className="annot mt-4 text-muted">{common("updated", { date: t("updated") })}</p>
-            {ENV.demo ? (
-              <p className="mt-6 text-sm">
-                <span className="todo">{common("draftNote")}</span>
-              </p>
-            ) : null}
           </header>
           <div className="grid max-w-[70ch] gap-10 lg:col-span-8">
             {sections.map((s, i) => (

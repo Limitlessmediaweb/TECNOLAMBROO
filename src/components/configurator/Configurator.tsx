@@ -22,9 +22,10 @@ import { decimalSep } from "@/i18n/locales";
 
 export type ConfigureDetail = { spec?: PartSpec; type?: PartType; wr?: string };
 
-/** Etichette del disegno tecnico, dai testi del configuratore. */
+/** Etichette del disegno schematico (senza quote), dai testi del configuratore. */
 export function useDrawingLabels(): DrawingLabels {
   const t = useT("configurator");
+  const tc = useT("common");
   return useMemo(
     () => ({
       side: t("sideView"),
@@ -34,14 +35,14 @@ export function useDrawingLabels(): DrawingLabels {
       scale: t("drawingScale"),
       material: t("drawingMaterial"),
       titleBlock: t("drawingTitleBlock"),
-      dimsUnknown: t("dimsUnknown"),
+      quoteNote: tc("quoteNota"),
       cw: t("dir.cw"),
       ccw: t("dir.ccw"),
       radiusStd: t("radiusStdShort"),
       planeE: t("plane.E"),
       planeH: t("plane.H"),
     }),
-    [t],
+    [t, tc],
   );
 }
 
@@ -53,20 +54,24 @@ export function usePartText() {
     const flange = (f: string) => (f === OTHER_FLANGE ? t("flangeOther") : flangeLabel(f));
     const reference = (spec: PartSpec) =>
       partReference(spec, { other: t("otherRef"), flexName: t(`flexName.${spec.type === "seamless" ? "seamless" : "twistable"}`), customLabel: t("customRef") });
-    /** riga leggibile: tipo · misura · banda · geometria · flange · finitura · trattamento */
-    const detail = (spec: PartSpec) => {
+    /**
+     * riga leggibile: tipo · misura · banda · geometria · flange · finitura · trattamento.
+     * La geometria (lunghezza, gambe, spostamento) sono i valori RICHIESTI dal cliente nel configuratore;
+     * con `geometry: false` non si scrive (pagine prodotto: lì non c'è nessuna scelta del cliente).
+     */
+    const detail = (spec: PartSpec, opts: { geometry?: boolean } = {}) => {
       const size = SIZE_BY_WR.get(spec.wr);
       const bits = [t(`types.${spec.type}.name`)];
       if (size) bits.push(sizeLabel(size), `${range(size.min, size.max, locale)} GHz`);
       if (spec.type === "transition" && spec.wr2) bits.push(`→ ${spec.wr2}`);
       else if (spec.wr === "unknown") bits.push(t("sizeUnknown"));
-      const geo = TYPE_DEF[spec.type].geometry;
+      const geo = opts.geometry === false ? "none" : TYPE_DEF[spec.type].geometry;
       const mm = (v?: number | null) => `${num(v ?? 0, locale, 0, 1)} mm`;
       if (geo === "length") bits.push(`L ${mm(spec.length)}`);
       if (geo === "bend") bits.push(t(`plane.${spec.plane ?? "E"}`), `${num(spec.angle ?? 90, locale, 0, 1)}°`, spec.radius ? `R ${mm(spec.radius)}` : t("radiusStd"), `L1 ${mm(spec.leg1)}`, `L2 ${mm(spec.leg2)}`);
       if (geo === "twist") bits.push(`${num(spec.rotation ?? 90, locale, 0, 1)}° ${t(`dir.${spec.direction ?? "cw"}`)}`, `L ${mm(spec.length)}`);
       if (geo === "offset") bits.push(t(`plane.${spec.plane ?? "E"}`), `X ${mm(spec.offset)}`, `L ${mm(spec.length)}`);
-      if (geo !== "custom") {
+      if (TYPE_DEF[spec.type].geometry !== "custom") {
         // flangia 1 e flangia 2 separate, con la sigla ufficiale (possono essere diverse)
         bits.push(`${t("flange1")}: ${flange(spec.f1)}`);
         if (spec.type !== "termination") bits.push(`${t("flange2")}: ${flange(spec.f2)}`);

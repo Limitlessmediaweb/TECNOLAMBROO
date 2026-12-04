@@ -1,5 +1,8 @@
 # Immagini PROVVISORIE (30/11/2026)
 
+> Aggiornamento 05/12/2026: Twist, flessibile twistabile e sede restano PROVVISORIE. Le foto vere vanno messe in
+> `Desktop\TECNOLAMBRO_2026\00_MATERIALE\FOTO-NUOVE` (nomi: `prod-twist.jpg`, `prod-twistabile.jpg`, `sede.jpg`, vedi `LEGGIMI.txt` lì dentro).
+
 Da sostituire con le foto vere fatte in ditta. Le foto si mettono in
 `Desktop\TECNOLAMBRO_2026\00_MATERIALE\02_FOTO_OGGI_30-11\` con il nome indicato e si lancia
 `python scripts/foto-vere.py` (solo correzioni di luce, vedi `LEGGIMI.txt` nella cartella). Il sito usa la

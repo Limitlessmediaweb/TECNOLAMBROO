@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 /**
  * Schede tecniche PDF A4, in tutte le lingue del sito, generate una volta (non a richiesta):
- *  - una per ogni misura WR: dati della misura, dati elettrici twistabile e seamless, dimensioni,
- *    lunghezze standard, flange, disegno, ISO 9001 · ISO 14001, contatti, QR verso la pagina della misura;
- *  - una per ogni famiglia visibile: descrizione, misure, dati (o disegno), QR verso la pagina della famiglia.
+ *  - una per ogni misura WR: banda e sigle, dati elettrici twistabile e seamless, flange, immagine del
+ *    pezzo, ISO 9001 · ISO 14001, contatti, QR verso la pagina della misura;
+ *  - una per ogni famiglia di FAMIGLIE_CON_SCHEDA: descrizione, misure, dati elettrici, immagine, QR.
+ * NESSUNA QUOTA (decisione del titolare): niente misure in mm o pollici (sezione, ingombro, passo,
+ * tolleranze, lunghezze, raggi, flange) e niente disegno quotato. Return loss e VSWR: un solo valore
+ * prudente per misura. In ogni scheda la frase «Quote e tolleranze vengono indicate nel preventivo».
  * Le pagine sono HTML stampate da Chromium (Playwright): così il cinese usa i font di sistema.
  * Uscita: public/schede/<lingua>/wr-90.pdf, public/schede/<lingua>/<famiglia>.pdf (+ indice.json).
  * Uso: npm run datasheets   (da rilanciare quando cambiano dati o traduzioni, poi commit dei PDF)
@@ -32,6 +35,11 @@ const D = await import(pathToFileURL(TMP).href);
 const b64 = (p) => readFileSync(p).toString("base64");
 const LOGO = `data:image/png;base64,${b64(join(ROOT, "public", "brand", "tecnolambro-wordmark.png"))}`;
 const FONT = `data:font/woff2;base64,${b64(join(ROOT, "src", "app", "fonts", "archivo-var-latin.woff2"))}`;
+/** Immagine del pezzo senza quote (render in public/render/), per tipo di pezzo. */
+const RENDER = { twistable: "twistable", seamless: "seamless", bend: "bend-E", twist: "twist", offset: "offset" };
+const render = (partType) => (RENDER[partType] ? `data:image/webp;base64,${b64(join(ROOT, "public", "render", `${RENDER[partType]}.webp`))}` : null);
+/** Famiglie con la scheda PDF. Per aggiungerne una: la chiave qui (e, se serve, il render in RENDER). */
+const FAMIGLIE_CON_SCHEDA = ["twistable", "seamless", "bends", "twists", "offsets"];
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 function tr(messages) {
@@ -60,8 +68,8 @@ th, td { text-align: left; padding: 1.7pt 5pt; border-bottom: .6pt solid #ced7de
 th { background: #e5ebf0; font-weight: 700; }
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .kv td:first-child { color: #495765; width: 48%; }
-.drawing { border: .6pt solid #ced7de; margin-top: 4pt; padding: 2mm 0; }
-.drawing svg { width: 54%; height: auto; display: block; margin: 0 auto; }
+.picture { border: .6pt solid #ced7de; margin-top: 10pt; padding: 3mm 0; break-inside: avoid; }
+.picture img { width: 46%; height: auto; display: block; margin: 0 auto; }
 .chips span { display: inline-block; border: .8pt solid #6e8191; border-radius: 99pt; padding: 1pt 7pt; margin: 0 3pt 3pt 0; font-size: 8.5pt; }
 footer { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 12pt; border-top: .8pt solid #ced7de; padding-top: 6pt; font-size: 8pt; color: #495765; }
 footer .cta { color: #0066cc; font-weight: 700; font-size: 9pt; }
@@ -92,24 +100,14 @@ ${body}
   );
 }
 
-function drawing(locale, t, spec) {
-  const flange = (f) => (f === "other" ? t("configurator.flangeOther") : f);
-  const code = D.partReference(spec, { other: t("configurator.otherRef"), flexName: t("configurator.flexName.twistable"), customLabel: t("configurator.customRef") });
-  return D.drawingSvg({
-    spec,
-    flangeA: flange(spec.f1),
-    flangeB: flange(spec.f2),
-    code,
-    locale,
-    palette: "print",
-    labels: {
-      side: t("configurator.sideView"), section: t("configurator.section"), note: t("configurator.drawingNote"), date: t("configurator.drawingDate"),
-      scale: t("configurator.drawingScale"), material: t("configurator.drawingMaterial"), titleBlock: t("configurator.drawingTitleBlock"), dimsUnknown: t("configurator.dimsUnknown"),
-      cw: t("configurator.dir.cw"), ccw: t("configurator.dir.ccw"), radiusStd: t("configurator.radiusStdShort"), planeE: t("configurator.plane.E"), planeH: t("configurator.plane.H"),
-    },
-    date: new Intl.DateTimeFormat(D.intlLocale(locale), { day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date()),
-  });
+/** Immagine del pezzo (nessuna quota); vuoto se per quel tipo non c'è il render. */
+function picture(partType, alt) {
+  const src = render(partType);
+  return src ? `<div class="picture"><img src="${src}" alt="${esc(alt)}"></div>` : "";
 }
+
+/** Note in fondo alla scheda: validità dei dati elettrici (se ci sono) e frase sulle quote. */
+const notes = (t, electrical) => `${electrical ? `<p class="note">${esc(t("tables.stdNote"))}</p>` : ""}<p class="note">${esc(t("common.quoteNota"))}</p>`;
 
 const absolute = (href, locale) => `${D.ENV.siteUrl}${D.getPathname({ href, locale })}`;
 
@@ -119,28 +117,18 @@ async function wrSheet(locale, t, size) {
   const tw = D.TWIST_TABLE.find((r) => r.wr === size.wr);
   const sm = D.SEAMLESS_TABLE.find((r) => r.wr === size.wr);
   const band = D.range(size.min, size.max, locale);
+  // solo banda, sigle, codice e materiale: nessuna quota
   const rows = [
     [t("wrPage.band"), `${band} GHz`],
     [t("wrPage.designations"), `${size.wr} · ${size.iec} · ${size.wg}`],
-    [t("wrPage.inner"), `${n(size.a, 2)} × ${n(size.b, 2)} mm`],
-    ...(dim
-      ? [
-          [t("wrPage.code"), dim.code],
-          [t("wrPage.outer"), `${n(dim.A, 1)} × ${n(dim.B, 1)} mm`],
-          [t("wrPage.root"), `${n(dim.C, 1)} × ${n(dim.D, 1)} mm`],
-          [t("wrPage.pitch"), `${n(dim.P, 1)} mm`],
-          [t("wrPage.tol"), `± ${n(dim.tol, 2)} mm`],
-        ]
-      : []),
-    [t("wrPage.length"), `${D.standardLengths(size.wr).map((l) => n(l)).join(" · ")} mm`],
+    ...(dim ? [[t("wrPage.code"), dim.code]] : []),
     [t("wrPage.material"), `${t("wrPage.brass")} ${D.MATERIAL}`],
   ];
   const kv = (list) => `<table class="kv">${list.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>`;
   const twist = tw
     ? kv([
-        [t("wrPage.rl", { len: "300" }), `${n(tw.rl300, 1)} dB`],
-        [t("wrPage.rl", { len: "600" }), `${n(tw.rl600, 1)} dB`],
-        [t("wrPage.rl", { len: "1000" }), `${n(tw.rl1000, 1)} dB`],
+        // un solo valore prudente: il minimo tra le lunghezze standard misurate
+        [t("wrPage.rlMin"), `${n(Math.min(tw.rl300, tw.rl600, tw.rl1000), 1)} dB`],
         [t("wrPage.att"), `${n(tw.att, 2)} dB/m`],
         ...(tw.cw != null ? [[t("wrPage.cw"), `${n(tw.cw)} W`]] : []),
         ...(tw.peak != null ? [[t("wrPage.peak"), `${n(tw.peak)} kW`]] : []),
@@ -149,26 +137,28 @@ async function wrSheet(locale, t, size) {
   const seam =
     sm && !D.isOnRequest(sm)
       ? kv([
-          [t("wrPage.vswr600"), n(sm.vswr600, 2)],
+          [t("wrPage.vswrMax"), n(sm.vswr600, 2)],
           [t("wrPage.att"), `${n(sm.att, 2)} dB/m`],
           [t("wrPage.cw"), `${n(sm.cw)} W`],
           [t("wrPage.peak"), `${n(sm.peak)} kW`],
         ])
       : `<p>${esc(t("wrPage.onRequest"))}</p>`;
+  const title = t("wrPage.title", { wr: size.wr });
   const body = `
 <div class="grid">
-  <section><h2>${esc(t("wrPage.specsTitle"))}</h2>${kv(rows)}<p class="note">${esc(t("wrPage.innerNote"))}</p></section>
+  <section>
+    <h2>${esc(t("wrPage.specsTitle"))}</h2>${kv(rows)}
+    <h2>${esc(t("wrPage.flangesTitle"))}</h2><div class="chips">${D.flangesFor(size.wr).map((f) => `<span>${esc(f.label)}</span>`).join("")}</div>
+  </section>
   <section>
     <h2>${esc(t("wrPage.electricalTitle"))} · ${esc(t("wrPage.twistable"))}</h2>${twist}
     <h2>${esc(t("wrPage.electricalTitle"))} · ${esc(t("wrPage.seamless"))}</h2>${seam}
-    <h2>${esc(t("wrPage.flangesTitle"))}</h2><div class="chips">${D.flangesFor(size.wr).map((f) => `<span>${esc(f.label)}</span>`).join("")}</div>
   </section>
 </div>
-<h2>${esc(t("configurator.drawing"))}</h2>
-<div class="drawing">${drawing(locale, t, { ...D.defaultSpec("twistable", size.wr), length: 600 })}</div>
-<p class="note">${esc(t("wrPage.indicative"))}</p>`;
+${picture("twistable", title)}
+${notes(t, true)}`;
   const href = { pathname: "/prodotti/guida-flessibile/[wr]", params: { wr: D.wrSlug(size.wr) } };
-  return page({ locale, t, title: t("wrPage.title", { wr: size.wr }), sub: t("wrPage.intro", { wr: size.wr, band, iec: size.iec, wg: size.wg }), body, url: absolute(href, locale), qrLabel: t("datasheet.qrSize") });
+  return page({ locale, t, title, sub: t("wrPage.intro", { wr: size.wr, band, iec: size.iec, wg: size.wg }), body, url: absolute(href, locale), qrLabel: t("datasheet.qrSize") });
 }
 
 async function familySheet(locale, t, family) {
@@ -176,25 +166,30 @@ async function familySheet(locale, t, family) {
   const name = t(`products.items.${family.key}.name`);
   let table = "";
   if (family.table === "twist") {
-    table = `<table><tr><th>${esc(t("tables.size"))}</th><th>${esc(t("tables.freq"))}</th><th class="n">RL 300</th><th class="n">RL 600</th><th class="n">RL 1000</th><th class="n">${esc(t("tables.att"))}</th><th class="n">${esc(t("tables.cw"))}</th><th class="n">${esc(t("tables.peak"))}</th></tr>
-${D.TWIST_TABLE.map((r) => { const s = D.SIZE_BY_WR.get(r.wr); return `<tr><td>${r.wr}</td><td>${D.range(s.min, s.max, locale)}</td><td class="n">${n(r.rl300, 1)}</td><td class="n">${n(r.rl600, 1)}</td><td class="n">${n(r.rl1000, 1)}</td><td class="n">${n(r.att, 2)}</td><td class="n">${n(r.cw)}</td><td class="n">${n(r.peak)}</td></tr>`; }).join("")}</table>`;
+    table = `<table><tr><th>${esc(t("tables.size"))}</th><th>${esc(t("tables.freq"))}</th><th class="n">${esc(t("tables.rlMin"))}</th><th class="n">${esc(t("tables.att"))}</th><th class="n">${esc(t("tables.cw"))}</th><th class="n">${esc(t("tables.peak"))}</th></tr>
+${D.TWIST_TABLE.map((r) => { const s = D.SIZE_BY_WR.get(r.wr); return `<tr><td>${r.wr}</td><td>${D.range(s.min, s.max, locale)}</td><td class="n">${n(Math.min(r.rl300, r.rl600, r.rl1000), 1)}</td><td class="n">${n(r.att, 2)}</td><td class="n">${n(r.cw)}</td><td class="n">${n(r.peak)}</td></tr>`; }).join("")}</table>`;
   } else if (family.table === "seamless") {
-    table = `<table><tr><th>${esc(t("tables.size"))}</th><th>${esc(t("tables.freq"))}</th><th class="n">${esc(t("tables.vswr600"))}</th><th class="n">${esc(t("tables.att"))}</th><th class="n">${esc(t("tables.cw"))}</th><th class="n">${esc(t("tables.peak"))}</th></tr>
+    table = `<table><tr><th>${esc(t("tables.size"))}</th><th>${esc(t("tables.freq"))}</th><th class="n">${esc(t("tables.vswrMax"))}</th><th class="n">${esc(t("tables.att"))}</th><th class="n">${esc(t("tables.cw"))}</th><th class="n">${esc(t("tables.peak"))}</th></tr>
 ${D.SEAMLESS_TABLE.map((r) => { const s = D.SIZE_BY_WR.get(r.wr); return D.isOnRequest(r) ? `<tr><td>${r.wr}</td><td>${D.range(s.min, s.max, locale)}</td><td colspan="4">${esc(t("tables.onRequest"))}</td></tr>` : `<tr><td>${r.wr}</td><td>${D.range(s.min, s.max, locale)}</td><td class="n">${n(r.vswr600, 2)}</td><td class="n">${n(r.att, 2)}</td><td class="n">${n(r.cw)}</td><td class="n">${n(r.peak)}</td></tr>`; }).join("")}</table>`;
   } else {
-    table = `<table><tr><th>${esc(t("tables.size"))}</th><th>${esc(t("tables.freq"))}</th><th>IEC</th><th>WG</th></tr>
-${family.sizes.map((wr) => { const s = D.SIZE_BY_WR.get(wr); return `<tr><td>${wr}</td><td>${D.range(s.min, s.max, locale)}</td><td>${s.iec}</td><td>${s.wg}</td></tr>`; }).join("")}</table>`;
+    // misure della famiglia: sigle e banda (le misure grandi, fuori dalle tabelle flessibili, vengono da data/wr.ts)
+    const sizeOf = (wr) => {
+      const s = D.SIZE_BY_WR.get(wr);
+      if (s) return s;
+      const w = D.WR.find((x) => x.id === wr);
+      return w ? { iec: w.iec, wg: w.wg, min: w.fMin, max: w.fMax } : null;
+    };
+    const head = `<tr><th>${esc(t("tables.size"))}</th><th>${esc(t("tables.freq"))}</th><th>IEC</th><th>WG</th></tr>`;
+    const row = (wr) => { const s = sizeOf(wr); return s ? `<tr><td>${wr}</td><td>${D.range(s.min, s.max, locale)}</td><td>${esc(s.iec)}</td><td>${esc(s.wg)}</td></tr>` : `<tr><td>${wr}</td><td>—</td><td>—</td><td>—</td></tr>`; };
+    const part = (list) => `<table>${head}${list.map(row).join("")}</table>`;
+    // tante misure (curve, twist): due colonne affiancate, così la scheda resta su una pagina
+    const half = Math.ceil(family.sizes.length / 2);
+    table = family.sizes.length > 16 ? `<div class="grid">${part(family.sizes.slice(0, half))}${part(family.sizes.slice(half))}</div>` : part(family.sizes);
   }
-  const apps = (() => {
-    const raw = family.key && t(`products.items.${family.key}.applications`);
-    return raw;
-  })();
-  const spec = family.partType ? { ...D.defaultSpec(family.partType, "WR-90"), ...(family.partType === "twistable" || family.partType === "seamless" ? { length: 600 } : {}) } : null;
   const body = `
 <h2>${esc(family.table ? t("products.page.tableTitle") : t("datasheet.sizesTitle"))}</h2>${table}
-${spec ? `<h2>${esc(t("configurator.drawing"))} · WR-90</h2><div class="drawing">${drawing(locale, t, spec)}</div>` : ""}
-<p class="note">${esc(t("tables.indicative"))}</p>`;
-  void apps;
+${picture(family.partType, name)}
+${notes(t, Boolean(family.table))}`;
   const href = { pathname: "/prodotti/[famiglia]", params: { famiglia: D.familySlug(family, locale) } };
   return page({ locale, t, title: name, sub: t(`products.items.${family.key}.description`), body, url: absolute(href, locale), qrLabel: t("datasheet.qrFamily") });
 }
@@ -204,14 +199,15 @@ const pg = await browser.newPage();
 const index = {};
 let count = 0;
 for (const locale of D.LOCALES) {
-  const messages = JSON.parse(readFileSync(join(ROOT, "messages", `${locale}.json`), "utf8"));
+  // come sul sito: i segnaposto %phone%, %quoteTime%… vengono sostituiti con i dati di data/site.ts
+  const messages = D.fillTokens(JSON.parse(readFileSync(join(ROOT, "messages", `${locale}.json`), "utf8")), D.siteTokens(locale));
   const t = tr(messages);
   const dir = join(OUT, locale);
   mkdirSync(dir, { recursive: true });
   index[locale] = { sizes: [], families: [] };
   const jobs = [
     ...D.SIZES.map((s) => ({ file: `${D.wrSlug(s.wr)}.pdf`, html: () => wrSheet(locale, t, s), kind: "sizes", id: s.wr })),
-    ...D.VISIBLE_FAMILIES.map((f) => ({ file: `${f.key}.pdf`, html: () => familySheet(locale, t, f), kind: "families", id: f.key })),
+    ...D.VISIBLE_FAMILIES.filter((f) => FAMIGLIE_CON_SCHEDA.includes(f.key)).map((f) => ({ file: `${f.key}.pdf`, html: () => familySheet(locale, t, f), kind: "families", id: f.key })),
   ];
   for (const job of jobs) {
     await pg.setContent(await job.html(), { waitUntil: "load" });

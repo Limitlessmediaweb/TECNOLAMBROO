@@ -50,11 +50,11 @@
     },
     "shop": {
       "title": "配置您的波导部件 | Tecnolambro",
-      "description": "定制您的软波导：规格、长度和法兰，附带标注尺寸的图纸和3D模型。价格面议，%quoteTime%内报价。"
+      "description": "定制您的软波导：规格、长度和法兰，附带3D模型。价格面议，%quoteTime%内报价。"
     },
     "tables": {
       "title": "软波导技术参数表 | Tecnolambro",
-      "description": "WR-22 至 WR-284 可扭转软波导和无缝软波导的回波损耗、VSWR、衰减、功率及尺寸。"
+      "description": "WR-22 至 WR-284 可扭转软波导和无缝软波导的回波损耗、VSWR、衰减及功率。"
     },
     "request": {
       "title": "您的询价单 | Tecnolambro",
@@ -124,7 +124,6 @@
     "home": "首页",
     "opensNewTab": "（在新标签页中打开）",
     "photoPlaceholder": "车间实拍照片",
-    "draftNote": "草稿，上线前需审核。",
     "updated": "最后更新：{date}",
     "readMore": "了解更多",
     "allQuestions": "全部问题",
@@ -135,12 +134,8 @@
     "hoursWeekend": "%closedDays%：休息",
     "missing": "缺少：{what}",
     "whatsappLabel": "通过 WhatsApp 联系我们",
-    "lengthStdNote": "标准尺寸，Tecnolambro 可酌情略作调整。"
-  },
-  "intro": {
-    "skip": "跳过",
-    "tagline": "微波元件 · 始于1987",
-    "label": "开场动画"
+    "lengthStdNote": "标准尺寸，Tecnolambro 可酌情略作调整。",
+    "quoteNota": "尺寸和公差将在报价单中注明。"
   },
   "hero": {
     "titleA": "我们引导微波",
@@ -189,11 +184,11 @@
           "可在 E 面和 H 面弯曲，并可绕自身轴线扭转",
           "吸收振动和热膨胀",
           "每种规格的回波损耗、衰减以及连续波和峰值功率见可扭软波导数据表",
-          "标准长度：300、600、900、1000 和 1200 mm",
+          "标准长度或定制长度",
           "所有零件发货前 100% 检测，包括电气和尺寸检查",
           "[DA COMPLETARE – foto/scheda: dimensioni di WR-51 (TLFX-180) e codici TLFX di WR-34 e WR-159]",
           "[DA COMPLETARE – foto/scheda: raggio minimo di curvatura e torsione massima per misura]",
-          "[DA COMPLETARE – foto/scheda: WR-22: vale ancora il limite di lunghezza di 3 piedi?]",
+          "[DA COMPLETARE – foto/scheda: WR-22: vale ancora il limite di lunghezza massima?]",
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
@@ -218,7 +213,7 @@
           "带外护套",
           "连续波功率最高 10 kW",
           "每种规格的驻波比、衰减和功率见无缝软波导数据表",
-          "标准长度：300、600、900、1000 和 1200 mm",
+          "标准长度或定制长度",
           "所有零件发货前 100% 检测，包括电气和尺寸检查",
           "[DA COMPLETARE – foto/scheda: VSWR, attenuazione e potenze di WR-34 e WR-159]",
           "[DA COMPLETARE – foto/scheda: come si piega (piani E e H, torsione) e raggio minimo]",
@@ -248,7 +243,7 @@
           "在我们的实验室中设计、制造和检测",
           "自有加工：切割、铣削、车削、装配和连接",
           "所有零件发货前 100% 检测，包括电气和尺寸检查",
-          "在配置器中即可获得标注尺寸的图纸和 3D 模型",
+          "在配置器中即可获得 3D 模型",
           "[DA COMPLETARE – foto/scheda: raggio minimo di curvatura nei piani E e H per ogni misura]",
           "[DA COMPLETARE – foto/scheda: spessore di parete della guida rigida per ogni misura]",
           "[DA COMPLETARE – foto/scheda: VSWR e perdite tipiche]",
@@ -285,7 +280,7 @@
           "在我们的实验室中设计、制造和检测",
           "自有加工：切割、铣削、车削、装配和连接",
           "所有零件发货前 100% 检测，包括电气和尺寸检查",
-          "在配置器中即可获得标注尺寸的图纸和 3D 模型",
+          "在配置器中即可获得 3D 模型",
           "[DA COMPLETARE – foto/scheda: lunghezza standard del twist per ogni misura]",
           "[DA COMPLETARE – foto/scheda: spessore di parete della guida rigida per ogni misura]",
           "[DA COMPLETARE – foto/scheda: VSWR e perdite tipiche]",
@@ -314,7 +309,7 @@
           "在我们的实验室中设计、制造和检测",
           "自有加工：切割、铣削、车削、装配和连接",
           "所有零件发货前 100% 检测，包括电气和尺寸检查",
-          "在配置器中即可获得标注尺寸的图纸和 3D 模型",
+          "在配置器中即可获得 3D 模型",
           "[DA COMPLETARE – foto/scheda: disassamento minimo e massimo per ogni misura]",
           "[DA COMPLETARE – foto/scheda: spessore di parete della guida rigida per ogni misura]",
           "[DA COMPLETARE – foto/scheda: VSWR e perdite tipiche]",
@@ -399,10 +394,10 @@
       "quoteTitle": "需要其他规格或版本？",
       "quoteBody": "告诉我们规格、长度、法兰和数量：%quoteTime%内报价。价格面议：每份报价均量身定制。",
       "shopTitle": "配置您的部件",
-      "shopBody": "规格、长度和法兰：即时生成标注尺寸的图纸和3D模型，%quoteTime%内报价。",
+      "shopBody": "规格、长度和法兰：即时生成3D模型，%quoteTime%内报价。",
       "others": "其他产品系列",
       "demoTitle": "部件3D展示",
-      "demoBody": "WR-90 标准部件：旋转查看，检查尺寸和图纸，然后在配置器中定制。",
+      "demoBody": "WR-90 标准部件：可从各个角度旋转查看，然后在配置器中定制。",
       "composeBends": "定制您的弯波导",
       "composeTwists": "定制您的扭波导",
       "composeOffsets": "定制您的偏移波导",
@@ -432,12 +427,11 @@
     "colSize": "规格",
     "colIec": "IEC",
     "colBand": "频段",
-    "colInside": "内尺寸 a × b（mm）",
     "cta": "配置此规格",
     "ctaCustom": "按图定制询价",
     "decrease": "降低频率",
     "increase": "提高频率",
-    "standardNote": "频段取自 Tecnolambro 参数表；内尺寸 a × b 为 EIA 标准值。",
+    "standardNote": "频段取自 Tecnolambro 参数表。",
     "colWg": "WG"
   },
   "process": {
@@ -502,7 +496,7 @@
   },
   "shopSection": {
     "title": "配置部件，申请报价。",
-    "body": "选择类型、规格、长度和法兰：即时查看标注尺寸的图纸和3D模型。价格面议：每份报价均量身定制。",
+    "body": "选择类型、规格、长度和法兰：即时查看3D模型。价格面议：每份报价均量身定制。",
     "points": [
       "%quoteTime%内报价",
       "可下载 PDF 图纸和3D模型",
@@ -518,7 +512,7 @@
     "items": {
       "sizes": {
         "q": "你们生产哪些规格的波导？",
-        "a": "我们生产{families}。可扭转软波导和无缝软波导共有{count}种规格：{sizes}。电气数据和尺寸见技术参数表；如需匹配具体频率，请使用频率查询工具。"
+        "a": "我们生产{families}。可扭转软波导和无缝软波导共有{count}种规格：{sizes}。电气数据见技术参数表；尺寸和公差将在报价单中注明。如需匹配具体频率，请使用频率查询工具。"
       },
       "custom": {
         "q": "你们能按客户图纸制造部件吗？",
@@ -799,7 +793,7 @@
         {
           "h": "2. 我们收集的数据",
           "p": [
-            "询价单中填写的数据：公司、姓名、电子邮箱、电话（选填）、国家/地区、增值税号（选填）、所需部件及其数量和备注。",
+            "询价单中填写的数据：公司、姓名、电子邮箱、电话（选填）、国家/地区、增值税号（选填）、所需部件及其数量和备注。如您填写，还包括留言内容。",
             "随询价上传的文件（PDF、DWG、DXF、STEP、IGES 或 STL 格式的图纸和模型）。图纸可能包含个人数据，例如标题栏中的设计者姓名。",
             "浏览数据：服务器出于安全和运行目的记录的 IP 地址及技术信息。仅在您同意后，进行不使用 Cookie 的汇总访问统计（见第7条）。",
             "随询价一并收到的还有发送询价的页面和网站语言。仅在您同意后，且仅当您通过广告活动链接（网址中带有 utm_*、gclid 或 fbclid 参数）访问本网站时，我们才会同时收到着陆页、来源网站和广告活动参数，用于了解您是如何找到我们的。",
@@ -828,7 +822,7 @@
           "h": "5. 数据接收方",
           "p": [
             "数据由 Tecnolambro 授权人员处理，并仅在必要时由作为数据处理者的供应商处理：网站托管、表单及电子邮件发送服务、税务顾问、负责发货的快递公司。",
-            "服务提供商：Vercel Inc.（网站托管，以及经您同意后的汇总统计）和 Resend（发送询价邮件），均位于美国：数据传输以欧盟委员会批准的标准合同条款为依据。作为 Resend 的替代方案，邮件也可能通过 Aruba S.p.A.（意大利）发送。"
+            "服务提供商：Vercel Inc.（网站托管、上传文件的存储，以及经您同意后的汇总统计），位于美国：数据传输以欧盟委员会批准的标准合同条款为依据。Aruba S.p.A.（意大利）：电子邮箱及询价邮件的发送。"
           ]
         },
         {
@@ -980,7 +974,7 @@
     "stockNote": "库存材料：48小时内发货。",
     "choiceLabel": "选择开始方式",
     "choiceMeasure": "已知规格？定制部件",
-    "choiceMeasureBody": "类型、规格、几何形状和法兰：3D模型和标注尺寸的图纸随您的选择实时更新。",
+    "choiceMeasureBody": "类型、规格、几何形状和法兰：3D模型随您的选择实时更新。",
     "choiceMeasureCta": "打开配置器",
     "choiceDrawing": "已有图纸？直接上传",
     "choiceDrawingBody": "STEP、IGES、STL、PDF、DWG 或 DXF：我们的技术部门评估后回复报价。",
@@ -995,26 +989,20 @@
   },
   "tables": {
     "title": "技术参数表",
-    "intro": "Tecnolambro 软波导各规格的电气特性和尺寸。",
+    "intro": "Tecnolambro 软波导各规格的电气特性。",
     "tabsLabel": "技术参数表",
     "tabTwist": "可扭转",
     "tabSeamless": "无缝",
-    "tabDims": "尺寸",
     "captionTwist": "可扭转软波导：电气特性",
     "captionSeamless": "无缝软波导：电气特性",
-    "captionDims": "软波导尺寸，TLFX 编码",
     "size": "规格",
     "freq": "频率（GHz）",
-    "rl": "回波损耗（dB）",
+    "rlMin": "回波损耗最小值（dB）",
     "att": "衰减（dB/m）",
     "power": "功率",
     "cw": "CW（W）",
     "peak": "峰值（kW）",
-    "vswr600": "VSWR（600 mm）",
-    "code": "编码",
-    "dimsGroup": "尺寸（mm）",
-    "tol": "公差（mm）",
-    "vswrMax": "VSWR 最大值",
+    "vswrMax": "VSWR（最大值）",
     "onRequest": "按需提供",
     "filterLabel": "突出显示适用某一频率的规格（GHz）",
     "filterPlaceholder": "例如 10.5",
@@ -1026,26 +1014,11 @@
     "configureLabel": "配置 {type} {size}",
     "download": "下载技术参数表（PDF）",
     "downloading": "正在生成 PDF…",
-    "material": "材料：黄铜 {material}",
-    "notes": [
-      "** 每1英尺插入损耗（dB），镀银。",
-      "*** 2英尺长段的 VSWR。",
-      "标准长度 L：300、600、900、1000、1200 mm。",
-      "* TLFX-400：最大长度 L 为3英尺。"
-    ],
     "verify": "数值待与 Tecnolambro 技术部门核实。",
     "scrollHint": "表格可横向滚动。",
-    "drawingTitle": "软波导：尺寸",
-    "legend": {
-      "AB": "A × B 波纹外形尺寸",
-      "CD": "C × D 波纹根部尺寸",
-      "P": "P 波纹节距",
-      "rR": "r、R 圆角半径",
-      "L": "L 长度"
-    },
     "sheetTitle": "技术参数表",
     "sheetFooter": "询价：tecnolambro.it/shop · %phone%",
-    "indicative": "标准尺寸，Tecnolambro 可酌情略作调整。"
+    "stdNote": "数值适用于标准长度；您所需长度的数据将在报价单中注明。"
   },
   "configurator": {
     "typeTitle": "部件类型",
@@ -1064,8 +1037,8 @@
     "band": "频段",
     "flanges": "法兰",
     "electrical": "电气数据",
-    "rl": "回波损耗 {len} mm",
-    "vswr600": "VSWR 600 mm",
+    "rl": "回波损耗",
+    "vswr600": "VSWR (max)",
     "att": "衰减",
     "cw": "CW 功率",
     "peak": "峰值功率",
@@ -1081,16 +1054,15 @@
     "loading3d": "正在加载3D模型…",
     "viewerLabel": "{code} 的3D模型。拖动可旋转，滚轮用于滚动页面。",
     "viewerHint": "拖动旋转 · 滚轮滚动页面",
-    "error3d": "此设备不支持 3D 预览。图纸仍可查看。",
+    "error3d": "此设备不支持 3D 预览。",
     "drawingNote": "由 Tecnolambro 配置器生成的图纸",
     "drawingDate": "日期",
     "drawingScale": "未按比例",
     "drawingMaterial": "材料",
     "drawingTitleBlock": "Tecnolambro Microwave Components",
-    "drawingAlt": "{code} 的技术图纸：带主要尺寸的侧视图。",
+    "drawingAlt": "{code} 的示意图：侧视图，不含尺寸。",
     "sideView": "侧视图",
     "section": "截面",
-    "dimsUnknown": "尺寸按需提供",
     "downloadError": "文件未能生成。请重试；您的配置仍保留在此。",
     "types": {
       "twistable": {
@@ -1194,7 +1166,7 @@
     "customTitle": "您的按图定制部件",
     "customBody": "描述部件并上传图纸或3D模型：我们评估后将在%quoteTime%内向您发送报价。",
     "customDescription": "部件描述",
-    "customPlaceholder": "例如：H面45°弯波导，UG-39/U 法兰，出口 300 mm",
+    "customPlaceholder": "例如：H面45°弯波导，UG-39/U 法兰",
     "customDescriptionError": "请简要描述部件。",
     "customFiles": "上传图纸或3D模型",
     "customFilesHint": "STEP/STP、IGES/IGS、STL、PDF、DWG、DXF。每个文件最大 20 MB。",
@@ -1211,7 +1183,6 @@
       "side": "侧视"
     },
     "viewTools": "模型视图",
-    "dims": "尺寸",
     "exploded": "爆炸图",
     "resetView": "重置视图",
     "ar": "在您的空间中查看（AR）",
@@ -1382,7 +1353,7 @@
   "wrPage": {
     "title": "{wr} 软波导",
     "metaTitle": "{wr} 软波导 {band} GHz | Tecnolambro",
-    "metaDescription": "{wr} 软波导（{iec}，{wg}），适用于 {band} GHz，可扭转型及无缝型：尺寸、电气数据、法兰。%quoteTime%内报价。",
+    "metaDescription": "{wr} 软波导（{iec}，{wg}），适用于 {band} GHz，可扭转型及无缝型：电气数据和法兰。%quoteTime%内报价。",
     "intro": "{wr} 软波导（{iec} · {wg}）覆盖 {band} GHz。我们可按您所需的法兰和长度，制造可扭转型和无缝型。",
     "category": "软波导",
     "configureTwistable": "配置可扭转型",
@@ -1391,24 +1362,17 @@
     "specsTitle": "规格数据",
     "band": "工作频段",
     "designations": "标准型号",
-    "inner": "内截面 a × b",
-    "innerNote": "内截面 a × b：EIA 标准值。其他尺寸取自 Tecnolambro 尺寸表。",
     "code": "编码",
-    "outer": "外形尺寸 A × B",
-    "root": "波纹根部 C × D",
-    "pitch": "节距 P",
-    "tol": "公差",
-    "length": "标准长度",
     "material": "材料",
     "brass": "黄铜",
     "electricalTitle": "电气数据",
     "twistable": "可扭转",
     "seamless": "无缝",
-    "rl": "回波损耗 {len} mm",
+    "rlMin": "回波损耗（最小值）",
     "att": "衰减",
     "cw": "CW 功率",
     "peak": "峰值功率",
-    "vswr600": "VSWR 600 mm",
+    "vswrMax": "VSWR（最大值）",
     "onRequest": "电气数据按需提供。",
     "tablesLink": "全部技术参数表",
     "flangesTitle": "法兰",
@@ -1419,8 +1383,8 @@
     "lower": "较低频率",
     "higher": "较高频率",
     "indexTitle": "按规格查看软波导",
-    "indexBody": "每个规格一个页面：频段、尺寸、电气数据和法兰。",
-    "indicative": "标准尺寸，Tecnolambro 可酌情略作调整。",
+    "indexBody": "每个规格一个页面：频段、电气数据和法兰。",
+    "stdNote": "数值适用于标准长度；您所需长度的数据将在报价单中注明。",
     "datasheet": "下载技术参数表（PDF）"
   },
   "applications": {
@@ -1558,7 +1522,7 @@
       "size": "如果知道工作频率，请填写：我们会标出合适的规格。",
       "flange1": "在 3D 模型中带有“法兰 1”标签。该规格的推荐法兰已突出显示。",
       "flange2": "在 3D 模型中带有“法兰 2”标签。",
-      "length": "3D 模型中的尺寸标注会随选择更新。",
+      "length": "3D 模型会随选择更新。",
       "finish": "内部和外部各选一种处理。3D 模型显示外部。",
       "final": "可以附上您的图纸或 3D 文件，并填写备注。",
       "item": "以下为目录中的型号。其他规格可按需定制，请与我们联系。"
@@ -1624,8 +1588,6 @@
       "otherHint": "请在最后一步的备注中写明型号。",
       "same": "与法兰 1 相同",
       "source": "符合 IEC 和 EIA 标准的型号，适用于 {size}。",
-      "desc": "{w} × {h} mm · {n} 孔 Ø {d} · 厚度 {c} mm",
-      "descRound": "Ø {w} mm · {n} 孔 · 厚度 {c} mm",
       "styles": {
         "plain": "平面",
         "groove": "带密封槽",
@@ -1637,8 +1599,7 @@
         "round": "圆形"
       },
       "closed": "封闭（终端负载）",
-      "compat": "适用于 {size}",
-      "no3d": "该法兰的尺寸和 3D 来自我们自己的图纸：目前仅显示型号和兼容性。"
+      "compat": "适用于 {size}"
     },
     "length": {
       "label": "长度 L",
@@ -1738,7 +1699,6 @@
       "tools": "3D 视图工具",
       "exploded": "爆炸视图",
       "assembled": "重新装配",
-      "dims": "尺寸",
       "reset": "初始视图",
       "snapshot": "保存图片",
       "flange1": "法兰 1",
@@ -1747,8 +1707,7 @@
       "bodyFlex": "波纹波导",
       "jacket": "橡胶护套",
       "jacketOpt": "护套（可选）",
-      "flange": "法兰",
-      "no3d": "该法兰暂无 3D 预览：我们的图纸完成后即可显示。您仍可完成配置并询价。"
+      "flange": "法兰"
     },
     "acc": {
       "group": "附件与按需定制件",
@@ -1762,13 +1721,13 @@
         "short": "硅胶 60 ShA",
         "tag": "密封垫"
       },
-      "coverDesc": "{w} × {h} mm · 高 {t} mm · 蓝色 LDPE",
-      "gasketDesc": "{w} × {h} mm · 截面 {s} mm · 硅胶 60 ShA",
+      "coverDesc": "蓝色 LDPE",
+      "gasketDesc": "硅胶 60 ShA",
       "other": "其他规格和其他法兰：按需定制。",
       "onRequest": "按需定制",
       "shim": {
         "name": "垫片",
-        "short": "法兰之间的 0.2 mm 薄片",
+        "short": "法兰之间的薄片",
         "tag": "垫片"
       },
       "coax": {
@@ -1776,7 +1735,7 @@
         "short": "波导转 N 型接头",
         "tag": "波导-同轴"
       },
-      "shimDesc": "AISI 301 钢 · 厚 0.2 mm",
+      "shimDesc": "AISI 301 钢",
       "coaxDesc": "N 型母头 · {mat}"
     },
     "sheet": {
@@ -1786,7 +1745,6 @@
       "title": "配置数据表",
       "codeLabel": "配置代码",
       "view3d": "3D 视图",
-      "drawing": "尺寸图",
       "dataTitle": "配置数据",
       "electricalTitle": "电气与机械数据",
       "electricalSource": "目录数据 {code}",
@@ -1797,7 +1755,6 @@
       "brass": "黄铜",
       "rows": {
         "waveguide": "波导",
-        "inner": "内腔 a × b",
         "band": "频段",
         "material": "材料",
         "size2": "第 2 端波导"
@@ -1808,8 +1765,6 @@
         "rl": "回波损耗",
         "vswr": "最大驻波比",
         "cw": "连续波功率",
-        "rE": "E 面最小弯曲半径",
-        "rH": "H 面最小弯曲半径",
         "twist": "最大扭转",
         "pMax": "最大压力",
         "pOp": "工作压力"
@@ -1819,148 +1774,6 @@
       "tbc": "待确认",
       "sizeOff": "该类型无此规格",
       "flangeOff": "该零件在 {size} 规格下无此法兰，不可选择"
-    }
-  },
-  "journey": {
-    "aria": "信号在 Tecnolambro 波导内部的旅程",
-    "scroll": "向下滚动，跟随信号",
-    "skip": "前往配置器",
-    "hudTitle": "章节",
-    "signal": "信号",
-    "c1": "入口",
-    "c2": "法兰",
-    "c3": "硬波导",
-    "c4": "弯波导",
-    "c5": "扭波导",
-    "c6": "软波导",
-    "c7": "您的部件",
-    "heroEyebrow": "微波元件 · 意大利制造",
-    "heroTitle": "我们引导微波",
-    "heroText": "跟随信号：走进一根 Tecnolambro 波导，看看每个部件的作用。",
-    "fact1k": "始于 1987 年",
-    "fact1v": "自主设计、制造与测试",
-    "fact2k": "100%",
-    "fact2v": "出货前逐件测试",
-    "fact3k": "24/48 小时",
-    "fact3v": "内提供报价",
-    "iso": "通过 ISO 9001 与 ISO 14001 认证",
-    "heroPhotoAlt": "Tecnolambro 镀金与镀银软波导，呈扇形排列",
-    "enterTitle": "进入法兰。",
-    "enterText": "信号从 22.86 × 10.16 mm 的开口进入。这是 WR-90：适用于 8.2 至 12.4 GHz 的频率。",
-    "enterLegend": "TE10 模 · 线条表示电场：中央最强，两侧为零",
-    "rigidTitle": "硬波导。",
-    "rigidText": "四面光亮的金属壁让电磁波沿既定路线前进。电场一个波峰接一个波峰地向前推进。",
-    "bendTitle": "弯波导。",
-    "bendText": "E 面或 H 面：信号随部件一同转向。",
-    "bendPhotoAlt": "Tecnolambro车间的加工区，配有工作台和机器",
-    "bendPhotoCap": "加工区 · 我们的车间",
-    "twistTitle": "扭波导。",
-    "twistText": "波导旋转 90°，电场随之旋转。",
-    "flexTitle": "软波导。",
-    "flexText": "波纹结构，可弯曲并贴合您的系统布局。可扭型或无缝型。",
-    "videoSoon": "视频即将上线",
-    "videoSoonCap": "软波导绕制机工作中",
-    "videoSoonAlt": "Tecnolambro 车间内的软波导绕制机",
-    "chainTitle": "一条完整的线路。",
-    "chainText": "硬波导、弯波导、扭波导与软波导，法兰对法兰。每个部件出货前都经过测试。",
-    "chainPhotoAlt": "Tecnolambro车间中带控制面板的软波导绕制机",
-    "chainPhotoCap": "软波导绕制机 · 我们的车间",
-    "finalTitle": "从信号到部件。",
-    "finalText": "选择类型、规格与法兰，其余交给我们。",
-    "ctaConfig": "配置您的部件",
-    "ctaQuote": "索取报价",
-    "ctaNote": "24/48 小时内回复",
-    "skipIntro": "跳过开场",
-    "replayIntro": "重看开场"
-  },
-  "homeNext": {
-    "products": {
-      "eyebrow": "产品",
-      "title": "产品系列",
-      "text": "Tecnolambro 目录中的 WR 尺寸和法兰。每个系列均可 3D 配置或按需报价。",
-      "sizes": "{count, plural, other {# 种尺寸}}",
-      "all": "全部产品",
-      "imgAlt": "{name}，产品照片"
-    },
-    "config": {
-      "eyebrow": "3D 配置器",
-      "title": "下单前，先看到您的零件 3D 模型。",
-      "text": "七个步骤依次选择类型、尺寸、法兰、长度和表面处理：模型随每次选择实时变化，最后可下载 PDF 数据表。",
-      "cta": "打开配置器",
-      "hint": "拖动旋转",
-      "imgAlt": "带两端法兰的 WR-90 可扭转柔性波导，配置器 3D 模型"
-    },
-    "custom": {
-      "eyebrow": "定制",
-      "title": "目录中没有？我们按您的图纸制造。",
-      "text": "上传文件：我们的技术部门审核后将在 %quoteTime% 内回复报价。",
-      "formatsLabel": "支持的格式",
-      "cta": "上传图纸",
-      "more": "定制流程"
-    },
-    "about": {
-      "eyebrow": "关于我们",
-      "title": "家族企业，始于 1987 年。",
-      "text": "我们在意大利 Miradolo Terme (PV) 的自有车间设计、制造和测试波导及微波元件。",
-      "stats": [
-        {
-          "value": "1987",
-          "label": "自 1987 年起扎根 Miradolo Terme 的家族企业"
-        },
-        {
-          "value": "100%",
-          "label": "100% 测试：每个零件发货前均经检验"
-        },
-        {
-          "value": "24/48 h",
-          "label": "%quoteTime% 内报价"
-        }
-      ],
-      "more": "公司介绍",
-      "photos": {
-        "cnc": "CNC 加工",
-        "cncAlt": "Tecnolambro 车间内 CNC 铣削波导弯头",
-        "flanges": "法兰装配",
-        "flangesAlt": "已装配法兰的柔性波导",
-        "test": "测试",
-        "testAlt": "测试台上的网络分析仪",
-        "flangesProvisional": "已装配法兰的柔性波导",
-        "workshop": "车间 · Miradolo Terme",
-        "workshopAlt": "Tecnolambro车间里带气缸和夹具的工作台",
-        "site": "我们位于Miradolo Terme的厂址",
-        "siteAlt": "Tecnolambro位于Miradolo Terme的厂区入口和厂房"
-      }
-    },
-    "sectors": {
-      "eyebrow": "应用领域",
-      "title": "我们的零件应用于",
-      "items": [
-        {
-          "title": "雷达",
-          "text": "发射机、天线和接收机之间的刚性段、弯头、扭波导和柔性波导。"
-        },
-        {
-          "title": "通信",
-          "text": "微波中继、地面站和卫星链路。"
-        },
-        {
-          "title": "科研",
-          "text": "实验室和测试台：单件、过渡段和特殊几何形状。"
-        },
-        {
-          "title": "工业",
-          "text": "微波设备与装置，批量生产或按客户图纸制造。"
-        }
-      ]
-    },
-    "cta": {
-      "eyebrow": "报价",
-      "title": "心中已有零件构想？",
-      "text": "发送配置、型号或图纸给我们：%quoteTime% 内收到报价。",
-      "quote": "申请报价",
-      "contacts": "全部联系方式",
-      "phone": "手机",
-      "email": "电子邮件"
     }
   },
   "productsPage": {
@@ -1975,8 +1788,8 @@
     "colCode": "型号",
     "colFlanges": "法兰",
     "plane": "{plane} 面",
-    "dimsTitle": "WR 尺寸",
-    "dimsText": "按尺寸列出的波导内外尺寸及频段。",
+    "wrTitle": "WR 规格",
+    "wrText": "各规格波导的型号标识及频段。",
     "customTitle": "找不到所需零件？",
     "customText": "我们按您的图纸制造：STEP、IGES、STL、PDF、DWG 或 DXF。",
     "customCta": "定制",
@@ -2120,7 +1933,7 @@
     },
     "suRichiestaTitolo": "索取图纸",
     "suRichiestaTesto": "选择法兰并发送询价：我们将在 24/48 小时内回复。",
-    "flangia3d": "法兰 {nome} 的 3D，尺寸取自我们的图纸。"
+    "flangia3d": "法兰 {nome} 的示意 3D 模型。"
   },
   "schede": {
     "codiceBase": "参考：{id}",
@@ -2128,28 +1941,17 @@
     "bocche": "法兰",
     "unaFlangia": "一个（另一端封闭）",
     "dueFlange": "两个，A 和 B 分别选择",
-    "intervallo": "{min} 至 {max} {unita}",
     "misure": "可选规格",
     "banda": "频段",
     "latoB": "B 端为 {wr}。",
     "flange": "适配法兰",
-    "tutteFlange": "全部法兰及尺寸",
     "finiture": "表面处理",
-    "anteprima": "3D 预览与下载",
+    "anteprima": "3D 预览",
     "configura": "配置此部件",
-    "suRichiestaTitolo": "索取图纸",
-    "suRichiestaTesto": "请发送您需要的法兰及询价：我们将在 24/48 小时内回复。",
     "richiedi": "索取报价",
-    "scaricaDisegno": "技术图纸 (PDF)",
-    "scaricaScheda": "技术资料 (PDF)",
     "flangia": "法兰 {sigla}",
     "norma": "标准",
     "perGuida": "适用波导",
-    "ingombro": "外形尺寸",
-    "spessore": "厚度",
-    "fori": "孔",
-    "gola": "密封槽",
-    "choke": "扼流槽",
     "tipo": "类型",
     "tipoPiana": "平面",
     "tipoGola": "带密封槽",
@@ -2157,12 +1959,14 @@
     "montataSu": "用于",
     "apri": "详情",
     "tutte": "全部法兰",
-    "quoteNota": "尺寸单位为毫米，取自我们的图纸。生产以批准的图纸为准。",
-    "codice": "代码"
+    "codice": "代码",
+    "aScelta": "按需定制：由您指定",
+    "standard": "Tecnolambro 标准",
+    "modelloNota": "3D 模型仅供参考。"
   },
   "flangePage": {
     "title": "法兰",
-    "intro": "矩形波导的全部法兰，按尺寸列出：型号、标准和类型。尺寸、图纸和 3D 仅针对根据我们自己图纸重新绘制的法兰发布（标记「3D」）。配置器中只能选择与零件尺寸匹配的法兰。",
+    "intro": "矩形波导的全部法兰，按规格排列：型号、标准和类型，每款均配有 3D 模型。在配置器中可选择与部件规格相符的法兰。",
     "regolaTitolo": "法兰喷漆",
     "regola": "喷漆和颜色只用于法兰外侧：波导内部和配合面一律不喷漆，配合面保持裸金属以保证电接触。",
     "stili": {
@@ -2175,56 +1979,131 @@
       "gola": "带密封圈槽，用于充气或户外线路。",
       "choke": "扼流槽加密封槽：无需金属接触即可实现电连接。"
     },
-    "anteprima": "3D 预览与下载",
-    "scaricaDisegno": "法兰图纸（PDF）",
-    "scaricaScheda": "法兰表（PDF）",
+    "anteprima": "3D 预览",
     "perMisura": "按规格分类的法兰",
     "n": "{n} 种法兰",
     "col": {
       "sigla": "型号",
       "norma": "标准",
-      "stile": "类型",
-      "esterno": "外形",
-      "spessore": "厚度",
-      "fori": "孔"
-    },
-    "nota": "标称尺寸，单位毫米，依据 IEC 60154-2、EIA 和 MIL-DTL-3922。螺纹孔给出螺钉公称直径。公差按标准执行。"
+      "stile": "类型"
+    }
   },
-  "homePapa": {
+  "homeV5": {
     "hero": {
-      "eyebrow": "Tecnolambro · Microwave Components",
-      "title": "我们引导微波",
-      "text": "波导与微波元件，自 1987 年起在意大利设计和制造",
-      "ctaQuote": "索取报价",
-      "ctaConfig": "配置零件",
-      "imgAlt": "Tecnolambro 镀金软波导"
+      "eyebrow": "波导与微波元件 · 始于 1987 年",
+      "title1": "按需定制的波导。",
+      "title2": "逐件检测。",
+      "text": "软波导、弯波导、扭波导、过渡段和法兰：均在我们位于意大利的工厂设计和制造。您选择部件，我们在 %quoteTime% 内发送报价。",
+      "ctaConfig": "配置您的部件",
+      "ctaQuote": "%quoteTime% 内获取报价",
+      "made": "意大利设计与制造",
+      "tag": "弯波导 · 3D 模型",
+      "imgAlt": "带两个法兰的 Tecnolambro 铜制弯波导"
+    },
+    "stats": {
+      "aria": "Tecnolambro 数据",
+      "since": "自 1987 年起设计、制造并检测波导",
+      "quote": "即可收到您部件的报价",
+      "iso": "项认证：{list}",
+      "range": "个产品系列，{sizes} 种 WR 规格，{flanges} 种法兰"
     },
     "products": {
       "eyebrow": "产品",
-      "title": "主要产品",
-      "text": "Tecnolambro 目录中的产品系列，标准件与定制件。",
-      "flangeTitle": "带 3D 模型和图纸的法兰",
-      "flangeText": "模型按我们自己图纸上的尺寸重建。每个页面都有技术图纸和 PDF 数据表。",
-      "hintMouse": "鼠标悬停查看 3D",
+      "title": "从法兰到软波导的完整产品线。",
+      "text": "标准件或定制件，覆盖全部 WR 规格。将鼠标移到部件上即可查看 3D。",
+      "sizes": "{count, plural, other {# 种规格}}",
+      "flangeTitle": "{count} 种法兰，每种都有 3D 模型",
+      "flangeText": "平面、密封槽和扼流法兰，符合 IEC、EIA 和 MIL 标准。尺寸和公差在报价中注明。",
+      "hintMouse": "移到上方查看 3D",
       "hintTouch": "点击查看 3D",
-      "open": "打开页面",
+      "open": "打开资料页",
       "openFamily": "查看系列",
+      "all": "全部产品",
       "allFlange": "全部法兰"
+    },
+    "config": {
+      "eyebrow": "3D 配置器",
+      "title": "下单前，先在 3D 中查看您的部件。",
+      "text": "只需几步，部件即可用于报价：每次选择，模型都会随之变化。",
+      "steps": [
+        "选择部件类型",
+        "WR 规格和法兰",
+        "处理和表面",
+        "发送请求：%quoteTime% 内报价"
+      ],
+      "cta": "打开配置器",
+      "note": "3D 模型仅供参考。尺寸和公差在报价中注明。",
+      "imgAlt": "带两个法兰的软波导，配置器中的 3D 模型"
+    },
+    "custom": {
+      "eyebrow": "定制",
+      "title": "目录中没有？我们按您的图纸制造。",
+      "text": "上传文件：技术部门审核后，在 %quoteTime% 内回复报价。",
+      "formatsLabel": "支持的格式",
+      "cta": "上传图纸",
+      "more": "我们如何定制"
+    },
+    "sectors": {
+      "eyebrow": "应用领域",
+      "title": "我们的部件在哪里工作。",
+      "items": [
+        {
+          "title": "雷达",
+          "text": "发射机、天线和接收机之间的直波导、弯波导、扭波导和软波导。"
+        },
+        {
+          "title": "通信",
+          "text": "微波链路、地面站和卫星链路。"
+        },
+        {
+          "title": "科研",
+          "text": "实验室和测试台：单件、过渡段和特殊结构。"
+        },
+        {
+          "title": "工业",
+          "text": "微波设备与系统，批量生产或按客户图纸制造。"
+        }
+      ]
     },
     "why": {
       "eyebrow": "为什么选择 Tecnolambro",
-      "title": "为什么选择 Tecnolambro",
-      "p1k": "始于 1987 年",
-      "p1v": "我们设计、制造并测试波导",
-      "p2v": "质量管理体系和环境管理体系均已认证",
-      "p3k": "在意大利设计和生产",
-      "p3v": "位于 Miradolo Terme (PV)",
-      "p4k": "标准件与定制件",
-      "p4v": "目录零件或按您的图纸制造"
+      "title": "制造部件的人，就是接您电话的人。",
+      "text": "我们是一家家族企业：设计、车间和检测都在同一屋檐下，位于意大利帕维亚省 Miradolo Terme。",
+      "points": [
+        {
+          "k": "始于 1987 年",
+          "v": "设计、制造并检测波导"
+        },
+        {
+          "k": "100% 检测",
+          "v": "每个部件发货前都经过检测"
+        },
+        {
+          "k": "质量与环境认证",
+          "v": "ISO 9001:2015 和 ISO 14001:2015"
+        },
+        {
+          "k": "标准与定制",
+          "v": "目录产品或按您的图纸制造"
+        }
+      ],
+      "more": "公司介绍",
+      "photos": {
+        "cnc": "CNC 加工",
+        "cncAlt": "Tecnolambro 车间内弯波导的 CNC 铣削",
+        "flanges": "法兰装配",
+        "flangesAlt": "已装配法兰的软波导",
+        "test": "检测",
+        "testAlt": "检测台上的网络分析仪"
+      }
     },
     "cta": {
-      "title": "索取报价",
-      "text": "告诉我们零件、尺寸和数量，我们会回复您。"
+      "title": "已经有想要的部件？",
+      "text": "把配置、编号或图纸发给我们：报价将在 %quoteTime% 内送达。",
+      "quote": "获取报价",
+      "config": "配置您的部件",
+      "phone": "电话",
+      "email": "电子邮件"
     }
   }
 }

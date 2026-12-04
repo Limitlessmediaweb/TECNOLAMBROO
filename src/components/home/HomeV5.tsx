@@ -1,0 +1,369 @@
+import Image from "next/image";
+import { getLocale, getTranslations } from "next-intl/server";
+import { ArrowRight, Factory, FileUp, FlaskConical, Mail, MessageCircle, Phone, Radar, SatelliteDish, ShieldCheck } from "lucide-react";
+import { LocalLink as Link } from "@/components/ui/LocalLink";
+import { localizedHref } from "@/components/ui/TrackedLink";
+import { InlineScript } from "@/components/ui/InlineScript";
+import { PhotoSlot } from "@/components/ui/PhotoSlot";
+import type { Locale } from "@/i18n/routing";
+import { CERTIFICATIONS } from "@/data/certifications";
+import { COMPANY, whatsappHref } from "@/data/site";
+import { FLANGE, flangiaUsabile } from "@/data/flange";
+import { WR } from "@/data/wr";
+import { productFamilies } from "@/lib/product-families";
+import type { PartType } from "@/data/configurator/types";
+import { CATALOGO, configurazioneBase, configurazioneFlangia, prodottoDi } from "@/3d/dati";
+import { disegnoDi } from "@/3d/disegni-interni";
+import { FlangeCards3D, type CardFlangia } from "./FlangeCards3D";
+import { HeroPezzo } from "./HeroPezzo";
+import { Rivela } from "./Rivela";
+import "./home-v5.css";
+
+/** Famiglie in home (le altre in /prodotti). */
+const MAX_FAMIGLIE = 6;
+const SALTA: PartType[] = ["spacer"];
+/** Una flangia per tipo: piana, con gola, con choke. */
+const FLANGE_HOME = ["UBR-100", "PBR-100", "CBR-100"];
+/** Famiglia del catalogo → pezzo del motore 3D (src/data/prodotti.ts) mostrato nella card. */
+const PEZZO_3D: Partial<Record<PartType, string>> = {
+  straight: "dritto",
+  twistable: "twistabile",
+  seamless: "seamless",
+  bend: "curva-e",
+  twist: "twist",
+  offset: "disassato",
+  transition: "transizione-112-90",
+  termination: "terminazione",
+  pressure: "pressurizzatore",
+};
+const FORMATI = ["STEP", "IGES", "STL", "PDF", "DWG", "DXF"];
+const ICONE_SETTORI = [Radar, SatelliteDish, FlaskConical, Factory];
+
+/** Il pezzo dell'hero: curva in rame con l'interno argentato (forma generica, nessuna quota). */
+const PEZZO_HERO = "curva-e";
+
+/**
+ * Home (05/12/2026, decisione del titolare): hero leggera con un pezzo in 3D che ruota piano, numeri
+ * grandi, sezioni chiare e scure alternate, accento rame accanto al blu del logo.
+ *   1) hero  2) numeri  3) prodotti e flange (3D al passaggio)  4) configuratore  5) su misura
+ *   6) settori  7) perché Tecnolambro  8) preventivo e contatti.
+ * Solo dati già presenti nel sito. Nessuna quota, nessun cliente o logo di terzi.
+ */
+export async function HomeV5() {
+  const locale = (await getLocale()) as Locale;
+  const t = await getTranslations("homeV5");
+  const types = await getTranslations("configurator.types");
+  const ts = await getTranslations("schede");
+  const tutte = productFamilies(locale);
+  const famiglie = tutte.filter((c) => !SALTA.includes(c.type)).slice(0, MAX_FAMIGLIE);
+  const nFlange = FLANGE.filter(flangiaUsabile).length;
+
+  const hero = prodottoDi(CATALOGO, PEZZO_HERO);
+  const configHero = hero ? { ...configurazioneBase(CATALOGO, hero), parametri: { materiale: "rame" }, finitureInterne: ["interno-argentatura"] } : null;
+
+  const prodotti: CardFlangia[] = [];
+  for (const c of famiglie) {
+    const pezzo = prodottoDi(CATALOGO, PEZZO_3D[c.type] ?? "");
+    if (!pezzo) continue;
+    prodotti.push({
+      id: pezzo.id,
+      nome: types(`${c.type}.name`),
+      tipo: types(`${c.type}.short`),
+      meta: `${c.range} · ${t("products.sizes", { count: c.sizes.length })}`,
+      href: await localizedHref(c.href),
+      config: configurazioneBase(CATALOGO, pezzo),
+    });
+  }
+
+  const flange: CardFlangia[] = [];
+  for (const id of FLANGE_HOME) {
+    const f = FLANGE.find((x) => x.id === id);
+    if (!f) continue;
+    flange.push({
+      id,
+      nome: ts("flangia", { sigla: disegnoDi(id)?.sigla ?? f.nome }),
+      tipo: ts(f.stile === "piana" ? "tipoPiana" : f.stile === "gola" ? "tipoGola" : "tipoChoke"),
+      meta: `${f.perWR.join(", ")} · ${f.standard}`,
+      href: await localizedHref({ pathname: "/flange/[id]", params: { id } }),
+      config: configurazioneFlangia(CATALOGO, f),
+    });
+  }
+
+  const numeri = [
+    { v: "1987", k: t("stats.since") },
+    { v: "24/48", u: "h", k: t("stats.quote") },
+    { v: String(CERTIFICATIONS.length), u: "ISO", k: t("stats.iso", { list: CERTIFICATIONS.map((c) => c.standard).join(" · ") }) },
+    { v: String(tutte.length), k: t("stats.range", { sizes: WR.length, flanges: nFlange }) },
+  ];
+  const passi = t.raw("config.steps") as string[];
+  const settori = t.raw("sectors.items") as { title: string; text: string }[];
+  const punti = t.raw("why.points") as { k: string; v: string }[];
+
+  return (
+    <Rivela className="hv">
+      {/* 1) Hero */}
+      <section className="hv-hero hv-dark" data-tone="dark" aria-labelledby="hv-title">
+        {/* header scuro già al primo disegno (DarkHeaderSync lo farebbe solo dopo l'idratazione) */}
+        <InlineScript html={'document.documentElement.dataset.darkHeader="on"'} />
+        <div className="hv-hero-in">
+          <div className="hv-hero-copy">
+            <p className="hv-eyebrow">{t("hero.eyebrow")}</p>
+            <h1 id="hv-title" className="hv-h1">
+              {t("hero.title1")} <span className="hv-rame">{t("hero.title2")}</span>
+            </h1>
+            <p className="hv-hero-text">{t("hero.text")}</p>
+            <div className="hv-cta">
+              <Link href="/configuratore" className="hv-btn hv-btn--rame" data-track="cta_shop_click" data-source="home_hero">
+                {t("hero.ctaConfig")}
+                <ArrowRight aria-hidden="true" strokeWidth={2} />
+              </Link>
+              <Link href={{ pathname: "/contatti", hash: "preventivo" }} className="hv-btn hv-btn--linea" data-track="cta_quote_click" data-source="home_hero">
+                {t("hero.ctaQuote")}
+              </Link>
+            </div>
+            <ul className="hv-hero-iso">
+              {CERTIFICATIONS.map((c) => (
+                <li key={c.id}>
+                  <ShieldCheck aria-hidden="true" strokeWidth={1.75} />
+                  {c.standard}
+                </li>
+              ))}
+              <li>{t("hero.made")}</li>
+            </ul>
+          </div>
+          <div className="hv-hero-stage">
+            {configHero ? <HeroPezzo config={configHero} alt={t("hero.imgAlt")} /> : null}
+            <p className="hv-hero-tag" aria-hidden="true">
+              <span />
+              {t("hero.tag")}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 2) Numeri */}
+      <section className="hv-numeri" aria-label={t("stats.aria")}>
+        <dl className="hv-numeri-in">
+          {numeri.map((n, i) => (
+            <div key={n.k} data-rv style={{ "--i": i } as React.CSSProperties}>
+              <dt>
+                {n.v}
+                {n.u ? <small>{n.u}</small> : null}
+              </dt>
+              <dd>{n.k}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* 3) Prodotti e flange */}
+      <section className="hv-sec hv-light" aria-labelledby="hv-products" id="prodotti-principali">
+        <header className="hv-head" data-rv>
+          <p className="hv-eyebrow">{t("products.eyebrow")}</p>
+          <h2 id="hv-products" className="hv-h2">
+            {t("products.title")}
+          </h2>
+          <p className="hv-lead">{t("products.text")}</p>
+        </header>
+        <div data-rv>
+          <FlangeCards3D cards={prodotti} hintMouse={t("products.hintMouse")} hintTouch={t("products.hintTouch")} open={t("products.openFamily")} track="home_family_click" className="hx-cards--prodotti" />
+        </div>
+
+        {flange.length ? (
+          <div className="hv-flange" data-rv>
+            <header className="hv-head hv-head--sub">
+              <h3 className="hv-h3">{t("products.flangeTitle", { count: nFlange })}</h3>
+              <p className="hv-lead">{t("products.flangeText")}</p>
+            </header>
+            <FlangeCards3D cards={flange} hintMouse={t("products.hintMouse")} hintTouch={t("products.hintTouch")} open={t("products.open")} className="hx-cards--flange" />
+          </div>
+        ) : null}
+
+        <p className="hv-more" data-rv>
+          <Link href="/prodotti" className="hv-btn hv-btn--blu">
+            {t("products.all")}
+            <ArrowRight aria-hidden="true" strokeWidth={2} />
+          </Link>
+          <Link href="/flange" className="hv-link">
+            {t("products.allFlange")}
+            <ArrowRight aria-hidden="true" strokeWidth={1.75} />
+          </Link>
+        </p>
+      </section>
+
+      {/* 4) Configuratore */}
+      <section className="hv-sec hv-dark hv-config" data-tone="dark" aria-labelledby="hv-config">
+        <div className="hv-config-copy" data-rv>
+          <p className="hv-eyebrow">{t("config.eyebrow")}</p>
+          <h2 id="hv-config" className="hv-h2 hv-h2--xl">
+            {t("config.title")}
+          </h2>
+          <p className="hv-lead">{t("config.text")}</p>
+          <ol className="hv-passi">
+            {passi.map((p, i) => (
+              <li key={p}>
+                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                {p}
+              </li>
+            ))}
+          </ol>
+          <div className="hv-cta">
+            <Link href="/configuratore" className="hv-btn hv-btn--rame" data-track="cta_shop_click" data-source="home_config">
+              {t("config.cta")}
+              <ArrowRight aria-hidden="true" strokeWidth={2} />
+            </Link>
+          </div>
+          <p className="hv-nota">{t("config.note")}</p>
+        </div>
+        <div className="hv-config-stage" data-rv style={{ "--i": 1 } as React.CSSProperties}>
+          <Image src="/home/config-pezzo.webp" alt={t("config.imgAlt")} width={1400} height={1000} sizes="(min-width: 64rem) 50vw, 92vw" />
+        </div>
+      </section>
+
+      {/* 5) Su misura */}
+      <section className="hv-sec hv-misura" aria-labelledby="hv-custom">
+        <div className="hv-misura-in" data-rv>
+          <FileUp className="hv-misura-icona" aria-hidden="true" strokeWidth={1.25} />
+          <div>
+            <p className="hv-eyebrow">{t("custom.eyebrow")}</p>
+            <h2 id="hv-custom" className="hv-h2">
+              {t("custom.title")}
+            </h2>
+            <p className="hv-lead">{t("custom.text")}</p>
+            <p className="hv-formati">
+              <span className="sr-only">{t("custom.formatsLabel")}: </span>
+              {FORMATI.map((f) => (
+                <span key={f}>{f}</span>
+              ))}
+            </p>
+            <div className="hv-cta">
+              <Link href={{ pathname: "/configuratore", hash: "disegno" }} className="hv-btn hv-btn--chiaro" data-track="cta_drawing_click" data-source="home_custom">
+                {t("custom.cta")}
+                <ArrowRight aria-hidden="true" strokeWidth={2} />
+              </Link>
+              <Link href="/su-misura" className="hv-link">
+                {t("custom.more")}
+                <ArrowRight aria-hidden="true" strokeWidth={1.75} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6) Settori */}
+      <section className="hv-sec hv-light hv-light--2" aria-labelledby="hv-sectors">
+        <header className="hv-head" data-rv>
+          <p className="hv-eyebrow">{t("sectors.eyebrow")}</p>
+          <h2 id="hv-sectors" className="hv-h2">
+            {t("sectors.title")}
+          </h2>
+        </header>
+        <ul className="hv-settori">
+          {settori.map((s, i) => {
+            const Icona = ICONE_SETTORI[i % ICONE_SETTORI.length];
+            return (
+              <li key={s.title} data-rv style={{ "--i": i } as React.CSSProperties}>
+                <Icona aria-hidden="true" strokeWidth={1.4} />
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* 7) Perché Tecnolambro */}
+      <section className="hv-sec hv-dark hv-perche" data-tone="dark" aria-labelledby="hv-why">
+        <div className="hv-perche-copy" data-rv>
+          <p className="hv-eyebrow">{t("why.eyebrow")}</p>
+          <h2 id="hv-why" className="hv-h2 hv-h2--xl">
+            {t("why.title")}
+          </h2>
+          <p className="hv-lead">{t("why.text")}</p>
+          <ul className="hv-punti">
+            {punti.map((p) => (
+              <li key={p.k}>
+                <strong>{p.k}</strong>
+                <span>{p.v}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="hv-iso">
+            {CERTIFICATIONS.map((c) => (
+              <Link key={c.id} href={{ pathname: "/azienda", hash: "qualita" }} className="hv-iso-badge">
+                <ShieldCheck aria-hidden="true" strokeWidth={1.75} />
+                {c.standard}
+              </Link>
+            ))}
+            <Link href="/azienda" className="hv-link">
+              {t("why.more")}
+              <ArrowRight aria-hidden="true" strokeWidth={1.75} />
+            </Link>
+          </div>
+        </div>
+        {/* foto vere dell'officina (public/foto/officina) */}
+        <div className="hv-foto" data-rv style={{ "--i": 1 } as React.CSSProperties}>
+          <PhotoSlot id="cnc" alt={t("why.photos.cncAlt")} caption={t("why.photos.cnc")} sizes="(min-width: 64rem) 44vw, 92vw" />
+          <PhotoSlot id="montaggio-flange" alt={t("why.photos.flangesAlt")} caption={t("why.photos.flanges")} sizes="(min-width: 64rem) 22vw, 46vw" />
+          <PhotoSlot id="collaudo" alt={t("why.photos.testAlt")} caption={t("why.photos.test")} sizes="(min-width: 64rem) 22vw, 46vw" />
+        </div>
+      </section>
+
+      {/* 8) Preventivo e contatti */}
+      <section className="hv-sec hv-finale" data-tone="dark" aria-labelledby="hv-cta">
+        <div className="hv-finale-in" data-rv>
+          <h2 id="hv-cta" className="hv-h2 hv-h2--xl">
+            {t("cta.title")}
+          </h2>
+          <p className="hv-lead">{t("cta.text")}</p>
+          <div className="hv-cta">
+            <Link href={{ pathname: "/contatti", hash: "preventivo" }} className="hv-btn hv-btn--rame" data-track="cta_quote_click" data-source="home_final">
+              {t("cta.quote")}
+              <ArrowRight aria-hidden="true" strokeWidth={2} />
+            </Link>
+            <Link href="/configuratore" className="hv-btn hv-btn--linea" data-track="cta_shop_click" data-source="home_final">
+              {t("cta.config")}
+            </Link>
+          </div>
+          <dl className="hv-contatti">
+            <div>
+              <dt>
+                <Phone aria-hidden="true" strokeWidth={1.5} />
+                {t("cta.phone")}
+              </dt>
+              <dd>
+                {COMPANY.phones.map((p) => (
+                  <a key={p.number} href={p.href} data-track="contact_phone_click" data-source="home_final">
+                    {p.number}
+                  </a>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt>
+                <MessageCircle aria-hidden="true" strokeWidth={1.5} />
+                WhatsApp
+              </dt>
+              <dd>
+                <a href={whatsappHref(locale)} target="_blank" rel="noopener" data-track="contact_whatsapp_click" data-source="home_final">
+                  {COMPANY.whatsappDisplay}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>
+                <Mail aria-hidden="true" strokeWidth={1.5} />
+                {t("cta.email")}
+              </dt>
+              <dd>
+                <a href={`mailto:${COMPANY.email}`} data-track="contact_email_click" data-source="home_final">
+                  {COMPANY.email}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </Rivela>
+  );
+}

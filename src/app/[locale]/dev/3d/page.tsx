@@ -14,7 +14,8 @@ export const metadata: Metadata = {
 };
 
 export default async function Dev3DPage({ params }: PageProps<"/[locale]/dev/3d">) {
-  if (process.env.VERCEL_ENV === "production") notFound();
+  // pagina interna con disegni e misure: SOLO sul PC in sviluppo, mai online (nemmeno nelle anteprime)
+  if (process.env.NODE_ENV !== "development") notFound();
   const { locale } = await params;
   setRequestLocale(locale);
   return <Prova3D />;

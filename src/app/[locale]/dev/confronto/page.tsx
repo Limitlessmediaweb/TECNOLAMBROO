@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default async function DevConfrontoPage({ params }: PageProps<"/[locale]/dev/confronto">) {
-  if (process.env.VERCEL_ENV === "production") notFound();
+  // pagina interna con disegni e misure: SOLO sul PC in sviluppo, mai online (nemmeno nelle anteprime)
+  if (process.env.NODE_ENV !== "development") notFound();
   const { locale } = await params;
   setRequestLocale(locale);
   return <Confronto />;

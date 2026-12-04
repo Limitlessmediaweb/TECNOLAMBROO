@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft, ArrowRight, FileDown } from "lucide-react";
 import { routing, type Locale } from "@/i18n/routing";
-import { DIM_BY_WR, MATERIAL, SEAMLESS_TABLE, SIZES, SIZE_BY_WR, TWIST_TABLE, isOnRequest, num, range, standardLengths } from "@/data/waveguides";
+import { DIM_BY_WR, MATERIAL, SEAMLESS_TABLE, SIZES, SIZE_BY_WR, TWIST_TABLE, isOnRequest, num, range } from "@/data/waveguides";
 import { flangesFor } from "@/data/flanges";
 import { familyByKey, familySlug } from "@/data/families";
 import { COMPANY, ENV } from "@/data/site";
@@ -40,7 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-/** Una pagina per misura: banda, dimensioni, dati elettrici twistabile e seamless, flange, configuratore. */
+/**
+ * Una pagina per misura: banda, sigle, dati elettrici twistabile e seamless, flange, configuratore.
+ * Nessuna quota in mm (decisione del titolare): quote e tolleranze le dà l'ufficio nel preventivo.
+ * Return loss e VSWR: un solo valore prudente, valido per le lunghezze standard.
+ */
 export default async function WrPage({ params }: Props) {
   const { locale, wr: slug } = await params;
   setRequestLocale(locale);
@@ -52,8 +56,8 @@ export default async function WrPage({ params }: Props) {
   const seamless = SEAMLESS_TABLE.find((r) => r.wr === wr);
   const t = await getTranslations("wrPage");
   const products = await getTranslations("products.page");
+  const common = await getTranslations("common");
   const band = range(size.min, size.max, locale);
-  const mm = (v: number | null | undefined, d = 1) => (v == null ? "—" : `${num(v, locale, 0, d)} mm`);
   const near = neighbours(wr);
   const shopPath = await localizedHref("/configuratore");
   const twistable = familyByKey("twistable")!;
@@ -63,17 +67,7 @@ export default async function WrPage({ params }: Props) {
   const specs: [string, string][] = [
     [t("band"), `${band} GHz`],
     [t("designations"), `${size.wr} · ${size.iec} · ${size.wg}`],
-    [t("inner"), `${num(size.a, locale, 2, 2)} × ${num(size.b, locale, 2, 2)} mm`],
-    ...(dim
-      ? ([
-          [t("code"), dim.code],
-          [t("outer"), `${mm(dim.A)} × ${mm(dim.B)}`],
-          [t("root"), `${mm(dim.C)} × ${mm(dim.D)}`],
-          [t("pitch"), mm(dim.P)],
-          [t("tol"), `± ${num(dim.tol, locale, 2, 2)} mm`],
-        ] as [string, string][])
-      : []),
-    [t("length"), `${standardLengths(wr).map((l) => num(l, locale)).join(" · ")} mm`],
+    ...(dim ? ([[t("code"), dim.code]] as [string, string][]) : []),
     [t("material"), `${t("brass")} ${MATERIAL}`],
   ];
 
@@ -141,7 +135,7 @@ export default async function WrPage({ params }: Props) {
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-sm text-muted">{t("innerNote")}</p>
+            <p className="mt-4 text-sm text-muted">{common("quoteNota")}</p>
           </div>
           <div className="lg:col-span-7">
             <FamilyDemo3D type="twistable" wr={wr} shopPath={shopPath} stacked />
@@ -163,12 +157,9 @@ export default async function WrPage({ params }: Props) {
               </h3>
               {twist ? (
                 <dl className="mt-4 grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 text-sm">
-                  <dt className="text-muted">{t("rl", { len: "300" })}</dt>
-                  <dd className="text-right tabular">{num(twist.rl300, locale, 1, 1)} dB</dd>
-                  <dt className="text-muted">{t("rl", { len: "600" })}</dt>
-                  <dd className="text-right tabular">{num(twist.rl600, locale, 1, 1)} dB</dd>
-                  <dt className="text-muted">{t("rl", { len: "1000" })}</dt>
-                  <dd className="text-right tabular">{num(twist.rl1000, locale, 1, 1)} dB</dd>
+                  {/* un solo valore prudente: il minimo tra le lunghezze standard misurate */}
+                  <dt className="text-muted">{t("rlMin")}</dt>
+                  <dd className="text-right tabular">{num(Math.min(twist.rl300, twist.rl600, twist.rl1000), locale, 1, 1)} dB</dd>
                   <dt className="text-muted">{t("att")}</dt>
                   <dd className="text-right tabular">{num(twist.att, locale, 2, 2)} dB/m</dd>
                   {twist.cw != null ? (
@@ -199,7 +190,7 @@ export default async function WrPage({ params }: Props) {
               </h3>
               {seamless && !isOnRequest(seamless) ? (
                 <dl className="mt-4 grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 text-sm">
-                  <dt className="text-muted">{t("vswr600")}</dt>
+                  <dt className="text-muted">{t("vswrMax")}</dt>
                   <dd className="text-right tabular">{num(seamless.vswr600!, locale, 2, 2)}</dd>
                   <dt className="text-muted">{t("att")}</dt>
                   <dd className="text-right tabular">{num(seamless.att!, locale, 2, 2)} dB/m</dd>
@@ -216,8 +207,8 @@ export default async function WrPage({ params }: Props) {
               </ShopLink>
             </div>
           </div>
-          <p className="mt-4 text-sm text-muted">{t("indicative")}</p>
-          <Link href={{ pathname: "/prodotti", hash: "tabelle" }} className="mt-6 inline-flex min-h-11 items-center gap-2 font-medium underline decoration-accent underline-offset-4 hover:text-accent">
+          <p className="mt-4 text-sm text-muted">{t("stdNote")}</p>
+          <Link href={{ pathname: "/prodotti/[famiglia]", params: { famiglia: familySlug(twistable, locale) }, hash: "tabelle" }} className="mt-6 inline-flex min-h-11 items-center gap-2 font-medium underline decoration-accent underline-offset-4 hover:text-accent">
             {t("tablesLink")}
             <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
           </Link>

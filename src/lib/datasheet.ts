@@ -1,12 +1,15 @@
 /**
  * Datasheet PDF del pezzo configurato (A4 verticale, 1 pagina), generato nel browser (29/11/2026).
  *
- * Struttura (ispirata a quella di APEX, vedi APEX-DATASHEET-NOTE.md, ma con grafica e testi nostri):
+ * Struttura (grafica e testi nostri):
  *  1. intestazione: logo, «DATASHEET», nome del prodotto, codice di configurazione, numero e data;
- *  2. vista 3D grande (lib/part3d.ts → renderSheetView), con FLANGIA 1 / FLANGIA 2 indicate da
- *     etichette e linee di richiamo e le quote reali della configurazione;
+ *  2. vista 3D grande e generica (lib/part3d.ts → renderSheetView), con FLANGIA 1 / FLANGIA 2 indicate da
+ *     etichette e linee di richiamo (solo la sigla);
  *  3. «Configurazione» e «Dati tecnici» affiancati: solo righe con un valore reale (lib/datasheet-fields.ts);
- *  4. una sola frase fissa in piccolo e piè di pagina con i dati dell'azienda.
+ *  4. le frasi fisse in piccolo e piè di pagina con i dati dell'azienda.
+ * Decisione del titolare (04/12/2026): NESSUNA quota del pezzo nel PDF (niente a × b, parete, misure
+ * delle flange, disegni quotati). Le uniche misure sono i valori richiesti dal cliente nel configuratore.
+ * In fondo: «Quote e tolleranze vengono indicate nel preventivo», anche nella lingua del sito.
  * Niente vista in sezione (tolta su richiesta del titolare) e nessun segnaposto per i dati mancanti.
  *
  * La pagina è composta in SVG e convertita in immagine ad alta risoluzione: funziona in tutte le lingue
@@ -17,8 +20,10 @@ import { PRINT } from "@/data/brand";
 import type { SheetData, SheetRow } from "./datasheet-fields";
 import type { SheetView } from "./part3d";
 
-/** L'unica frase fissa del datasheet (regola del titolare, 29/11/2026). */
+/** Frase fissa del datasheet (regola del titolare, 29/11/2026). */
 export const SHEET_NOTE = "Dati riferiti alla configurazione standard. Valori definitivi confermati in offerta.";
+/** Frase sulle quote (decisione del titolare, 04/12/2026): sempre in italiano, più la lingua del sito se diversa. */
+export const QUOTE_NOTE_IT = "Quote e tolleranze vengono indicate nel preventivo.";
 
 export type SheetInput = {
   code: string;
@@ -29,6 +34,8 @@ export type SheetInput = {
   /** etichette delle flange con la sigla ufficiale, es. ["FLANGIA 1 · IEC-UBR 100", …] */
   flangeLabels: [string, string | null];
   view: SheetView | null;
+  /** «Quote e tolleranze vengono indicate nel preventivo» nella lingua del sito (messages → common.quoteNota) */
+  quoteNote?: string;
   company: { legalName: string; site: string; vat: string; address: string; contact: string };
 };
 
@@ -108,15 +115,7 @@ export function datasheetSvg(i: SheetInput): string {
     o.push(`<image x="${vx}" y="${vy}" width="${vw}" height="${vh}" clip-path="url(#vclip)" preserveAspectRatio="xMidYMid slice" xlink:href="${v.image}" href="${v.image}"/>`);
     const X = (p: { x: number }) => vx + p.x * vw;
     const Y = (p: { y: number }) => vy + p.y * vh;
-    // quote reali (lunghezza, gambe, angolo)
-    for (const [a, b] of v.dims.lines) o.push(`<line x1="${X(a).toFixed(2)}" y1="${Y(a).toFixed(2)}" x2="${X(b).toFixed(2)}" y2="${Y(b).toFixed(2)}" stroke="${P.accent}" stroke-width="0.7"/>`);
-    for (const l of v.dims.labels) {
-      const lw = approxW(l.text, 7, true) + 10;
-      const x = Math.min(Math.max(X(l) - lw / 2, vx + 4), vx + vw - lw - 4);
-      const y = Math.min(Math.max(Y(l) - 7, vy + 4), vy + vh - 18);
-      o.push(`<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${lw.toFixed(2)}" height="14" rx="7" fill="#ffffff" stroke="${P.accent}" stroke-width="0.7"/>`);
-      text(x + lw / 2, y + 9.8, l.text, { size: 7, weight: 700, fill: P.accent, anchor: "middle", mono: true });
-    }
+    // nessuna quota sulla vista: solo le etichette delle flange
     // FLANGIA 1 / FLANGIA 2: etichetta nella fascia alta della vista, linea di richiamo fino alla flangia
     const tags = ([0, 1] as const)
       .map((k) => ({ k, p: v.flanges[k], label: i.flangeLabels[k] }))
@@ -175,6 +174,8 @@ export function datasheetSvg(i: SheetInput): string {
 
   /* ------------------------------------------------------------ piè di pagina */
   const fy = H - 64;
+  const quote = i.quoteNote && i.quoteNote.trim() !== QUOTE_NOTE_IT ? `${QUOTE_NOTE_IT} / ${i.quoteNote.trim()}` : QUOTE_NOTE_IT;
+  text(M, fy - 19, quote, { size: 6.4, weight: 600, fill: NAVY });
   text(M, fy - 10, SHEET_NOTE, { size: 6.4, fill: P.muted });
   o.push(`<rect x="0" y="${fy}" width="${W}" height="${H - fy}" fill="${NAVY}"/>`);
   o.push(`<rect x="0" y="${fy}" width="${W}" height="2" fill="${P.accent}"/>`);

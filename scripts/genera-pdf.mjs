@@ -7,7 +7,7 @@
  *   public/download/indice.json
  * Le flange con dubbi aperti (src/3d/verificati.ts) NON vengono pubblicate in produzione: i loro PDF si
  * generano solo nelle anteprime, per il confronto. Prodotti e altre flange: nessun PDF.
- * Gira in prebuild (anche su Vercel). I render 3D sono in src/3d/disegno/render (npm run genera:render-pdf).
+ * NON gira più in prebuild e non pubblica niente: uso interno. I render 3D sono in src/3d/disegno/render (npm run genera:render-pdf).
  *
  * Uso: npm run genera:pdf [-- --strict]
  */
@@ -18,8 +18,10 @@ import { pathToFileURL } from "node:url";
 import QRCode from "qrcode";
 
 const ROOT = process.cwd();
-const OUT = join(ROOT, "public", "download");
-const PREV = join(ROOT, "public", "dev", "anteprime-pdf");
+// Decisione del titolare (05/12/2026): sul sito NON si scarica nessun disegno o scheda con le quote.
+// Questi PDF restano uno strumento INTERNO (controllo dei nostri disegni): escono in test-output/, mai in public/.
+const OUT = join(ROOT, "test-output", "pdf-interni");
+const PREV = join(ROOT, "test-output", "pdf-interni", "anteprime");
 const TMP = join(ROOT, "test-output", "3d-pdf");
 const STRICT = process.argv.includes("--strict");
 const PRODUZIONE = process.env.VERCEL_ENV === "production";

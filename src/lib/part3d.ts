@@ -4,15 +4,15 @@
  *
  * Unità: millimetri. Un unico motore "sweep": la sezione (rettangolo della guida) segue la linea
  * mediana del tipo di pezzo — dritto, curva nel piano E o H, twist, disassato a S — con le flange
- * forate alle estremità. Proporzioni: dimensioni interne a × b standard EIA, parete rigida
- * indicativa, quote della tabella TLFX per la flessibile. Il disegno definitivo arriva con il preventivo.
+ * forate alle estremità. È un modello GENERICO: le proporzioni sono credibili ma nel 3D non compare
+ * nessuna quota (decisione del titolare, 04/12/2026). Quote e tolleranze le indica l'ufficio nel preventivo.
  */
 import * as THREE from "three";
 import { ambienteSenzaBlocchi, entro } from "@/3d/ambiente";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { DIM_BY_WR, SIZE_BY_WR, rigidOuter } from "@/data/waveguides";
 import { BRASS } from "@/data/brand";
-import { flangeById, flangeFits, flangeGrooves, flangeHoles, flangeOutline, flangesFor, type FlangeDef } from "@/data/flanges";
+import { flangeById, flangeFits, flangeGrooves, flangeHoles, flangeOutline, type FlangeDef } from "@/data/flanges";
 import { visualBendRadius } from "@/data/configurator/defaults";
 import { isFlexible, type Finish, type PartSpec } from "@/data/configurator/types";
 
@@ -22,7 +22,7 @@ type Segment = { len: number; at: (d: number) => Frame; step: number };
 
 /** Limite di triangoli per pezzo (telefoni compresi). */
 export const TRIANGLE_BUDGET = 60000;
-/** Lunghezza massima modellata: oltre si modella questa (quote e codice restano quelli scelti). */
+/** Lunghezza massima modellata: oltre si modella questa (il codice resta quello scelto). */
 const MAX_MODEL_MM = 3000;
 
 /* ------------------------------------------------------------------ misure */
@@ -212,15 +212,34 @@ function sweep(at: (d: number) => Frame, rings: Ring[], k: number, inward = fals
 
 /* ----------------------------------------------------------------- flangia */
 
-/** Flangia da disegnare: quella scelta se esiste per la misura, altrimenti la consigliata (o una quadrata generica). */
-export function flangeFor(spec: PartSpec, id: string, wr = spec.wr): FlangeDef {
-  const chosen = flangeById(id);
-  if (chosen && flangeFits(id, wr)) return chosen;
-  const first = flangesFor(wr)[0];
-  if (first) return first;
-  const s = SIZE_BY_WR.get(spec.wr) ?? SIZE_BY_WR.get("WR-90")!;
-  const A = Math.round(s.a * 1.8);
+const pos = (v: number | undefined | null): v is number => typeof v === "number" && Number.isFinite(v) && v > 0;
+
+/** Flangia generica, proporzionata alla guida: piastra quadrata piana con 4 fori. */
+function genericFlange(a: number, b: number): FlangeDef {
+  const A = Math.round(Math.max(a * 1.8, b * 2.6, 16));
   return { id: "generic", label: "", family: "IEC", style: "plain", shape: "square", A, E: A * 0.39, F: A * 0.37, hole: A * 0.1, C: Math.max(3, A * 0.1), holes: 4 };
+}
+
+/**
+ * Completa una flangia a cui manca qualche misura (spessore 0, lato o interassi assenti) con valori
+ * proporzionati alla guida: il 3D si disegna sempre, senza errori. Se manca il lato si usa la generica.
+ */
+function usableFlange(def: FlangeDef, a: number, b: number): FlangeDef {
+  if (pos(def.A) && pos(def.C) && pos(def.E) && pos(def.hole) && (def.shape !== "rect" || (pos(def.B) && pos(def.G) && pos(def.H)))) return def;
+  const g = genericFlange(a, b);
+  if (!pos(def.A) || !pos(def.E) || (def.shape === "rect" && !(pos(def.B) && pos(def.G) && pos(def.H)))) return { ...g, id: def.id, label: def.label, family: def.family, style: def.style };
+  return { ...def, C: pos(def.C) ? def.C : Math.max(3, def.A * 0.1), hole: pos(def.hole) ? def.hole : def.A * 0.1 };
+}
+
+/**
+ * Flangia da disegnare: quella scelta se è della misura; per «Altra flangia», per una sigla che non
+ * conosciamo o per una flangia senza misure, una flangia generica proporzionata alla guida.
+ */
+export function flangeFor(spec: PartSpec, id: string, wr = spec.wr): FlangeDef {
+  const s = SIZE_BY_WR.get(wr) ?? SIZE_BY_WR.get(spec.wr) ?? SIZE_BY_WR.get("WR-90")!;
+  const chosen = flangeById(id);
+  if (chosen && flangeFits(id, wr)) return usableFlange(chosen, s.a, s.b);
+  return genericFlange(s.a, s.b);
 }
 
 function rectPath<T extends THREE.Path>(path: T, w: number, h: number, r: number, k = 4): T {
@@ -397,13 +416,17 @@ function corrugationBump(repeat: number): THREE.CanvasTexture {
 export type BuildOptions = {
   /** flessibili senza guaina scelta: la guaina c'è lo stesso, nascosta, e compare solo nella vista esplosa */
   ghostJacket?: boolean;
-  /** solo la flangia 1 con un accessorio davanti (copertura TCF o guarnizione TLG) */
+  /** solo la flangia 1 con un accessorio davanti (copertura, guarnizione, shim) oppure la transizione guida-cavo */
   accessory?: Accessory;
 };
-/** Accessorio da mostrare sulla flangia: quote in mm da data/catalogo-ditta.ts. */
+/** Accessorio da mostrare sulla flangia (proporzioni da data/catalogo-ditta.ts, mai mostrate come quote). */
 export type Accessory =
   | { kind: "cover"; w: number; h: number; height: number; wall: number; r: number }
-  | { kind: "gasket"; w: number; h: number; section: number };
+  | { kind: "gasket"; w: number; h: number; section: number }
+  /** lamierino sottile con la sagoma della flangia */
+  | { kind: "shim" }
+  /** transizione guida-cavo: tronchetto chiuso con il connettore coassiale sul lato largo */
+  | { kind: "coax" };
 export type PartInfo = {
   group: THREE.Group;
   triangles: number;
@@ -432,7 +455,7 @@ function coverGeometry(a: Extract<Accessory, { kind: "cover" }>): THREE.BufferGe
 }
 
 /** Flangia 1 da sola con l'accessorio davanti alla faccia di accoppiamento (che guarda verso -z). */
-function buildAccessory(spec: PartSpec, acc: Accessory): PartInfo {
+function buildAccessory(spec: PartSpec, acc: Exclude<Accessory, { kind: "coax" }>): PartInfo {
   const size = sizeOf(spec);
   const mats = materials(spec);
   const def = flangeFor(spec, spec.f1);
@@ -458,6 +481,13 @@ function buildAccessory(spec: PartSpec, acc: Accessory): PartInfo {
     mesh = new THREE.Mesh(coverGeometry(acc), new THREE.MeshPhysicalMaterial({ color: new THREE.Color("#1f63c4"), metalness: 0, roughness: 0.48, clearcoat: 0.25, side: THREE.DoubleSide, name: "LDPE" }));
     mesh.position.z = -acc.wall - 0.3;
     mesh.name = "Copertura";
+  } else if (acc.kind === "shim") {
+    // lamierino: stessa sagoma e stessi fori della flangia, sottile (spessore solo indicativo)
+    const thin = Math.max(0.5, Math.min(1, Math.max(w, h) * 0.012));
+    const shimGeo = flangeGeometry({ ...def, style: "plain", C: thin }, size.s.a, size.s.b);
+    mesh = new THREE.Mesh(shimGeo.plate, new THREE.MeshPhysicalMaterial({ color: new THREE.Color("#c9cdd1"), metalness: 1, roughness: 0.24, side: THREE.DoubleSide, name: "Acciaio" }));
+    mesh.position.z = -thin - 0.3;
+    mesh.name = "Shim";
   } else {
     const pts = rectPoints(acc.w, acc.h, Math.min(acc.w, acc.h) * 0.17, 6).map(([x, y]) => new V3(x, y, 0));
     mesh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true, "centripetal"), 120, acc.section / 2, 10, true), mats.rubber);
@@ -484,7 +514,8 @@ function buildAccessory(spec: PartSpec, acc: Accessory): PartInfo {
 }
 
 export function buildPart(spec: PartSpec, opts: BuildOptions = {}): PartInfo {
-  if (opts.accessory) return buildAccessory(spec, opts.accessory);
+  if (opts.accessory && opts.accessory.kind !== "coax") return buildAccessory(spec, opts.accessory);
+  const coax = opts.accessory?.kind === "coax";
   const size = sizeOf(spec);
   const mats = materials(spec);
   const segs = pathFor(spec);
@@ -633,6 +664,31 @@ export function buildPart(spec: PartSpec, opts: BuildOptions = {}): PartInfo {
     }
     flangeGroup(defs[1], endF, true, "Flangia 2");
   }
+  if (coax) {
+    // connettore coassiale sul lato largo, verso il fondo chiuso: base quadrata, corpo filettato e foro del contatto
+    const m = at(total * 0.62);
+    const side = Math.min(25, size.rigid.w * 1.1, total * 0.5);
+    const r = side * 0.32;
+    const baseT = Math.max(2, side * 0.12);
+    const hgt = side * 0.7;
+    const conn = new THREE.Group();
+    conn.name = "Connettore";
+    const base = new THREE.Mesh(new THREE.BoxGeometry(side, baseT, side), mats.flange);
+    base.position.y = baseT / 2;
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(r, r, hgt, 32), mats.flange);
+    barrel.position.y = baseT + hgt / 2;
+    const bore = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.62, r * 0.62, 0.6, 24), mats.rubber);
+    bore.position.y = baseT + hgt + 0.05;
+    for (const part of [base, barrel]) part.castShadow = true;
+    conn.add(base, barrel, bore);
+    conn.position.copy(m.p).addScaledVector(m.v, size.rigid.h / 2);
+    conn.quaternion.setFromUnitVectors(new V3(0, 1, 0), m.v.clone().normalize());
+    conn.userData.axis = m.v.clone().normalize();
+    conn.userData.dist = side * 0.9 + 6;
+    conn.userData.kind = "accessory";
+    conn.userData.tagAbove = true;
+    group.add(conn);
+  }
   if (spec.type === "pressure") {
     // ingresso dell'aria a metà del tronchetto
     const m = at(total / 2);
@@ -683,52 +739,6 @@ export function disposeGroup(group: THREE.Object3D) {
   });
 }
 
-/* -------------------------------------------------------------------- quote */
-
-export type DimLabel = { text: string; at: THREE.Vector3 };
-
-/**
- * Quote disegnate nel 3D, nelle coordinate del modello. Pezzi dritti (flessibili, twist, disassati):
- * la lunghezza L è quotata a terra, davanti al pezzo, con le linee di riferimento dalle facce delle
- * flange. Curve: L1, L2 e angolo di fianco al pezzo.
- */
-export function dimLabels(spec: PartSpec, info: PartInfo, fmt: (v: number) => string): { labels: DimLabel[]; lines: [THREE.Vector3, THREE.Vector3][] } {
-  const { at, total } = sampler(pathFor(spec));
-  const off = Math.max(info.size.outerW, info.size.outerH) * 1.4 + 6;
-  const labels: DimLabel[] = [];
-  const lines: [THREE.Vector3, THREE.Vector3][] = [];
-  if (spec.type === "bend") {
-    const reach = Math.max(...info.flanges.map((d) => (spec.plane === "H" ? flangeOutline(d).h : flangeOutline(d).w))) / 2 + 8;
-    const side = (f: Frame) => f.p.clone().addScaledVector(spec.plane === "H" ? f.v : f.u, reach);
-    const l1 = spec.leg1 ?? 100;
-    const R = visualBendRadius(spec);
-    const arcLen = R * THREE.MathUtils.degToRad(spec.angle ?? 90);
-    const a = at(0), b = at(l1), c = at(l1 + arcLen), d = at(total);
-    lines.push([side(a), side(b)], [side(c), side(d)], [a.p.clone(), side(a)], [d.p.clone(), side(d)]);
-    labels.push({ text: `L1 = ${fmt(l1)} mm`, at: side(at(l1 / 2)) });
-    labels.push({ text: `L2 = ${fmt(spec.leg2 ?? 100)} mm`, at: side(at(l1 + arcLen + (spec.leg2 ?? 100) / 2)) });
-    const mid = at(l1 + arcLen / 2);
-    labels.push({ text: `${fmt(spec.angle ?? 90)}°${spec.radius ? ` · R ${fmt(spec.radius)}` : ""}`, at: mid.p.clone().addScaledVector(spec.plane === "H" ? mid.u : mid.v, -off) });
-    return { labels, lines };
-  }
-  const a = at(0), b = at(total);
-  const y = info.box.min.y + 0.3;
-  const margin = Math.max(8, (info.box.max.x - info.box.min.x) * 0.28);
-  const x = info.box.max.x + margin;
-  const tick = margin * 0.3;
-  const pa = new V3(x, y, a.p.z), pb = new V3(x, y, b.p.z);
-  lines.push([pa, pb]);
-  for (const p of [pa, pb]) {
-    lines.push([new V3(info.box.max.x - margin * 0.4, y, p.z), new V3(x + tick, y, p.z)]);
-    lines.push([new V3(x - tick, y, p.z - tick), new V3(x + tick, y, p.z + tick)]);
-  }
-  labels.push({ text: `L = ${fmt(spec.length ?? 0)} mm`, at: pa.clone().lerp(pb, 0.5) });
-  const m = at(total / 2);
-  if (spec.type === "twist") labels.push({ text: `${fmt(spec.rotation ?? 90)}° ${spec.direction === "ccw" ? "↺" : "↻"}`, at: m.p.clone().add(new V3(0, off, 0)) });
-  if (spec.type === "offset") labels.push({ text: `X = ${fmt(spec.offset ?? 0)} mm`, at: b.p.clone().addScaledVector(spec.plane === "H" ? b.u : b.v, -off) });
-  return { labels, lines };
-}
-
 /* ------------------------------------------------------------------ viewer */
 
 export type ViewPreset = "iso" | "front" | "side";
@@ -740,14 +750,11 @@ export type ViewerOptions = {
   autoRotate?: boolean;
   /** ombra morbida a terra */
   shadow?: boolean;
-  /** quote visibili dall'inizio */
-  dims?: boolean;
   labels?: ViewerLabels;
 };
 export type Viewer = {
   setSpec: (spec: PartSpec, labels?: ViewerLabels, accessory?: Accessory | null) => void;
   setView: (v: ViewPreset) => void;
-  setDims: (on: boolean) => void;
   setExploded: (on: boolean) => void;
   /** inquadra tutto il pezzo oppure una flangia da vicino */
   setFocus: (f: ViewFocus) => void;
@@ -784,7 +791,7 @@ function studioScene(): THREE.Scene {
   return s;
 }
 
-export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (v: number) => string, opts: ViewerOptions = {}): Promise<Viewer> {
+export async function mountViewer(container: HTMLElement, spec: PartSpec, opts: ViewerOptions = {}): Promise<Viewer> {
   const [{ OrbitControls }, { CSS2DRenderer, CSS2DObject }] = await Promise.all([
     import("three/examples/jsm/controls/OrbitControls.js"),
     import("three/examples/jsm/renderers/CSS2DRenderer.js"),
@@ -842,7 +849,6 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (
   let currentSpec = spec;
   let labels = opts.labels;
   let accessory: Accessory | null = null;
-  let dims = Boolean(opts.dims);
   let exploded = 0;
   let explodedTarget = 0;
   let focus: ViewFocus = "all";
@@ -853,7 +859,6 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (
   let lastRadius = 0;
   /** oggetti che si spostano nell'esploso: flange, guaina e le loro etichette */
   let movers: THREE.Object3D[] = [];
-  let dimGroup: THREE.Group | null = null;
   let explodedTags: HTMLElement[] = [];
   /** etichette FLANGIA 1 / FLANGIA 2 da ridisegnare nella foto del datasheet (le CSS2D non sono nel canvas) */
   let snapTags: { obj: THREE.Object3D; title: string; code: string }[] = [];
@@ -916,7 +921,7 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (
     Object.assign(camAnim, { from: camera.position.clone(), to: p.pos, tFrom: controls.target.clone(), tTo: p.target, start: performance.now(), ms, active: true });
   };
 
-  /* --------------------------------------------------- etichette e quote */
+  /* ------------------------------------------- etichette (mai quote o misure) */
   const line = (pts: THREE.Vector3[], opacity = 1) =>
     new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: accent, transparent: opacity < 1, opacity }));
   const tag = (title: string, code: string, cls = "") => {
@@ -938,7 +943,6 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (
     movers = info.group.children.filter((c) => c.userData.axis);
     explodedTags = [];
     snapTags = [];
-    dimGroup = null;
     if (labels) {
       // FLANGIA 1 / FLANGIA 2 con la sigla scelta, ancorate sopra ogni flangia
       ([0, 1] as const).forEach((i) => {
@@ -972,8 +976,9 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (
       if (accMesh && labels.accessory) {
         const ab = new THREE.Box3().setFromObject(accMesh);
         const obj = new CSS2DObject(tag(labels.accessory, labels.accessoryCode ?? ""));
-        obj.center.set(0.5, 0);
-        obj.position.set(0, ab.min.y - info.group.position.y - 4, accMesh.position.z);
+        const above = Boolean(accMesh.userData.tagAbove);
+        obj.center.set(0.5, above ? 1 : 0);
+        obj.position.set(accMesh.position.x, above ? ab.max.y - info.group.position.y + 4 : ab.min.y - info.group.position.y - 4, accMesh.position.z);
         const anchor = new THREE.Group();
         anchor.userData = { axis: accMesh.userData.axis, dist: accMesh.userData.dist, rest: accMesh.userData.rest, kind: "tag" };
         anchor.add(obj);
@@ -1003,21 +1008,6 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (
         explodedTags.push(el);
       }
     }
-    if (currentSpec.type !== "custom" && !accessory) {
-      // quota della lunghezza, disegnata nel 3D
-      dimGroup = new THREE.Group();
-      const d = dimLabels(currentSpec, info, fmt);
-      for (const [a, b] of d.lines) dimGroup.add(line([a, b]));
-      for (const l of d.labels) {
-        const el = document.createElement("span");
-        el.textContent = l.text;
-        el.className = "part3d-dim";
-        const obj = new CSS2DObject(el);
-        obj.position.copy(l.at);
-        dimGroup.add(obj);
-      }
-      info.group.add(dimGroup);
-    }
     applyExplode();
   };
   /** Toglie dal DOM le etichette di un pezzo che esce di scena. */
@@ -1036,11 +1026,6 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (
       }
     }
     for (const el of explodedTags) el.style.opacity = String(Math.max(0, Math.min(1, exploded * 2 - 0.6)));
-    if (dimGroup) {
-      const show = dims && exploded < 0.05 && focus === "all";
-      dimGroup.visible = show;
-      dimGroup.traverse((o) => o instanceof CSS2DObject && (o.element.style.visibility = show ? "" : "hidden"));
-    }
   };
 
   /* -------------------------------------------------------------- ciclo */
@@ -1197,11 +1182,6 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, fmt: (
       view = v;
       focus = "all";
       placeCamera(false);
-      tick();
-    },
-    setDims: (on) => {
-      dims = on;
-      applyExplode();
       tick();
     },
     setExploded: (on) => {
@@ -1443,17 +1423,15 @@ export type SheetView = {
   height: number;
   /** punto d'attacco delle etichette FLANGIA 1 / FLANGIA 2 (sopra il centro di ogni flangia); null = assente */
   flanges: [SheetPoint | null, SheetPoint | null];
-  /** quote reali della configurazione (lunghezza, gambe, angolo), già proiettate */
-  dims: { lines: [SheetPoint, SheetPoint][]; labels: (SheetPoint & { text: string })[] };
 };
 
 /**
  * Render del pezzo per il datasheet (29/11/2026): fuori schermo, ad alta risoluzione, con luci da studio
  * morbide, metallo e finitura scelti (stessi materiali del configuratore), ombra leggera a terra, sfondo
- * grigio chiarissimo e inquadratura di 3/4 che mostra entrambe le flange. Le etichette e le quote NON
- * sono nell'immagine: si restituiscono le posizioni, il datasheet le disegna in vettoriale.
+ * grigio chiarissimo e inquadratura di 3/4 che mostra entrambe le flange. Le etichette delle flange NON
+ * sono nell'immagine: si restituiscono le posizioni, il datasheet le disegna in vettoriale. Nessuna quota.
  */
-export async function renderSheetView(spec: PartSpec, fmt: (v: number) => string, width = 2400, height = 1120): Promise<SheetView> {
+export async function renderSheetView(spec: PartSpec, width = 2400, height = 1120): Promise<SheetView> {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1);
   renderer.debug.checkShaderErrors = false;
@@ -1541,9 +1519,6 @@ export async function renderSheetView(spec: PartSpec, fmt: (v: number) => string
     const c = fb.getCenter(new V3());
     return proj(new V3(c.x, fb.max.y, c.z));
   }) as [SheetPoint | null, SheetPoint | null];
-  const d = spec.type === "custom" ? { labels: [], lines: [] } : dimLabels(spec, info, fmt);
-  const w = (p: THREE.Vector3) => p.clone().add(info.group.position);
-  const dims = { lines: d.lines.map(([a, b]) => [proj(w(a)), proj(w(b))] as [SheetPoint, SheetPoint]), labels: d.labels.map((l) => ({ ...proj(w(l.at)), text: l.text })) };
 
   disposeGroup(info.group);
   ground.geometry.dispose();
@@ -1553,5 +1528,5 @@ export async function renderSheetView(spec: PartSpec, fmt: (v: number) => string
   pmrem.dispose();
   renderer.dispose();
   renderer.forceContextLoss();
-  return { image, width, height, flanges, dims };
+  return { image, width, height, flanges };
 }

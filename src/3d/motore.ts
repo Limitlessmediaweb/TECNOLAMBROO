@@ -19,6 +19,12 @@ import { CATALOGO } from "./dati";
 import { aspettoZone, creaMateriali } from "./materiali";
 import { costruisciModello, liberaModello } from "./modello";
 import { disegnaQuota } from "./quote";
+
+/**
+ * Decisione del titolare (05/12/2026): sul sito il 3D è generico e NON mostra nessuna quota.
+ * Il codice delle quote resta per i disegni interni; qui è spento per tutti i visori e le fotografie.
+ */
+const QUOTE_NEL_3D: boolean = false;
 import type { Catalogo, Modello, Vista } from "./tipi";
 
 const V3 = THREE.Vector3;
@@ -325,7 +331,7 @@ function creaMotore(cat: Catalogo) {
       }
     }
     const sfera = box.getBoundingSphere(new THREE.Sphere());
-    if (s.quote) {
+    if (QUOTE_NEL_3D && s.quote) {
       const f = sfera.radius * 0.05;
       const punti: number[] = [];
       const dpr = pixelRatio();

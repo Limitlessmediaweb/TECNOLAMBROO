@@ -9,8 +9,7 @@ import { BEND_ANGLES, TREATMENT_LIST, TWIST_ROTATIONS, TYPE_DEF, finishInOf, has
 import { defaultSpec, specFromParams, specToParams } from "@/data/configurator/defaults";
 import { SHOW_TBC, catalogFlanges, catalogProduct, catalogSizes, defaultFlanges, firstSize, flangeAllowed, transitionPartners, typeInCatalog } from "@/data/catalogo";
 import { FREE_LENGTH, SIZES, SIZE_BY_WR, bestSizeFor, iecNumber, num, range, sizesFor, standardLengths } from "@/data/waveguides";
-import { OTHER_FLANGE, flangeById, flangeLabel, flangeOutline, type FlangeDef } from "@/data/flanges";
-import { siglaVerificata } from "@/3d/verificati";
+import { OTHER_FLANGE, flangeLabel } from "@/data/flanges";
 import { specValid } from "@/lib/part";
 import { addItem } from "@/lib/request";
 import { saveItemFiles } from "@/lib/request-files";
@@ -185,6 +184,9 @@ function TypeGlyph({ tile }: { tile: TileKey }) {
 
 export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   const t = useT("premium");
+  const tCommon = useT("common");
+  /** «Quote e tolleranze vengono indicate nel preventivo»: sul sito non si mostra nessuna quota */
+  const quoteNota = tCommon("quoteNota");
   const locale = useClientLocale();
   const uid = useId();
   const text = usePartText();
@@ -364,11 +366,20 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   // accessorio: si vede montato sulla sua flangia
   const accFlange = cover ? `${cover.fits[0]}${iecNumber(SIZE_BY_WR.get(cover.wr)!)}` : (gasket?.flange ?? shim?.flange ?? coax?.flange);
   const accWr = cover?.wr ?? gasket?.wr ?? shim?.wr ?? coax?.wr;
-  const stageSpec = useMemo<PartSpec>(() => (accFlange && accWr ? { ...defaultSpec("twist", accWr), f1: accFlange, f2: accFlange, finish: "bright" } : spec), [accFlange, accWr, spec]);
+  const coaxAl = coax?.material === "al";
+  const stageSpec = useMemo<PartSpec>(() => {
+    if (!accFlange || !accWr) return spec;
+    // transizione guida-cavo: tronchetto chiuso con una flangia (il connettore lo aggiunge il motore 3D)
+    if (acc === "coax") return { ...defaultSpec("termination", accWr), f1: accFlange, f2: accFlange, length: Math.round(Math.max(45, (SIZE_BY_WR.get(accWr)?.a ?? 23) * 2.2)), finish: coaxAl ? "raw" : "bright", material: coaxAl ? "al" : undefined };
+    return { ...defaultSpec("twist", accWr), f1: accFlange, f2: accFlange, finish: "bright" };
+  }, [acc, accFlange, accWr, coaxAl, spec]);
+  /** accessorio nel 3D: le misure servono solo alle proporzioni del modello, non si mostrano mai */
   const accessory = useMemo<Accessory | null>(() => {
     const c = acc === "cover" ? COVERS.find((x) => x.code === accCode) : undefined;
     const g = acc === "gasket" ? GASKETS.find((x) => x.code === accCode) : undefined;
-    return c ? { kind: "cover", w: c.w, h: c.h, height: c.height, wall: c.wall, r: c.r } : g ? { kind: "gasket", w: g.w, h: g.h, section: g.section } : null;
+    if (c) return { kind: "cover", w: c.w, h: c.h, height: c.height, wall: c.wall, r: c.r };
+    if (g) return { kind: "gasket", w: g.w, h: g.h, section: g.section };
+    return acc === "shim" ? { kind: "shim" } : acc === "coax" ? { kind: "coax" } : null;
   }, [acc, accCode]);
   const accTag = acc && acc !== "castbend" ? t(`acc.${acc}.tag`) : undefined;
   const accFlangeName = accFlange ? flangeLabel(accFlange) : "";
@@ -492,15 +503,10 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
     );
   };
 
-  /** 3D (e vista nel PDF) solo se tutte le flange del pezzo vengono dai nostri disegni verificati */
-  const flangeOk = (id: string | undefined) => Boolean(id && id !== OTHER_FLANGE && siglaVerificata(flangeById(id)?.label));
-  const show3d = !acc && flangeOk(spec.f1) && (!hasFlange2(spec.type) || flangeOk(spec.f2));
-  const flangeDesc = (f: FlangeDef) => {
-    // quote solo dai nostri disegni verificati; per le altre flange: sigla e compatibilità
-    if (!siglaVerificata(f.label)) return t("flange.compat", { size: size.wr });
-    const { w, h } = flangeOutline(f);
-    return f.shape === "round" ? t("flange.descRound", { w: mm(w), n: f.holes, c: mm(f.C) }) : t("flange.desc", { w: mm(w), h: mm(h), n: f.holes, d: mm(f.hole), c: mm(f.C) });
-  };
+  /**
+   * Decisione del titolare (04/12/2026): il 3D è acceso per TUTTE le flange e tutti i prodotti (modello
+   * generico) e delle flange si scrivono solo nome, sigla e compatibilità: nessuna quota.
+   */
   /** nessun badge «da confermare» sul sito (decisione 04/12/2026) */
   const tbcBadge = null;
   /** flange del catalogo per questo tipo, misura e lato: consigliate per prime, poi le altre; sotto quelle non previste */
@@ -521,7 +527,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
                 {rec ? badge : null}
               </span>
               <span className="font-mono text-[0.8125rem] font-medium text-primary-ink">{f.label}</span>
-              <span className="text-xs text-muted">{flangeDesc(f)}</span>
+              <span className="text-xs text-muted">{t("flange.compat", { size: sz.wr })}</span>
             </span>
             {dot(value === f.id)}
           </button>
@@ -534,7 +540,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
           {dot(value === OTHER_FLANGE)}
         </button>
         <p className="annot text-muted">{t("flange.source", { size: `${sz.wr} (${sz.iec})` })}</p>
-        {show3d ? null : <p className="annot text-primary-ink">{t("flange.no3d")}</p>}
+        <p className="annot text-muted" data-quote-nota>{quoteNota}</p>
       </div>
     );
   };
@@ -566,9 +572,9 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
       ) : (
         <div role="radiogroup" aria-label={t("steps.item")} className="grid gap-2.5">
           {(acc === "cover"
-            ? COVERS.map((r) => ({ code: r.code, wr: r.wr, fl: r.fits.map((f) => `${f} ${iecNumber(SIZE_BY_WR.get(r.wr)!)}`).join(" / "), desc: t("acc.coverDesc", { w: mm(r.w), h: mm(r.h), t: mm(r.height) }) }))
+            ? COVERS.map((r) => ({ code: r.code, wr: r.wr, fl: r.fits.map((f) => `${f} ${iecNumber(SIZE_BY_WR.get(r.wr)!)}`).join(" / "), desc: t("acc.coverDesc") }))
             : acc === "gasket"
-              ? GASKETS.map((r) => ({ code: r.code, wr: r.wr, fl: flangeLabel(r.flange), desc: t("acc.gasketDesc", { w: mm(r.w), h: mm(r.h), s: mm(r.section) }) }))
+              ? GASKETS.map((r) => ({ code: r.code, wr: r.wr, fl: flangeLabel(r.flange), desc: t("acc.gasketDesc") }))
               : acc === "shim"
                 ? SHIMS.map((r) => ({ code: r.code, wr: r.wr, fl: flangeLabel(r.flange), desc: t("acc.shimDesc") }))
                 : COAX.map((r) => ({ code: r.code, wr: r.wr, fl: flangeLabel(r.flange), desc: t("acc.coaxDesc", { mat: t(`finish.${r.material}`) }) }))
@@ -585,6 +591,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
             </button>
           ))}
           <p className="annot text-muted">{t("acc.other")}</p>
+          <p className="annot text-muted" data-quote-nota>{quoteNota}</p>
         </div>
       ),
     type: (
@@ -649,9 +656,6 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
                   <span className="font-display text-lg font-bold wdth-wide">{s.wr.replace("-", "")}</span>
                   {hot ? badge : null}
                   {product?.status === "tbc" ? tbcBadge : null}
-                </span>
-                <span className="annot tabular text-muted">
-                  {mm(s.a)} × {mm(s.b)} mm
                 </span>
                 <span className="annot tabular text-primary-ink">{range(s.min, s.max, locale)} GHz</span>
                 <span className="annot text-muted">{allowed ? typical : t("catalog.sizeOff")}</span>
@@ -945,7 +949,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
     ),
   };
 
-  /** riga del riepilogo per ogni passo */
+  /** riga del riepilogo per ogni passo (lunghezze e angoli sono i valori richiesti dal cliente) */
   const lengthText =
     geo === "length"
       ? `${mm(spec.length ?? 0)} mm`
@@ -957,7 +961,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   const summary: Record<StepId, string> = {
     item: acc === "castbend" ? `${cast.wr.replace("-", "")} · ${t(`length.plane${cast.plane}`)} · ${t("acc.onRequest")}` : `${code} · ${(accWr ?? "").replace("-", "")} · ${accFlangeName}`,
     type: acc ? t(`acc.${acc}.name`) : t(`types.${tile}.name`),
-    size: size2 ? `${size.wr.replace("-", "")} → ${size2.wr.replace("-", "")}` : `${size.wr.replace("-", "")} · ${mm(size.a)} × ${mm(size.b)} mm · ${range(size.min, size.max, locale)} GHz`,
+    size: size2 ? `${size.wr.replace("-", "")} → ${size2.wr.replace("-", "")}` : `${size.wr.replace("-", "")} · ${size.iec} · ${range(size.min, size.max, locale)} GHz`,
     flange1: f1Name,
     flange2: f2Name,
     length: lengthText,
@@ -980,7 +984,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
         // la vista 3D occupa lo spazio lasciato libero dalle tabelle (A4: 527 pt di larghezza utile)
         const rows = Math.max(data.config.length, data.tech.length + data.tech.filter((r) => r.value.length > 30).length * 0.5);
         const viewPt = Math.max(240, Math.min(380, 600 - 40 - rows * 20));
-        if (show3d) view = await renderSheetView(spec, (v) => num(v, "it", 0, 1), 2400, Math.round((2400 * viewPt) / 527));
+        view = await renderSheetView(spec, 2400, Math.round((2400 * viewPt) / 527));
       } catch {
         // senza WebGL il datasheet esce lo stesso, senza la vista 3D
       }
@@ -992,6 +996,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
         date: drawingDate("it", now),
         flangeLabels: [`FLANGIA 1 / FLANGE 1 · ${f1Name}`, two ? `FLANGIA 2 / FLANGE 2 · ${f2Name}` : null],
         view,
+        quoteNote: quoteNota,
         company: {
           legalName: COMPANY.legalName,
           site: COMPANY_SITE,
@@ -1044,16 +1049,8 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
         {/* ------------------------------------------------- 3D e riepilogo */}
         {/* su telefono il 3D resta fisso sotto la testata mentre si scelgono le opzioni; il riepilogo va in fondo */}
         <div className="grid min-w-0 gap-4 max-lg:contents lg:sticky lg:top-24">
-          {show3d ? (
-            <Stage3D spec={stageSpec} labels={labels} focus={acc ? "all" : focus} code={code} accessory={accessory} api={stage} className="w-full max-lg:sticky max-lg:top-[4.25rem] max-lg:z-20 max-lg:h-[40svh] max-lg:min-h-56 max-lg:shadow-[0_10px_24px_var(--c-shadow)] lg:h-[min(62vh,40rem)]" />
-          ) : (
-            <div className="grid w-full place-items-center border border-line bg-surface-2 p-6 text-center max-lg:min-h-40 lg:h-[min(62vh,40rem)]" data-no3d role="note">
-              <div className="grid max-w-sm gap-2">
-                <p className="font-mono text-sm font-medium break-words">{code}</p>
-                <p className="text-sm text-muted">{t("stage.no3d")}</p>
-              </div>
-            </div>
-          )}
+          {/* 3D sempre acceso: modello generico, senza quote, per ogni prodotto e ogni flangia */}
+          <Stage3D spec={stageSpec} labels={labels} focus={acc ? "all" : focus} code={code} accessory={accessory} api={stage} className="w-full max-lg:sticky max-lg:top-[4.25rem] max-lg:z-20 max-lg:h-[40svh] max-lg:min-h-56 max-lg:shadow-[0_10px_24px_var(--c-shadow)] lg:h-[min(62vh,40rem)]" />
           <section aria-label={t("summary.title")} className="border border-line bg-surface p-4 max-lg:order-last sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
@@ -1083,10 +1080,14 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
               {steps.map((s, i) => (
                 <div key={s} className="flex min-w-0 gap-3">
                   <dt className="w-24 shrink-0 text-muted">{t(`steps.${s}`)}</dt>
-                  <dd className={cn("min-w-0 break-words", (s === "flange1" || s === "flange2") && "font-mono text-[0.8125rem]", i > reached && "text-muted")}>{i > reached ? "—" : summary[s]}</dd>
+                  {/* data-summary="length": l'unica riga con misure, e sono quelle richieste dal cliente */}
+                  <dd data-summary={s} className={cn("min-w-0 break-words", (s === "flange1" || s === "flange2") && "font-mono text-[0.8125rem]", i > reached && "text-muted")}>{i > reached ? "—" : summary[s]}</dd>
                 </div>
               ))}
             </dl>
+            <p className="annot mt-4 border-t border-line pt-3 text-muted" data-quote-nota>
+              {quoteNota}
+            </p>
           </section>
         </div>
 

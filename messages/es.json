@@ -50,11 +50,11 @@
     },
     "shop": {
       "title": "Configure su pieza en guía de ondas | Tecnolambro",
-      "description": "Configure su guía de ondas flexible: tamaño, longitud y bridas, con plano acotado y modelo 3D. Precios a petición, presupuesto en %quoteTime%."
+      "description": "Configure su guía de ondas flexible: tamaño, longitud y bridas, con modelo 3D. Precios a petición, presupuesto en %quoteTime%."
     },
     "tables": {
       "title": "Tablas técnicas de guía de ondas flexible | Tecnolambro",
-      "description": "Pérdida de retorno, VSWR, atenuación, potencia y dimensiones de la guía de ondas flexible torsionable y sin costura, de WR-22 a WR-284."
+      "description": "Pérdida de retorno, VSWR, atenuación y potencia de la guía de ondas flexible torsionable y sin costura, de WR-22 a WR-284."
     },
     "request": {
       "title": "Su solicitud de presupuesto | Tecnolambro",
@@ -124,7 +124,6 @@
     "home": "Inicio",
     "opensNewTab": "(se abre en una pestaña nueva)",
     "photoPlaceholder": "Foto real del taller",
-    "draftNote": "Borrador que debe revisarse antes del lanzamiento.",
     "updated": "Última actualización: {date}",
     "readMore": "Más información",
     "allQuestions": "Todas las preguntas",
@@ -135,12 +134,8 @@
     "hoursWeekend": "%closedDays%: cerrado",
     "missing": "falta: {what}",
     "whatsappLabel": "Escríbanos por WhatsApp",
-    "lengthStdNote": "Medidas estándar que pueden variar ligeramente a criterio de Tecnolambro."
-  },
-  "intro": {
-    "skip": "Saltar",
-    "tagline": "MICROWAVE COMPONENTS · DESDE 1987",
-    "label": "Animación de introducción"
+    "lengthStdNote": "Medidas estándar que pueden variar ligeramente a criterio de Tecnolambro.",
+    "quoteNota": "Las cotas y tolerancias se indican en el presupuesto."
   },
   "hero": {
     "titleA": "Guiamos las microondas",
@@ -189,11 +184,11 @@
           "Se curva en los planos E y H y se tuerce sobre su propio eje",
           "Absorbe vibraciones y dilataciones térmicas",
           "Para cada medida: pérdida de retorno, atenuación y potencia CW y de pico en la tabla torsionable",
-          "Longitudes estándar: 300, 600, 900, 1000 y 1200 mm",
+          "Longitudes estándar o a medida",
           "Prueba del 100 % de las piezas antes del envío, con control eléctrico y dimensional",
           "[DA COMPLETARE – foto/scheda: dimensioni di WR-51 (TLFX-180) e codici TLFX di WR-34 e WR-159]",
           "[DA COMPLETARE – foto/scheda: raggio minimo di curvatura e torsione massima per misura]",
-          "[DA COMPLETARE – foto/scheda: WR-22: vale ancora il limite di lunghezza di 3 piedi?]",
+          "[DA COMPLETARE – foto/scheda: WR-22: vale ancora il limite di lunghezza massima?]",
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
@@ -218,7 +213,7 @@
           "Con funda exterior",
           "Potencias CW de hasta 10 kW",
           "Para cada medida: VSWR, atenuación y potencia en la tabla sin costura",
-          "Longitudes estándar: 300, 600, 900, 1000 y 1200 mm",
+          "Longitudes estándar o a medida",
           "Prueba del 100 % de las piezas antes del envío, con control eléctrico y dimensional",
           "[DA COMPLETARE – foto/scheda: VSWR, attenuazione e potenze di WR-34 e WR-159]",
           "[DA COMPLETARE – foto/scheda: come si piega (piani E e H, torsione) e raggio minimo]",
@@ -248,7 +243,7 @@
           "Diseñados, fabricados y probados en nuestro laboratorio",
           "Mecanizado propio: corte, fresado, torneado, montaje y unión",
           "Prueba del 100 % de las piezas antes del envío, con control eléctrico y dimensional",
-          "Plano acotado y modelo 3D al instante desde el configurador",
+          "Modelo 3D al instante desde el configurador",
           "[DA COMPLETARE – foto/scheda: raggio minimo di curvatura nei piani E e H per ogni misura]",
           "[DA COMPLETARE – foto/scheda: spessore di parete della guida rigida per ogni misura]",
           "[DA COMPLETARE – foto/scheda: VSWR e perdite tipiche]",
@@ -285,7 +280,7 @@
           "Diseñados, fabricados y probados en nuestro laboratorio",
           "Mecanizado propio: corte, fresado, torneado, montaje y unión",
           "Prueba del 100 % de las piezas antes del envío, con control eléctrico y dimensional",
-          "Plano acotado y modelo 3D al instante desde el configurador",
+          "Modelo 3D al instante desde el configurador",
           "[DA COMPLETARE – foto/scheda: lunghezza standard del twist per ogni misura]",
           "[DA COMPLETARE – foto/scheda: spessore di parete della guida rigida per ogni misura]",
           "[DA COMPLETARE – foto/scheda: VSWR e perdite tipiche]",
@@ -314,7 +309,7 @@
           "Diseñados, fabricados y probados en nuestro laboratorio",
           "Mecanizado propio: corte, fresado, torneado, montaje y unión",
           "Prueba del 100 % de las piezas antes del envío, con control eléctrico y dimensional",
-          "Plano acotado y modelo 3D al instante desde el configurador",
+          "Modelo 3D al instante desde el configurador",
           "[DA COMPLETARE – foto/scheda: disassamento minimo e massimo per ogni misura]",
           "[DA COMPLETARE – foto/scheda: spessore di parete della guida rigida per ogni misura]",
           "[DA COMPLETARE – foto/scheda: VSWR e perdite tipiche]",
@@ -399,10 +394,10 @@
       "quoteTitle": "¿Necesita otro tamaño o versión?",
       "quoteBody": "Indíquenos tamaño, longitud, bridas y cantidad: presupuesto en %quoteTime%. Precios a petición: cada presupuesto es personalizado.",
       "shopTitle": "Configure su pieza",
-      "shopBody": "Tamaño, longitud y bridas: plano acotado y modelo 3D al instante, presupuesto en %quoteTime%.",
+      "shopBody": "Tamaño, longitud y bridas: modelo 3D al instante, presupuesto en %quoteTime%.",
       "others": "Otras familias",
       "demoTitle": "La pieza en 3D",
-      "demoBody": "La pieza estándar en WR-90: gírela, consulte las cotas y el plano y, después, personalícela en el configurador.",
+      "demoBody": "La pieza estándar en WR-90: gírela, obsérvela desde todos los lados y, después, personalícela en el configurador.",
       "composeBends": "Configure su codo",
       "composeTwists": "Configure su torsión",
       "composeOffsets": "Configure su desplazamiento",
@@ -432,12 +427,11 @@
     "colSize": "Tamaño",
     "colIec": "IEC",
     "colBand": "Banda",
-    "colInside": "Interior a × b (mm)",
     "cta": "Configurar este tamaño",
     "ctaCustom": "Solicitar una pieza según plano",
     "decrease": "Reducir la frecuencia",
     "increase": "Aumentar la frecuencia",
-    "standardNote": "Bandas según las tablas de Tecnolambro; dimensiones interiores a × b según el estándar EIA.",
+    "standardNote": "Bandas según las tablas de Tecnolambro.",
     "colWg": "WG"
   },
   "process": {
@@ -502,7 +496,7 @@
   },
   "shopSection": {
     "title": "Configure la pieza y solicite el presupuesto.",
-    "body": "Elija tipo, tamaño, longitud y bridas: vea al instante el plano acotado y el modelo 3D. Precios a petición: cada presupuesto es personalizado.",
+    "body": "Elija tipo, tamaño, longitud y bridas: vea al instante el modelo 3D. Precios a petición: cada presupuesto es personalizado.",
     "points": [
       "Presupuesto en %quoteTime%",
       "Plano PDF y modelo 3D descargables",
@@ -518,7 +512,7 @@
     "items": {
       "sizes": {
         "q": "¿Qué tamaños de guía de ondas fabrican?",
-        "a": "Fabricamos {families}. La guía de ondas flexible torsionable y sin costura está disponible en {count} tamaños: {sizes}. Los datos eléctricos y las dimensiones figuran en las tablas técnicas; para su frecuencia exacta, utilice la búsqueda por frecuencia."
+        "a": "Fabricamos {families}. La guía de ondas flexible torsionable y sin costura está disponible en {count} tamaños: {sizes}. Los datos eléctricos figuran en las tablas técnicas; las cotas y tolerancias se indican en el presupuesto. Para su frecuencia exacta, utilice la búsqueda por frecuencia."
       },
       "custom": {
         "q": "¿Fabrican componentes según plano?",
@@ -799,7 +793,7 @@
         {
           "h": "2. Datos que recogemos",
           "p": [
-            "Datos introducidos en la solicitud de presupuesto: empresa, nombre y apellidos, correo electrónico, teléfono (opcional), país, NIF-IVA (opcional), piezas solicitadas con cantidades y notas.",
+            "Datos introducidos en la solicitud de presupuesto: empresa, nombre y apellidos, correo electrónico, teléfono (opcional), país, NIF-IVA (opcional), piezas solicitadas con cantidades y notas. Si lo escribe, también el mensaje libre.",
             "Archivos cargados con la solicitud (planos y modelos en PDF, DWG, DXF, STEP, IGES o STL). Los planos pueden contener datos personales, por ejemplo el nombre del proyectista en el cajetín.",
             "Datos de navegación: dirección IP e información técnica registradas por el servidor por motivos de seguridad y funcionamiento. Solo con su consentimiento, estadísticas agregadas de las visitas, sin cookies (véase el apartado 7).",
             "Junto con la solicitud recibimos la página desde la que se envió y el idioma del sitio. Solo con su consentimiento, y solo si ha llegado al sitio desde un enlace de una campaña (parámetros utm_*, gclid o fbclid en la dirección), recibimos también la página de entrada, el sitio de procedencia y los parámetros de la campaña: nos sirven para saber cómo nos ha encontrado.",
@@ -828,7 +822,7 @@
           "h": "5. Destinatarios de los datos",
           "p": [
             "Los datos son tratados por el personal autorizado de Tecnolambro y, solo cuando es necesario, por proveedores que actúan como encargados del tratamiento: alojamiento del sitio web, servicio de envío del formulario y de correo electrónico, asesores fiscales, transportistas para los envíos.",
-            "Proveedores: Vercel Inc. (alojamiento del sitio y, con su consentimiento, estadísticas agregadas) y Resend (envío de los correos de la solicitud de presupuesto), con sede en Estados Unidos: la transferencia se basa en las cláusulas contractuales tipo aprobadas por la Comisión Europea. Como alternativa a Resend, el envío puede realizarse a través de Aruba S.p.A. (Italia)."
+            "Proveedores: Vercel Inc. (alojamiento del sitio, almacenamiento de los archivos subidos y, con su consentimiento, estadísticas agregadas), con sede en Estados Unidos: la transferencia se basa en las cláusulas contractuales tipo aprobadas por la Comisión Europea. Aruba S.p.A. (Italia): buzones de correo y envío de los correos de la solicitud de presupuesto."
           ]
         },
         {
@@ -980,7 +974,7 @@
     "stockNote": "Material disponible en almacén: envío en 48 horas.",
     "choiceLabel": "Cómo desea empezar",
     "choiceMeasure": "¿Conoce el tamaño? Configure la pieza",
-    "choiceMeasureBody": "Tipo, tamaño, geometría y bridas: el modelo 3D y el plano acotado se actualizan a medida que elige.",
+    "choiceMeasureBody": "Tipo, tamaño, geometría y bridas: el modelo 3D se actualiza a medida que elige.",
     "choiceMeasureCta": "Abrir el configurador",
     "choiceDrawing": "¿Tiene un plano? Cárguelo",
     "choiceDrawingBody": "STEP, IGES, STL, PDF, DWG o DXF: nuestra oficina técnica lo estudia y le respondemos con el presupuesto.",
@@ -995,26 +989,20 @@
   },
   "tables": {
     "title": "Tablas técnicas",
-    "intro": "Características eléctricas y dimensiones de la guía de ondas flexible Tecnolambro, tamaño por tamaño.",
+    "intro": "Características eléctricas de la guía de ondas flexible Tecnolambro, tamaño por tamaño.",
     "tabsLabel": "Tablas técnicas",
     "tabTwist": "Torsionable",
     "tabSeamless": "Sin costura",
-    "tabDims": "Dimensiones",
     "captionTwist": "Guía de ondas flexible torsionable: características eléctricas",
     "captionSeamless": "Guía de ondas flexible sin costura: características eléctricas",
-    "captionDims": "Dimensiones de la guía de ondas flexible, códigos TLFX",
     "size": "Tamaño",
     "freq": "Frecuencia (GHz)",
-    "rl": "Pérdida de retorno (dB)",
+    "rlMin": "Pérdida de retorno mín. (dB)",
     "att": "Atenuación (dB/m)",
     "power": "Potencia",
     "cw": "CW (W)",
     "peak": "Pico (kW)",
-    "vswr600": "VSWR (600 mm)",
-    "code": "Código",
-    "dimsGroup": "Dimensiones (mm)",
-    "tol": "Tolerancia (mm)",
-    "vswrMax": "VSWR máx.",
+    "vswrMax": "VSWR (máx.)",
     "onRequest": "A petición",
     "filterLabel": "Resaltar los tamaños para una frecuencia (GHz)",
     "filterPlaceholder": "Ej.: 10,5",
@@ -1026,26 +1014,11 @@
     "configureLabel": "Configurar {type} {size}",
     "download": "Descargar ficha técnica (PDF)",
     "downloading": "Preparando el PDF…",
-    "material": "Material: latón {material}",
-    "notes": [
-      "** Pérdida de inserción en dB por 1 pie, con plateado.",
-      "*** VSWR para una sección de 2 pies.",
-      "Longitudes estándar L: 300, 600, 900, 1000, 1200 mm.",
-      "* TLFX-400: longitud L máxima 3 pies."
-    ],
     "verify": "Valores que deben verificarse con la oficina técnica de Tecnolambro.",
     "scrollHint": "La tabla se desplaza lateralmente.",
-    "drawingTitle": "Guía de ondas flexible: cotas",
-    "legend": {
-      "AB": "A × B dimensiones exteriores de la corrugación",
-      "CD": "C × D fondo de la corrugación",
-      "P": "P paso de la corrugación",
-      "rR": "r, R radios de las esquinas",
-      "L": "L longitud"
-    },
     "sheetTitle": "Ficha técnica",
     "sheetFooter": "Solicite un presupuesto: tecnolambro.it/shop · %phone%",
-    "indicative": "Medidas estándar que pueden variar ligeramente a criterio de Tecnolambro."
+    "stdNote": "Valores válidos para las longitudes estándar; los datos para su longitud se indican en el presupuesto."
   },
   "configurator": {
     "typeTitle": "Tipo de pieza",
@@ -1064,8 +1037,8 @@
     "band": "Banda",
     "flanges": "Bridas",
     "electrical": "Datos eléctricos",
-    "rl": "Pérdida de retorno {len} mm",
-    "vswr600": "VSWR 600 mm",
+    "rl": "Pérdida de retorno",
+    "vswr600": "VSWR (max)",
     "att": "Atenuación",
     "cw": "Potencia CW",
     "peak": "Potencia de pico",
@@ -1081,16 +1054,15 @@
     "loading3d": "Cargando el modelo 3D…",
     "viewerLabel": "Modelo 3D de {code}. Arrastre para girar; la rueda desplaza la página.",
     "viewerHint": "Arrastre para girar · la rueda desplaza la página",
-    "error3d": "Vista 3D no disponible en este dispositivo. El plano sigue disponible.",
+    "error3d": "Vista 3D no disponible en este dispositivo.",
     "drawingNote": "Plano generado por el configurador Tecnolambro",
     "drawingDate": "Fecha",
     "drawingScale": "Sin escala",
     "drawingMaterial": "Material",
     "drawingTitleBlock": "Tecnolambro Microwave Components",
-    "drawingAlt": "Plano técnico de {code}: vista lateral con las cotas principales.",
+    "drawingAlt": "Plano esquemático de {code}: vista lateral, sin cotas.",
     "sideView": "Vista lateral",
     "section": "Sección",
-    "dimsUnknown": "Cotas a petición",
     "downloadError": "No se ha generado el archivo. Inténtelo de nuevo; su configuración se mantiene.",
     "types": {
       "twistable": {
@@ -1194,7 +1166,7 @@
     "customTitle": "Su pieza según plano",
     "customBody": "Describa la pieza y cargue el plano o el modelo 3D: lo estudiamos y le enviamos el presupuesto en %quoteTime%.",
     "customDescription": "Descripción de la pieza",
-    "customPlaceholder": "Ej.: codo plano H 45° con bridas UG-39/U, salida a 300 mm",
+    "customPlaceholder": "Ej.: codo plano H 45° con bridas UG-39/U",
     "customDescriptionError": "Describa la pieza en pocas palabras.",
     "customFiles": "Cargar plano o 3D",
     "customFilesHint": "STEP/STP, IGES/IGS, STL, PDF, DWG, DXF. Hasta 20 MB por archivo.",
@@ -1211,7 +1183,6 @@
       "side": "Lateral"
     },
     "viewTools": "Vistas del modelo",
-    "dims": "Cotas",
     "exploded": "Despiece",
     "resetView": "Restablecer la vista",
     "ar": "Ver en su espacio (RA)",
@@ -1382,7 +1353,7 @@
   "wrPage": {
     "title": "Guía de ondas flexible {wr}",
     "metaTitle": "Guía de ondas flexible {wr} {band} GHz | Tecnolambro",
-    "metaDescription": "Guía de ondas flexible {wr} ({iec}, {wg}) para {band} GHz, torsionable y sin costura: dimensiones, datos eléctricos, bridas. Presupuesto en %quoteTime%.",
+    "metaDescription": "Guía de ondas flexible {wr} ({iec}, {wg}) para {band} GHz, torsionable y sin costura: datos eléctricos y bridas. Presupuesto en %quoteTime%.",
     "intro": "La guía de ondas flexible {wr} ({iec} · {wg}) cubre {band} GHz. La fabricamos torsionable y sin costura, con las bridas y la longitud que necesite.",
     "category": "Guía de ondas flexible",
     "configureTwistable": "Configurar torsionable",
@@ -1391,24 +1362,17 @@
     "specsTitle": "Datos del tamaño",
     "band": "Banda de trabajo",
     "designations": "Designaciones",
-    "inner": "Sección interior a × b",
-    "innerNote": "Sección interior a × b: valores estándar EIA. Las demás cotas proceden de la tabla de dimensiones de Tecnolambro.",
     "code": "Código",
-    "outer": "Dimensiones exteriores A × B",
-    "root": "Fondo de la corrugación C × D",
-    "pitch": "Paso P",
-    "tol": "Tolerancia",
-    "length": "Longitud estándar",
     "material": "Material",
     "brass": "Latón",
     "electricalTitle": "Datos eléctricos",
     "twistable": "Torsionable",
     "seamless": "Sin costura",
-    "rl": "Pérdida de retorno {len} mm",
+    "rlMin": "Pérdida de retorno (mín.)",
     "att": "Atenuación",
     "cw": "Potencia CW",
     "peak": "Potencia de pico",
-    "vswr600": "VSWR 600 mm",
+    "vswrMax": "VSWR (máx.)",
     "onRequest": "Datos eléctricos a petición.",
     "tablesLink": "Todas las tablas técnicas",
     "flangesTitle": "Bridas",
@@ -1419,8 +1383,8 @@
     "lower": "Frecuencia más baja",
     "higher": "Frecuencia más alta",
     "indexTitle": "Guía de ondas flexible por tamaño",
-    "indexBody": "Una página por tamaño: banda, dimensiones, datos eléctricos y bridas.",
-    "indicative": "Medidas estándar que pueden variar ligeramente a criterio de Tecnolambro.",
+    "indexBody": "Una página por tamaño: banda, datos eléctricos y bridas.",
+    "stdNote": "Valores válidos para las longitudes estándar; los datos para su longitud se indican en el presupuesto.",
     "datasheet": "Descargar la ficha técnica (PDF)"
   },
   "applications": {
@@ -1558,7 +1522,7 @@
       "size": "Si conoce la frecuencia, escríbala: destacamos el tamaño adecuado.",
       "flange1": "En el 3D es la que lleva la etiqueta BRIDA 1. Las recomendadas para este tamaño están destacadas.",
       "flange2": "En el 3D es la que lleva la etiqueta BRIDA 2.",
-      "length": "La cota del 3D se actualiza mientras elige.",
+      "length": "El modelo 3D se actualiza mientras elige.",
       "finish": "Elija un tratamiento para el interior y otro para el exterior. El modelo 3D muestra el exterior.",
       "final": "Puede adjuntar su plano o archivo 3D y escribir una nota.",
       "item": "Son los códigos de catálogo. Para otros tamaños, escríbanos: los hacemos bajo pedido."
@@ -1624,8 +1588,6 @@
       "otherHint": "Escriba la designación en las notas del último paso.",
       "same": "Igual que la brida 1",
       "source": "Designaciones según las normas IEC y EIA para {size}.",
-      "desc": "{w} × {h} mm · {n} taladros Ø {d} · espesor {c} mm",
-      "descRound": "Ø {w} mm · {n} taladros · espesor {c} mm",
       "styles": {
         "plain": "Plana",
         "groove": "Con ranura para junta",
@@ -1637,8 +1599,7 @@
         "round": "redonda"
       },
       "closed": "Cerrado (terminación)",
-      "compat": "Compatible con {size}",
-      "no3d": "Las cotas y el 3D de esta brida salen de nuestros planos: por ahora indicamos solo la sigla y la compatibilidad."
+      "compat": "Compatible con {size}"
     },
     "length": {
       "label": "Longitud L",
@@ -1738,7 +1699,6 @@
       "tools": "Herramientas de la vista 3D",
       "exploded": "Vista explosionada",
       "assembled": "Volver a montar",
-      "dims": "Cotas",
       "reset": "Vista inicial",
       "snapshot": "Guardar imagen",
       "flange1": "BRIDA 1",
@@ -1747,8 +1707,7 @@
       "bodyFlex": "GUÍA CORRUGADA",
       "jacket": "FUNDA DE GOMA",
       "jacketOpt": "FUNDA (BAJO PEDIDO)",
-      "flange": "BRIDA",
-      "no3d": "Vista 3D aún no disponible para esta brida: la mostraremos en cuanto tengamos nuestro plano. Puede completar la configuración y pedir el presupuesto."
+      "flange": "BRIDA"
     },
     "acc": {
       "group": "Accesorios y piezas bajo pedido",
@@ -1762,13 +1721,13 @@
         "short": "Silicona 60 ShA",
         "tag": "JUNTA"
       },
-      "coverDesc": "{w} × {h} mm · altura {t} mm · LDPE azul",
-      "gasketDesc": "{w} × {h} mm · sección {s} mm · silicona 60 ShA",
+      "coverDesc": "LDPE azul",
+      "gasketDesc": "Silicona 60 ShA",
       "other": "Otros tamaños y otras bridas: bajo pedido.",
       "onRequest": "Bajo pedido",
       "shim": {
         "name": "Shim",
-        "short": "Lámina de 0,2 mm entre bridas",
+        "short": "Lámina fina entre bridas",
         "tag": "SHIM"
       },
       "coax": {
@@ -1776,7 +1735,7 @@
         "short": "De guía a conector N",
         "tag": "GUÍA-COAX"
       },
-      "shimDesc": "Acero AISI 301 · espesor 0,2 mm",
+      "shimDesc": "Acero AISI 301",
       "coaxDesc": "Conector N hembra · {mat}"
     },
     "sheet": {
@@ -1786,7 +1745,6 @@
       "title": "Ficha técnica de configuración",
       "codeLabel": "Código de configuración",
       "view3d": "Vista 3D",
-      "drawing": "Plano acotado",
       "dataTitle": "Datos de la configuración",
       "electricalTitle": "Datos eléctricos y mecánicos",
       "electricalSource": "Datos de catálogo {code}",
@@ -1797,7 +1755,6 @@
       "brass": "Latón",
       "rows": {
         "waveguide": "Guía",
-        "inner": "Interior a × b",
         "band": "Banda",
         "material": "Material",
         "size2": "Guía lado 2"
@@ -1808,8 +1765,6 @@
         "rl": "Pérdida de retorno",
         "vswr": "VSWR máx.",
         "cw": "Potencia CW",
-        "rE": "Radio mín. plano E",
-        "rH": "Radio mín. plano H",
         "twist": "Torsión máx.",
         "pMax": "Presión máx.",
         "pOp": "Presión de trabajo"
@@ -1819,148 +1774,6 @@
       "tbc": "Por confirmar",
       "sizeOff": "No está en catálogo para este tipo",
       "flangeOff": "No está en catálogo para esta pieza en {size}: no seleccionable"
-    }
-  },
-  "journey": {
-    "aria": "El viaje de la señal dentro de una guía de ondas Tecnolambro",
-    "scroll": "Desplázate y sigue la señal",
-    "skip": "Ir al configurador",
-    "hudTitle": "Capítulo",
-    "signal": "Señal",
-    "c1": "Entrada",
-    "c2": "Brida",
-    "c3": "Guía rígida",
-    "c4": "Codo",
-    "c5": "Twist",
-    "c6": "Flexible",
-    "c7": "Tu pieza",
-    "heroEyebrow": "Componentes de microondas · Hecho en Italia",
-    "heroTitle": "Guiamos las microondas",
-    "heroText": "Sigue la señal: entra en una guía de ondas Tecnolambro y mira qué hace cada pieza.",
-    "fact1k": "Desde 1987",
-    "fact1v": "diseñamos, fabricamos y probamos",
-    "fact2k": "100%",
-    "fact2v": "de las piezas probadas antes del envío",
-    "fact3k": "24/48 horas",
-    "fact3v": "y tienes tu presupuesto",
-    "iso": "Certificados ISO 9001 e ISO 14001",
-    "heroPhotoAlt": "Guías de ondas flexibles Tecnolambro doradas y plateadas, dispuestas en abanico",
-    "enterTitle": "Dentro de la brida.",
-    "enterText": "La señal entra por una abertura de 22,86 × 10,16 mm. Es una WR-90: el tamaño para las frecuencias de 8,2 a 12,4 GHz.",
-    "enterLegend": "Modo TE10 · las líneas son el campo eléctrico: máximo en el centro, nulo en los lados",
-    "rigidTitle": "Guía rígida.",
-    "rigidText": "Cuatro paredes de metal pulido mantienen la onda en su camino. El campo avanza, cresta tras cresta.",
-    "bendTitle": "El codo.",
-    "bendText": "Plano E o plano H: la señal gira con la pieza.",
-    "bendPhotoAlt": "Taller de mecanizado de Tecnolambro con bancos y máquinas",
-    "bendPhotoCap": "Taller de mecanizado · nuestro taller",
-    "twistTitle": "El twist.",
-    "twistText": "La guía gira 90°. El campo gira con ella.",
-    "flexTitle": "La flexible.",
-    "flexText": "Corrugada, se dobla y sigue tu instalación. Twistable o seamless.",
-    "videoSoon": "Vídeo próximamente",
-    "videoSoonCap": "La bobinadora de guías flexibles en marcha",
-    "videoSoonAlt": "La bobinadora de guías flexibles en el taller de Tecnolambro",
-    "chainTitle": "Una línea completa.",
-    "chainText": "Rígida, codo, twist y flexible: brida con brida. Cada pieza se prueba antes de salir.",
-    "chainPhotoAlt": "Bobinadora de guías flexibles con su cuadro de control en el taller Tecnolambro",
-    "chainPhotoCap": "La bobinadora de flexibles · nuestro taller",
-    "finalTitle": "De la señal a la pieza.",
-    "finalText": "Elige tipo, tamaño y bridas. Del resto nos ocupamos nosotros.",
-    "ctaConfig": "Configura tu pieza",
-    "ctaQuote": "Pide un presupuesto",
-    "ctaNote": "Respuesta en 24/48 horas",
-    "skipIntro": "Saltar intro",
-    "replayIntro": "Ver de nuevo la intro"
-  },
-  "homeNext": {
-    "products": {
-      "eyebrow": "Productos",
-      "title": "Familias de productos",
-      "text": "Tamaños WR y bridas del catálogo Tecnolambro. Cada familia se puede configurar en 3D o presupuestar bajo pedido.",
-      "sizes": "{count, plural, one {# tamaño} other {# tamaños}}",
-      "all": "Todos los productos",
-      "imgAlt": "{name}, foto del producto"
-    },
-    "config": {
-      "eyebrow": "Configurador 3D",
-      "title": "Su pieza en 3D, antes de pedirla.",
-      "text": "Siete pasos entre tipo, tamaño, bridas, longitud y acabado: el modelo cambia con cada elección y al final descarga la ficha técnica en PDF.",
-      "cta": "Abrir el configurador",
-      "hint": "Arrastre para girar",
-      "imgAlt": "Guía de onda flexible twistable WR-90 con ambas bridas, modelo 3D del configurador"
-    },
-    "custom": {
-      "eyebrow": "A medida",
-      "title": "¿No está en el catálogo? Lo fabricamos según su plano.",
-      "text": "Suba el archivo: nuestra oficina técnica lo revisa y responde con un presupuesto en %quoteTime%.",
-      "formatsLabel": "Formatos aceptados",
-      "cta": "Subir su plano",
-      "more": "Cómo funciona el trabajo a medida"
-    },
-    "about": {
-      "eyebrow": "La empresa",
-      "title": "Una empresa familiar, desde 1987.",
-      "text": "Diseñamos, fabricamos y probamos guías de onda y componentes de microondas en nuestro taller de Miradolo Terme (PV), Italia.",
-      "stats": [
-        {
-          "value": "1987",
-          "label": "Empresa familiar en Miradolo Terme desde 1987"
-        },
-        {
-          "value": "100%",
-          "label": "100 % probado: cada pieza se controla antes del envío"
-        },
-        {
-          "value": "24/48 h",
-          "label": "Presupuesto en %quoteTime%"
-        }
-      ],
-      "more": "La empresa",
-      "photos": {
-        "cnc": "Mecanizado CNC",
-        "cncAlt": "Fresado CNC de un codo en guía de onda en el taller Tecnolambro",
-        "flanges": "Montaje de las bridas",
-        "flangesAlt": "Guías de onda flexibles con las bridas montadas",
-        "test": "Prueba",
-        "testAlt": "Analizador de redes en el banco de pruebas",
-        "flangesProvisional": "Guías de onda flexibles con las bridas montadas",
-        "workshop": "El taller · Miradolo Terme",
-        "workshopAlt": "Banco de trabajo con cilindros y utillaje en el taller Tecnolambro",
-        "site": "Nuestra sede en Miradolo Terme",
-        "siteAlt": "Entrada y nave de la sede de Tecnolambro en Miradolo Terme"
-      }
-    },
-    "sectors": {
-      "eyebrow": "Sectores",
-      "title": "Dónde trabajan nuestras piezas",
-      "items": [
-        {
-          "title": "Radar",
-          "text": "Tramos rígidos, codos, twists y flexibles entre transmisor, antena y receptor."
-        },
-        {
-          "title": "Telecomunicaciones",
-          "text": "Radioenlaces, estaciones terrenas y enlaces por satélite."
-        },
-        {
-          "title": "Investigación",
-          "text": "Laboratorios y bancos de prueba: piezas únicas, transiciones y geometrías especiales."
-        },
-        {
-          "title": "Industria",
-          "text": "Plantas y equipos de microondas, en serie o según el plano del cliente."
-        }
-      ]
-    },
-    "cta": {
-      "eyebrow": "Presupuesto",
-      "title": "¿Tiene una pieza en mente?",
-      "text": "Envíenos la configuración, el código o el plano: el presupuesto llega en %quoteTime%.",
-      "quote": "Solicitar presupuesto",
-      "contacts": "Todos los contactos",
-      "phone": "Móvil",
-      "email": "Correo electrónico"
     }
   },
   "productsPage": {
@@ -1975,8 +1788,8 @@
     "colCode": "Código",
     "colFlanges": "Bridas",
     "plane": "plano {plane}",
-    "dimsTitle": "Dimensiones WR",
-    "dimsText": "Dimensiones internas y externas de la guía de onda y banda de frecuencia, tamaño por tamaño.",
+    "wrTitle": "Tamaños WR",
+    "wrText": "Designaciones y banda de frecuencia de la guía de ondas, tamaño por tamaño.",
     "customTitle": "¿No encuentra la pieza que necesita?",
     "customText": "La fabricamos según su plano: STEP, IGES, STL, PDF, DWG o DXF.",
     "customCta": "A medida",
@@ -2120,7 +1933,7 @@
     },
     "suRichiestaTitolo": "Solicite el plano",
     "suRichiestaTesto": "Elija la brida y envíenos la solicitud: respondemos en 24/48 horas.",
-    "flangia3d": "3D de la brida {nome}, con las cotas de nuestros planos."
+    "flangia3d": "Modelo 3D orientativo de la brida {nome}."
   },
   "schede": {
     "codiceBase": "Referencia: {id}",
@@ -2128,28 +1941,17 @@
     "bocche": "Bridas",
     "unaFlangia": "Una (el otro extremo está cerrado)",
     "dueFlange": "Dos, A y B, elegidas por separado",
-    "intervallo": "de {min} a {max} {unita}",
     "misure": "Tamaños disponibles",
     "banda": "Banda",
     "latoB": "Lado B en {wr}.",
     "flange": "Bridas compatibles",
-    "tutteFlange": "Todas las bridas con sus medidas",
     "finiture": "Acabados",
-    "anteprima": "Vista 3D y descargas",
+    "anteprima": "Vista previa 3D",
     "configura": "Configurar esta pieza",
-    "suRichiestaTitolo": "Solicite el plano",
-    "suRichiestaTesto": "Envíenos la solicitud con las bridas que necesita: respondemos en 24/48 horas.",
     "richiedi": "Solicitar presupuesto",
-    "scaricaDisegno": "Plano técnico (PDF)",
-    "scaricaScheda": "Ficha técnica (PDF)",
     "flangia": "Brida {sigla}",
     "norma": "Norma",
     "perGuida": "Para guía",
-    "ingombro": "Dimensiones exteriores",
-    "spessore": "Espesor",
-    "fori": "Agujeros",
-    "gola": "Ranura para junta",
-    "choke": "Ranura choke",
     "tipo": "Tipo",
     "tipoPiana": "Plana",
     "tipoGola": "Con ranura",
@@ -2157,12 +1959,14 @@
     "montataSu": "Montada en",
     "apri": "Ficha",
     "tutte": "Todas las bridas",
-    "quoteNota": "Cotas en mm de nuestros planos. Para la producción vale el plano aprobado.",
-    "codice": "Código"
+    "codice": "Código",
+    "aScelta": "A medida: la indica usted",
+    "standard": "Estándar Tecnolambro",
+    "modelloNota": "El modelo 3D es orientativo."
   },
   "flangePage": {
     "title": "Bridas",
-    "intro": "Todas las bridas para guía rectangular, medida por medida: sigla, norma y tipo. Cotas, plano y 3D se publican solo para las bridas rehechas con nuestros planos (marca «3D»). En el configurador solo se pueden elegir las de la medida de la pieza.",
+    "intro": "Todas las bridas para guía rectangular, medida por medida: sigla, norma y tipo, cada una con su modelo 3D. En el configurador se eligen las de la medida de la pieza.",
     "regolaTitolo": "Pintura de las bridas",
     "regola": "La pintura y el color van solo en el exterior de la brida: nunca dentro de la guía ni en la cara de acoplamiento, que queda en metal desnudo para el contacto eléctrico.",
     "stili": {
@@ -2175,56 +1979,131 @@
       "gola": "ranura para junta, para guías presurizadas o al aire libre.",
       "choke": "ranura choke y ranura para junta: contacto eléctrico sin tocar el metal."
     },
-    "anteprima": "Vista 3D y descargas",
-    "scaricaDisegno": "Planos de las bridas (PDF)",
-    "scaricaScheda": "Tabla de bridas (PDF)",
+    "anteprima": "Vista previa 3D",
     "perMisura": "Bridas por tamaño",
     "n": "{n} bridas",
     "col": {
       "sigla": "Designación",
       "norma": "Norma",
-      "stile": "Tipo",
-      "esterno": "Exterior",
-      "spessore": "Espesor",
-      "fori": "Agujeros"
-    },
-    "nota": "Medidas nominales en milímetros, según IEC 60154-2, EIA y MIL-DTL-3922. Para los agujeros roscados se indica el diámetro nominal del tornillo. Tolerancias según la norma."
+      "stile": "Tipo"
+    }
   },
-  "homePapa": {
+  "homeV5": {
     "hero": {
-      "eyebrow": "Tecnolambro · Microwave Components",
-      "title": "Guiamos las microondas",
-      "text": "Guías de onda y componentes de microondas, diseñados y fabricados en Italia desde 1987",
-      "ctaQuote": "Solicitar presupuesto",
-      "ctaConfig": "Configurar una pieza",
-      "imgAlt": "Guía de onda flexible dorada Tecnolambro"
+      "eyebrow": "Guías de onda y componentes de microondas · desde 1987",
+      "title1": "Guías de onda a medida.",
+      "title2": "Probadas una a una.",
+      "text": "Flexibles, codos, twists, transiciones y bridas: las diseñamos y las fabricamos en nuestro taller en Italia. Usted elige la pieza y le enviamos el presupuesto en %quoteTime%.",
+      "ctaConfig": "Configure su pieza",
+      "ctaQuote": "Pida un presupuesto en %quoteTime%",
+      "made": "Diseñadas y fabricadas en Italia",
+      "tag": "Codo en guía de onda · modelo 3D",
+      "imgAlt": "Codo en guía de onda Tecnolambro de cobre, con sus dos bridas"
+    },
+    "stats": {
+      "aria": "Tecnolambro en cifras",
+      "since": "Desde 1987 diseñamos, fabricamos y probamos guías de onda",
+      "quote": "para recibir el presupuesto de su pieza",
+      "iso": "certificaciones: {list}",
+      "range": "familias de producto, {sizes} medidas WR y {flanges} bridas"
     },
     "products": {
       "eyebrow": "Productos",
-      "title": "Productos principales",
-      "text": "Las familias del catálogo Tecnolambro, estándar y a medida.",
-      "flangeTitle": "Bridas con modelo 3D y plano",
-      "flangeText": "Modelos rehechos a partir de las cotas de nuestros planos. Cada ficha incluye el plano técnico y la ficha en PDF.",
-      "hintMouse": "Pasa el ratón para el 3D",
-      "hintTouch": "Toca para el 3D",
+      "title": "Toda la línea, de la brida a la flexible.",
+      "text": "Estándar o a medida, en todas las medidas WR. Pase el ratón sobre una pieza para verla en 3D.",
+      "sizes": "{count, plural, one {# medida} other {# medidas}}",
+      "flangeTitle": "{count} bridas, cada una con su 3D",
+      "flangeText": "Planas, con ranura y choke, según las normas IEC, EIA y MIL. Las cotas y tolerancias se indican en el presupuesto.",
+      "hintMouse": "Pase el ratón para el 3D",
+      "hintTouch": "Toque para el 3D",
       "open": "Abrir la ficha",
       "openFamily": "Ver la familia",
+      "all": "Todos los productos",
       "allFlange": "Todas las bridas"
+    },
+    "config": {
+      "eyebrow": "Configurador 3D",
+      "title": "Su pieza en 3D, antes de pedirla.",
+      "text": "Unos pocos pasos y la pieza está lista para el presupuesto: el modelo cambia con cada elección.",
+      "steps": [
+        "Elija el tipo de pieza",
+        "Medida WR y bridas",
+        "Tratamiento y acabado",
+        "Envíe la solicitud: presupuesto en %quoteTime%"
+      ],
+      "cta": "Abrir el configurador",
+      "note": "El modelo 3D es orientativo. Las cotas y tolerancias se indican en el presupuesto.",
+      "imgAlt": "Guía de onda flexible con sus dos bridas, modelo 3D del configurador"
+    },
+    "custom": {
+      "eyebrow": "A medida",
+      "title": "¿No está en el catálogo? Lo fabricamos a partir de su plano.",
+      "text": "Suba el archivo: la oficina técnica lo revisa y le responde con el presupuesto en %quoteTime%.",
+      "formatsLabel": "Formatos aceptados",
+      "cta": "Subir el plano",
+      "more": "Cómo trabajamos a medida"
+    },
+    "sectors": {
+      "eyebrow": "Sectores",
+      "title": "Dónde trabajan nuestras piezas.",
+      "items": [
+        {
+          "title": "Radar",
+          "text": "Tramos rígidos, codos, twists y flexibles entre transmisor, antena y receptor."
+        },
+        {
+          "title": "Telecomunicaciones",
+          "text": "Radioenlaces, estaciones terrenas y enlaces por satélite."
+        },
+        {
+          "title": "Investigación",
+          "text": "Laboratorios y bancos de medida: piezas únicas, transiciones y geometrías especiales."
+        },
+        {
+          "title": "Industria",
+          "text": "Instalaciones y equipos de microondas, en serie o según plano del cliente."
+        }
+      ]
     },
     "why": {
       "eyebrow": "Por qué Tecnolambro",
-      "title": "Por qué Tecnolambro",
-      "p1k": "Desde 1987",
-      "p1v": "diseñamos, fabricamos y probamos guías de onda",
-      "p2v": "sistemas de calidad y medioambiental certificados",
-      "p3k": "Diseño y fabricación en Italia",
-      "p3v": "en Miradolo Terme (PV)",
-      "p4k": "Estándar y a medida",
-      "p4v": "piezas de catálogo o fabricadas según su plano"
+      "title": "Quien fabrica la pieza contesta al teléfono.",
+      "text": "Somos una empresa familiar: diseño, taller y ensayos están bajo el mismo techo, en Miradolo Terme (Pavía, Italia).",
+      "points": [
+        {
+          "k": "Desde 1987",
+          "v": "diseñamos, fabricamos y probamos guías de onda"
+        },
+        {
+          "k": "Ensayo al 100 %",
+          "v": "cada pieza se prueba antes de salir"
+        },
+        {
+          "k": "Calidad y medio ambiente certificados",
+          "v": "ISO 9001:2015 e ISO 14001:2015"
+        },
+        {
+          "k": "Estándar y a medida",
+          "v": "piezas de catálogo o fabricadas según su plano"
+        }
+      ],
+      "more": "La empresa",
+      "photos": {
+        "cnc": "Mecanizado CNC",
+        "cncAlt": "Fresado CNC de un codo en guía de onda en el taller de Tecnolambro",
+        "flanges": "Montaje de las bridas",
+        "flangesAlt": "Guías de onda flexibles con las bridas montadas",
+        "test": "Ensayo",
+        "testAlt": "Analizador de redes en el banco de ensayo"
+      }
     },
     "cta": {
-      "title": "Solicitar un presupuesto",
-      "text": "Díganos la pieza, la medida y la cantidad: le respondemos nosotros."
+      "title": "¿Tiene una pieza en mente?",
+      "text": "Envíenos la configuración, el código o el plano: el presupuesto llega en %quoteTime%.",
+      "quote": "Pedir un presupuesto",
+      "config": "Configure su pieza",
+      "phone": "Teléfono",
+      "email": "Correo"
     }
   }
 }

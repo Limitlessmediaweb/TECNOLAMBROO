@@ -15,11 +15,6 @@ type Props = {
   id?: string;
 };
 
-/** true se l'intro della home sta coprendo la pagina: le animazioni dell'hero aspettano la sua fine. */
-function waitingForIntro(): boolean {
-  return document.documentElement.dataset.intro === "play";
-}
-
 /** Titolo diviso in righe/parole con SplitText. Il testo resta nel DOM, leggibile da screen reader. */
 export function SplitReveal({ children, as: Tag = "h2", className, by = "lines", delay = 0, immediate = false, id }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -34,7 +29,7 @@ export function SplitReveal({ children, as: Tag = "h2", className, by = "lines",
         const el = ref.current;
         if (!el) return;
         const targets = el.children.length ? Array.from(el.children) : [el];
-        const tween = gsap.from(targets, {
+        gsap.from(targets, {
           yPercent: 35,
           rotateX: -30,
           transformOrigin: "50% 100%",
@@ -42,9 +37,7 @@ export function SplitReveal({ children, as: Tag = "h2", className, by = "lines",
           stagger: 0.06,
           delay,
           ease: "expo.out",
-          paused: waitingForIntro(),
         });
-        if (tween.paused()) window.addEventListener("tl:intro-end", () => tween.play(), { once: true });
       });
       return () => mm.revert();
     },

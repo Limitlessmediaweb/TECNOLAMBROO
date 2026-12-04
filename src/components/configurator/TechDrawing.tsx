@@ -13,8 +13,8 @@ type Props = Omit<DrawingInput, "palette" | "labels" | "locale" | "date" | "logo
 };
 
 /**
- * Disegno tecnico quotato a schermo. L'SVG è costruito da lib/drawing.ts solo con dati
- * del sito (tabelle, codici, elenchi di flange): nessun testo inserito dall'utente.
+ * Disegno schematico a schermo, SENZA quote (decisione del titolare, 04/12/2026). L'SVG è costruito
+ * da lib/drawing.ts solo con dati del sito (codici, sigle delle flange): nessun testo inserito dall'utente.
  */
 export function TechDrawing({ labels, locale, alt, className, spec, flangeA, flangeB, code, generic, title }: Props) {
   const key = JSON.stringify(spec);

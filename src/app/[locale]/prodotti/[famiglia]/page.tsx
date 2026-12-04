@@ -10,14 +10,12 @@ import { familyTexts } from "@/lib/families-text";
 import { Breadcrumbs, PageHeader, WithTodo, visibleTexts } from "@/components/ui/Bits";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageMessages } from "@/components/ui/PageMessages";
-import { LocalLink as Link } from "@/components/ui/LocalLink";
 import { QuoteLink, ShopLink, localizedHref } from "@/components/ui/TrackedLink";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Stagger } from "@/components/motion/Stagger";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { ProductGrid } from "@/components/sections/ProductsSection";
 import { SpecTables } from "@/components/tables/SpecTables";
-import { RigidGeometryTable } from "@/components/tables/RigidGeometryTable";
 import { AddCustomButton } from "@/components/request/AddCustomButton";
 import { SchedaProdotto } from "@/components/schede/SchedaProdotto";
 import { PRODOTTI_ATTIVI } from "@/lib/configurazione";
@@ -142,18 +140,13 @@ export default async function FamilyPage({ params }: Props) {
         </section>
       ) : null}
 
-      <section className="section-y border-t border-line" aria-labelledby="sizes-title">
+      {/* tabelle elettriche (twistabile e seamless): solo banda e dati elettrici, nessuna quota in mm */}
+      <section id="tabelle" className="section-y scroll-mt-24 border-t border-line" aria-labelledby="sizes-title">
         <div className="container-site">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <h2 id="sizes-title" className="text-display-m font-bold">
               {family.table ? page("tableTitle") : page("onRequestTitle")}
             </h2>
-            {family.table ? (
-              <Link href={{ pathname: "/prodotti", hash: "tabelle" }} className="inline-flex min-h-11 items-center gap-2 font-medium underline decoration-accent underline-offset-4 hover:text-accent">
-                {page("tablesLink")}
-                <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
-              </Link>
-            ) : null}
           </div>
           {family.table ? (
             <SpecTables defaultTab={family.table} configurePath={shopPath} familyNames={names} headingLevel={3} />
@@ -168,8 +161,6 @@ export default async function FamilyPage({ params }: Props) {
               />
             </div>
           )}
-          {/* curve, twist, disassati: raggio minimo e spessore per misura (nascosta finché data/rigid.ts è vuoto) */}
-          {family.partType === "bend" || family.partType === "twist" || family.partType === "offset" ? <RigidGeometryTable /> : null}
         </div>
       </section>
 

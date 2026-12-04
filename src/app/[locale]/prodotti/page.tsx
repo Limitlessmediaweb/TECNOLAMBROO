@@ -6,6 +6,8 @@ import { pageMetadata, breadcrumbsFor } from "@/lib/page";
 import { familyTexts } from "@/lib/families-text";
 import { productFamilies } from "@/lib/product-families";
 import { familySlug } from "@/data/families";
+import { SIZES, range } from "@/data/waveguides";
+import { wrSlug } from "@/lib/wr-page";
 import { Breadcrumbs, PageHeader } from "@/components/ui/Bits";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageMessages } from "@/components/ui/PageMessages";
@@ -25,7 +27,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/prodotti
 /**
  * Prodotti: tutte le famiglie del catalogo con almeno una misura confermata. Per ognuna descrizione
  * breve, misure disponibili, tabella (codici e flange dal catalogo ufficiale; per le flessibili anche i
- * dati elettrici) e i due bottoni «Configura» e «Chiedi preventivo». In fondo le dimensioni WR (#tabelle).
+ * dati elettrici) e i due bottoni «Configura» e «Chiedi preventivo». In fondo le misure WR (#tabelle):
+ * solo sigle e banda. Nessuna quota in mm sul sito: quote e tolleranze si danno nel preventivo.
  */
 export default async function ProductsPage({ params }: PageProps<"/[locale]/prodotti">) {
   const { locale } = await params;
@@ -33,6 +36,8 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
   const t = await getTranslations("productsPage");
   const page = await getTranslations("products.page");
   const types = await getTranslations("configurator.types");
+  const tables = await getTranslations("tables");
+  const common = await getTranslations("common");
   const families = productFamilies(locale as Locale);
   const configurePath = await localizedHref("/configuratore");
   const { names } = await familyTexts();
@@ -63,7 +68,7 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
           </li>
           <li>
             <a href="#tabelle" className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm text-muted transition-colors hover:border-accent hover:text-accent">
-              {t("dimsTitle")}
+              {t("wrTitle")}
             </a>
           </li>
         </ul>
@@ -172,13 +177,45 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
         </div>
       </section>
 
-      <section id="tabelle" className="scroll-mt-24 border-t border-line py-14 lg:py-20" aria-labelledby="dims-title">
+      {/* misure WR: sigle e banda, con il link alla pagina della misura. Niente quote in mm. */}
+      <section id="tabelle" className="scroll-mt-24 border-t border-line py-14 lg:py-20" aria-labelledby="wr-title">
         <div className="container-site grid gap-6">
-          <h2 id="dims-title" className="text-display-m font-bold">
-            {t("dimsTitle")}
+          <h2 id="wr-title" className="text-display-m font-bold">
+            {t("wrTitle")}
           </h2>
-          <p className="max-w-[60ch] text-muted">{t("dimsText")}</p>
-          <SpecTables only="dims" configurePath={configurePath} familyNames={names} headingLevel={3} />
+          <p className="max-w-[60ch] text-muted">{t("wrText")}</p>
+          <div className="data-table-wrap" role="region" aria-label={t("wrTitle")} tabIndex={0}>
+            <table className="data-table min-w-[30rem]">
+              <caption className="sr-only">{t("wrTitle")}</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="sticky-col">
+                    {t("colSize")}
+                  </th>
+                  <th scope="col">IEC</th>
+                  <th scope="col">WG</th>
+                  <th scope="col" className="num">
+                    {tables("freq")}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {SIZES.map((s) => (
+                  <tr key={s.wr}>
+                    <th scope="row" className="sticky-col whitespace-nowrap font-display font-bold">
+                      <Link href={{ pathname: "/prodotti/guida-flessibile/[wr]", params: { wr: wrSlug(s.wr) } }} className="underline decoration-accent underline-offset-4 hover:text-accent">
+                        {s.wr}
+                      </Link>
+                    </th>
+                    <td className="tabular">{s.iec}</td>
+                    <td className="tabular">{s.wg}</td>
+                    <td className="num">{range(s.min, s.max, locale)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-muted">{common("quoteNota")}</p>
         </div>
       </section>
 

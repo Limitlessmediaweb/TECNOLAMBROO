@@ -133,7 +133,7 @@ export function BandFinder({ formOnPage = false, contactPath, configurePath }: {
             )}
             {primary ? (
               <p className="annot mt-2 text-muted">
-                {t("cutoff")} {formatGHz(cutoffGHz(primary), locale, 2)} GHz · {t("inside")} {formatGHz(primary.a, locale)} × {formatGHz(primary.b, locale)} mm
+                {t("cutoff")} {formatGHz(cutoffGHz(primary), locale, 2)} GHz
               </p>
             ) : null}
           </div>

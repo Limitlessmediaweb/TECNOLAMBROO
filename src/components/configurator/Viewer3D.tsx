@@ -1,22 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Expand, LoaderCircle, RotateCcw, Ruler } from "lucide-react";
+import { Expand, LoaderCircle, RotateCcw } from "lucide-react";
 import type { PartSpec } from "@/data/configurator/types";
 import type { ViewPreset, Viewer } from "@/lib/part3d";
-import { useClientLocale, useT } from "@/lib/client-i18n";
-import { num } from "@/data/waveguides";
+import { useT } from "@/lib/client-i18n";
 import { cn } from "@/lib/cn";
 import { NoFastWebGL, webglLento } from "@/lib/gpu";
 
 /**
- * Vista 3D del pezzo. Three.js arriva con import dinamico quando il pannello entra nello schermo
+ * Vista 3D del pezzo (modello generico, senza quote). Three.js arriva con import dinamico quando il pannello entra nello schermo
  * (o subito con `eager`). Dopo il primo caricamento ogni modifica aggiorna il modello con una
  * dissolvenza di 300 ms, senza schermate di caricamento.
  */
 export function Viewer3D({ spec, eager = false, label }: { spec: PartSpec; eager?: boolean; label: string }) {
   const t = useT("configurator");
-  const locale = useClientLocale();
   const wrap = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const viewer = useRef<Viewer | null>(null);
@@ -24,7 +22,6 @@ export function Viewer3D({ spec, eager = false, label }: { spec: PartSpec; eager
   const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [visible, setVisible] = useState(eager);
   const [view, setView] = useState<ViewPreset>("iso");
-  const [dims, setDims] = useState(false);
   const [exploded, setExploded] = useState(false);
   const [triangles, setTriangles] = useState(0);
 
@@ -44,7 +41,7 @@ export function Viewer3D({ spec, eager = false, label }: { spec: PartSpec; eager
     const raf = requestAnimationFrame(() => !done && setState("loading"));
     (webglLento() ? Promise.reject(new NoFastWebGL()) : import("@/lib/part3d"))
       .then(async ({ mountViewer }) => {
-        const v = await mountViewer(el, latest.current, (x) => num(x, locale, 0, 1));
+        const v = await mountViewer(el, latest.current);
         done = true;
         if (cancelled) return v.dispose();
         viewer.current = v;
@@ -61,7 +58,7 @@ export function Viewer3D({ spec, eager = false, label }: { spec: PartSpec; eager
       viewer.current?.dispose();
       viewer.current = null;
     };
-  }, [visible, locale]);
+  }, [visible]);
 
   // aggiornamento del modello (raggruppa le modifiche rapide, es. digitazione di una lunghezza)
   useEffect(() => {
@@ -107,10 +104,6 @@ export function Viewer3D({ spec, eager = false, label }: { spec: PartSpec; eager
             ))}
           </div>
           <div className="ml-auto flex flex-wrap gap-1.5">
-            <button type="button" aria-pressed={dims} onClick={() => (setDims(!dims), viewer.current?.setDims(!dims))} className={on(dims)}>
-              <Ruler aria-hidden="true" className="size-3.5" strokeWidth={1.75} />
-              {t("dims")}
-            </button>
             <button type="button" aria-pressed={exploded} onClick={() => (setExploded(!exploded), viewer.current?.setExploded(!exploded))} className={on(exploded)}>
               <Expand aria-hidden="true" className="size-3.5" strokeWidth={1.75} />
               {t("exploded")}
