@@ -131,7 +131,7 @@
     "pauseMotion": "Animation anhalten",
     "playMotion": "Animation abspielen",
     "hoursTitle": "Öffnungszeiten",
-    "hoursWeek": "%officeDays%: %officeHours%",
+    "hoursWeek": "%officeDays%: Büro %officeHours%, Werkstatt ab %workshopOpens% Uhr",
     "hoursWeekend": "%closedDays%: geschlossen",
     "missing": "fehlt: {what}",
     "whatsappLabel": "Schreiben Sie uns auf WhatsApp"
@@ -573,7 +573,7 @@
       },
       "hours": {
         "q": "Wann ist Ihr Büro besetzt?",
-        "a": "%officeDays%, %officeHours% Uhr (MEZ). %closedDays% geschlossen. Anfragen über die Website gehen auch außerhalb der Bürozeiten ein."
+        "a": "Büro: %officeDays%, %officeHours% Uhr (MEZ). Werkstatt ab %workshopOpens% Uhr. %closedDays% geschlossen. Anfragen über die Website gehen auch außerhalb der Bürozeiten ein."
       }
     }
   },
@@ -626,7 +626,8 @@
       "server": "Serverfehler"
     },
     "catalogLine": "Informationsanfrage zur Artikelnummer {code}",
-    "catalogPrefilled": "Artikelnummer {code} zur Nachricht hinzugefügt."
+    "catalogPrefilled": "Artikelnummer {code} zur Nachricht hinzugefügt.",
+    "phones_label": "Telefon"
   },
   "finalCta": {
     "title": "Angebot in %quoteTime%.",
@@ -639,15 +640,19 @@
     "navTitle": "Website",
     "legalTitle": "Rechtliches",
     "contactTitle": "Kontakt",
-    "privacy": "Datenschutz",
+    "privacy": "Datenschutzerklärung",
     "terms": "Nutzungsbedingungen",
-    "cookie": "Cookies",
+    "cookie": "Cookie-Richtlinie",
     "vat": "USt-IdNr.",
     "credit": "Erstellt und betreut von",
     "distinct": "Tecnolambro Microwave Components, Miradolo Terme (PV), Italien. Keine Verbindung zu anderen Unternehmen mit ähnlichem Namen.",
     "rights": "© {year} %legalName%",
     "logoAlt": "Tecnolambro-Logo: Hersteller von flexiblem verdrehbarem und nahtlosem Hohlleiter, Komponenten für Mikrowellenanwendungen",
-    "pec": "PEC"
+    "pec": "PEC",
+    "rea": "REA",
+    "informativa": "Hinweise zur Datenverarbeitung",
+    "plant": "Werk",
+    "legalSeat": "Firmensitz"
   },
   "customPage": {
     "title": "Mikrowellenkomponenten nach Zeichnung",
@@ -784,7 +789,7 @@
         {
           "h": "1. Verantwortlicher",
           "p": [
-            "Verantwortlicher ist die %legalName%, USt-IdNr. IT08639310153, Firmensitz Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), Italien, Werk Via degli Spinedi 20, 27010 Miradolo Terme (PV), Italien.",
+            "Verantwortlicher ist die %legalName%, USt-IdNr. IT08639310153, REA %rea%, Firmensitz Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), Italien, Werk Via degli Spinedi 20, 27010 Miradolo Terme (PV), Italien.",
             "Für alle Anfragen zum Datenschutz: info@tecnolambro.it, zertifizierte E-Mail (PEC) %pec%, Telefon %phone%."
           ]
         },
@@ -1807,8 +1812,8 @@
     "c6": "Flexibel",
     "c7": "Ihr Teil",
     "heroEyebrow": "Mikrowellenkomponenten · Made in Italy",
-    "heroTitle": "Folgen Sie dem Signal.",
-    "heroText": "Treten Sie in einen Tecnolambro-Hohlleiter ein und sehen Sie, was jedes Teil leistet. Ganz ohne Datenblatt.",
+    "heroTitle": "Wir führen Mikrowellen",
+    "heroText": "Folgen Sie dem Signal: Treten Sie in einen Tecnolambro-Hohlleiter ein und sehen Sie, was jedes Teil leistet.",
     "fact1k": "Seit 1987",
     "fact1v": "entwickeln, fertigen und prüfen wir",
     "fact2k": "100%",

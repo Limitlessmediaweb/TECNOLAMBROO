@@ -31,7 +31,7 @@ export function SentDetails() {
         items: t("items"),
         qty: t("qty"),
         reply: t("body"),
-        contacts: `${COMPANY.brandFull} · ${COMPANY.phone} · ${COMPANY.email}`,
+        contacts: `${COMPANY.brandFull} · ${COMPANY.phones.map((p) => p.number).join(" · ")} · ${COMPANY.email}`,
       });
       downloadBytes(bytes, `${sent.number}.pdf`, "application/pdf");
     } finally {
@@ -45,10 +45,12 @@ export function SentDetails() {
         <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.75} />
         {t("whatsapp")}
       </a>
-      <a href={COMPANY.phoneHref} className="btn btn-ghost tabular">
-        <Phone aria-hidden="true" className="size-4" strokeWidth={1.75} />
-        {COMPANY.phone}
-      </a>
+      {COMPANY.phones.map((p) => (
+        <a key={p.number} href={p.href} className="btn btn-ghost tabular">
+          <Phone aria-hidden="true" className="size-4" strokeWidth={1.75} />
+          {p.number}
+        </a>
+      ))}
     </div>
   );
 

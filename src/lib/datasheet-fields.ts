@@ -105,7 +105,7 @@ export function sheetData({ spec, code, f1, f2, qty }: FieldInput): SheetData {
       : spec.length
         ? { it: spec.type === "spacer" ? "Spessore" : "Lunghezza", en: spec.type === "spacer" ? "Thickness" : "Length", value: `${fmtNum(spec.length)} mm` }
         : null,
-    spec.type === "twist" ? { it: "Rotazione", en: "Rotation", value: `${fmtNum(spec.rotation ?? 90)}° ${spec.direction === "ccw" ? "antiorario / CCW" : "orario / CW"}` } : null,
+    spec.type === "twist" ? { it: "Rotazione", en: "Rotation", value: `${fmtNum(spec.rotation ?? 90)}° ${spec.direction === "ccw" ? "sinistrorso / left-hand" : "destrorso / right-hand"}` } : null,
     spec.type === "offset" ? { it: "Disassamento", en: "Offset", value: `${fmtNum(spec.offset ?? 0)} mm · ${plane}` } : null,
     { it: "Flangia 1", en: "Flange 1", value: f1 },
     f2 ? { it: "Flangia 2", en: "Flange 2", value: f2 } : null,

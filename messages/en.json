@@ -131,7 +131,7 @@
     "pauseMotion": "Pause animation",
     "playMotion": "Play animation",
     "hoursTitle": "Opening hours",
-    "hoursWeek": "%officeDays%: %officeHours%",
+    "hoursWeek": "%officeDays%: office %officeHours%, workshop from %workshopOpens%",
     "hoursWeekend": "%closedDays%: closed",
     "missing": "missing: {what}",
     "whatsappLabel": "Message us on WhatsApp"
@@ -235,7 +235,7 @@
         "description": "Rigid waveguide bends in the E-plane and H-plane, designed, built and tested in our laboratory. 90° in every size, or with custom angle, radius and straight legs.",
         "applications": [
           "Runs between equipment and antennas in microwave radio links",
-          "Satellite ground stations, between amplifiers, feeds and illuminators",
+          "Satellite ground stations, between amplifiers and feeds",
           "Radar and broadcast links",
           "Test benches and prototypes"
         ],
@@ -573,7 +573,7 @@
       },
       "hours": {
         "q": "What are your office hours?",
-        "a": "%officeDays%, %officeHours% (CET). Closed on %closedDays%. Website requests are received outside office hours too."
+        "a": "Office: %officeDays%, %officeHours% (CET). Workshop from %workshopOpens%. Closed on %closedDays%. Website requests are received outside office hours too."
       }
     }
   },
@@ -606,7 +606,7 @@
     "contactTitle": "Direct contact",
     "email_label": "Email",
     "phone_label": "Mobile",
-    "operational": "Factory",
+    "operational": "Plant",
     "legal": "Registered office",
     "errorSummaryOne": "Please check the highlighted field.",
     "errorSummaryOther": "Please check the {count} highlighted fields.",
@@ -626,7 +626,8 @@
       "server": "server error"
     },
     "catalogLine": "Information request about code {code}",
-    "catalogPrefilled": "Code {code} added to the message."
+    "catalogPrefilled": "Code {code} added to the message.",
+    "phones_label": "Phones"
   },
   "finalCta": {
     "title": "Quote in %quoteTime%.",
@@ -639,15 +640,19 @@
     "navTitle": "Site",
     "legalTitle": "Legal",
     "contactTitle": "Contact",
-    "privacy": "Privacy",
+    "privacy": "Privacy policy",
     "terms": "Terms of use",
-    "cookie": "Cookies",
+    "cookie": "Cookie policy",
     "vat": "VAT",
     "credit": "Built and managed by",
     "distinct": "Tecnolambro Microwave Components, Miradolo Terme (PV), Italy. Not affiliated with other companies with a similar name.",
     "rights": "© {year} %legalName%",
     "logoAlt": "Tecnolambro logo: manufacturer of twistable flexible and seamless flexible waveguide, components for microwave applications",
-    "pec": "PEC"
+    "pec": "PEC",
+    "rea": "REA",
+    "informativa": "Data processing notice",
+    "plant": "Plant",
+    "legalSeat": "Registered office"
   },
   "customPage": {
     "title": "Custom microwave components",
@@ -784,7 +789,7 @@
         {
           "h": "1. Data controller",
           "p": [
-            "The data controller is %legalName%, VAT IT08639310153, registered office at Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), Italy, factory at Via degli Spinedi 20, 27010 Miradolo Terme (PV), Italy.",
+            "The data controller is %legalName%, VAT and tax code IT08639310153, REA %rea%, registered office at Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), Italy, factory at Via degli Spinedi 20, 27010 Miradolo Terme (PV), Italy.",
             "For any privacy request: info@tecnolambro.it, certified email %pec%, phone %phone%."
           ]
         },
@@ -1807,8 +1812,8 @@
     "c6": "Flexible",
     "c7": "Your part",
     "heroEyebrow": "Microwave components · Made in Italy",
-    "heroTitle": "Follow the signal.",
-    "heroText": "Step inside a Tecnolambro waveguide and see what each part does. No datasheet required.",
+    "heroTitle": "We guide microwaves",
+    "heroText": "Follow the signal: step inside a Tecnolambro waveguide and see what each part does.",
     "fact1k": "Since 1987",
     "fact1v": "we design, build and test",
     "fact2k": "100%",

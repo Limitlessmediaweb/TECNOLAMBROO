@@ -79,10 +79,12 @@ export async function Header() {
                   {t("quote")}
                 </QuoteLink>
                 <RequestMenuLink href={requestPath} />
-                <a href={COMPANY.phoneHref} className="btn btn-ghost w-full tabular" data-area="mobile_menu">
-                  <Phone aria-hidden="true" className="size-4" strokeWidth={1.75} />
-                  {COMPANY.phone}
-                </a>
+                {COMPANY.phones.map((p) => (
+                  <a key={p.number} href={p.href} className="btn btn-ghost w-full tabular" data-area="mobile_menu">
+                    <Phone aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                    {p.number}
+                  </a>
+                ))}
               </div>
               <div className="mt-8 grid gap-4">
                 <LanguageSwitcher inline />

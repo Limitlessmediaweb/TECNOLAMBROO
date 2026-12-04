@@ -126,7 +126,7 @@ export function organizationJsonLd(locale: Locale) {
         validUntil: c.expiry,
         recognizedBy: { "@type": "Organization", name: CERT_BODY.name },
       })),
-      contactPoint: [COMPANY.phone, COMPANY.phone2].map((telephone) => ({
+      contactPoint: COMPANY.phones.map(({ number: telephone }) => ({
         "@type": "ContactPoint",
         contactType: "sales",
         email: COMPANY.email,

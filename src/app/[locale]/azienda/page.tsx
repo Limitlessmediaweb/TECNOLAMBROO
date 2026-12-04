@@ -39,7 +39,6 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
   const finishes = t.raw("finishes") as { name: string; text: string }[];
   const sites = [
     { label: t("operational"), address: COMPANY.operationalAddress, main: true },
-    { label: t("legal"), address: COMPANY.legalAddress, main: false },
   ];
 
   return (

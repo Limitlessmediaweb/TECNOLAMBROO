@@ -218,11 +218,13 @@ export async function HomeNext() {
                   <Phone aria-hidden="true" strokeWidth={1.5} />
                   {t("cta.phone")}
                 </dt>
-                <dd>
-                  <a href={COMPANY.phoneHref} data-track="contact_phone_click" data-source="home_final">
-                    {COMPANY.phone}
+                <dd className="grid">
+                {COMPANY.phones.map((p) => (
+                  <a key={p.number} href={p.href} data-track="contact_phone_click" data-source="home_final">
+                    {p.number}
                   </a>
-                </dd>
+                ))}
+              </dd>
               </div>
               <div>
                 <dt>
@@ -231,7 +233,7 @@ export async function HomeNext() {
                 </dt>
                 <dd>
                   <a href={whatsappHref(locale)} target="_blank" rel="noopener" data-track="contact_whatsapp_click" data-source="home_final">
-                    {COMPANY.phone}
+                    {COMPANY.whatsappDisplay}
                   </a>
                 </dd>
               </div>

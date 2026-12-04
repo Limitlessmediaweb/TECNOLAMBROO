@@ -962,7 +962,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
           site: COMPANY_SITE,
           vat: COMPANY.vatFull,
           address: `Sede operativa: ${op.street} · ${op.postalCode} ${op.city} (${op.province}) · Italia`,
-          contact: `${COMPANY.email} · ${COMPANY.phone2} · ${COMPANY.phone}`,
+          contact: `${COMPANY.email} · ${COMPANY.phones.map((p) => p.number).join(" · ")}`,
         },
       });
       downloadBytes(bytes, `${code.replace(/[^A-Za-z0-9._-]+/g, "_")}.pdf`, "application/pdf");

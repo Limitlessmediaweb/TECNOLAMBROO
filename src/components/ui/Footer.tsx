@@ -51,12 +51,11 @@ export async function Footer() {
             <a href={`mailto:${COMPANY.email}`} className="tap text-fg hover:text-accent">
               {COMPANY.email}
             </a>
-            <a href={COMPANY.phoneHref} className="tap tabular text-fg hover:text-accent">
-              {COMPANY.phone}
-            </a>
-            <a href={COMPANY.phone2Href} className="tap tabular text-fg hover:text-accent">
-              {COMPANY.phone2}
-            </a>
+            {COMPANY.phones.map((p) => (
+              <a key={p.number} href={p.href} className="tap tabular text-fg hover:text-accent" data-track="contact_phone_click" data-source="footer">
+                {p.number}
+              </a>
+            ))}
             <a href={whatsappHref(locale)} target="_blank" rel="noopener" className="tap text-fg hover:text-accent">
               WhatsApp
             </a>
@@ -64,6 +63,8 @@ export async function Footer() {
               <span className="mr-1.5 text-muted">{t("pec")}</span>{COMPANY.pec}
             </a>
             <span className="text-muted">
+              <span className="text-fg/80">{t("plant")}</span>
+              <br />
               {op.street}
               <br />
               {op.postalCode} {op.city} ({op.province})
@@ -85,6 +86,11 @@ export async function Footer() {
               </Link>
             </li>
             <li>
+              <Link href={{ pathname: "/privacy", hash: "sezione-2" }} className="tap text-fg/90 hover:text-accent">
+                {t("informativa")}
+              </Link>
+            </li>
+            <li>
               <Link href="/termini" className="tap text-fg/90 hover:text-accent">
                 {t("terms")}
               </Link>
@@ -99,11 +105,13 @@ export async function Footer() {
             </li>
           </ul>
           <p className="mt-5 text-xs text-muted">
-            {COMPANY.legalName}
+            <span className="font-semibold text-fg/80">{COMPANY.legalName}</span>
             <br />
-            {lg.street}, {lg.postalCode} {lg.city} ({lg.province})
+            {t("legalSeat")}: {lg.street}, {lg.postalCode} {lg.city} ({lg.province})
             <br />
-            {t("vat")} <span className="tabular">{COMPANY.vat}</span>
+            {t("plant")}: {op.street}, {op.postalCode} {op.city} ({op.province})
+            <br />
+            {t("vat")} <span className="tabular">{COMPANY.vat}</span> · {t("rea")} <span className="tabular">{COMPANY.rea}</span>
           </p>
         </div>
       </div>

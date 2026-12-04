@@ -131,7 +131,7 @@
     "pauseMotion": "暂停动画",
     "playMotion": "播放动画",
     "hoursTitle": "营业时间",
-    "hoursWeek": "%officeDays%：%officeHours%",
+    "hoursWeek": "%officeDays%：办公室 %officeHours%，车间 %workshopOpens% 起",
     "hoursWeekend": "%closedDays%：休息",
     "missing": "缺少：{what}",
     "whatsappLabel": "通过 WhatsApp 联系我们"
@@ -573,7 +573,7 @@
       },
       "hours": {
         "q": "办公时间是？",
-        "a": "%officeDays%，%officeHours%（欧洲中部时间）。%closedDays%休息。非办公时间也可通过网站提交询价。"
+        "a": "办公室：%officeDays%，%officeHours%（欧洲中部时间）。车间 %workshopOpens% 起。%closedDays%休息。非办公时间也可通过网站提交询价。"
       }
     }
   },
@@ -626,7 +626,8 @@
       "server": "服务器错误"
     },
     "catalogLine": "咨询编号 {code}",
-    "catalogPrefilled": "编号 {code} 已添加到消息中。"
+    "catalogPrefilled": "编号 {code} 已添加到消息中。",
+    "phones_label": "电话"
   },
   "finalCta": {
     "title": "%quoteTime%内报价。",
@@ -639,15 +640,19 @@
     "navTitle": "网站",
     "legalTitle": "法律信息",
     "contactTitle": "联系方式",
-    "privacy": "隐私",
+    "privacy": "隐私政策",
     "terms": "使用条款",
-    "cookie": "Cookie",
+    "cookie": "Cookie 政策",
     "vat": "增值税号",
     "credit": "网站制作与管理",
     "distinct": "Tecnolambro Microwave Components，意大利 Miradolo Terme（PV）。与其他名称相似的公司无任何关联。",
     "rights": "© {year} %legalName%",
     "logoAlt": "Tecnolambro 标志：可扭转软波导和无缝软波导制造商，微波应用元件",
-    "pec": "PEC"
+    "pec": "PEC",
+    "rea": "REA",
+    "informativa": "数据处理说明",
+    "plant": "工厂",
+    "legalSeat": "注册地址"
   },
   "customPage": {
     "title": "定制微波元件",
@@ -784,7 +789,7 @@
         {
           "h": "1. 数据控制者",
           "p": [
-            "数据控制者为 %legalName%，增值税号 IT08639310153，注册地址：Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI)，意大利；工厂地址：Via degli Spinedi 20, 27010 Miradolo Terme (PV)，意大利。",
+            "数据控制者为 %legalName%，增值税号 IT08639310153，REA %rea%，注册地址：Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI)，意大利；工厂地址：Via degli Spinedi 20, 27010 Miradolo Terme (PV)，意大利。",
             "如有任何隐私相关请求：info@tecnolambro.it，认证电子邮箱（PEC）%pec%，电话 %phone%。"
           ]
         },
@@ -1807,8 +1812,8 @@
     "c6": "软波导",
     "c7": "您的部件",
     "heroEyebrow": "微波元件 · 意大利制造",
-    "heroTitle": "跟随信号。",
-    "heroText": "走进一根 Tecnolambro 波导，看看每个部件的作用。无需阅读任何技术资料。",
+    "heroTitle": "我们引导微波",
+    "heroText": "跟随信号：走进一根 Tecnolambro 波导，看看每个部件的作用。",
     "fact1k": "始于 1987 年",
     "fact1v": "自主设计、制造与测试",
     "fact2k": "100%",

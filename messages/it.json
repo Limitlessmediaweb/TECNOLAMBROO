@@ -131,7 +131,7 @@
     "pauseMotion": "Metti in pausa l’animazione",
     "playMotion": "Riprendi l’animazione",
     "hoursTitle": "Orari",
-    "hoursWeek": "%officeDays%: %officeHours%",
+    "hoursWeek": "%officeDays%: ufficio %officeHours%, officina dalle %workshopOpens%",
     "hoursWeekend": "%closedDays%: chiuso",
     "missing": "manca: {what}",
     "whatsappLabel": "Scrivici su WhatsApp"
@@ -235,7 +235,7 @@
         "description": "Curve in guida d’onda rigida in piano E e in piano H, progettate, costruite e collaudate nel nostro laboratorio. A 90° per ogni misura, oppure con angolo, raggio e tratti dritti su misura.",
         "applications": [
           "Tratte tra apparati e antenne nei ponti radio a microonde",
-          "Stazioni di terra satellitari, tra amplificatori, feed e illuminatori",
+          "Stazioni di terra satellitari, tra amplificatori e feed",
           "Radar e collegamenti broadcast",
           "Banchi di misura e prototipi"
         ],
@@ -573,7 +573,7 @@
       },
       "hours": {
         "q": "Quali sono gli orari dell’ufficio?",
-        "a": "%officeDays%, %officeHours%. %closedDays% chiuso. Le richieste dal sito arrivano anche fuori dalle ore d’ufficio."
+        "a": "Ufficio: %officeDays%, %officeHours%. Officina dalle %workshopOpens%. %closedDays% chiuso. Le richieste dal sito arrivano anche fuori dalle ore d’ufficio."
       }
     }
   },
@@ -606,7 +606,7 @@
     "contactTitle": "Contatti diretti",
     "email_label": "Email",
     "phone_label": "Cellulare",
-    "operational": "Sede operativa",
+    "operational": "Stabilimento",
     "legal": "Sede legale",
     "errorSummaryOne": "Controllate il campo segnalato.",
     "errorSummaryOther": "Controllate i {count} campi segnalati.",
@@ -626,7 +626,8 @@
       "server": "errore del server"
     },
     "catalogLine": "Richiesta di informazioni sul codice {code}",
-    "catalogPrefilled": "Codice {code} aggiunto al messaggio."
+    "catalogPrefilled": "Codice {code} aggiunto al messaggio.",
+    "phones_label": "Telefoni"
   },
   "finalCta": {
     "title": "Preventivo in %quoteTime%.",
@@ -639,15 +640,19 @@
     "navTitle": "Sito",
     "legalTitle": "Note legali",
     "contactTitle": "Contatti",
-    "privacy": "Privacy",
+    "privacy": "Privacy policy",
     "terms": "Termini d’uso",
-    "cookie": "Cookie",
-    "vat": "P.IVA",
+    "cookie": "Cookie policy",
+    "vat": "P.IVA e C.F.",
     "credit": "Realizzato e gestito da",
     "distinct": "Tecnolambro Microwave Components, Miradolo Terme (PV). Nessun legame con altre aziende con nome simile.",
     "rights": "© {year} %legalName%",
     "logoAlt": "Logo Tecnolambro: produttore di guida d’onda flessibile twistabile e senza saldature, componenti per applicazioni a microonde",
-    "pec": "PEC"
+    "pec": "PEC",
+    "rea": "REA",
+    "informativa": "Informativa sul trattamento dei dati",
+    "plant": "Stabilimento",
+    "legalSeat": "Sede legale"
   },
   "customPage": {
     "title": "Componenti a microonde su disegno",
@@ -784,7 +789,7 @@
         {
           "h": "1. Titolare del trattamento",
           "p": [
-            "Il titolare del trattamento è %legalName%, P.IVA 08639310153, sede legale in Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), sede operativa in Via degli Spinedi 20, 27010 Miradolo Terme (PV).",
+            "Il titolare del trattamento è %legalName%, P.IVA e C.F. 08639310153, REA %rea%, sede legale in Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), stabilimento in Via degli Spinedi 20, 27010 Miradolo Terme (PV).",
             "Per qualsiasi richiesta sulla privacy: info@tecnolambro.it, PEC %pec%, telefono %phone%."
           ]
         },
@@ -1426,7 +1431,7 @@
       },
       "satcom": {
         "title": "Comunicazioni satellitari",
-        "body": "Collegamenti nelle stazioni di terra, tra amplificatori, feed e illuminatori."
+        "body": "Collegamenti nelle stazioni di terra, tra amplificatori e feed."
       },
       "broadcast": {
         "title": "Broadcast",
@@ -1807,8 +1812,8 @@
     "c6": "Flessibile",
     "c7": "Il tuo pezzo",
     "heroEyebrow": "Componenti a microonde · Miradolo Terme",
-    "heroTitle": "Segui il segnale.",
-    "heroText": "Entra in una guida d’onda Tecnolambro e guarda cosa fa ogni pezzo. Senza una riga tecnica.",
+    "heroTitle": "Guidiamo le microonde",
+    "heroText": "Segui il segnale: entra in una guida d’onda Tecnolambro e guarda cosa fa ogni pezzo.",
     "fact1k": "Dal 1987",
     "fact1v": "progettiamo, costruiamo e collaudiamo",
     "fact2k": "100%",

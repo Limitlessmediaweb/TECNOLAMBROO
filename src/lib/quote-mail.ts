@@ -203,7 +203,7 @@ const OUT = {
     customItem: "Richiesta su disegno",
     drawings: "In allegato il disegno PDF di ogni pezzo configurato. Il disegno definitivo arriva con il preventivo.",
     contacts: "Per qualsiasi cosa",
-    mobile: "Cellulare",
+
     whatsapp: "Scriveteci su WhatsApp",
     sign: "Tecnolambro Microwave Components",
   },
@@ -219,7 +219,7 @@ const OUT = {
     customItem: "Request to drawing",
     drawings: "The PDF drawing of each configured part is attached. The final drawing comes with the quote.",
     contacts: "If you need anything",
-    mobile: "Mobile",
+
     whatsapp: "Message us on WhatsApp",
     sign: "Tecnolambro Microwave Components",
   },
@@ -235,7 +235,7 @@ const OUT = {
     customItem: "Solicitud según plano",
     drawings: "Adjuntamos el plano PDF de cada pieza configurada. El plano definitivo se envía con el presupuesto.",
     contacts: "Para cualquier consulta",
-    mobile: "Móvil",
+
     whatsapp: "Escríbanos por WhatsApp",
     sign: "Tecnolambro Microwave Components",
   },
@@ -251,7 +251,7 @@ const OUT = {
     customItem: "按图定制询价",
     drawings: "附件为每个已配置零件的PDF图纸。正式图纸将随报价一并发送。",
     contacts: "如有任何问题",
-    mobile: "手机",
+
     whatsapp: "通过 WhatsApp 联系我们",
     sign: "Tecnolambro Microwave Components",
   },
@@ -267,7 +267,7 @@ const OUT = {
     customItem: "Anfrage nach Zeichnung",
     drawings: "Im Anhang finden Sie die PDF-Zeichnung jedes konfigurierten Teils. Die endgültige Zeichnung erhalten Sie mit dem Angebot.",
     contacts: "Bei Fragen",
-    mobile: "Mobil",
+
     whatsapp: "Schreiben Sie uns auf WhatsApp",
     sign: "Tecnolambro Microwave Components",
   },
@@ -294,11 +294,11 @@ export function customerMail(p: QuotePayload, number: string, hasDrawings: boole
 <table style="border-collapse:collapse;width:100%;font-size:14px"><thead><tr style="background:${C.fill}"><th style="padding:8px;text-align:left">${t.code}</th><th style="padding:8px;text-align:right">${t.qty}</th></tr></thead><tbody>${rows}</tbody></table>
 ${hasDrawings ? `<p style="color:${C.muted};font-size:14px">${t.drawings}</p>` : ""}
 <h2 style="${h2}">${t.contacts}</h2>
-<p style="font-size:14px;line-height:1.7;margin:0">${t.mobile}: <a href="${COMPANY.phoneHref}" style="color:${C.accent}">${COMPANY.phone}</a><br>
+<p style="font-size:14px;line-height:1.7;margin:0">${COMPANY.phones.map((p) => `<a href="${p.href}" style="color:${C.accent}">${p.number}</a>`).join(" · ")}<br>
 <a href="${esc(wa)}" style="color:${C.accent}">${t.whatsapp}</a><br>
 <a href="mailto:${COMPANY.email}" style="color:${C.accent}">${COMPANY.email}</a></p>
 <p style="color:${C.muted};font-size:13px;margin-top:28px">${t.sign}</p>
 </div></body></html>`;
-  const text = `${t.hello(name)}\n${t.thanks}\n\n${t.number}: ${number}\n${t.reply}\n\n${t.recap}\n${p.items.map((i) => `- ${code(i)} × ${i.qty}`).join("\n")}\n${hasDrawings ? `\n${t.drawings}\n` : ""}\n${t.contacts}\n${t.mobile}: ${COMPANY.phone}\nWhatsApp: ${wa}\n${COMPANY.email}\n\n${t.sign}`;
+  const text = `${t.hello(name)}\n${t.thanks}\n\n${t.number}: ${number}\n${t.reply}\n\n${t.recap}\n${p.items.map((i) => `- ${code(i)} × ${i.qty}`).join("\n")}\n${hasDrawings ? `\n${t.drawings}\n` : ""}\n${t.contacts}\n${COMPANY.phones.map((p) => p.number).join(" · ")}\nWhatsApp: ${wa}\n${COMPANY.email}\n\n${t.sign}`;
   return { subject: t.subject(number), html, text };
 }

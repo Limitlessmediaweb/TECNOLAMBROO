@@ -29,8 +29,8 @@ export async function LegalPage({ ns, href, locale }: { ns: "privacy" | "terms" 
             ) : null}
           </header>
           <div className="grid max-w-[70ch] gap-10 lg:col-span-8">
-            {sections.map((s) => (
-              <section key={s.h}>
+            {sections.map((s, i) => (
+              <section key={s.h} id={`sezione-${i + 1}`} className="scroll-mt-28">
                 <h2 className="text-display-s font-bold">{s.h}</h2>
                 <div className="mt-4 grid gap-3 text-muted">
                   {s.p.filter((p) => !isOnlyPlaceholder(p) || ENV.demo).map((p, i) => (

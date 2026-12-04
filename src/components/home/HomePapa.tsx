@@ -260,10 +260,12 @@ export async function HomePapa() {
                 <Phone aria-hidden="true" strokeWidth={1.5} />
                 {tn("cta.phone")}
               </dt>
-              <dd>
-                <a href={COMPANY.phoneHref} data-track="contact_phone_click" data-source="home_final">
-                  {COMPANY.phone}
-                </a>
+              <dd className="grid">
+                {COMPANY.phones.map((p) => (
+                  <a key={p.number} href={p.href} data-track="contact_phone_click" data-source="home_final">
+                    {p.number}
+                  </a>
+                ))}
               </dd>
             </div>
             <div>
@@ -273,7 +275,7 @@ export async function HomePapa() {
               </dt>
               <dd>
                 <a href={whatsappHref(locale)} target="_blank" rel="noopener" data-track="contact_whatsapp_click" data-source="home_final">
-                  {COMPANY.phone}
+                  {COMPANY.whatsappDisplay}
                 </a>
               </dd>
             </div>

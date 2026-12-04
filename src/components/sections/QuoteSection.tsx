@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Mail, MapPin, MessageCircle, Phone, ShieldCheck, Smartphone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { ShortQuoteForm } from "@/components/domain/ShortQuoteForm";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { COMPANY, whatsappHref } from "@/data/site";
@@ -19,7 +19,6 @@ export async function QuoteSection({
   const locale = await getLocale();
   const privacyHref = await localizedHref("/privacy");
   const op = COMPANY.operationalAddress;
-  const lg = COMPANY.legalAddress;
   const H = headingLevel === 1 ? "h1" : "h2";
 
   return (
@@ -45,14 +44,18 @@ export async function QuoteSection({
               </div>
             </li>
             <li className="flex gap-3">
-              <Smartphone aria-hidden="true" className="mt-1 size-5 shrink-0 text-accent" strokeWidth={1.5} />
+              <Phone aria-hidden="true" className="mt-1 size-5 shrink-0 text-accent" strokeWidth={1.5} />
               <div>
-                <p className="text-sm text-muted">{t("phone_label")}</p>
-                <p>
-                  <a href={COMPANY.phoneHref} className="tap tabular text-lg hover:text-accent">
-                    {COMPANY.phone}
-                  </a>
-                </p>
+                <p className="text-sm text-muted">{t("phones_label")}</p>
+                <ul className="grid">
+                  {COMPANY.phones.map((p) => (
+                    <li key={p.number}>
+                      <a href={p.href} className="tap tabular text-lg hover:text-accent" data-track="contact_phone_click" data-source="quote_section">
+                        {p.number}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </li>
             <li className="flex gap-3">
@@ -62,17 +65,6 @@ export async function QuoteSection({
                 <p>
                   <a href={whatsappHref(locale)} target="_blank" rel="noopener" className="tap text-lg hover:text-accent">
                     {t("whatsapp")}
-                  </a>
-                </p>
-              </div>
-            </li>
-            <li className="flex gap-3">
-              <Phone aria-hidden="true" className="mt-1 size-5 shrink-0 text-accent" strokeWidth={1.5} />
-              <div>
-                <p className="text-sm text-muted">{t("phone2_label")}</p>
-                <p>
-                  <a href={COMPANY.phone2Href} className="tap tabular text-lg hover:text-accent">
-                    {COMPANY.phone2}
                   </a>
                 </p>
               </div>
@@ -94,10 +86,6 @@ export async function QuoteSection({
                 <p className="text-sm text-muted">{t("operational")}</p>
                 <p>
                   {op.street}, {op.postalCode} {op.city} ({op.province})
-                </p>
-                <p className="mt-3 text-sm text-muted">{t("legal")}</p>
-                <p className="text-muted">
-                  {lg.street}, {lg.postalCode} {lg.city} ({lg.province})
                 </p>
               </div>
             </li>

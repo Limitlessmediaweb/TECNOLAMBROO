@@ -131,7 +131,7 @@
     "pauseMotion": "Pausar la animación",
     "playMotion": "Reanudar la animación",
     "hoursTitle": "Horas de atención",
-    "hoursWeek": "%officeDays%: %officeHours%",
+    "hoursWeek": "%officeDays%: oficina %officeHours%, taller desde las %workshopOpens%",
     "hoursWeekend": "%closedDays%: cerrado",
     "missing": "falta: {what}",
     "whatsappLabel": "Escríbanos por WhatsApp"
@@ -573,7 +573,7 @@
       },
       "hours": {
         "q": "¿En qué horas atiende la oficina?",
-        "a": "%officeDays%, %officeHours% (CET). %closedDays%: cerrado. Las solicitudes desde el sitio web se reciben también fuera de esas horas."
+        "a": "Oficina: %officeDays%, %officeHours% (CET). Taller desde las %workshopOpens%. %closedDays%: cerrado. Las solicitudes desde el sitio web se reciben también fuera de esas horas."
       }
     }
   },
@@ -606,7 +606,7 @@
     "contactTitle": "Contacto directo",
     "email_label": "Correo electrónico",
     "phone_label": "Móvil",
-    "operational": "Sede operativa",
+    "operational": "Planta",
     "legal": "Domicilio social",
     "errorSummaryOne": "Revise el campo señalado.",
     "errorSummaryOther": "Revise los {count} campos señalados.",
@@ -626,7 +626,8 @@
       "server": "error del servidor"
     },
     "catalogLine": "Solicitud de información sobre el código {code}",
-    "catalogPrefilled": "Código {code} añadido al mensaje."
+    "catalogPrefilled": "Código {code} añadido al mensaje.",
+    "phones_label": "Teléfonos"
   },
   "finalCta": {
     "title": "Presupuesto en %quoteTime%.",
@@ -639,15 +640,19 @@
     "navTitle": "Sitio",
     "legalTitle": "Aviso legal",
     "contactTitle": "Contacto",
-    "privacy": "Privacidad",
+    "privacy": "Política de privacidad",
     "terms": "Condiciones de uso",
-    "cookie": "Cookies",
+    "cookie": "Política de cookies",
     "vat": "NIF-IVA",
     "credit": "Realizado y gestionado por",
     "distinct": "Tecnolambro Microwave Components, Miradolo Terme (PV), Italia. Sin vínculo con otras empresas de nombre similar.",
     "rights": "© {year} %legalName%",
     "logoAlt": "Logotipo de Tecnolambro: fabricante de guía de ondas flexible torsionable y sin costura, componentes para aplicaciones de microondas",
-    "pec": "PEC"
+    "pec": "PEC",
+    "rea": "REA",
+    "informativa": "Información sobre el tratamiento de datos",
+    "plant": "Planta",
+    "legalSeat": "Domicilio social"
   },
   "customPage": {
     "title": "Componentes de microondas según plano",
@@ -784,7 +789,7 @@
         {
           "h": "1. Responsable del tratamiento",
           "p": [
-            "El responsable del tratamiento es %legalName%, NIF-IVA IT08639310153, con domicilio social en Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), Italia, y sede operativa en Via degli Spinedi 20, 27010 Miradolo Terme (PV), Italia.",
+            "El responsable del tratamiento es %legalName%, NIF-IVA IT08639310153, REA %rea%, con domicilio social en Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), Italia, y planta en Via degli Spinedi 20, 27010 Miradolo Terme (PV), Italia.",
             "Para cualquier solicitud relativa a la privacidad: info@tecnolambro.it, correo electrónico certificado (PEC) %pec%, teléfono %phone%."
           ]
         },
@@ -1807,8 +1812,8 @@
     "c6": "Flexible",
     "c7": "Tu pieza",
     "heroEyebrow": "Componentes de microondas · Hecho en Italia",
-    "heroTitle": "Sigue la señal.",
-    "heroText": "Entra en una guía de ondas Tecnolambro y mira qué hace cada pieza. Sin una sola línea técnica.",
+    "heroTitle": "Guiamos las microondas",
+    "heroText": "Sigue la señal: entra en una guía de ondas Tecnolambro y mira qué hace cada pieza.",
     "fact1k": "Desde 1987",
     "fact1v": "diseñamos, fabricamos y probamos",
     "fact2k": "100%",

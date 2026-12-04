@@ -18,7 +18,7 @@ export type DrawingLabels = {
   material: string;
   titleBlock: string;
   dimsUnknown: string;
-  /** "orario" / "antiorario" */
+  /** "destrorso" / "sinistrorso" */
   cw?: string;
   ccw?: string;
   /** "R standard" */

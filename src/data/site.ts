@@ -6,10 +6,12 @@ import { intlLocale, pick, type Locale } from "@/i18n/locales";
  * pagine, testi delle 5 lingue (segnaposto %legalName%, %pec%, %phone%, %quoteTime%…, vedi siteTokens),
  * email al cliente e dati strutturati: si leggono tutti da qui.
  */
-const LEGAL_NAME = "Tecnolambro S.a.s. di Pasquini Marco & C.";
+const LEGAL_NAME = "TECNOLAMBRO S.A.S. DI MARCO PASQUINI & C.";
 const LEGAL_NAME_SHORT = "Tecnolambro S.a.s.";
-const PEC = "tecnolambrosnc@pec.it";
-/** Cellulare: primo numero mostrato e numero WhatsApp */
+const PEC = "tecnolambro.snc@pec.it";
+/** Telefoni confermati dal titolare (04/12/2026), in quest'ordine: fisso, cellulare, cellulare (WhatsApp). */
+const LANDLINE = "+39 0382 75385";
+const MOBILE_1 = "+39 375 989 4224";
 const MOBILE = "+39 375 577 1084";
 /** Ore in cui arriva il preventivo: «24/48 ore» ovunque (sito, email, dati strutturati) */
 export const QUOTE_REPLY_HOURS = "24/48";
@@ -24,23 +26,35 @@ export const COMPANY = {
   legalNameShort: LEGAL_NAME_SHORT,
   vat: "08639310153",
   vatFull: "IT08639310153",
+  /** Numero REA */
+  rea: "MI-1239800",
   founded: 1987,
   email: "info@tecnolambro.it",
   pec: PEC,
-  /** Cellulare: il primo numero da mostrare */
-  phone: MOBILE,
-  phoneHref: telHref(MOBILE),
-  /** Fisso: secondo numero */
-  phone2: "+39 0382 75385",
-  phone2Href: "tel:+39038275385",
+  /** Fisso: il primo numero da mostrare */
+  phone: LANDLINE,
+  phoneHref: telHref(LANDLINE),
+  /** Tutti i numeri, nell'ordine da mostrare (tutti cliccabili) */
+  phones: [
+    { number: LANDLINE, href: telHref(LANDLINE), kind: "landline" },
+    { number: MOBILE_1, href: telHref(MOBILE_1), kind: "mobile" },
+    { number: MOBILE, href: telHref(MOBILE), kind: "mobile" },
+  ],
+  /** Secondo numero (cellulare) */
+  phone2: MOBILE_1,
+  phone2Href: telHref(MOBILE_1),
+  /** numero WhatsApp da mostrare */
+  whatsappDisplay: MOBILE,
   /** WhatsApp sul cellulare */
   whatsapp: MOBILE.replace(/\D/g, ""),
+  /** Officina aperta dalle 8 (l'ufficio dalle 9) */
+  workshopOpens: "08:00",
   /**
-   * Orari della sede operativa (lunedì-venerdì 8:00-12:00 e 13:30-17:30, sabato e domenica chiuso).
+   * Orari dell'ufficio (lunedì-venerdì 9:00-12:00 e 13:30-17:30, sabato e domenica chiuso).
    * Giorni ISO: 1 = lunedì. I testi degli orari in tutte le lingue si generano da qui (officeHoursText).
    */
   hours: [
-    { days: [1, 2, 3, 4, 5], opens: "08:00", closes: "12:00" },
+    { days: [1, 2, 3, 4, 5], opens: "09:00", closes: "12:00" },
     { days: [1, 2, 3, 4, 5], opens: "13:30", closes: "17:30" },
   ],
   legalAddress: {
@@ -130,7 +144,10 @@ export function siteTokens(locale: string): Record<string, string> {
     legalName: COMPANY.legalName,
     legalNameShort: COMPANY.legalNameShort,
     pec: COMPANY.pec,
+    rea: COMPANY.rea,
     phone: COMPANY.phone,
+    phones: COMPANY.phones.map((p) => p.number).join(" · "),
+    workshopOpens: hhmm(COMPANY.workshopOpens),
     quoteTime: quoteTime(locale, "plain"),
     quoteTimeWorking: quoteTime(locale, "working"),
     quoteTimeShort: quoteTime(locale, "short"),
