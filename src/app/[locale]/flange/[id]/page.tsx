@@ -69,11 +69,8 @@ export default async function FlangiaPage({ params }: PageProps<"/[locale]/flang
     righe.push([t("fori"), d.fori.map((g) => `${g.n} × Ø ${nf.format(g.d)}${g.cerchio ? ` · Ø ${nf.format(g.cerchio)}` : g.ia ? ` · ${nf.format(g.ia)} × ${nf.format(g.ib ?? g.ia)}` : ""}`).join(" + ")]);
     if (d.gola) righe.push([t("gola"), d.gola.tipo === "anello" ? `Ø ${nf.format(d.gola.dInt)} / Ø ${nf.format(d.gola.dEst)} · ${mm(d.gola.prof)}` : `${nf.format(d.gola.intA)} × ${nf.format(d.gola.intB)} / ${nf.format(d.gola.estA)} × ${nf.format(d.gola.estB)} · ${mm(d.gola.prof)}`]);
     if (d.choke) righe.push([t("choke"), `Ø ${nf.format(d.choke.dInt)} / Ø ${nf.format(d.choke.dEst)}`]);
-  } else {
-    const est = f.diametroEsterno ? `Ø ${mm(f.diametroEsterno)}` : f.latoB && f.latoB !== f.lato ? `${nf.format(f.lato ?? 0)} × ${mm(f.latoB)}` : mm(f.lato ?? 0);
-    righe.push([t("ingombro"), est]);
-    righe.push([t("spessore"), mm(f.spessore)]);
   }
+  // flange non verificate: solo sigla, norma e compatibilità (niente quote Apex, regola del 05/12/2026)
   const prodotti = PRODOTTI_ATTIVI.filter((p) => p.flangeCompatibili.includes(f.id));
   const tc = await getTranslations("cfg");
   const nomeProdotto = (pid: string, fb: string) => (tc.has(`prodotti.${pid}`) ? tc(`prodotti.${pid}`) : fb);

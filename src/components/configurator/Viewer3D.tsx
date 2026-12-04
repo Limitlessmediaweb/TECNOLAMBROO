@@ -7,6 +7,7 @@ import type { ViewPreset, Viewer } from "@/lib/part3d";
 import { useClientLocale, useT } from "@/lib/client-i18n";
 import { num } from "@/data/waveguides";
 import { cn } from "@/lib/cn";
+import { NoFastWebGL, webglLento } from "@/lib/gpu";
 
 /**
  * Vista 3D del pezzo. Three.js arriva con import dinamico quando il pannello entra nello schermo
@@ -41,7 +42,7 @@ export function Viewer3D({ spec, eager = false, label }: { spec: PartSpec; eager
     const el = box.current;
     // "loading" solo se il modello non è già pronto (con il modulo in cache può arrivare prima)
     const raf = requestAnimationFrame(() => !done && setState("loading"));
-    import("@/lib/part3d")
+    (webglLento() ? Promise.reject(new NoFastWebGL()) : import("@/lib/part3d"))
       .then(async ({ mountViewer }) => {
         const v = await mountViewer(el, latest.current, (x) => num(x, locale, 0, 1));
         done = true;

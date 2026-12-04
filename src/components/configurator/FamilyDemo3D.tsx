@@ -8,6 +8,8 @@ import type { PartType } from "@/data/configurator/types";
 import { defaultSpec, specToParams } from "@/data/configurator/defaults";
 import { TechDrawing } from "./TechDrawing";
 import { Viewer3D } from "./Viewer3D";
+import { flangeById } from "@/data/flanges";
+import { siglaVerificata } from "@/3d/verificati";
 import { useDrawingLabels, usePartText } from "./Configurator";
 
 /**
@@ -38,6 +40,8 @@ export function FamilyDemo3D({
   const spec = useMemo(() => (type === "straight" ? { ...defaultSpec("twist", wr), rotation: 0, length: 150 } : defaultSpec(type, wr)), [type, wr]);
   const code = straight ? `${name ?? ""} · ${wr}` : text.reference(spec);
   const [view, setView] = useState<"3d" | "2d">("3d");
+  // regola del titolare: 3D solo se le flange del pezzo vengono dai nostri disegni verificati
+  if (![spec.f1, spec.f2].every((id) => !id || siglaVerificata(flangeById(id)?.label))) return null;
   return (
     <div className={stacked ? "grid gap-5" : "grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start"}>
       <figure className="border border-line bg-surface">

@@ -42,6 +42,14 @@ export const FLANGE_VERIFICATE: readonly string[] = DISEGNI.map((d) => d.id).fil
 const VERIFICATE = new Set(FLANGE_VERIFICATE);
 
 /** true se la flangia ha 3D, disegno e scheda pubblicati. */
+/**
+ * Sigle (es. "IEC-UBR 100") delle flange verificate: le usa il configuratore, che ha i suoi id (UBR100).
+ * Regola del titolare (05/12/2026): niente quote né 3D con misure non nostre (Apex, norme). Le altre
+ * flange mostrano solo nome, sigla e compatibilità, con il 3D spento finché non c'è il nostro disegno.
+ */
+const SIGLE_VERIFICATE = new Set(DISEGNI.filter((d) => !(d.id in DUBBI_APERTI)).map((d) => d.sigla));
+export const siglaVerificata = (sigla: string | undefined): boolean => Boolean(sigla && SIGLE_VERIFICATE.has(sigla));
+
 export const flangiaVerificata = (id: string | undefined): boolean => Boolean(id && VERIFICATE.has(id));
 
 /** true se la flangia è tra le 37 rifatte dai nostri disegni (anche con dubbi). */

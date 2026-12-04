@@ -8,6 +8,7 @@ import { useClientLocale, useT } from "@/lib/client-i18n";
 import { num } from "@/data/waveguides";
 import { fileSafe } from "@/lib/part";
 import { cn } from "@/lib/cn";
+import { NoFastWebGL, webglLento } from "@/lib/gpu";
 
 /**
  * Palco 3D del configuratore premium: modello procedurale con riflessi da studio, ombra a terra,
@@ -49,7 +50,7 @@ export function Stage3D({
     if (!box.current) return;
     let cancelled = false;
     const el = box.current;
-    import("@/lib/part3d")
+    (webglLento() ? Promise.reject(new NoFastWebGL()) : import("@/lib/part3d"))
       .then(async ({ mountViewer }) => {
         const v = await mountViewer(el, latest.current.spec, (x) => num(x, locale, 0, 1), { autoRotate: true, shadow: true, dims: true, labels: latest.current.labels });
         if (cancelled) return v.dispose();

@@ -81,8 +81,8 @@
       "description": "Configure su guía de onda en 7 pasos con el modelo 3D: tipo, tamaño WR, bridas, longitud y acabado. Sin precios en línea, presupuesto en %quoteTime%."
     },
     "flanges": {
-      "title": "Bridas para guía de ondas: medidas y normas | Tecnolambro",
-      "description": "Bridas IEC, EIA y MIL para cada tamaño WR: medidas, espesor y agujeros. Elija la adecuada en el configurador y pida presupuesto."
+      "title": "Bridas para guía de ondas: siglas y normas | Tecnolambro",
+      "description": "Bridas IEC, EIA y MIL para cada tamaño WR: sigla, norma y tipo. Elija la adecuada en el configurador y pida presupuesto."
     }
   },
   "nav": {
@@ -653,7 +653,8 @@
     "rea": "REA",
     "informativa": "Información sobre el tratamiento de datos",
     "plant": "Planta",
-    "legalSeat": "Domicilio social"
+    "legalSeat": "Domicilio social",
+    "chamber": "Cámara de Comercio de Milano Monza Brianza Lodi"
   },
   "customPage": {
     "title": "Componentes de microondas según plano",
@@ -1079,7 +1080,7 @@
     "loading3d": "Cargando el modelo 3D…",
     "viewerLabel": "Modelo 3D de {code}. Arrastre para girar; la rueda desplaza la página.",
     "viewerHint": "Arrastre para girar · la rueda desplaza la página",
-    "error3d": "El modelo 3D no se ha cargado. El plano sigue disponible.",
+    "error3d": "Vista 3D no disponible en este dispositivo. El plano sigue disponible.",
     "drawingNote": "Plano generado por el configurador Tecnolambro",
     "drawingDate": "Fecha",
     "drawingScale": "Sin escala",
@@ -1621,7 +1622,7 @@
       "other": "Otra brida",
       "otherHint": "Escriba la designación en las notas del último paso.",
       "same": "Igual que la brida 1",
-      "source": "Designaciones y cotas según las normas IEC y EIA para {size}.",
+      "source": "Designaciones según las normas IEC y EIA para {size}.",
       "desc": "{w} × {h} mm · {n} taladros Ø {d} · espesor {c} mm",
       "descRound": "Ø {w} mm · {n} taladros · espesor {c} mm",
       "styles": {
@@ -1634,7 +1635,9 @@
         "rect": "rectangular",
         "round": "redonda"
       },
-      "closed": "Cerrado (terminación)"
+      "closed": "Cerrado (terminación)",
+      "compat": "Compatible con {size}",
+      "no3d": "Las cotas y el 3D de esta brida salen de nuestros planos: por ahora indicamos solo la sigla y la compatibilidad."
     },
     "length": {
       "label": "Longitud L",
@@ -1729,7 +1732,7 @@
     "stage": {
       "aria": "Modelo 3D de {code}",
       "loading": "Preparando el modelo 3D…",
-      "error": "El 3D no arranca en este dispositivo. Puede continuar igualmente: sus elecciones siguen siendo válidas.",
+      "error": "Vista 3D no disponible en este dispositivo. La configuración, la ficha técnica y el presupuesto funcionan igual.",
       "hint": "Arrastre para girar · la rueda desplaza la página",
       "tools": "Herramientas de la vista 3D",
       "exploded": "Vista explosionada",
@@ -1743,7 +1746,8 @@
       "bodyFlex": "GUÍA CORRUGADA",
       "jacket": "FUNDA DE GOMA",
       "jacketOpt": "FUNDA (BAJO PEDIDO)",
-      "flange": "BRIDA"
+      "flange": "BRIDA",
+      "no3d": "Vista 3D aún no disponible para esta brida: la mostraremos en cuanto tengamos nuestro plano. Puede completar la configuración y pedir el presupuesto."
     },
     "acc": {
       "group": "Accesorios y piezas bajo pedido",
@@ -2157,7 +2161,7 @@
   },
   "flangePage": {
     "title": "Bridas",
-    "intro": "Todas las bridas para guía rectangular, tamaño por tamaño: norma, tipo, medidas exteriores, espesor y agujeros. En el configurador solo se pueden elegir las del tamaño de la pieza.",
+    "intro": "Todas las bridas para guía rectangular, medida por medida: sigla, norma y tipo. Cotas, plano y 3D se publican solo para las bridas rehechas con nuestros planos (marca «3D»). En el configurador solo se pueden elegir las de la medida de la pieza.",
     "regolaTitolo": "Pintura de las bridas",
     "regola": "La pintura y el color van solo en el exterior de la brida: nunca dentro de la guía ni en la cara de acoplamiento, que queda en metal desnudo para el contacto eléctrico.",
     "stili": {

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
-import { intlLocale } from "@/i18n/locales";
 import { pageMetadata, breadcrumbsFor } from "@/lib/page";
 import { Breadcrumbs, PageHeader } from "@/components/ui/Bits";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -25,7 +24,6 @@ export default async function FlangePage({ params }: PageProps<"/[locale]/flange
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("flangePage");
-  const nf = new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 2 });
   const misure = WR.filter((w) => FLANGE.some((f) => flangiaUsabile(f) && f.perWR.includes(w.id)));
   // esempio: una flangia rifatta dai nostri disegni e verificata (src/3d/verificati.ts)
   const ubr = FLANGE.find((f) => f.id === "UBR-100");
@@ -76,21 +74,16 @@ export default async function FlangePage({ params }: PageProps<"/[locale]/flange
                 <span className="annot text-muted">{t("n", { n: list.length })}</span>
               </summary>
               <div className="overflow-x-auto border-t border-line">
-                <table className="w-full min-w-[44rem] text-left text-sm tabular">
+                <table className="w-full min-w-[28rem] text-left text-sm tabular">
                   <thead className="bg-surface-2 text-xs uppercase tracking-[0.08em] text-muted">
                     <tr>
                       <th scope="col" className="px-3 py-2">{t("col.sigla")}</th>
                       <th scope="col" className="px-3 py-2">{t("col.norma")}</th>
                       <th scope="col" className="px-3 py-2">{t("col.stile")}</th>
-                      <th scope="col" className="px-3 py-2">{t("col.esterno")}</th>
-                      <th scope="col" className="px-3 py-2">{t("col.spessore")}</th>
-                      <th scope="col" className="px-3 py-2">{t("col.fori")}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {list.map((f) => {
-                      const est = f.diametroEsterno ? `Ø ${nf.format(f.diametroEsterno)}` : f.latoB && f.latoB !== f.lato ? `${nf.format(f.lato ?? 0)} × ${nf.format(f.latoB)}` : nf.format(f.lato ?? 0);
-                      const fori = f.fori.map((x) => `${x.n} × Ø ${nf.format(x.diametro)}`).join(", ") || (f.filetto ?? "—");
                       return (
                         <tr key={f.id} className="border-t border-line" data-flangia={f.id}>
                           <th scope="row" className="px-3 py-2 font-mono font-semibold">
@@ -101,9 +94,6 @@ export default async function FlangePage({ params }: PageProps<"/[locale]/flange
                           </th>
                           <td className="px-3 py-2">{f.standard}</td>
                           <td className="px-3 py-2">{t(`stili.${f.stile}`)}</td>
-                          <td className="px-3 py-2">{est} mm</td>
-                          <td className="px-3 py-2">{nf.format(f.spessore)} mm</td>
-                          <td className="px-3 py-2">{fori}</td>
                         </tr>
                       );
                     })}

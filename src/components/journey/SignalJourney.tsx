@@ -9,6 +9,7 @@ import { isTouch, loadGsap, MQ } from "@/lib/motion";
 import { CHAPTER_EDGES, L, PANEL_WINDOWS, chapterOfP, clamp01, sOfP, sstep } from "@/lib/journey/path";
 import type { JourneyScene } from "@/lib/journey/scene";
 import "./journey.css";
+import { webglLento } from "@/lib/gpu";
 
 export type JourneyText = Record<
   | "aria" | "scroll" | "skip" | "hudTitle" | "signal"
@@ -77,7 +78,7 @@ export function SignalJourney({ t, shopHref, quoteHref, isoHref, iso }: Props) {
     } catch {
       webgl = false;
     }
-    root.dataset.mode = isTouch() || !webgl ? "static" : window.matchMedia(MQ.reduce).matches ? "calm" : "live";
+    root.dataset.mode = isTouch() || !webgl || webglLento() ? "static" : window.matchMedia(MQ.reduce).matches ? "calm" : "live";
     const html = document.documentElement;
     html.dataset.sjHeader = "on";
     // L'intro animata (components/domain/Intro) copre la pagina solo alla prima visita: quando non

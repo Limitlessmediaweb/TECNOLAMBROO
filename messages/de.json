@@ -81,8 +81,8 @@
       "description": "Konfigurieren Sie Ihren Hohlleiter in 7 Schritten mit 3D-Modell: Typ, WR-Größe, Flansche, Länge und Oberfläche. Keine Online-Preise, Angebot innerhalb von %quoteTime%."
     },
     "flanges": {
-      "title": "Hohlleiterflansche: Maße und Normen | Tecnolambro",
-      "description": "IEC-, EIA- und MIL-Flansche für jede WR-Größe: Maße, Dicke und Bohrungen. Wählen Sie den passenden im Konfigurator und fordern Sie ein Angebot an."
+      "title": "Hohlleiterflansche: Bezeichnungen und Normen | Tecnolambro",
+      "description": "IEC-, EIA- und MIL-Flansche für jede WR-Größe: Bezeichnung, Norm und Typ. Wählen Sie den passenden im Konfigurator und fordern Sie ein Angebot an."
     }
   },
   "nav": {
@@ -653,7 +653,8 @@
     "rea": "REA",
     "informativa": "Hinweise zur Datenverarbeitung",
     "plant": "Werk",
-    "legalSeat": "Firmensitz"
+    "legalSeat": "Firmensitz",
+    "chamber": "Handelskammer Milano Monza Brianza Lodi"
   },
   "customPage": {
     "title": "Mikrowellenkomponenten nach Zeichnung",
@@ -1079,7 +1080,7 @@
     "loading3d": "3D-Modell wird geladen…",
     "viewerLabel": "3D-Modell von {code}. Ziehen zum Drehen; das Mausrad scrollt die Seite.",
     "viewerHint": "Ziehen zum Drehen · das Mausrad scrollt die Seite",
-    "error3d": "Das 3D-Modell wurde nicht geladen. Die Zeichnung ist weiterhin verfügbar.",
+    "error3d": "3D-Vorschau auf diesem Gerät nicht verfügbar. Die Zeichnung bleibt verfügbar.",
     "drawingNote": "Zeichnung aus dem Tecnolambro-Konfigurator",
     "drawingDate": "Datum",
     "drawingScale": "Nicht maßstäblich",
@@ -1621,7 +1622,7 @@
       "other": "Anderer Flansch",
       "otherHint": "Schreiben Sie die Bezeichnung in die Notizen des letzten Schritts.",
       "same": "Wie Flansch 1",
-      "source": "Bezeichnungen und Maße nach IEC- und EIA-Normen für {size}.",
+      "source": "Bezeichnungen nach IEC- und EIA-Normen für {size}.",
       "desc": "{w} × {h} mm · {n} Bohrungen Ø {d} · Dicke {c} mm",
       "descRound": "Ø {w} mm · {n} Bohrungen · Dicke {c} mm",
       "styles": {
@@ -1634,7 +1635,9 @@
         "rect": "rechteckig",
         "round": "rund"
       },
-      "closed": "Geschlossen (Abschluss)"
+      "closed": "Geschlossen (Abschluss)",
+      "compat": "Passend für {size}",
+      "no3d": "Maße und 3D dieses Flanschs stammen aus unseren eigenen Zeichnungen: vorerst nur Bezeichnung und Kompatibilität."
     },
     "length": {
       "label": "Länge L",
@@ -1729,7 +1732,7 @@
     "stage": {
       "aria": "3D-Modell von {code}",
       "loading": "Das 3D-Modell wird vorbereitet…",
-      "error": "Die 3D-Ansicht startet auf diesem Gerät nicht. Sie können trotzdem fortfahren: Ihre Auswahl bleibt gültig.",
+      "error": "3D-Vorschau auf diesem Gerät nicht verfügbar. Konfiguration, Datenblatt und Angebotsanfrage funktionieren trotzdem.",
       "hint": "Ziehen zum Drehen · das Mausrad scrollt die Seite",
       "tools": "Werkzeuge der 3D-Ansicht",
       "exploded": "Explosionsansicht",
@@ -1743,7 +1746,8 @@
       "bodyFlex": "WELLHOHLLEITER",
       "jacket": "GUMMIMANTEL",
       "jacketOpt": "MANTEL (AUF ANFRAGE)",
-      "flange": "FLANSCH"
+      "flange": "FLANSCH",
+      "no3d": "3D-Vorschau für diesen Flansch noch nicht verfügbar: sie folgt, sobald unsere Zeichnung vorliegt. Sie können die Konfiguration abschließen und ein Angebot anfragen."
     },
     "acc": {
       "group": "Zubehör und Teile auf Anfrage",
@@ -2157,7 +2161,7 @@
   },
   "flangePage": {
     "title": "Flansche",
-    "intro": "Alle Flansche für Rechteckhohlleiter, Größe für Größe: Norm, Typ, Außenmaße, Dicke und Bohrungen. Im Konfigurator sind nur die zur Größe des Teils passenden wählbar.",
+    "intro": "Alle Flansche für Rechteckhohlleiter, Größe für Größe: Bezeichnung, Norm und Typ. Maße, Zeichnung und 3D veröffentlichen wir nur für Flansche aus unseren eigenen Zeichnungen (Kennzeichen «3D»). Im Konfigurator sind nur die zur Größe passenden wählbar.",
     "regolaTitolo": "Lackierung der Flansche",
     "regola": "Lack und Farbe kommen nur außen auf den Flansch: nie in den Hohlleiter und nie auf die Dichtfläche, die für den elektrischen Kontakt blankes Metall bleibt.",
     "stili": {

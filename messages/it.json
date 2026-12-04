@@ -81,8 +81,8 @@
       "description": "Configura la tua guida d’onda in 7 passi con il modello 3D: tipo, misura WR, flange, lunghezza e finitura. Nessun prezzo online, preventivo in %quoteTime%."
     },
     "flanges": {
-      "title": "Flange per guida d’onda: misure e norme | Tecnolambro",
-      "description": "Flange IEC, EIA e MIL per ogni misura WR: dimensioni, spessore e fori. Scegli quella giusta nel configuratore e chiedi il preventivo."
+      "title": "Flange per guida d’onda: sigle e norme | Tecnolambro",
+      "description": "Flange IEC, EIA e MIL per ogni misura WR: sigla, norma e tipo. Scegli quella giusta nel configuratore e chiedi il preventivo."
     }
   },
   "nav": {
@@ -653,7 +653,8 @@
     "rea": "REA",
     "informativa": "Informativa sul trattamento dei dati",
     "plant": "Stabilimento",
-    "legalSeat": "Sede legale"
+    "legalSeat": "Sede legale",
+    "chamber": "CCIAA Milano Monza Brianza Lodi"
   },
   "customPage": {
     "title": "Componenti a microonde su disegno",
@@ -1079,7 +1080,7 @@
     "loading3d": "Caricamento del modello 3D…",
     "viewerLabel": "Modello 3D di {code}. Trascina per ruotare; la rotella scorre la pagina.",
     "viewerHint": "Trascina per ruotare · la rotella scorre la pagina",
-    "error3d": "Il modello 3D non si è caricato. Il disegno resta disponibile.",
+    "error3d": "Anteprima 3D non disponibile su questo dispositivo. Il disegno resta disponibile.",
     "drawingNote": "Disegno generato dal configuratore Tecnolambro",
     "drawingDate": "Data",
     "drawingScale": "Non in scala",
@@ -1621,7 +1622,7 @@
       "other": "Altra flangia",
       "otherHint": "Scrivi la sigla nelle note dell’ultimo passo.",
       "same": "Uguale alla flangia 1",
-      "source": "Sigle e quote secondo le norme IEC ed EIA per {size}.",
+      "source": "Sigle secondo le norme IEC ed EIA per {size}.",
       "desc": "{w} × {h} mm · {n} fori Ø {d} · spessore {c} mm",
       "descRound": "Ø {w} mm · {n} fori · spessore {c} mm",
       "styles": {
@@ -1634,7 +1635,9 @@
         "rect": "rettangolare",
         "round": "tonda"
       },
-      "closed": "Chiuso (terminazione)"
+      "closed": "Chiuso (terminazione)",
+      "compat": "Compatibile con {size}",
+      "no3d": "Le quote e il 3D di questa flangia arrivano dai nostri disegni: per ora indichiamo solo sigla e compatibilità."
     },
     "length": {
       "label": "Lunghezza L",
@@ -1729,7 +1732,7 @@
     "stage": {
       "aria": "Modello 3D di {code}",
       "loading": "Preparo il modello 3D…",
-      "error": "Il 3D non si avvia su questo dispositivo. Puoi continuare lo stesso: le scelte restano valide.",
+      "error": "Anteprima 3D non disponibile su questo dispositivo. Configurazione, scheda tecnica e preventivo funzionano lo stesso.",
       "hint": "Trascina per ruotare · la rotella scorre la pagina",
       "tools": "Strumenti della vista 3D",
       "exploded": "Vista esplosa",
@@ -1743,7 +1746,8 @@
       "bodyFlex": "GUIDA CORRUGATA",
       "jacket": "GUAINA IN GOMMA",
       "jacketOpt": "GUAINA (A RICHIESTA)",
-      "flange": "FLANGIA"
+      "flange": "FLANGIA",
+      "no3d": "Anteprima 3D non disponibile per questa flangia: la mostriamo appena abbiamo il nostro disegno. Puoi completare la configurazione e chiedere il preventivo."
     },
     "acc": {
       "group": "Accessori e pezzi su richiesta",
@@ -2157,7 +2161,7 @@
   },
   "flangePage": {
     "title": "Flange",
-    "intro": "Tutte le flange per guida rettangolare, misura per misura: norma, tipo, dimensioni esterne, spessore e fori. Sul configuratore si possono scegliere solo quelle della misura del pezzo.",
+    "intro": "Tutte le flange per guida rettangolare, misura per misura: sigla, norma e tipo. Quote, disegno e 3D sono pubblicati solo per le flange rifatte dai nostri disegni (segno «3D»). Sul configuratore si possono scegliere solo quelle della misura del pezzo.",
     "regolaTitolo": "Verniciatura delle flange",
     "regola": "La verniciatura e il colore vanno solo sull’esterno della flangia: mai all’interno della guida e mai sulla faccia di accoppiamento, che resta metallo nudo per il contatto elettrico.",
     "stili": {

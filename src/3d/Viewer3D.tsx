@@ -5,6 +5,7 @@ import { Minus, Plus, RotateCcw, Ruler } from "lucide-react";
 import type { Configurazione } from "@/data/types";
 import type { Motore, Titolare } from "./motore";
 import { urlMiniatura } from "./percorsi";
+import { NoFastWebGL, webglLento } from "@/lib/gpu";
 
 /**
  * Visore 3D del pezzo configurato (contratto comune): modello generato in codice dalle misure,
@@ -67,7 +68,7 @@ export function Viewer3D({ config, quote = false, vista = "iso" }: { config: Con
     const el = scena.current;
     if (!visibile || ceduto !== false || !el) return;
     let annullato = false;
-    import("./motore")
+    (webglLento() ? Promise.reject(new NoFastWebGL()) : import("./motore"))
       .then(({ prendiMotore }) => {
         if (annullato) return;
         const m = prendiMotore();

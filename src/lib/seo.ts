@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getPathname } from "@/i18n/switch-path";
 import { routing, type Locale, type AppPathname } from "@/i18n/routing";
 import { LOCALE_META, isReviewLocale, pick } from "@/i18n/locales";
@@ -47,6 +48,8 @@ export function buildMetadata({
   title: string;
   description: string;
 }): Metadata {
+  // percorso con una «lingua» non valida (es. /file-inesistente.png): 404 prima di leggere i dati della lingua
+  if (!LOCALE_META[locale]) notFound();
   const url = absoluteUrl(hrefFor(href, locale), locale);
   const ogImage = `${ENV.siteUrl}${locale === routing.defaultLocale ? "" : `/${locale}`}/opengraph-image`;
   return {
@@ -106,6 +109,8 @@ export function organizationJsonLd(locale: Locale) {
       logo: `${ENV.siteUrl}/brand/tecnolambro-wordmark.png`,
       foundingDate: String(COMPANY.founded),
       vatID: COMPANY.vatFull,
+      taxID: COMPANY.vat,
+      identifier: { "@type": "PropertyValue", propertyID: "REA", value: COMPANY.rea },
       email: COMPANY.email,
       telephone: COMPANY.phone,
       description,

@@ -9,7 +9,8 @@ import { BEND_ANGLES, TREATMENT_LIST, TWIST_ROTATIONS, TYPE_DEF, finishInOf, has
 import { defaultSpec, specFromParams, specToParams } from "@/data/configurator/defaults";
 import { SHOW_TBC, catalogFlanges, catalogProduct, catalogSizes, defaultFlanges, firstSize, flangeAllowed, transitionPartners, typeInCatalog } from "@/data/catalogo";
 import { FREE_LENGTH, SIZES, SIZE_BY_WR, bestSizeFor, iecNumber, num, range, sizesFor, standardLengths } from "@/data/waveguides";
-import { OTHER_FLANGE, flangeLabel, flangeOutline, type FlangeDef } from "@/data/flanges";
+import { OTHER_FLANGE, flangeById, flangeLabel, flangeOutline, type FlangeDef } from "@/data/flanges";
+import { siglaVerificata } from "@/3d/verificati";
 import { specValid } from "@/lib/part";
 import { addItem } from "@/lib/request";
 import { saveItemFiles } from "@/lib/request-files";
@@ -491,7 +492,12 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
     );
   };
 
+  /** 3D (e vista nel PDF) solo se tutte le flange del pezzo vengono dai nostri disegni verificati */
+  const flangeOk = (id: string | undefined) => Boolean(id && id !== OTHER_FLANGE && siglaVerificata(flangeById(id)?.label));
+  const show3d = !acc && flangeOk(spec.f1) && (!hasFlange2(spec.type) || flangeOk(spec.f2));
   const flangeDesc = (f: FlangeDef) => {
+    // quote solo dai nostri disegni verificati; per le altre flange: sigla e compatibilità
+    if (!siglaVerificata(f.label)) return t("flange.compat", { size: size.wr });
     const { w, h } = flangeOutline(f);
     return f.shape === "round" ? t("flange.descRound", { w: mm(w), n: f.holes, c: mm(f.C) }) : t("flange.desc", { w: mm(w), h: mm(h), n: f.holes, d: mm(f.hole), c: mm(f.C) });
   };
@@ -528,6 +534,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
           {dot(value === OTHER_FLANGE)}
         </button>
         <p className="annot text-muted">{t("flange.source", { size: `${sz.wr} (${sz.iec})` })}</p>
+        {show3d ? null : <p className="annot text-primary-ink">{t("flange.no3d")}</p>}
       </div>
     );
   };
@@ -973,7 +980,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
         // la vista 3D occupa lo spazio lasciato libero dalle tabelle (A4: 527 pt di larghezza utile)
         const rows = Math.max(data.config.length, data.tech.length + data.tech.filter((r) => r.value.length > 30).length * 0.5);
         const viewPt = Math.max(240, Math.min(380, 600 - 40 - rows * 20));
-        view = await renderSheetView(spec, (v) => num(v, "it", 0, 1), 2400, Math.round((2400 * viewPt) / 527));
+        if (show3d) view = await renderSheetView(spec, (v) => num(v, "it", 0, 1), 2400, Math.round((2400 * viewPt) / 527));
       } catch {
         // senza WebGL il datasheet esce lo stesso, senza la vista 3D
       }
@@ -1025,8 +1032,8 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
                 <span aria-hidden="true" className={cn("grid size-7 shrink-0 place-items-center rounded-full border font-mono text-xs", done ? "border-accent bg-accent text-on-accent" : i === step ? "border-accent text-accent" : "border-line-strong text-muted")}>
                   {done ? <Check className="size-3.5" strokeWidth={3} /> : i + 1}
                 </span>
-                <span className="whitespace-nowrap max-lg:hidden">{t(`steps.${s}`)}</span>
-                {i === step ? <span className="whitespace-nowrap lg:hidden">{t(`steps.${s}`)}</span> : null}
+                <span className="whitespace-nowrap max-lg:sr-only">{t(`steps.${s}`)}</span>
+                {i === step ? <span aria-hidden="true" className="whitespace-nowrap lg:hidden">{t(`steps.${s}`)}</span> : null}
               </button>
             </li>
           );
@@ -1037,11 +1044,20 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
         {/* ------------------------------------------------- 3D e riepilogo */}
         {/* su telefono il 3D resta fisso sotto la testata mentre si scelgono le opzioni; il riepilogo va in fondo */}
         <div className="grid min-w-0 gap-4 max-lg:contents lg:sticky lg:top-24">
-          <Stage3D spec={stageSpec} labels={labels} focus={acc ? "all" : focus} code={code} accessory={accessory} api={stage} className="w-full max-lg:sticky max-lg:top-[4.25rem] max-lg:z-20 max-lg:h-[40svh] max-lg:min-h-56 max-lg:shadow-[0_10px_24px_var(--c-shadow)] lg:h-[min(62vh,40rem)]" />
+          {show3d ? (
+            <Stage3D spec={stageSpec} labels={labels} focus={acc ? "all" : focus} code={code} accessory={accessory} api={stage} className="w-full max-lg:sticky max-lg:top-[4.25rem] max-lg:z-20 max-lg:h-[40svh] max-lg:min-h-56 max-lg:shadow-[0_10px_24px_var(--c-shadow)] lg:h-[min(62vh,40rem)]" />
+          ) : (
+            <div className="grid w-full place-items-center border border-line bg-surface-2 p-6 text-center max-lg:min-h-40 lg:h-[min(62vh,40rem)]" data-no3d role="note">
+              <div className="grid max-w-sm gap-2">
+                <p className="font-mono text-sm font-medium break-words">{code}</p>
+                <p className="text-sm text-muted">{t("stage.no3d")}</p>
+              </div>
+            </div>
+          )}
           <section aria-label={t("summary.title")} className="border border-line bg-surface p-4 max-lg:order-last sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="annot uppercase tracking-[0.14em] text-muted">{t("summary.title")}</h3>
+                <h2 className="annot uppercase tracking-[0.14em] text-muted">{t("summary.title")}</h2>
                 <p className="mt-1 break-words font-mono text-sm font-medium leading-snug sm:text-base" data-part-code>
                   {code}
                 </p>

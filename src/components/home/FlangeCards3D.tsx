@@ -5,6 +5,7 @@ import { ArrowUpRight, Box } from "lucide-react";
 import type { Configurazione } from "@/data/types";
 import type { Motore, Titolare } from "@/3d/motore";
 import { urlMiniatura } from "@/3d/percorsi";
+import { NoFastWebGL, webglLento } from "@/lib/gpu";
 
 export type CardFlangia = { id: string; nome: string; tipo: string; meta: string; href: string; config: Configurazione };
 
@@ -24,7 +25,7 @@ export function FlangeCards3D({ cards, hintMouse, hintTouch, open, track = "home
   const [attiva, setAttiva] = useState<string | null>(null);
 
   const carica = () => {
-    caricamento.current ??= import("@/3d/motore").then(({ prendiMotore }) => {
+    caricamento.current ??= (webglLento() ? Promise.reject(new NoFastWebGL()) : import("@/3d/motore")).then(({ prendiMotore }) => {
       motore.current = prendiMotore();
       return motore.current;
     });
