@@ -654,7 +654,8 @@
     "informativa": "Informativa sul trattamento dei dati",
     "plant": "Stabilimento",
     "legalSeat": "Sede legale",
-    "chamber": "CCIAA Milano Monza Brianza Lodi"
+    "chamber": "CCIAA Milano Monza Brianza Lodi",
+    "registry": "Registro Imprese di Milano n. 08639310153"
   },
   "customPage": {
     "title": "Componenti a microonde su disegno",
@@ -786,12 +787,12 @@
   "legal": {
     "privacy": {
       "title": "Privacy policy",
-      "updated": "18 ottobre 2026",
+      "updated": "4 dicembre 2026",
       "sections": [
         {
           "h": "1. Titolare del trattamento",
           "p": [
-            "Il titolare del trattamento è %legalName%, P.IVA e C.F. 08639310153, REA %rea%, sede legale in Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), stabilimento in Via degli Spinedi 20, 27010 Miradolo Terme (PV).",
+            "Il titolare del trattamento è %legalName%, P.IVA e C.F. 08639310153, REA %rea%, Registro Imprese di Milano n. 08639310153, sede legale in Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), stabilimento in Via degli Spinedi 20, 27010 Miradolo Terme (PV).",
             "Per qualsiasi richiesta sulla privacy: info@tecnolambro.it, PEC %pec%, telefono %phone%."
           ]
         },
@@ -818,7 +819,7 @@
         {
           "h": "4. Conservazione",
           "p": [
-            "Richieste di preventivo e file allegati: 24 mesi dall’ultimo contatto, salvo che diventino un ordine.",
+            "Richieste di preventivo e file allegati: 24 mesi dall’ultimo contatto, salvo che diventino un ordine. I file caricati dal sito sullo spazio di archiviazione online (Vercel Blob) vengono cancellati automaticamente 24 mesi dopo il caricamento; se la richiesta prosegue o diventa un ordine, li conserviamo nel nostro archivio interno.",
             "Documenti contabili relativi a ordini e fatture: 10 anni, come previsto dalla normativa fiscale.",
             "Log tecnici del server: 12 mesi."
           ]
@@ -855,12 +856,12 @@
     },
     "terms": {
       "title": "Termini d’uso",
-      "updated": "8 ottobre 2026",
+      "updated": "4 dicembre 2026",
       "sections": [
         {
           "h": "1. Uso del sito",
           "p": [
-            "Questo sito presenta i prodotti e i servizi di %legalName% (P.IVA 08639310153). Le informazioni tecniche sono indicative: caratteristiche, misure e prestazioni valide sono quelle confermate nell’offerta scritta."
+            "Questo sito presenta i prodotti e i servizi di %legalName% (P.IVA 08639310153, REA %rea%, Registro Imprese di Milano n. 08639310153). Le informazioni tecniche sono indicative: caratteristiche, misure e prestazioni valide sono quelle confermate nell’offerta scritta."
           ]
         },
         {

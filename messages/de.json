@@ -654,7 +654,8 @@
     "informativa": "Hinweise zur Datenverarbeitung",
     "plant": "Werk",
     "legalSeat": "Firmensitz",
-    "chamber": "Handelskammer Milano Monza Brianza Lodi"
+    "chamber": "Handelskammer Milano Monza Brianza Lodi",
+    "registry": "Handelsregister Mailand Nr. 08639310153"
   },
   "customPage": {
     "title": "Mikrowellenkomponenten nach Zeichnung",
@@ -786,12 +787,12 @@
   "legal": {
     "privacy": {
       "title": "Datenschutzerklärung",
-      "updated": "18. Oktober 2026",
+      "updated": "4. Dezember 2026",
       "sections": [
         {
           "h": "1. Verantwortlicher",
           "p": [
-            "Verantwortlicher ist die %legalName%, USt-IdNr. IT08639310153, REA %rea%, Firmensitz Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), Italien, Werk Via degli Spinedi 20, 27010 Miradolo Terme (PV), Italien.",
+            "Verantwortlicher ist die %legalName%, USt-IdNr. IT08639310153, REA %rea%, Handelsregister Mailand Nr. 08639310153, Firmensitz Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), Italien, Werk Via degli Spinedi 20, 27010 Miradolo Terme (PV), Italien.",
             "Für alle Anfragen zum Datenschutz: info@tecnolambro.it, zertifizierte E-Mail (PEC) %pec%, Telefon %phone%."
           ]
         },
@@ -818,7 +819,7 @@
         {
           "h": "4. Speicherdauer",
           "p": [
-            "Angebotsanfragen und angehängte Dateien: 24 Monate nach dem letzten Kontakt, sofern daraus kein Auftrag wird.",
+            "Angebotsanfragen und angehängte Dateien: 24 Monate nach dem letzten Kontakt, sofern daraus kein Auftrag wird. Über die Website hochgeladene Dateien im Online-Speicher (Vercel Blob) werden 24 Monate nach dem Hochladen automatisch gelöscht; wird die Anfrage weiterverfolgt oder zum Auftrag, bewahren wir sie in unserem internen Archiv auf.",
             "Buchhaltungsunterlagen zu Aufträgen und Rechnungen: 10 Jahre, wie steuerrechtlich vorgeschrieben.",
             "Technische Serverprotokolle: 12 Monate."
           ]
@@ -855,12 +856,12 @@
     },
     "terms": {
       "title": "Nutzungsbedingungen",
-      "updated": "8. Oktober 2026",
+      "updated": "4. Dezember 2026",
       "sections": [
         {
           "h": "1. Nutzung der Website",
           "p": [
-            "Diese Website stellt die Produkte und Leistungen der %legalName% (USt-IdNr. IT08639310153) vor. Technische Angaben sind unverbindlich: Verbindlich sind die im schriftlichen Angebot bestätigten Eigenschaften, Größen und Leistungsdaten."
+            "Diese Website stellt die Produkte und Leistungen der %legalName% (USt-IdNr. IT08639310153, REA %rea%, Handelsregister Mailand Nr. 08639310153) vor. Technische Angaben sind unverbindlich: Verbindlich sind die im schriftlichen Angebot bestätigten Eigenschaften, Größen und Leistungsdaten."
           ]
         },
         {

@@ -654,7 +654,8 @@
     "informativa": "Data processing notice",
     "plant": "Plant",
     "legalSeat": "Registered office",
-    "chamber": "Milano Monza Brianza Lodi Chamber of Commerce"
+    "chamber": "Milano Monza Brianza Lodi Chamber of Commerce",
+    "registry": "Milan Companies Register no. 08639310153"
   },
   "customPage": {
     "title": "Custom microwave components",
@@ -786,12 +787,12 @@
   "legal": {
     "privacy": {
       "title": "Privacy policy",
-      "updated": "18 October 2026",
+      "updated": "4 December 2026",
       "sections": [
         {
           "h": "1. Data controller",
           "p": [
-            "The data controller is %legalName%, VAT and tax code IT08639310153, REA %rea%, registered office at Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), Italy, factory at Via degli Spinedi 20, 27010 Miradolo Terme (PV), Italy.",
+            "The data controller is %legalName%, VAT and tax code IT08639310153, REA %rea%, Milan Companies Register no. 08639310153, registered office at Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), Italy, factory at Via degli Spinedi 20, 27010 Miradolo Terme (PV), Italy.",
             "For any privacy request: info@tecnolambro.it, certified email %pec%, phone %phone%."
           ]
         },
@@ -818,7 +819,7 @@
         {
           "h": "4. Retention",
           "p": [
-            "Quote requests and attached files: 24 months after the last contact, unless they become an order.",
+            "Quote requests and attached files: 24 months after the last contact, unless they become an order. Files uploaded through the website to online storage (Vercel Blob) are deleted automatically 24 months after upload; if the request continues or becomes an order, we keep them in our internal archive.",
             "Accounting records relating to orders and invoices: 10 years, as required by tax law.",
             "Server technical logs: 12 months."
           ]
@@ -855,12 +856,12 @@
     },
     "terms": {
       "title": "Terms of use",
-      "updated": "8 October 2026",
+      "updated": "4 December 2026",
       "sections": [
         {
           "h": "1. Use of the website",
           "p": [
-            "This website presents the products and services of %legalName% (VAT IT08639310153). Technical information is indicative: the binding characteristics, sizes and performance are those confirmed in the written offer."
+            "This website presents the products and services of %legalName% (VAT IT08639310153, REA %rea%, Milan Companies Register no. 08639310153). Technical information is indicative: the binding characteristics, sizes and performance are those confirmed in the written offer."
           ]
         },
         {

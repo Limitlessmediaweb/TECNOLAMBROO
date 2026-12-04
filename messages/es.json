@@ -654,7 +654,8 @@
     "informativa": "Información sobre el tratamiento de datos",
     "plant": "Planta",
     "legalSeat": "Domicilio social",
-    "chamber": "Cámara de Comercio de Milano Monza Brianza Lodi"
+    "chamber": "Cámara de Comercio de Milano Monza Brianza Lodi",
+    "registry": "Registro Mercantil de Milán n.º 08639310153"
   },
   "customPage": {
     "title": "Componentes de microondas según plano",
@@ -786,12 +787,12 @@
   "legal": {
     "privacy": {
       "title": "Política de privacidad",
-      "updated": "18 de octubre de 2026",
+      "updated": "4 de diciembre de 2026",
       "sections": [
         {
           "h": "1. Responsable del tratamiento",
           "p": [
-            "El responsable del tratamiento es %legalName%, NIF-IVA IT08639310153, REA %rea%, con domicilio social en Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), Italia, y planta en Via degli Spinedi 20, 27010 Miradolo Terme (PV), Italia.",
+            "El responsable del tratamiento es %legalName%, NIF-IVA IT08639310153, REA %rea%, Registro Mercantil de Milán n.º 08639310153, con domicilio social en Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI), Italia, y planta en Via degli Spinedi 20, 27010 Miradolo Terme (PV), Italia.",
             "Para cualquier solicitud relativa a la privacidad: info@tecnolambro.it, correo electrónico certificado (PEC) %pec%, teléfono %phone%."
           ]
         },
@@ -818,7 +819,7 @@
         {
           "h": "4. Conservación",
           "p": [
-            "Solicitudes de presupuesto y archivos adjuntos: 24 meses desde el último contacto, salvo que se conviertan en un pedido.",
+            "Solicitudes de presupuesto y archivos adjuntos: 24 meses desde el último contacto, salvo que se conviertan en un pedido. Los archivos subidos desde el sitio al almacenamiento en línea (Vercel Blob) se eliminan automáticamente 24 meses después de la subida; si la solicitud continúa o se convierte en un pedido, los conservamos en nuestro archivo interno.",
             "Documentos contables relativos a pedidos y facturas: 10 años, conforme a la normativa fiscal.",
             "Registros técnicos del servidor: 12 meses."
           ]
@@ -855,12 +856,12 @@
     },
     "terms": {
       "title": "Condiciones de uso",
-      "updated": "8 de octubre de 2026",
+      "updated": "4 de diciembre de 2026",
       "sections": [
         {
           "h": "1. Uso del sitio web",
           "p": [
-            "Este sitio web presenta los productos y servicios de %legalName% (NIF-IVA IT08639310153). La información técnica es orientativa: las características, tamaños y prestaciones vinculantes son los confirmados en la oferta escrita."
+            "Este sitio web presenta los productos y servicios de %legalName% (NIF-IVA IT08639310153, REA %rea%, Registro Mercantil de Milán n.º 08639310153). La información técnica es orientativa: las características, tamaños y prestaciones vinculantes son los confirmados en la oferta escrita."
           ]
         },
         {

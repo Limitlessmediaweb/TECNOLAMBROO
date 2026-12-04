@@ -654,7 +654,8 @@
     "informativa": "数据处理说明",
     "plant": "工厂",
     "legalSeat": "注册地址",
-    "chamber": "米兰-蒙扎布里安扎-洛迪商会"
+    "chamber": "米兰-蒙扎布里安扎-洛迪商会",
+    "registry": "米兰企业登记处登记号 08639310153"
   },
   "customPage": {
     "title": "定制微波元件",
@@ -786,12 +787,12 @@
   "legal": {
     "privacy": {
       "title": "隐私政策",
-      "updated": "2026年10月18日",
+      "updated": "2026年12月4日",
       "sections": [
         {
           "h": "1. 数据控制者",
           "p": [
-            "数据控制者为 %legalName%，增值税号 IT08639310153，REA %rea%，注册地址：Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI)，意大利；工厂地址：Via degli Spinedi 20, 27010 Miradolo Terme (PV)，意大利。",
+            "数据控制者为 %legalName%，增值税号 IT08639310153，REA %rea%，米兰企业登记处登记号 08639310153，注册地址：Via Privata delle Betulle 1, 20078 San Colombano al Lambro (MI)，意大利；工厂地址：Via degli Spinedi 20, 27010 Miradolo Terme (PV)，意大利。",
             "如有任何隐私相关请求：info@tecnolambro.it，认证电子邮箱（PEC）%pec%，电话 %phone%。"
           ]
         },
@@ -818,7 +819,7 @@
         {
           "h": "4. 保存期限",
           "p": [
-            "询价及附件：自最后一次联系起保存24个月，转为订单的除外。",
+            "询价及附件：自最后一次联系起保存24个月，转为订单的除外。通过网站上传到在线存储（Vercel Blob）的文件在上传24个月后自动删除；如询价继续或转为订单，我们会将其保存在内部档案中。",
             "与订单和发票相关的会计记录：按税法规定保存10年。",
             "服务器技术日志：12个月。"
           ]
@@ -855,12 +856,12 @@
     },
     "terms": {
       "title": "使用条款",
-      "updated": "2026年10月8日",
+      "updated": "2026年12月4日",
       "sections": [
         {
           "h": "1. 网站使用",
           "p": [
-            "本网站介绍 %legalName%（增值税号 IT08639310153）的产品和服务。技术信息仅供参考：具有约束力的特性、规格和性能以书面报价中确认的为准。"
+            "本网站介绍 %legalName%（增值税号 IT08639310153，REA %rea%，米兰企业登记处登记号 08639310153）的产品和服务。技术信息仅供参考：具有约束力的特性、规格和性能以书面报价中确认的为准。"
           ]
         },
         {

@@ -111,7 +111,7 @@ export async function Footer() {
             <br />
             {t("plant")}: {op.street}, {op.postalCode} {op.city} ({op.province})
             <br />
-            {t("vat")} <span className="tabular">{COMPANY.vat}</span> · {t("rea")} <span className="tabular">{COMPANY.rea}</span> ({t("chamber")})
+            {t("vat")} <span className="tabular">{COMPANY.vat}</span> · {t("rea")} <span className="tabular">{COMPANY.rea}</span> ({t("chamber")}) · {t("registry")}
           </p>
         </div>
       </div>
