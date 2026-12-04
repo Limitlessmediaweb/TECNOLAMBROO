@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MutableRefObject } from "react";
-import { Camera, Expand, LoaderCircle, RotateCcw, Shrink } from "lucide-react";
+import { Camera, Expand, LoaderCircle, Rotate3d, RotateCcw, Shrink } from "lucide-react";
 import type { PartSpec } from "@/data/configurator/types";
 import type { Accessory, ViewFocus, Viewer, ViewerLabels } from "@/lib/part3d";
 import { useT } from "@/lib/client-i18n";
@@ -15,6 +15,8 @@ import { NoFastWebGL, webglLento } from "@/lib/gpu";
  * (decisione del titolare, 04/12/2026): quote e tolleranze le indica l'ufficio nel preventivo.
  * Ruota da solo, si gira con mouse e dito, riparte dopo qualche secondo di pausa. Three.js arriva con
  * import dinamico; ogni scelta aggiorna il modello senza ricaricare la scena.
+ * Su telefono e tablet il 3D parte al primo tocco (o al primo scorrimento) della pagina: fino ad allora
+ * si vede un'immagine ferma, così la pagina si apre subito anche sui telefoni lenti.
  */
 export type StageApi = { /** immagine PNG della vista corrente (data URL), null se il 3D non è pronto */ snapshot: () => string | null };
 
@@ -40,13 +42,28 @@ export function Stage3D({
   const box = useRef<HTMLDivElement>(null);
   const viewer = useRef<Viewer | null>(null);
   const latest = useRef({ spec, labels, focus, accessory });
-  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [armed, setArmed] = useState(false);
   const [exploded, setExploded] = useState(false);
   const [triangles, setTriangles] = useState(0);
 
+  // PC: parte subito. Telefono e tablet: parte alla prima interazione con la pagina.
   useEffect(() => {
-    if (!box.current) return;
+    const parti = () => setArmed(true);
+    const telefono = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+    if (!telefono) {
+      const id = window.setTimeout(parti, 0);
+      return () => window.clearTimeout(id);
+    }
+    const EVENTI = ["pointerdown", "touchstart", "keydown", "scroll"] as const;
+    for (const e of EVENTI) window.addEventListener(e, parti, { once: true, passive: true });
+    return () => EVENTI.forEach((e) => window.removeEventListener(e, parti));
+  }, []);
+
+  useEffect(() => {
+    if (!armed || !box.current) return;
     let cancelled = false;
+    setState("loading");
     const el = box.current;
     (webglLento() ? Promise.reject(new NoFastWebGL()) : import("@/lib/part3d"))
       .then(async ({ mountViewer }) => {
@@ -66,7 +83,7 @@ export function Stage3D({
       viewer.current = null;
       if (api) api.current = null;
     };
-  }, [api]);
+  }, [api, armed]);
 
   // ogni scelta aggiorna il 3D (le modifiche rapide, es. una lunghezza digitata, si raggruppano)
   useEffect(() => {
@@ -98,6 +115,18 @@ export function Stage3D({
   return (
     <div className={cn("p3d-stage relative overflow-hidden border border-line", className)} data-stage-state={state} data-triangles={triangles} data-exploded={exploded}>
       <div ref={box} role="img" aria-label={t("stage.aria", { code })} className="absolute inset-0 touch-pan-y" />
+      {state === "idle" ? (
+        <button type="button" onClick={() => setArmed(true)} className="absolute inset-0 grid place-items-center" data-stage-start>
+          {spec.type === "twistable" ? (
+            // eslint-disable-next-line @next/next/no-img-element -- immagine ferma leggera, già usata dalla home
+            <img src="/home/config-pezzo.webp" alt="" width={1400} height={1000} decoding="async" className="pointer-events-none absolute inset-0 size-full object-contain p-6 opacity-90" />
+          ) : null}
+          <span className="relative inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-[color-mix(in_srgb,var(--c-surface)_88%,transparent)] px-4 text-sm font-medium backdrop-blur">
+            <Rotate3d aria-hidden="true" className="size-4" strokeWidth={1.75} />
+            {t("stage.start")}
+          </span>
+        </button>
+      ) : null}
       {state === "loading" ? (
         <p className="pointer-events-none absolute inset-0 grid place-items-center text-sm text-muted" role="status">
           <LoaderCircle aria-hidden="true" className="size-6 animate-spin motion-reduce:animate-none" strokeWidth={1.5} />

@@ -1692,6 +1692,7 @@
       "copied": "Enlace copiado"
     },
     "stage": {
+      "start": "Toque para ver el 3D",
       "aria": "Modelo 3D de {code}",
       "loading": "Preparando el modelo 3D…",
       "error": "Vista 3D no disponible en este dispositivo. La configuración, la ficha técnica y el presupuesto funcionan igual.",

@@ -1692,6 +1692,7 @@
       "copied": "Link copiato"
     },
     "stage": {
+      "start": "Tocca per il 3D",
       "aria": "Modello 3D di {code}",
       "loading": "Preparo il modello 3D…",
       "error": "Anteprima 3D non disponibile su questo dispositivo. Configurazione, scheda tecnica e preventivo funzionano lo stesso.",

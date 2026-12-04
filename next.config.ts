@@ -80,6 +80,8 @@ const REMOVED_PAGES = REMOVED.flatMap(({ from, to, hash, children }) =>
 const nextConfig: NextConfig = {
   // Cartella di build alternativa (NEXT_DIST_DIR), per avviare due server di sviluppo sulla stessa copia senza che si sovrascrivano.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // Build in locale su PC con poca memoria: BUILD_CPUS=4 limita i processi che generano le pagine. Su Vercel non è impostata.
+  ...(process.env.BUILD_CPUS ? { experimental: { cpus: Number(process.env.BUILD_CPUS) } } : {}),
   poweredByHeader: false,
   env: { TL_DEMO: DEMO ? "true" : "false" },
   // Il catalogo (catalogo/catalogo.csv) si legge alla build; incluso anche nelle funzioni che rendono

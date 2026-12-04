@@ -1692,6 +1692,7 @@
       "copied": "Link copied"
     },
     "stage": {
+      "start": "Tap for 3D",
       "aria": "3D model of {code}",
       "loading": "Preparing the 3D model…",
       "error": "3D preview not available on this device. Configuration, datasheet and quote request still work.",

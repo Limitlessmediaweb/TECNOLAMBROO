@@ -1692,6 +1692,7 @@
       "copied": "Link kopiert"
     },
     "stage": {
+      "start": "Tippen für 3D",
       "aria": "3D-Modell von {code}",
       "loading": "Das 3D-Modell wird vorbereitet…",
       "error": "3D-Vorschau auf diesem Gerät nicht verfügbar. Konfiguration, Datenblatt und Angebotsanfrage funktionieren trotzdem.",

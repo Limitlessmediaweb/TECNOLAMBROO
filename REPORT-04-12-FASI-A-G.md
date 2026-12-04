@@ -31,7 +31,7 @@ Branch `tecno-sessione-04-12`, commit `fd18bcd`. Il sito di produzione e il domi
 | Prodotti | 91 | 100 |
 | Famiglia twistabile | 91 | 100 |
 | Curve | 90 | 99 |
-| Configuratore | 88 | 100 |
+| Configuratore | 91 | 98 |
 | Flange | 91 | 100 |
 | Flangia UBR-100 | 91 | 100 |
 | Azienda | 92 | 100 |
@@ -39,8 +39,8 @@ Branch `tecno-sessione-04-12`, commit `fd18bcd`. Il sito di produzione e il domi
 | Richiesta | 90 | 100 |
 
 - Accessibilità 100 e Best practice 100 ovunque.
-- Il configuratore da telefono è a 88 (obiettivo 90): i punteggi da telefono oscillano di ±3 tra un giro e l'altro, nel giro precedente era a 90.
-- Con la scheda video vera accesa e CPU rallentata 4×, il configuratore scende a 61 perché il 3D parte subito: è il punto da migliorare (far partire il 3D al primo tocco).
+- Configuratore da telefono: su telefono e tablet il 3D ora parte al primo tocco (prima si vede un'immagine ferma con «Tocca per il 3D»). Nel giro standard è passato da 88 a 91; con la scheda video vera e CPU rallentata 4× da 61 a 88. Su PC il 3D parte da solo come prima.
+- I punteggi da telefono oscillano di ±3 tra un giro e l'altro (home fra 89 e 91). Il limite che resta è il tempo di comparsa del contenuto principale (circa 3,3-3,7 s con rete lenta simulata), uguale su tutte le pagine.
 - SEO 66-69 in locale solo perché la build è in modalità «non indicizzare» fino al lancio.
 
 ## Test
@@ -66,7 +66,7 @@ Branch `tecno-sessione-04-12`, commit `fd18bcd`. Il sito di produzione e il domi
 1. Variabili su Vercel (le inserisce Riccardo): `SMTP_PASS` e le altre SMTP, `CRON_SECRET`, Blob. Vedi `ISTRUZIONI-SMTP-VERCEL.md`.
 2. Foto vere di twist, flessibile twistabile e sede in `00_MATERIALE\FOTO-NUOVE`.
 3. Revisione del titolare su `REVISIONE-PRODOTTI.pdf` (da notare: sigla «TT» uguale per le tre transizioni; «SURTEC 650» compare come nome di trattamento).
-4. Configuratore da telefono: far partire il 3D al primo tocco per stare stabilmente sopra 90.
+4. Configuratore da telefono: l'immagine ferma mostra la flessibile argentata, il 3D parte in ottone: piccolo salto di colore da allineare.
 5. Al lancio: `NEXT_PUBLIC_ALLOW_INDEXING=true` e togliere l'etichetta «Versione demo».
 6. Pulizia (non urgente): componenti non più usati (`src/components/configuratore/**`, `Configurator.tsx`) e script di test vecchi che puntano a `/prodotti/tabelle`.
 
