@@ -178,6 +178,10 @@ export async function HomeV5() {
   return (
     <Rivela className="hv">
       <JsonLd data={elencoProdotti} />
+      {/* Chrome aspetta a disegnare finché l'hero non è arrivato tutto (fino alla sezione dopo): con CSS e
+          poster dentro l'HTML il primo disegno poteva partire a hero scritto a metà, e il testo poi si spostava.
+          Gli altri browser ignorano la riga. */}
+      <link rel="expect" href="#hv-dopo-hero" {...{ blocking: "render" }} />
       {/* 1) Hero */}
       <section className="hv-hero hv-dark" data-tone="dark" aria-labelledby="hv-title">
         {/* header scuro già al primo disegno (DarkHeaderSync lo farebbe solo dopo l'idratazione) */}
@@ -240,7 +244,7 @@ export async function HomeV5() {
       </section>
 
       {/* 2) Numeri: blocco scuro attaccato all'hero, cifre grandi con contatore */}
-      <section className="hv-numeri hv-dark" data-tone="dark" aria-label={t("stats.aria")}>
+      <section id="hv-dopo-hero" className="hv-numeri hv-dark" data-tone="dark" aria-label={t("stats.aria")}>
         <dl className="hv-numeri-in" data-rv>
           {numeri.map((n, i) => (
             <div key={n.k} style={{ "--i": i } as React.CSSProperties}>

@@ -34,6 +34,25 @@ function carica(): Promise<Motore> {
   return caricamento;
 }
 
+const GESTI = ["pointermove", "pointerdown", "touchstart", "scroll", "keydown"] as const;
+let gestoFatto = false;
+let inAttesa: (() => void)[] | null = null;
+function dopoPrimoGesto(fn: () => void) {
+  if (gestoFatto) return fn();
+  if (!inAttesa) {
+    inAttesa = [];
+    const via = () => {
+      gestoFatto = true;
+      for (const g of GESTI) window.removeEventListener(g, via, true);
+      const lista = inAttesa ?? [];
+      inAttesa = null;
+      for (const f of lista) f();
+    };
+    for (const g of GESTI) window.addEventListener(g, via, { capture: true, passive: true });
+  }
+  inAttesa.push(fn);
+}
+
 export function Foto3D({
   config,
   foto,
@@ -89,8 +108,12 @@ export function Foto3D({
         const dentro = voci[voci.length - 1]?.isIntersecting;
         if (dentro) {
           const pronto = () => void carica().catch(() => setSenza3d(true));
-          if ("requestIdleCallback" in window) window.requestIdleCallback(pronto, { timeout: 2500 });
-          else setTimeout(pronto, 400);
+          // solo dopo il primo gesto del visitatore (mouse, tocco, scorrimento, tasto): durante il caricamento
+          // della pagina three.js non entra in gara con il primo disegno
+          dopoPrimoGesto(() => {
+            if ("requestIdleCallback" in window) window.requestIdleCallback(pronto, { timeout: 2500 });
+            else setTimeout(pronto, 400);
+          });
         } else if (faseOra.current !== "foto") {
           // fuori dallo schermo: si torna alla foto e si libera la scena
           voluto.current = false;
