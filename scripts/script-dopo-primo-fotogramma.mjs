@@ -40,8 +40,8 @@ if (!RADICI.length) {
 
 // Solo i tag che Next/React scrivono per i pezzi dell'app: src nei chunk, async, nessun altro attributo.
 // Se un giorno avranno nonce/integrity/crossorigin non corrispondono più e la pagina resta com'è.
-const TAG = /<script src="(\/_next\/static\/chunks\/[^"]+\.js)" async=""><\/script>/g;
-const PRELOAD = /<link rel="preload" as="script" fetchPriority="low" href="\/_next\/static\/chunks\/[^"]+\.js"\/>/g;
+const TAG = /<script src="(\/_next\/static\/(?:immutable\/)?chunks\/[^"]+\.js)" async=""><\/script>/g;
+const PRELOAD = /<link rel="preload" as="script" fetchPriority="low" href="\/_next\/static\/(?:immutable\/)?chunks\/[^"]+\.js"\/>/g;
 const SEGNO = '<script id="tl-js">';
 const GIA_FATTO = /<script id="tl-js">.*?\}\)\((\[[^\]]*\])\)<\/script>/;
 
