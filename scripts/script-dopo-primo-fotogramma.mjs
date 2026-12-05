@@ -17,7 +17,9 @@
 //   node scripts/script-dopo-primo-fotogramma.mjs --check    solo conteggio, non scrive
 //   SCRIPT_SUBITO=1 → non fa nulla (per confronti o in caso di problemi)
 //
-// Tocca solo <dist>/server/app/**/*.html. È idempotente: una pagina già trattata resta com'è.
+// Tocca gli HTML prerenderizzati: <dist>/server/app/**/*.html in locale e, su Vercel (dove Next scrive le
+// pagine direttamente nella cartella di uscita), anche .vercel/output e /vercel/output.
+// È idempotente: una pagina già trattata resta com'è.
 import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -29,7 +31,9 @@ if (process.env.SCRIPT_SUBITO === "1") {
   console.log("script-dopo-primo-fotogramma: spento (SCRIPT_SUBITO=1)");
   process.exit(0);
 }
-if (!existsSync(APP)) {
+// cartelle dove possono stare le pagine già scritte: quella di Next e quelle di uscita di Vercel
+const RADICI = [...new Set([APP, join(DIST, "server", "pages"), join(".vercel", "output"), "/vercel/output"])].filter((d) => existsSync(d));
+if (!RADICI.length) {
   console.error(`script-dopo-primo-fotogramma: manca ${APP} (lanciare dopo next build)`);
   process.exit(1);
 }
@@ -60,15 +64,25 @@ const caricatore = (lista) =>
   `})(${JSON.stringify(lista)})</script>`;
 
 function* pagine(dir) {
-  for (const v of readdirSync(dir, { withFileTypes: true })) {
-    const p = join(dir, v.name);
-    if (v.isDirectory()) yield* pagine(p);
-    else if (v.name.endsWith(".html")) yield p;
+  let voci;
+  try {
+    voci = readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return;
   }
+  for (const v of voci) {
+    const p = join(dir, v.name);
+    if (v.isDirectory()) {
+      if (v.name !== "node_modules") yield* pagine(p);
+    } else if (v.name.endsWith(".html") || v.name.endsWith(".prerender-fallback")) yield p;
+  }
+}
+function* tutte() {
+  for (const r of RADICI) yield* pagine(r);
 }
 
 let fatte = 0, gia = 0, saltate = 0, tag = 0;
-for (const file of pagine(APP)) {
+for (const file of tutte()) {
   const html = readFileSync(file, "utf8");
   if (html.includes(SEGNO)) {
     // già trattata: se il caricatore qui sopra è cambiato lo riscrive con la stessa lista, altrimenti la lascia
@@ -87,7 +101,12 @@ for (const file of pagine(APP)) {
   fatte++;
   if (!SOLO_CONTA) writeFileSync(file, nuovo);
 }
-console.log(`script-dopo-primo-fotogramma: ${fatte} pagine ${SOLO_CONTA ? "da trattare" : "trattate"} (${tag} tag script), ${gia} già fatte, ${saltate} senza script (${APP})`);
+console.log(`script-dopo-primo-fotogramma: ${fatte} pagine ${SOLO_CONTA ? "da trattare" : "trattate"} (${tag} tag script), ${gia} già fatte, ${saltate} senza script (${RADICI.join(", ")})`);
 if (!fatte && !gia) {
   console.error("script-dopo-primo-fotogramma: nessuna pagina trovata con i tag attesi: Next ha cambiato formato? Le pagine restano come le ha scritte Next.");
+  for (const r of [...RADICI, DIST, "/vercel", "."]) {
+    try {
+      console.error(`  ${r}: ${readdirSync(r).slice(0, 40).join(" ")}`);
+    } catch {}
+  }
 }
