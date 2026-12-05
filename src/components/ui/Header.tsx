@@ -20,13 +20,17 @@ const PRIMARY: { href: StaticPathname; key: string }[] = [
   { href: "/contatti", key: "contact" },
 ];
 
+/**
+ * Logo aziendale vero (public/brand/logo.png, a colori) dentro una targhetta bianca piena: si legge
+ * su qualsiasi fondo, scuro o chiaro. File ottimizzati: public/brand/logo-targa(.avif|.webp), 1x e 2x.
+ */
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cn("flex flex-col leading-none", className)}>
-      <span className="font-display text-[0.92rem] font-extrabold uppercase tracking-[0.04em] wdth-wide max-[420px]:text-[0.8rem] max-[420px]:tracking-[0.02em] max-[390px]:text-[0.74rem] max-[390px]:tracking-normal sm:text-[1.15rem] sm:tracking-[0.06em] sm:wdth-xwide">
-        Tecnolambro
-      </span>
-      <span className="annot mt-1 text-[0.5625rem] uppercase tracking-[0.2em] text-primary-ink max-[420px]:tracking-[0.12em] max-[390px]:tracking-[0.06em] sm:text-[0.625rem] sm:tracking-[0.26em]">Microwave Components</span>
+    <span className={cn("logo-targa", className)}>
+      <picture>
+        <source type="image/avif" srcSet="/brand/logo-targa.avif 1x, /brand/logo-targa-2x.avif 2x" />
+        <img src="/brand/logo-targa.webp" srcSet="/brand/logo-targa.webp 1x, /brand/logo-targa-2x.webp 2x" alt="Tecnolambro Microwave Components" width={162} height={52} decoding="async" />
+      </picture>
     </span>
   );
 }

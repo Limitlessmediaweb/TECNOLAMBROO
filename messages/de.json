@@ -1440,7 +1440,9 @@
   },
   "consent": {
     "title": "Statistik und Cookies",
+    "short": "Wir nutzen nur technisch notwendige Werkzeuge. Mit Ihrer Einwilligung messen wir die Besuche in aggregierter Form.",
     "body": "Die Website verwendet nur die technischen Hilfsmittel, die für ihren Betrieb nötig sind. Mit Ihrer Einwilligung zählen wir Besuche in aggregierter Form (Vercel Web Analytics, ohne Cookies) und erfassen, wenn Sie über einen Kampagnenlink kommen, Ihre Herkunft. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ unten auf der Seite ändern.",
+    "details": "Details",
     "policy": "Cookie-Richtlinie",
     "accept": "Akzeptieren",
     "reject": "Ablehnen",

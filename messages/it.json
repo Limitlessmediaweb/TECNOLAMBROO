@@ -1440,7 +1440,9 @@
   },
   "consent": {
     "title": "Statistiche e cookie",
+    "short": "Usiamo solo strumenti tecnici. Con il vostro consenso misuriamo le visite in forma aggregata.",
     "body": "Il sito usa solo gli strumenti tecnici necessari al suo funzionamento. Con il vostro consenso misuriamo le visite in forma aggregata (Vercel Web Analytics, senza cookie) e, se arrivate da un link di una campagna, ne registriamo la provenienza. Potete cambiare idea in ogni momento da “Preferenze cookie”, in fondo alla pagina.",
+    "details": "Dettagli",
     "policy": "Cookie policy",
     "accept": "Accetta",
     "reject": "Rifiuta",

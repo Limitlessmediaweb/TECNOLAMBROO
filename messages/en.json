@@ -1440,7 +1440,9 @@
   },
   "consent": {
     "title": "Analytics and cookies",
+    "short": "We only use technical tools. With your consent we measure visits in aggregate form.",
     "body": "This website only uses the technical tools it needs to work. With your consent we measure visits in aggregate form (Vercel Web Analytics, no cookies) and, if you arrive through a campaign link, we record where you came from. You can change your mind at any time from “Cookie preferences” at the bottom of the page.",
+    "details": "Details",
     "policy": "Cookie policy",
     "accept": "Accept",
     "reject": "Reject",

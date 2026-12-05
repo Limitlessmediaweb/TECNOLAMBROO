@@ -46,34 +46,44 @@ export function CookieBanner({ policyHref }: { policyHref: string }) {
     saveConsent(stats);
     setOpen(false);
   };
+  // Compatto e in basso: su telefono non copre titolo e pulsanti dell'hero. Riga 1: testo breve + X;
+  // riga 2: «Dettagli» (apre il testo completo, quello di sempre) e i due pulsanti, di pari peso.
   return (
     <section
       role="region"
       aria-labelledby="consent-title"
-      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[70] mx-auto max-w-2xl rounded-md border border-line-strong bg-bg p-5 shadow-[0_16px_40px_var(--c-shadow)] sm:inset-x-6 sm:p-6"
+      className="fixed inset-x-2 bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-[70] mx-auto max-w-3xl rounded-lg border border-line-strong bg-surface px-3 pb-3 pt-2 shadow-[0_16px_40px_var(--c-shadow)] sm:inset-x-6 sm:px-4"
       data-consent-banner
     >
-      <div className="flex items-start gap-3">
-        <h2 id="consent-title" className="min-w-0 flex-1 text-lg font-bold">
-          {t("title")}
-        </h2>
-        <button type="button" className="-mr-2 -mt-2 grid size-11 shrink-0 place-items-center rounded-full hover:bg-surface-2" aria-label={t("close")} onClick={() => choose(false)} data-consent-close>
+      <div className="flex items-start gap-1">
+        <p className="min-w-0 flex-1 pt-1.5 text-[0.8125rem] leading-snug text-muted">
+          <strong id="consent-title" className="font-bold text-fg">
+            {t("title")}.
+          </strong>{" "}
+          {t("short")}
+        </p>
+        <button type="button" className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full hover:bg-surface-2" aria-label={t("close")} onClick={() => choose(false)} data-consent-close>
           <X aria-hidden="true" className="size-4" strokeWidth={1.75} />
         </button>
       </div>
-      <p className="mt-2 text-sm text-muted">
-        {t("body")}{" "}
-        <NextLink href={policyHref} className="font-medium text-fg underline decoration-accent underline-offset-4 hover:text-accent">
-          {t("policy")}
-        </NextLink>
-      </p>
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:justify-end">
-        <button type="button" className="btn btn-ghost" onClick={() => choose(false)} data-consent-reject>
-          {t("reject")}
-        </button>
-        <button type="button" className="btn btn-ghost" onClick={() => choose(true)} data-consent-accept>
-          {t("accept")}
-        </button>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <details className="consent-details min-w-0 text-[0.8125rem] text-muted">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-fg underline decoration-accent underline-offset-4">{t("details")}</summary>
+          <p className="max-h-[32svh] overflow-y-auto pb-2 pr-1 leading-snug">
+            {t("body")}{" "}
+            <NextLink href={policyHref} className="font-medium text-fg underline decoration-accent underline-offset-4 hover:text-accent">
+              {t("policy")}
+            </NextLink>
+          </p>
+        </details>
+        <div className="ml-auto grid grid-cols-2 gap-2">
+          <button type="button" className="btn btn-ghost consent-btn" onClick={() => choose(false)} data-consent-reject>
+            {t("reject")}
+          </button>
+          <button type="button" className="btn btn-ghost consent-btn" onClick={() => choose(true)} data-consent-accept>
+            {t("accept")}
+          </button>
+        </div>
       </div>
     </section>
   );
