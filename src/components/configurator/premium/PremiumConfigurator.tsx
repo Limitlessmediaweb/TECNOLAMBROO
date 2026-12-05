@@ -1065,7 +1065,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   return (
     <div ref={root} className="scroll-mt-24" data-premium-configurator data-step={id} data-type={spec.type}>
       {/* ------------------------------------------------------------ 7 passi */}
-      <ol className="flex gap-px overflow-x-auto rounded-t-[4px] border border-line bg-line [scrollbar-width:none]" aria-label={t("stepsLabel")}>
+      <ol className="relative flex gap-px overflow-x-auto rounded-t-[4px] border border-line bg-line [scrollbar-width:none]" aria-label={t("stepsLabel")}>
         {steps.map((s, i) => {
           const done = i < step && stepOk[s];
           const open = i <= reached;
