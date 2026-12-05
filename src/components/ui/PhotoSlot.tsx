@@ -35,7 +35,13 @@ export function PhotoSlot({
   orientation = "landscape",
   sizes = "(min-width: 64rem) 33vw, 92vw",
   className,
+  vera,
 }: {
+  /**
+   * Foto VERA già disponibile in un'altra cartella (es. public/foto/officina-nuove/): si usa quando
+   * public/foto/officina/<id>.* non c'è, al posto dell'immagine provvisoria, con il suo formato.
+   */
+  vera?: { src: string; orientation: "landscape" | "portrait" | "wide" };
   id: PhotoSlotId;
   alt: string;
   caption: string;
@@ -45,7 +51,10 @@ export function PhotoSlot({
   sizes?: string;
   className?: string;
 }) {
-  const real = realPhoto(id);
+  const propria = realPhoto(id);
+  const altra = !propria && vera && publicExists(vera.src) ? vera : null;
+  const real = propria ?? altra?.src ?? null;
+  if (altra) orientation = altra.orientation;
   const src = real ?? PROVISIONAL[id] ?? null;
   const label = !real && src && provisionalCaption ? provisionalCaption : null;
   const altText = label ?? alt;

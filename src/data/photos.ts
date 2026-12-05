@@ -15,6 +15,8 @@ export const PHOTO_DIRS = {
   people: "foto/persone",
   /** foto nuove degli interni: galleria automatica nella pagina Azienda (components/sections/FotoNuove.tsx) */
   nuove: "foto-nuove",
+  /** foto vere dell'officina (verticali, 05/12/2026): officina-*.webp nella sezione «L'officina», chisiamo-esterno.webp è la sede */
+  officinaNuove: "foto/officina-nuove",
 } as const;
 
 export const OWNER_PHOTO = ["foto/persone/marco-pasquini.jpg", "foto/persone/marco-pasquini.webp"] as const;

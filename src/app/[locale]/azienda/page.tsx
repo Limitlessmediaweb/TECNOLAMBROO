@@ -12,6 +12,10 @@ import { CertificationCards } from "@/components/sections/Certifications";
 import { FinalCta } from "@/components/sections/HomeSections";
 import { FotoNuove } from "@/components/sections/FotoNuove";
 import { COMPANY } from "@/data/site";
+import { publicExists } from "@/lib/public-files";
+
+/** Foto vera dell'esterno della sede (verticale), in public/foto/officina-nuove/. */
+const SEDE_VERA = "/foto/officina-nuove/chisiamo-esterno.webp";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/azienda">): Promise<Metadata> {
   const { locale } = await params;
@@ -38,6 +42,8 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
     { icon: Warehouse, title: t("stockTitle"), body: t("stockBody") },
   ];
   const finishes = t.raw("finishes") as { name: string; text: string }[];
+  // la foto vera dell'esterno è verticale: finché si usa lei la colonna della foto è più stretta
+  const sedeVerticale = !["webp", "jpg", "jpeg", "png"].some((e) => publicExists(`/foto/officina/sede.${e}`)) && publicExists(SEDE_VERA);
   // sede operativa (visite, mappa) e sede legale, distinte: dati di src/data/site.ts
   const sites = [
     { label: t("operational"), address: COMPANY.operationalAddress, main: true },
@@ -56,15 +62,16 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
       {/* Storia di famiglia */}
       <section className="section-y border-t border-line" aria-labelledby="family-title">
         <div className="container-site grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <Reveal className="grid gap-5 lg:col-span-5">
+          <Reveal className={sedeVerticale ? "grid gap-5 lg:col-span-7" : "grid gap-5 lg:col-span-5"}>
             <h2 id="family-title" className="text-display-l font-bold">
               {t("familyTitle")}
             </h2>
             <p className="text-lead text-muted">{t("familyBody")}</p>
             <p className="text-muted">{t("familyBody2")}</p>
           </Reveal>
-          <div className="lg:col-span-7">
-            <PhotoSlot id="sede" orientation="wide" alt={t("photos.siteAlt")} caption={t("photos.site")} sizes="(min-width: 64rem) 55vw, 92vw" />
+          {/* foto vera dell'esterno (verticale) finché non c'è public/foto/officina/sede.webp (orizzontale) */}
+          <div className={sedeVerticale ? "mx-auto w-full max-w-[26rem] lg:col-span-5" : "lg:col-span-7"}>
+            <PhotoSlot id="sede" orientation="wide" vera={{ src: SEDE_VERA, orientation: "portrait" }} alt={t("photos.siteAlt")} caption={t("photos.site")} sizes={sedeVerticale ? "(min-width: 64rem) 26rem, 92vw" : "(min-width: 64rem) 55vw, 92vw"} />
           </div>
         </div>
       </section>
