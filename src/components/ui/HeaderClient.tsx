@@ -5,7 +5,7 @@ import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { isActivePath } from "@/i18n/switch-path";
-import { cn } from "@/lib/cn";
+import { cx } from "@/lib/cx";
 
 type Item = { href: string; label: string };
 
@@ -21,7 +21,7 @@ export function NavList({ items, variant }: { items: Item[]; variant: "desktop" 
             <NextLink
               href={item.href}
               aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
-              className={cn(
+              className={cx(
                 "relative rounded-full px-3 py-2 text-[0.9rem] text-muted transition-colors hover:text-fg",
                 "aria-[current=page]:text-fg aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:-bottom-0.5 aria-[current=page]:after:h-px aria-[current=page]:after:bg-accent",
               )}

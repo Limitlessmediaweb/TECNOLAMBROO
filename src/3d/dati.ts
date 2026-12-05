@@ -111,7 +111,5 @@ export function flangeNonDisegnabili(cat: Catalogo = CATALOGO): Flangia[] {
   return cat.flange.filter((f) => !flangiaDisegnabile(cat, f));
 }
 
-/** Nome del file dei download: l'id com'è, senza i caratteri non ammessi nei nomi di file. */
-export function idFile(id: string): string {
-  return id.replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-|-$/g, "");
-}
+// idFile sta in ./percorsi (modulo senza dati): i componenti client che servono solo gli indirizzi non caricano il catalogo
+export { idFile } from "./percorsi";

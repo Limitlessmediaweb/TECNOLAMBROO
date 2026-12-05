@@ -3,6 +3,7 @@ import type { PartType } from "./configurator/types";
 import { PRODOTTI } from "./prodotti";
 import { WR } from "./wr";
 import { famigliaAttiva } from "./famiglie-attive";
+import { FAMILY_SLUGS } from "./family-slugs";
 
 /** Misure della famiglia dai prodotti (src/data/prodotti.ts), nell'ordine della tabella WR. */
 function misureFamiglia(key: string): string[] {
@@ -51,19 +52,19 @@ export function familyModel(f: Family): PartType | "straight" | null {
 }
 
 export const FAMILIES: readonly Family[] = [
-  { key: "twistable", slug: { it: "guida-flessibile-twistabile", en: "twistable-flexible-waveguide", es: "guia-de-ondas-flexible-torsionable", de: "flexibler-verdrehbarer-hohlleiter" }, partType: "twistable", hidden: false, table: "twist", drawing: "flexible", sizes: misureFamiglia("twistable") },
-  { key: "seamless", slug: { it: "guida-flessibile-seamless", en: "seamless-flexible-waveguide", es: "guia-de-ondas-flexible-sin-costura", de: "nahtloser-flexibler-hohlleiter" }, partType: "seamless", hidden: false, table: "seamless", drawing: "flexible", sizes: misureFamiglia("seamless") },
-  { key: "bends", slug: { it: "curve", en: "bends", es: "codos", de: "boegen" }, partType: "bend", hidden: false, table: null, drawing: "bend", sizes: misureFamiglia("bends") },
-  { key: "twists", slug: { it: "twist", en: "twists", es: "torsiones", de: "twists" }, partType: "twist", hidden: false, table: null, drawing: "twist", sizes: misureFamiglia("twists") },
-  { key: "offsets", slug: { it: "disassati", en: "offsets", es: "desplazamientos", de: "versatz" }, partType: "offset", hidden: false, table: null, drawing: "offset", sizes: misureFamiglia("offsets") },
+  { key: "twistable", slug: FAMILY_SLUGS.twistable, partType: "twistable", hidden: false, table: "twist", drawing: "flexible", sizes: misureFamiglia("twistable") },
+  { key: "seamless", slug: FAMILY_SLUGS.seamless, partType: "seamless", hidden: false, table: "seamless", drawing: "flexible", sizes: misureFamiglia("seamless") },
+  { key: "bends", slug: FAMILY_SLUGS.bends, partType: "bend", hidden: false, table: null, drawing: "bend", sizes: misureFamiglia("bends") },
+  { key: "twists", slug: FAMILY_SLUGS.twists, partType: "twist", hidden: false, table: null, drawing: "twist", sizes: misureFamiglia("twists") },
+  { key: "offsets", slug: FAMILY_SLUGS.offsets, partType: "offset", hidden: false, table: null, drawing: "offset", sizes: misureFamiglia("offsets") },
   // famiglie accese il 02/12/2026 (src/data/famiglie-attive.ts); misure da src/data/prodotti.ts
-  { key: "straight", slug: { it: "guida-rigida", en: "rigid-waveguide", es: "guia-de-ondas-rigida", de: "starrer-hohlleiter" }, partType: "straight", hidden: false, table: null, drawing: null, sizes: misureFamiglia("straight") },
-  { key: "transitions", slug: { it: "transizioni", en: "transitions", es: "transiciones", de: "uebergaenge" }, partType: "transition", hidden: false, table: null, drawing: null, sizes: misureFamiglia("transitions") },
-  { key: "terminations", slug: { it: "terminazioni", en: "terminations", es: "terminaciones", de: "abschluesse" }, partType: "termination", hidden: false, table: null, drawing: null, sizes: misureFamiglia("terminations") },
-  { key: "pressurizers", slug: { it: "pressurizzatori", en: "pressurizers", es: "presurizadores", de: "druckstuecke" }, partType: "pressure", hidden: false, table: null, drawing: null, sizes: misureFamiglia("pressurizers") },
-  { key: "spacers", slug: { it: "spessori", en: "spacers", es: "espaciadores", de: "distanzstuecke" }, partType: "spacer", hidden: false, table: null, drawing: null, sizes: misureFamiglia("spacers") },
+  { key: "straight", slug: FAMILY_SLUGS.straight, partType: "straight", hidden: false, table: null, drawing: null, sizes: misureFamiglia("straight") },
+  { key: "transitions", slug: FAMILY_SLUGS.transitions, partType: "transition", hidden: false, table: null, drawing: null, sizes: misureFamiglia("transitions") },
+  { key: "terminations", slug: FAMILY_SLUGS.terminations, partType: "termination", hidden: false, table: null, drawing: null, sizes: misureFamiglia("terminations") },
+  { key: "pressurizers", slug: FAMILY_SLUGS.pressurizers, partType: "pressure", hidden: false, table: null, drawing: null, sizes: misureFamiglia("pressurizers") },
+  { key: "spacers", slug: FAMILY_SLUGS.spacers, partType: "spacer", hidden: false, table: null, drawing: null, sizes: misureFamiglia("spacers") },
   // [FAMIGLIA DA DEFINIRE]: il titolare la fornirà (data/pending.ts). Nascosta finché hidden = true.
-  { key: "pending", slug: { it: "famiglia-da-definire", en: "family-to-be-defined" }, partType: null, hidden: true, table: null, drawing: "bend", sizes: [] },
+  { key: "pending", slug: FAMILY_SLUGS.pending, partType: null, hidden: true, table: null, drawing: "bend", sizes: [] },
 ] as const;
 
 export const VISIBLE_FAMILIES = FAMILIES.filter((f) => !f.hidden && famigliaAttiva(f.key));

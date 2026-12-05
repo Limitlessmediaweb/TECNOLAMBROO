@@ -2,8 +2,12 @@
  * Indirizzi dei file generati dagli script (npm run genera:pdf, npm run genera:miniature).
  * `id` è l'id del prodotto o della flangia (anche con il prefisso "flangia:").
  */
-import { idFile } from "./dati";
 import { PREFISSO_FLANGIA } from "./tipi";
+
+/** Nome del file dei download: l'id com'è, senza i caratteri non ammessi nei nomi di file. */
+export function idFile(id: string): string {
+  return id.replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-|-$/g, "");
+}
 
 const pulito = (id: string) => idFile(id.startsWith(PREFISSO_FLANGIA) ? id.slice(PREFISSO_FLANGIA.length) : id);
 

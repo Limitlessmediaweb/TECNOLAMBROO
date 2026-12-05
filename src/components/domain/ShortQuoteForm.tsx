@@ -10,7 +10,7 @@ import { EMAIL_RE } from "@/lib/quote-schema";
 import { COMPANY } from "@/data/site";
 import { requestMeta, track } from "@/lib/analytics";
 import type { PrefillDetail } from "./BandFinder";
-import { cn } from "@/lib/cn";
+import { cx } from "@/lib/cx";
 import { intlLocale, isLocale } from "@/i18n/locales";
 
 type Field = "name" | "email" | "message" | "privacy";
@@ -153,7 +153,7 @@ export function ShortQuoteForm({ privacyHref, shopPath, sentPath }: { privacyHre
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5" aria-label={t("formLabel")} data-short-form>
-      <p ref={summaryRef} tabIndex={-1} role="alert" className={cn("field-error outline-none", !(submitted && errorCount) && "sr-only")}>
+      <p ref={summaryRef} tabIndex={-1} role="alert" className={cx("field-error outline-none", !(submitted && errorCount) && "sr-only")}>
         {submitted && errorCount ? (errorCount === 1 ? t("errorSummaryOne") : t("errorSummaryOther", { count: errorCount })) : ""}
       </p>
       <div className="grid gap-5 sm:grid-cols-2">
@@ -217,7 +217,7 @@ export function ShortQuoteForm({ privacyHref, shopPath, sentPath }: { privacyHre
         onDragOver={(e) => (e.preventDefault(), setDragging(true))}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
-        className={cn("grid justify-items-start gap-2 border border-dashed p-5 transition-colors", dragging ? "border-accent bg-[color-mix(in_srgb,var(--c-accent)_8%,transparent)]" : "border-line-strong")}
+        className={cx("grid justify-items-start gap-2 border border-dashed p-5 transition-colors", dragging ? "border-accent bg-[color-mix(in_srgb,var(--c-accent)_8%,transparent)]" : "border-line-strong")}
       >
         <input
           id={id("file")}

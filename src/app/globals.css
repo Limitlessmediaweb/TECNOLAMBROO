@@ -253,9 +253,6 @@
 @utility wdth-normal {
   font-variation-settings: "wdth" 100;
 }
-@utility wdth-narrow {
-  font-variation-settings: "wdth" 62;
-}
 @utility tabular {
   font-variant-numeric: tabular-nums slashed-zero;
 }

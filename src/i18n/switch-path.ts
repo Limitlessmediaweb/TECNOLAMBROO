@@ -1,5 +1,5 @@
 import { routing, type Locale, type StaticPathname } from "./routing";
-import { FAMILIES, familySlug } from "@/data/families";
+import { FAMILY_SLUGS, slugIn, type FamilySlug } from "@/data/family-slugs";
 
 /**
  * Converte un percorso reale ("/en/products/seamless-flexible-waveguide") nel percorso equivalente
@@ -16,9 +16,11 @@ function withPrefix(path: string, locale: Locale): string {
   return path === "/" ? `/${locale}` : `/${locale}${path}`;
 }
 
+const PREFISSO_LINGUA = new RegExp(`^/(${routing.locales.join("|")})(?=/|$)`);
+
 /** Toglie l'eventuale prefisso di lingua ("/en/…" o, dopo una riscrittura del proxy, "/it/…"). */
 export function stripLocale(pathname: string): string {
-  return pathname.replace(/^\/(it|en)(?=\/|$)/, "") || "/";
+  return pathname.replace(PREFISSO_LINGUA, "") || "/";
 }
 
 export function switchLocalePath(pathname: string, from: Locale, target: Locale): string {
@@ -35,8 +37,8 @@ export function switchLocalePath(pathname: string, from: Locale, target: Locale)
     let out = templateFor(entry, target);
     for (const [key, value] of Object.entries(match.groups ?? {})) {
       // Le famiglie hanno slug tradotti
-      const fam = key === "famiglia" ? FAMILIES.find((f) => familySlug(f, from) === value) : undefined;
-      const translated = fam ? familySlug(fam, target) : value;
+      const slug = key === "famiglia" ? (Object.values(FAMILY_SLUGS) as FamilySlug[]).find((s) => slugIn(s, from) === value) : undefined;
+      const translated = slug ? slugIn(slug, target) : value;
       out = out.replace(`[${key}]`, translated);
     }
     return withPrefix(out, target);

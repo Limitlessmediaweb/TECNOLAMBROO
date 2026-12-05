@@ -8,7 +8,7 @@ import { useClientLocale, useT } from "@/lib/client-i18n";
 import { switchLocalePath } from "@/i18n/switch-path";
 import { LOCALES, LOCALE_META, type Locale } from "@/i18n/locales";
 import { track } from "@/lib/analytics";
-import { cn } from "@/lib/cn";
+import { cx } from "@/lib/cx";
 
 /** Selettore della lingua: IT · EN · ES · 中文 · DE, verso la stessa pagina (indirizzi e slug tradotti). */
 export function LanguageSwitcher({ className, inline = false }: { className?: string; inline?: boolean }) {
@@ -52,11 +52,11 @@ export function LanguageSwitcher({ className, inline = false }: { className?: st
           localStorage.setItem("tl-lang-choice", l);
         } catch {}
       }}
-      className={cn(
-        "flex min-h-11 items-center justify-between gap-3 rounded-sm px-3 text-sm transition-colors hover:bg-surface-2",
+      className={cx(
+        "flex min-h-11 items-center gap-3 px-3 text-sm transition-colors",
         l === locale ? "font-semibold text-fg" : "text-fg/85",
-        inline && "min-w-11 justify-center rounded-full border border-line-strong px-3 hover:border-accent hover:bg-transparent",
-        inline && l === locale && "border-accent",
+        inline ? "min-w-11 justify-center rounded-full border hover:border-accent" : "justify-between rounded-sm hover:bg-surface-2",
+        inline && (l === locale ? "border-accent" : "border-line-strong"),
       )}
     >
       <span>{inline ? LOCALE_META[l].label : LOCALE_META[l].name}</span>
@@ -67,13 +67,13 @@ export function LanguageSwitcher({ className, inline = false }: { className?: st
   // nel menu mobile: tutte le lingue in riga
   if (inline)
     return (
-      <nav aria-label={t("language")} className={cn("flex flex-wrap gap-2", className)}>
+      <nav aria-label={t("language")} className={cx("flex flex-wrap gap-2", className)}>
         {links}
       </nav>
     );
 
   return (
-    <details ref={ref} className={cn("relative", className)}>
+    <details ref={ref} className={cx("relative", className)}>
       <summary
         className="annot flex h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-1 rounded-full border border-line-strong px-3 uppercase tracking-[0.12em] text-fg transition-colors hover:border-accent [&::-webkit-details-marker]:hidden"
         aria-label={`${LOCALE_META[locale].label} · ${t("language")}: ${LOCALE_META[locale].name}`}

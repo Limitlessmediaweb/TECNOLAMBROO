@@ -7,15 +7,20 @@ import localFont from "next/font/local";
  * Tolto IBM Plex Sans (22 KB in meno e una richiesta in meno prima del primo disegno).
  */
 
-/** Archivo variabile: wght 300-800, wdth 62-125. Titoli (wdth 112-125) e testo (wdth 100). */
+/**
+ * Archivo variabile limitato ai valori usati nel sito: wght 400-800, wdth 100-125 (50 KB invece di 72).
+ * Titoli (wdth 110-125) e testo (wdth 100). Ricavato con fontTools varLib.instancer dal file completo.
+ */
 export const archivo = localFont({
-  src: [{ path: "./fonts/archivo-var-latin.woff2", weight: "300 800", style: "normal" }],
+  src: [{ path: "./fonts/archivo-var-latin.woff2", weight: "400 800", style: "normal" }],
   variable: "--font-archivo",
   display: "swap",
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
-  adjustFontFallback: "Arial",
-  // niente preload: sopra la piega della home il titolo usa il font statico qui sotto (6,6 KB invece di 72);
-  // il testo parte in Arial con le metriche corrette (adjustFontFallback) e passa ad Archivo senza spostarsi
+  declarations: [{ prop: "font-stretch", value: "100% 125%" }],
+  // Niente «Arial corretto» generato da Next (@font-face con src: local(Arial)): la ricerca del font locale
+  // costava quasi metà del primo layout a freddo (misurato il 05/12/2026 con scripts/prova-freddo.mjs).
+  // Arial semplice è largo quasi uguale (differenza 2,8%): lo scambio non sposta i blocchi (CLS verificato).
+  adjustFontFallback: false,
+  // niente preload: sopra la piega della home il titolo usa il font statico qui sotto (8 KB invece di 72)
   preload: false,
 });
 

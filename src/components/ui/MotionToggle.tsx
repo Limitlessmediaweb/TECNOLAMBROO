@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { useT } from "@/lib/client-i18n";
-import { cn } from "@/lib/cn";
+import { cx } from "@/lib/cx";
 
 /**
  * Pausa/riprendi per le animazioni continue (WCAG 2.2.2): imposta data-paused sul
@@ -30,7 +30,7 @@ export function MotionToggle({ className }: { className?: string }) {
       aria-pressed={paused}
       aria-label={paused ? t("playMotion") : t("pauseMotion")}
       title={paused ? t("playMotion") : t("pauseMotion")}
-      className={cn(
+      className={cx(
         "grid size-11 shrink-0 place-items-center rounded-full border border-line-strong bg-bg/70 text-muted transition-colors hover:border-accent hover:text-fg motion-reduce:hidden",
         className,
       )}
