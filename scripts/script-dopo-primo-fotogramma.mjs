@@ -110,3 +110,35 @@ if (!fatte && !gia) {
     } catch {}
   }
 }
+
+// Diagnosi (solo su Vercel, finché le pagine dell'app non risultano trattate): dove sono gli HTML prerenderizzati?
+if (process.env.VERCEL && fatte + gia < 10) {
+  const { openSync, readSync, closeSync, statSync } = await import("node:fs");
+  const trovati = [];
+  const estensioni = {};
+  const gira = (dir, liv) => {
+    let voci;
+    try { voci = readdirSync(dir, { withFileTypes: true }); } catch { return; }
+    for (const v of voci) {
+      const p = join(dir, v.name);
+      if (v.isDirectory()) {
+        if (!["node_modules", "cache", "static", ".git", "public", "src"].includes(v.name) && liv < 9) gira(p, liv + 1);
+        continue;
+      }
+      try {
+        if (statSync(p).size > 3e6) continue;
+        const fd = openSync(p, "r");
+        const b = Buffer.alloc(15);
+        readSync(fd, b, 0, 15, 0);
+        closeSync(fd);
+        if (b.toString().startsWith("<!DOCTYPE html>")) {
+          const e = v.name.includes(".") ? v.name.slice(v.name.indexOf(".")) : "(nessuna)";
+          estensioni[e] = (estensioni[e] ?? 0) + 1;
+          if (trovati.length < 14) trovati.push(p);
+        }
+      } catch {}
+    }
+  };
+  for (const r of [DIST, ".vercel", "/vercel/output"]) gira(r, 0);
+  console.error("diagnosi HTML:", JSON.stringify(estensioni), "\n  " + trovati.join("\n  "));
+}
