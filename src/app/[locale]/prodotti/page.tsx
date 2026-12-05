@@ -18,6 +18,10 @@ import { PartGlyph } from "@/components/home/PartGlyph";
 import { Reveal } from "@/components/motion/Reveal";
 import Image from "next/image";
 import { STUDIO_FLANGES, STUDIO_PART } from "@/data/studio-photos";
+import { CATALOGO, configurazioneBase, prodottoDi } from "@/3d/dati";
+import { FINITURE_CARD, PEZZO_3D } from "@/3d/pezzo-famiglia";
+import { Foto3D } from "@/3d/Foto3D";
+import { fotoProdotto, inquadraturaFoto } from "@/lib/foto-prodotti";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/prodotti">): Promise<Metadata> {
   const { locale } = await params;
@@ -38,6 +42,7 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
   const types = await getTranslations("configurator.types");
   const tables = await getTranslations("tables");
   const common = await getTranslations("common");
+  const home = await getTranslations("homeV5.products");
   const families = productFamilies(locale as Locale);
   const configurePath = await localizedHref("/configuratore");
   const { names } = await familyTexts();
@@ -77,11 +82,27 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
       {families.map((f) => {
         const name = types(`${f.type}.name`);
         const pair = f.type === "transition";
+        // fotografia della famiglia: foto vera se c'è (public/foto-prodotti/<famiglia>/), altrimenti il render
+        // da catalogo del pezzo che la rappresenta; al passaggio del mouse o al tocco diventa 3D
+        const pezzo = prodottoDi(CATALOGO, PEZZO_3D[f.type] ?? "");
+        const foto = pezzo ? fotoProdotto(pezzo.id, pezzo.famiglia) : null;
         return (
           <section key={f.type} id={f.anchor} className="scroll-mt-24 border-t border-line py-14 lg:py-20" aria-labelledby={`${f.anchor}-title`} data-family-block={f.type}>
             <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-8">
               <Reveal className="grid content-start gap-5 lg:col-span-4">
-                {STUDIO_PART[f.type] ? (
+                {pezzo && foto ? (
+                  <Foto3D
+                    config={{ ...configurazioneBase(CATALOGO, pezzo), ...FINITURE_CARD[pezzo.id] }}
+                    foto={foto}
+                    posa={inquadraturaFoto(pezzo.id)}
+                    alt={t("photoAlt", { name })}
+                    nome={name}
+                    hintMouse={home("hintMouse")}
+                    hintTouch={home("hintTouch")}
+                    sizes="(min-width: 64rem) 24rem, (min-width: 26rem) 24rem, 92vw"
+                    className="max-w-[24rem] border border-line"
+                  />
+                ) : STUDIO_PART[f.type] ? (
                   <span className="relative block aspect-[4/3] max-w-[18rem] overflow-hidden border border-line bg-[#e9eaec]">
                     <Image src={STUDIO_PART[f.type]!} alt={t("photoAlt", { name })} fill sizes="18rem" className="object-cover" />
                   </span>

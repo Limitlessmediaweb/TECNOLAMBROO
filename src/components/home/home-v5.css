@@ -829,68 +829,9 @@
     transform: translate(2px, -2px);
   }
 }
+/* riquadro foto → 3D: tutto lo stile è in src/3d/foto3d.css (Foto3D); qui solo il posto nella card */
 .hv .hx-fcard-art {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  background: var(--hv-art);
-  cursor: pointer;
-  touch-action: pan-y;
-}
-.hv .hx-fcard[data-attiva="1"] .hx-fcard-art {
-  cursor: grab;
-  touch-action: none;
-}
-.hv .hx-fcard-art:focus-visible {
-  outline: 2px solid var(--c-accent);
-  outline-offset: -2px;
-}
-.hv .hx-fcard-img {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 8%;
-}
-.hv .hx-fcard[data-attiva="1"] .hx-fcard-img {
-  visibility: hidden;
-}
-.hv .hx-fcard-scena {
-  position: absolute;
-  inset: 0;
-}
-.hv .hx-fcard-scena canvas {
-  display: block;
-}
-.hv .hx-fcard-hint {
-  position: absolute;
-  left: 0.6rem;
-  bottom: 0.6rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid rgb(160 190 215 / 0.25);
-  border-radius: 999px;
-  background: rgb(6 11 17 / 0.82);
-  color: #fff;
-  font-size: 0.8125rem;
-  pointer-events: none;
-}
-.hv .hx-fcard-hint svg {
-  width: 0.95rem;
-  height: 0.95rem;
-}
-.hv .hx-hint-touch {
-  display: none;
-}
-@media (hover: none), (pointer: coarse) {
-  .hv .hx-hint-mouse {
-    display: none;
-  }
-  .hv .hx-hint-touch {
-    display: inline;
-  }
 }
 .hv .hx-fcard-body {
   display: grid;

@@ -161,11 +161,12 @@ const dipinto = await stato();
 const z = Object.fromEntries(dipinto.info.zone.map((x) => [x.nome, x]));
 const z0 = Object.fromEntries(nudo.map((x) => [x.nome, x]));
 ok(
-  "verniciatura: colora solo l'esterno; faccia frontale = metallo lavorato; interno = trattamento, mai vernice",
-  z.esterno.colore.toLowerCase() === vernice.colore.toLowerCase() && z.esterno.metallo === 0 && z.faccia.colore === z0.faccia.colore && z.faccia.metallo === 1 && z.interno.metallo === 1 && z.interno.colore.toLowerCase() === (trattamento.colore ?? z0.interno.colore).toLowerCase() && /mai all'interno/.test(dipinto.avvisi),
+  "verniciatura: colora solo l'esterno del corpo; faccia frontale = metallo (quello del trattamento, mai vernice); interno = trattamento, mai vernice",
+  z.esterno.colore.toLowerCase() === vernice.colore.toLowerCase() && z.esterno.metallo === 0 && z.faccia.colore === z.interno.colore && z.faccia.colore.toLowerCase() !== vernice.colore.toLowerCase() && z.faccia.metallo === 1 && z.interno.metallo === 1 && z.interno.colore.toLowerCase() === (trattamento.colore ?? z0.interno.colore).toLowerCase() && /mai all'interno/.test(dipinto.avvisi),
   `esterno ${z.esterno.colore} · faccia ${z.faccia.colore} · interno ${z.interno.colore} · avviso: ${dipinto.avvisi}`,
 );
-// pixel: flangia verniciata vista di fronte → la faccia non è blu; in 3D il bordo lo è
+// pixel: le flange non si verniciano MAI (regola del titolare, 05/12/2026) → una flangia «verniciata» resta
+// metallo sia di fronte sia in 3D; la vernice si vede solo sul corpo del pezzo
 const eBlu = (r, g, b) => b > r + 40 && b > g + 15;
 const campiona = async (file) => {
   const { data, info } = await sharp(file).raw().toBuffer({ resolveWithObject: true });
@@ -178,17 +179,20 @@ const campiona = async (file) => {
   return blu / tot;
 };
 // il fotogramma puro del motore (senza i pulsanti della pagina sopra)
-const scatto = async (vistaScatto, file) => {
-  const url = await page.evaluate(([c, v]) => window.__tl3d.scatta(c, { larghezza: 900, altezza: 675, vista: v, quote: false, trasparente: false }), [{ ...flangiaProva.config, finitureEsterne: [vernice.id] }, vistaScatto]);
+const scatto = async (vistaScatto, file, config = flangiaProva.config) => {
+  const url = await page.evaluate(([c, v]) => window.__tl3d.scatta(c, { larghezza: 900, altezza: 675, vista: v, quote: false, trasparente: false }), [{ ...config, finitureEsterne: [vernice.id] }, vistaScatto]);
   writeFileSync(file, Buffer.from(url.split(",")[1], "base64"));
 };
 const fFronte = join(TMP, "flangia-verniciata-fronte.png");
 const fIso = join(TMP, "flangia-verniciata-3d.png");
 await scatto("fronte", fFronte);
 await scatto("iso", fIso);
+const fPezzo = join(TMP, "pezzo-verniciato-3d.png");
+await scatto("iso", fPezzo, prodottoProva.config);
 const bluFronte = await campiona(fFronte);
 const bluIso = await campiona(fIso);
-ok("flangia verniciata: di fronte nessun pixel del colore (faccia e foro puliti), in 3D il bordo è colorato", bluFronte < 0.002 && bluIso > 0.01, `pixel blu: fronte ${(bluFronte * 100).toFixed(2)} % · 3D ${(bluIso * 100).toFixed(2)} %`);
+const bluPezzo = await campiona(fPezzo);
+ok("flange mai verniciate: la flangia resta metallo di fronte e in 3D; sul pezzo la vernice colora il corpo", bluFronte < 0.002 && bluIso < 0.002 && bluPezzo > 0.01, `pixel blu: flangia fronte ${(bluFronte * 100).toFixed(2)} % · flangia 3D ${(bluIso * 100).toFixed(2)} % · pezzo 3D ${(bluPezzo * 100).toFixed(2)} %`);
 
 // 5: un solo contesto, render on demand, pixel ratio
 await apri(prodottoProva.id);

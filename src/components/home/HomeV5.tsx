@@ -16,6 +16,8 @@ import type { PartType } from "@/data/configurator/types";
 import { CATALOGO, configurazioneBase, configurazioneFlangia, prodottoDi } from "@/3d/dati";
 import { disegnoDi } from "@/3d/disegni-interni";
 import { urlMiniatura } from "@/3d/percorsi";
+import { FINITURE_CARD, PEZZO_3D } from "@/3d/pezzo-famiglia";
+import { fotoFlangia, fotoProdotto, inquadraturaFoto } from "@/lib/foto-prodotti";
 import { FlangeCards3D, type CardFlangia } from "./FlangeCards3D";
 import { HeroPezzo } from "./HeroPezzo";
 import { Rivela } from "./Rivela";
@@ -27,18 +29,6 @@ const MAX_FAMIGLIE = 6;
 const SALTA: PartType[] = ["spacer"];
 /** Una flangia per tipo: piana, con gola, con choke. */
 const FLANGE_HOME = ["UBR-100", "PBR-100", "CBR-100"];
-/** Famiglia del catalogo → pezzo del motore 3D (src/data/prodotti.ts) mostrato nella card. */
-const PEZZO_3D: Partial<Record<PartType, string>> = {
-  straight: "dritto",
-  twistable: "twistabile",
-  seamless: "seamless",
-  bend: "curva-e",
-  twist: "twist",
-  offset: "disassato",
-  transition: "transizione-112-90",
-  termination: "terminazione",
-  pressure: "pressurizzatore",
-};
 const FORMATI = ["STEP", "IGES", "STL", "PDF", "DWG", "DXF"];
 const ICONE_SETTORI = [Radar, SatelliteDish, FlaskConical, Factory];
 
@@ -102,7 +92,9 @@ export async function HomeV5() {
       tipo: types(`${c.type}.short`),
       meta: `${c.range} · ${t("products.sizes", { count: c.sizes.length })}`,
       href: await localizedHref(c.href),
-      config: configurazioneBase(CATALOGO, pezzo),
+      config: { ...configurazioneBase(CATALOGO, pezzo), ...FINITURE_CARD[pezzo.id] },
+      foto: fotoProdotto(pezzo.id, pezzo.famiglia),
+      posa: inquadraturaFoto(pezzo.id),
     });
   }
 
@@ -117,6 +109,8 @@ export async function HomeV5() {
       meta: `${f.perWR.join(", ")} · ${f.standard}`,
       href: await localizedHref({ pathname: "/flange/[id]", params: { id } }),
       config: configurazioneFlangia(CATALOGO, f),
+      foto: fotoFlangia(id),
+      posa: inquadraturaFoto(id),
     });
   }
 

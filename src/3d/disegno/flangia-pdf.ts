@@ -621,7 +621,7 @@ export function foglioScheda(D: DatiFlangiaPdf, data: string, qr: boolean[][]): 
   y += rh + 7;
   y = tabella(t, y);
   y += 2;
-  t.paragrafo(mar, y + 2.6, "Verniciatura e colore solo sull'esterno della flangia: mai all'interno della guida, mai sulla faccia di accoppiamento. Painting only on the outside of the flange.", 6.8, W - 2 * mar, { colore: GRIGIO });
+  t.paragrafo(mar, y + 2.6, "Le flange non si verniciano: restano metallo. La vernice va solo sul corpo esterno della guida, mai all'interno. Flanges are never painted: paint goes on the outer body of the waveguide only.", 6.8, W - 2 * mar, { colore: GRIGIO });
 
   // box preventivo
   t.rett(mar, by, W - 2 * mar, bh, { riempi: "#eef4fb", tratto: ACCENTO, spessore: 0.4 });

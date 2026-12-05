@@ -1,0 +1,80 @@
+FOTO DELLE CARD – COME METTERE LE FOTO VERE
+===========================================
+
+Oggi nelle card dei prodotti e delle flange si vede un'immagine "da catalogo" fatta al computer
+dal modello 3D del sito (cartella _render: NON toccarla, si rigenera da sola).
+
+Quando hai una foto vera, la metti qui dentro e al prossimo aggiornamento del sito
+prende il posto dell'immagine fatta al computer. Non serve toccare il codice.
+
+
+DOVE METTERE LE FOTO
+--------------------
+
+Una cartella per ogni famiglia di prodotti:
+
+  straight       guide dritte
+  bends          curve (piano E e piano H)
+  twists         twist
+  offsets        disassati
+  twistable      flessibili twistabili
+  seamless       flessibili seamless
+  transitions    transizioni
+  terminations   terminazioni
+  pressurizers   pressurizzatori
+  spacers        spessori
+  flange         TUTTE le flange
+
+
+COME CHIAMARE I FILE
+--------------------
+
+1) Foto di UN pezzo preciso: il file si chiama come il pezzo.
+     bends/curva-e.jpg          -> card della curva piano E
+     bends/curva-h.jpg          -> card della curva piano H
+     twistable/twistabile.jpg   -> card della flessibile twistabile
+
+   Nomi dei pezzi:
+     dritto, curva-e, curva-h, twist, twistabile, seamless, disassato,
+     transizione-137-112, transizione-112-90, transizione-90-75,
+     terminazione, pressurizzatore, spessore
+
+2) Foto "di famiglia" (va bene per tutta la famiglia): un nome qualsiasi.
+   Si usa la PRIMA in ordine alfabetico. Per decidere tu quale, metti un numero davanti:
+     transitions/01-transizioni.jpg
+
+   Se nella cartella ci sono tutte e due, per un pezzo vince la foto col suo nome.
+
+3) Flange: il file si chiama come la sigla della flangia.
+     flange/UBR-100.jpg
+     flange/PBR-100.jpg
+     flange/CBR-100.jpg
+
+Formati accettati: .jpg .jpeg .png .webp .avif
+Maiuscole o minuscole nel nome non contano (ubr-100.jpg va bene lo stesso).
+
+
+COME FARE LA FOTO
+-----------------
+
+- Fondo scuro e pulito (nero, grigio scuro o blu notte), senza oggetti attorno.
+- Formato orizzontale 4:3 (quello normale del telefono in orizzontale).
+- Lato lungo di almeno 1600 pixel (qualsiasi telefono recente va bene).
+- Pezzo intero, al centro, con un po' di spazio attorno; vista di tre quarti,
+  con la faccia della flangia verso la macchina.
+- Luce morbida (vicino a una finestra o con un pannello): niente flash diretto.
+- Pezzo pulito: niente ditate, niente polvere.
+
+
+PER TOGLIERE UNA FOTO
+---------------------
+
+Cancella il file: al prossimo aggiornamento torna l'immagine fatta al computer.
+
+
+PER CHI LAVORA AL SITO
+----------------------
+
+Le immagini in _render si rifanno con:   npm run foto:prodotti
+(serve Blender installato; le istruzioni sono in cima a scripts/foto-prodotti/tutto.mjs).
+La regola che sceglie la foto è in src/lib/foto-prodotti.ts.

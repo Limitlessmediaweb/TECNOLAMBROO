@@ -20,7 +20,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import type { Configurazione } from "@/data/types";
 import { ambienteSenzaBlocchi, entro } from "./ambiente";
 import { CATALOGO } from "./dati";
-import { aspettoZone, creaMateriali } from "./materiali";
+import { aspettoZone, creaMateriali, materialiFlangia } from "./materiali";
 import { costruisciModello, liberaModello } from "./modello";
 
 const FOV = 24;
@@ -100,14 +100,18 @@ export async function avviaHero(
   scene.add(chiave, contro);
 
   const modello = costruisciModello(config, CATALOGO);
-  const materiali = creaMateriali(aspettoZone(config, CATALOGO));
+  const aspetto = aspettoZone(config, CATALOGO);
+  const zone = creaMateriali(aspetto);
+  // le flange non prendono mai la vernice (regola del titolare, 05/12/2026)
+  const perFlange = materialiFlangia(zone, aspetto);
+  const materiali = [...zone, perFlange[1]];
   for (const m of materiali) m.polygonOffset = false;
   const pezzo = new THREE.Group();
   const box = new THREE.Box3();
   const flange: { mesh: THREE.Mesh; fuori: THREE.Vector3 }[] = [];
   const asse = modello.asse && modello.asse.length > 1 ? modello.asse : null;
   for (const parte of modello.parti) {
-    const mesh = new THREE.Mesh(parte.geometria, materiali);
+    const mesh = new THREE.Mesh(parte.geometria, parte.ruolo === "flangia" ? perFlange : zone);
     pezzo.add(mesh);
     box.union(parte.geometria.boundingBox!);
     if (parte.ruolo === "flangia" && asse) {

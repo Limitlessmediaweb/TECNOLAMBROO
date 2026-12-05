@@ -1,0 +1,132 @@
+/*
+ * Riquadro foto → 3D delle card (src/3d/Foto3D.tsx).
+ * Il fondo è quello dello studio dei render (blu notte, più chiaro al centro): quando la foto sfuma e
+ * resta il 3D su fondo trasparente, il fondo non cambia.
+ */
+.f3d {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(115% 95% at 50% 52%, #141c27 0%, #0e151e 55%, #0a1017 100%);
+  cursor: pointer;
+  /* lo scorrimento verticale della pagina passa sempre; il trascinamento orizzontale gira il pezzo */
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.f3d[data-fase="3d"] {
+  cursor: grab;
+}
+.f3d[data-fase="3d"]:active {
+  cursor: grabbing;
+}
+.f3d:focus-visible {
+  outline: 2px solid var(--c-accent, #4da3ff);
+  outline-offset: -2px;
+}
+.f3d picture {
+  display: contents;
+}
+.f3d-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* ritorno alla foto: compare subito sotto l'ultimo fotogramma del 3D, che poi sfuma */
+  transition: opacity 0.28s ease;
+}
+.f3d-mini {
+  object-fit: contain;
+  padding: 8%;
+}
+/* il 3D compare sopra la foto (stessa inquadratura); solo dopo la foto si toglie da sotto */
+.f3d[data-fase="3d"] .f3d-foto {
+  opacity: 0;
+  transition: opacity 0.5s ease 0.3s;
+}
+.f3d-scena {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.f3d[data-fase="3d"] .f3d-scena {
+  opacity: 1;
+  transition: opacity 0.42s ease;
+}
+.f3d-scena canvas {
+  display: block;
+}
+.f3d-ultimo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: f3d-via 0.5s ease 0.12s both;
+}
+@keyframes f3d-via {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.f3d-hint {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgb(160 190 215 / 0.25);
+  border-radius: 999px;
+  background: rgb(6 11 17 / 0.82);
+  color: #fff;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.f3d-hint svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+.f3d-hint[data-carico] svg {
+  animation: f3d-attesa 1.1s ease-in-out infinite;
+}
+@keyframes f3d-attesa {
+  50% {
+    opacity: 0.35;
+  }
+}
+.f3d-hint-touch {
+  display: none;
+}
+@media (hover: none), (pointer: coarse) {
+  .f3d-hint-mouse {
+    display: none;
+  }
+  .f3d-hint-touch {
+    display: inline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f3d-foto,
+  .f3d-scena,
+  .f3d[data-fase="3d"] .f3d-foto,
+  .f3d[data-fase="3d"] .f3d-scena {
+    transition-duration: 0.01s;
+    transition-delay: 0s;
+  }
+  .f3d-ultimo {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+  .f3d-hint[data-carico] svg {
+    animation: none;
+  }
+}

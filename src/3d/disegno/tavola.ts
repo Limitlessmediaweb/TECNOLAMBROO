@@ -387,9 +387,10 @@ export function tavolaScheda(config: Configurazione, cat: Catalogo, dati: DatiTa
     const prodotti = cat.prodotti.filter((p) => p.flangeCompatibili.includes(fl.id));
     riga("Prodotti", prodotti.length ? prodotti.map((p) => p.nome).join(", ") : "—");
     titolo("Finiture disponibili");
-    for (const f of cat.finiture.filter((x) => x.zona === "esterno")) riga(f.nome, `${f.tipo} · solo esterno`);
+    // le flange non si verniciano né si rivestono (regola del titolare, 05/12/2026): solo i trattamenti del metallo
+    for (const f of cat.finiture.filter((x) => x.zona === "esterno" && x.tipo !== "verniciatura" && x.tipo !== "rivestimento")) riga(f.nome, `${f.tipo} · solo esterno`);
     y += 6;
-    out.push({ t: "testo", x: mar, y, testo: "Verniciatura e colore solo sull'esterno della flangia: mai all'interno, mai sulla faccia frontale di accoppiamento.", corpo: 2.7, colore: NERO, grassetto: true, larghezzaMax: colonna });
+    out.push({ t: "testo", x: mar, y, testo: "Le flange non si verniciano: restano metallo. La vernice va solo sul corpo esterno della guida, mai all'interno.", corpo: 2.7, colore: NERO, grassetto: true, larghezzaMax: colonna });
     const verifiche = dis ? [...dis.dubbi] : [...(fl.daVerificare ?? []), ...m.avvisi];
     if (verifiche.length) {
       titolo("Da verificare");
