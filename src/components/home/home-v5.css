@@ -415,17 +415,38 @@
     margin-top: 1.1rem;
   }
 }
-/* telefoni bassi: prima i pulsanti, poi il testo (restano sopra la piega anche con il banner dei cookie) */
+/* telefoni bassi (375×667, 360×640): prima i pulsanti, poi il testo, e spazi un po' più stretti: titolo,
+   pulsanti e testo stanno tutti sopra il banner dei cookie aperto (controllo: scripts/banner-hero.mjs) */
 @media (max-width: 39.99rem) and (max-height: 46rem) {
+  .hv-hero {
+    padding-top: 5rem;
+  }
+  .hv-hero .hv-eyebrow {
+    margin-bottom: 0.625rem;
+  }
   .hv-hero-cta {
     order: 2;
+    gap: 0.6rem;
+    margin-top: 1.1rem;
+  }
+  .hv-hero-cta .hv-btn {
+    min-height: 3rem;
   }
   .hv-hero-text {
     order: 3;
-    margin-top: 1.4rem;
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
   }
   .hv-hero-iso {
     order: 4;
+  }
+}
+/* PC: il corpo del titolo segue la larghezza della colonna, così «Guide d’onda» resta su una riga anche a
+   1024–1366 px (prima andava su due e spingeva testo e pulsanti sotto la piega a 1280×720) */
+@media (min-width: 64rem) {
+  .hv-h1 {
+    font-size: clamp(3.75rem, 6.1vw, 5.5rem);
   }
 }
 .hv-pezzo {

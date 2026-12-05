@@ -46,27 +46,25 @@ export function CookieBanner({ policyHref }: { policyHref: string }) {
     saveConsent(stats);
     setOpen(false);
   };
-  // Compatto e in basso: su telefono non copre titolo e pulsanti dell'hero. Riga 1: testo breve + X;
-  // riga 2: «Dettagli» (apre il testo completo, quello di sempre) e i due pulsanti, di pari peso.
+  // Compatto: non copre titolo, testo e pulsanti dell'hero (scripts/banner-hero.mjs lo controlla a 360–1440 px).
+  // Telefono e tablet: in basso, largo quanto serve. PC: scheda nell'angolo in basso a destra, sopra il pezzo e
+  // non sopra il testo (posizioni e misure in globals.css, .consent-banner).
+  // Riga 1: testo breve con la X nell'angolo (il testo le gira attorno); riga 2: «Dettagli» (apre il testo
+  // completo, quello di sempre) e i due pulsanti, di pari peso.
   return (
-    <section
-      role="region"
-      aria-labelledby="consent-title"
-      className="fixed inset-x-2 bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-[70] mx-auto max-w-3xl rounded-lg border border-line-strong bg-surface px-3 pb-3 pt-2 shadow-[0_16px_40px_var(--c-shadow)] sm:inset-x-6 sm:px-4"
-      data-consent-banner
-    >
-      <div className="flex items-start gap-1">
-        <p className="min-w-0 flex-1 pt-1.5 text-[0.8125rem] leading-snug text-muted">
+    <section role="region" aria-labelledby="consent-title" className="consent-banner" data-consent-banner>
+      <div className="consent-text">
+        <button type="button" className="consent-close" aria-label={t("close")} onClick={() => choose(false)} data-consent-close>
+          <X aria-hidden="true" className="size-4" strokeWidth={1.75} />
+        </button>
+        <p>
           <strong id="consent-title" className="font-bold text-fg">
             {t("title")}.
           </strong>{" "}
           {t("short")}
         </p>
-        <button type="button" className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full hover:bg-surface-2" aria-label={t("close")} onClick={() => choose(false)} data-consent-close>
-          <X aria-hidden="true" className="size-4" strokeWidth={1.75} />
-        </button>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <details className="consent-details min-w-0 text-[0.8125rem] text-muted">
           <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-fg underline decoration-accent underline-offset-4">{t("details")}</summary>
           <p className="max-h-[32svh] overflow-y-auto pb-2 pr-1 leading-snug">
