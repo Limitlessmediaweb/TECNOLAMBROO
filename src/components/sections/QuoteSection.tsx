@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { Landmark, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { ShortQuoteForm } from "@/components/domain/ShortQuoteForm";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { COMPANY, whatsappHref } from "@/data/site";
@@ -19,6 +19,7 @@ export async function QuoteSection({
   const locale = await getLocale();
   const privacyHref = await localizedHref("/privacy");
   const op = COMPANY.operationalAddress;
+  const lg = COMPANY.legalAddress;
   const H = headingLevel === 1 ? "h1" : "h2";
 
   return (
@@ -86,6 +87,15 @@ export async function QuoteSection({
                 <p className="text-sm text-muted">{t("operational")}</p>
                 <p>
                   {op.street}, {op.postalCode} {op.city} ({op.province})
+                </p>
+              </div>
+            </li>
+            <li className="flex gap-3">
+              <Landmark aria-hidden="true" className="mt-1 size-5 shrink-0 text-muted" strokeWidth={1.5} />
+              <div>
+                <p className="text-sm text-muted">{t("legal")}</p>
+                <p>
+                  {lg.street}, {lg.postalCode} {lg.city} ({lg.province})
                 </p>
               </div>
             </li>

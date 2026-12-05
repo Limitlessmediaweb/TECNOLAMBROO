@@ -1,0 +1,12 @@
+FOTO NUOVE DEGLI INTERNI (officina, reparti, collaudo, magazzino, uffici)
+
+Mettete qui le foto: JPG, PNG, WebP o AVIF, lato lungo di almeno 2000 px.
+Alla build successiva compaiono da sole nella pagina "Azienda" (galleria "L'officina"),
+ridimensionate e convertite in AVIF/WebP in automatico. Finché la cartella e' vuota restano le foto attuali.
+
+Nome del file = didascalia e ordine:
+  01-lavorazione-cnc.jpg     -> "Lavorazione"
+  02-collaudo-banco.jpg      -> "Collaudo"
+  03-magazzino.jpg           -> "Magazzino"
+  (altri nomi)               -> "Officina"
+L'ordine e' quello alfabetico: usate un numero davanti.

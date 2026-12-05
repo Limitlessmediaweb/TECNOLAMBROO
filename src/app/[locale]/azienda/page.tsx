@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Factory, PencilRuler, MapPin, Warehouse } from "lucide-react";
+import { Factory, Landmark, PencilRuler, MapPin, Warehouse } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata, breadcrumbsFor } from "@/lib/page";
 import { Breadcrumbs, PageHeader } from "@/components/ui/Bits";
@@ -10,6 +10,7 @@ import { Stagger } from "@/components/motion/Stagger";
 import { Reveal } from "@/components/motion/Reveal";
 import { CertificationCards } from "@/components/sections/Certifications";
 import { FinalCta } from "@/components/sections/HomeSections";
+import { FotoNuove } from "@/components/sections/FotoNuove";
 import { COMPANY } from "@/data/site";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/azienda">): Promise<Metadata> {
@@ -37,8 +38,10 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
     { icon: Warehouse, title: t("stockTitle"), body: t("stockBody") },
   ];
   const finishes = t.raw("finishes") as { name: string; text: string }[];
+  // sede operativa (visite, mappa) e sede legale, distinte: dati di src/data/site.ts
   const sites = [
     { label: t("operational"), address: COMPANY.operationalAddress, main: true },
+    { label: t("legal"), address: COMPANY.legalAddress, main: false },
   ];
 
   return (
@@ -90,6 +93,9 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
         </div>
       </section>
 
+      {/* Foto nuove degli interni: compaiono quando ci sono file in public/foto-nuove/ */}
+      <FotoNuove />
+
       {/* Qualità */}
       <section id="qualita" className="section-y scroll-mt-20 border-t border-line" aria-labelledby="quality-title">
         <div className="container-site grid gap-10">
@@ -133,7 +139,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
       </section>
 
       {/* Sedi */}
-      <section className="section-y border-t border-line" aria-labelledby="sites-title">
+      <section id="sedi" className="section-y scroll-mt-20 border-t border-line" aria-labelledby="sites-title">
         <div className="container-site">
           <h2 id="sites-title" className="text-display-l font-bold">
             {t("sitesTitle")}
@@ -141,7 +147,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
           <ul className="mt-10 grid gap-4 md:grid-cols-2">
             {sites.map(({ label, address, main }) => (
               <li key={label} className={main ? "flex flex-col gap-3 border border-accent/50 bg-surface p-7" : "flex flex-col gap-3 border border-line p-7"}>
-                <MapPin aria-hidden="true" className="size-6 text-accent" strokeWidth={1.5} />
+                {main ? <MapPin aria-hidden="true" className="size-6 text-accent" strokeWidth={1.5} /> : <Landmark aria-hidden="true" className="size-6 text-muted" strokeWidth={1.5} />}
                 <h3 className="text-display-s font-bold">{label}</h3>
                 <address className="not-italic text-muted">
                   {address.street}
