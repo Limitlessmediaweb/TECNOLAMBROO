@@ -14,7 +14,7 @@ import { DIM_BY_WR, SIZE_BY_WR, rigidOuter } from "@/data/waveguides";
 import { BRASS } from "@/data/brand";
 import { flangeById, flangeFits, flangeGrooves, flangeHoles, flangeOutline, type FlangeDef } from "@/data/flanges";
 import { visualBendRadius } from "@/data/configurator/defaults";
-import { isFlexible, type Finish, type PartSpec } from "@/data/configurator/types";
+import { finishInOf, isFlexible, type Finish, type PartSpec } from "@/data/configurator/types";
 
 const V3 = THREE.Vector3;
 type Frame = { p: THREE.Vector3; t: THREE.Vector3; u: THREE.Vector3; v: THREE.Vector3 };
@@ -180,16 +180,22 @@ function rectPoints(w: number, h: number, r: number, k: number): [number, number
 }
 
 type Ring = { d: number; w: number; h: number; r: number };
+type Profile = Omit<Ring, "d">;
 
-/** Superficie spazzata: anelli lungo la linea mediana. inward = normali verso l'interno (parete interna). */
-function sweep(at: (d: number) => Frame, rings: Ring[], k: number, inward = false): THREE.BufferGeometry {
+/**
+ * Superficie spazzata: anelli lungo la linea mediana. inward = normali verso l'interno (parete interna).
+ * `vOf`: coordinata lungo l'asse (0…1) per il rilievo a righe delle corrugazioni.
+ */
+function sweep(at: (d: number) => Frame, rings: Ring[], k: number, inward = false, vOf?: (d: number) => number): THREE.BufferGeometry {
   const M = 4 * (k + 1);
   const pos = new Float32Array(rings.length * M * 3);
+  const uv = vOf ? new Float32Array(rings.length * M * 2) : null;
   rings.forEach((ring, i) => {
     const f = at(ring.d);
     rectPoints(ring.w, ring.h, ring.r, k).forEach(([x, y], j) => {
       const p = f.p.clone().addScaledVector(f.u, x).addScaledVector(f.v, y);
       pos.set([p.x, p.y, p.z], (i * M + j) * 3);
+      uv?.set([j / M, vOf!(ring.d)], (i * M + j) * 2);
     });
   });
   const index: number[] = [];
@@ -202,6 +208,81 @@ function sweep(at: (d: number) => Frame, rings: Ring[], k: number, inward = fals
       if (inward) index.push(a, b, c, b, e, c);
       else index.push(a, c, b, b, c, e);
     }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  if (uv) g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  g.setIndex(index);
+  g.computeVertexNormals();
+  return g;
+}
+
+/* ---------------------------------------------------------------- spaccato */
+
+/**
+ * Come rectPoints, con un punto in più a metà di ogni lato: parte da (w/2, 0) e gira in senso antiorario.
+ * Serve allo spaccato della vista esplosa. Il «coperchio» che si solleva è la parete di destra più quella
+ * in alto (le due rivolte a chi guarda), spigoli compresi: dall'inizio dello spigolo in basso a destra fino
+ * alla fine di quello in alto a sinistra. Restano il fondo e la parete lontana: la cavità si vede tutta.
+ */
+function rectPointsMid(w: number, h: number, r: number, k: number): [number, number][] {
+  const base = rectPoints(w, h, r, k);
+  const mids: [number, number][] = [[w / 2, 0], [0, h / 2], [-w / 2, 0], [0, -h / 2]];
+  const out: [number, number][] = [];
+  for (let c = 0; c < 4; c++) {
+    out.push(mids[c]);
+    for (let i = 0; i <= k; i++) out.push(base[c * (k + 1) + i]);
+  }
+  return out;
+}
+type Quarter = "lid" | "main";
+const quarterOf = <T,>(pts: T[], k: number, part: Quarter): T[] => (part === "lid" ? [...pts.slice(3 * k + 7), ...pts.slice(0, 2 * k + 4)] : pts.slice(2 * k + 3, 3 * k + 8));
+const onFrame = (f: Frame, [x, y]: [number, number]) => f.p.clone().addScaledVector(f.u, x).addScaledVector(f.v, y);
+
+/** Punti del coperchio (o della parte che resta) della sezione alla distanza d, nello spazio. */
+function quarterPoints(at: (d: number) => Frame, d: number, p: Profile, k: number, part: Quarter): THREE.Vector3[] {
+  const f = at(d);
+  return quarterOf(rectPointsMid(p.w, p.h, p.r, k), k, part).map((q) => onFrame(f, q));
+}
+
+/** Superficie APERTA tra file di punti (il coperchio o la parte che resta della sezione). `vs`: coordinata lungo l'asse di ogni fila, per il rilievo a righe. */
+function sweepOpen(rows: THREE.Vector3[][], vs?: number[]): THREE.BufferGeometry {
+  const P = rows[0]?.length ?? 0;
+  const pos = new Float32Array(rows.length * P * 3);
+  const uv = vs ? new Float32Array(rows.length * P * 2) : null;
+  rows.forEach((row, i) =>
+    row.forEach((p, j) => {
+      pos.set([p.x, p.y, p.z], (i * P + j) * 3);
+      uv?.set([j / Math.max(1, P - 1), vs![i]], (i * P + j) * 2);
+    }),
+  );
+  const index: number[] = [];
+  for (let i = 0; i < rows.length - 1; i++) {
+    for (let j = 0; j < P - 1; j++) {
+      const a = i * P + j;
+      index.push(a, a + P, a + 1, a + 1, a + P, a + P + 1);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  if (uv) g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  g.setIndex(index);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Fascia piana tra due file di punti di uguale lunghezza (sezioni di taglio, testate del tubo). */
+function ribbon(a: THREE.Vector3[], b: THREE.Vector3[], closed = false): THREE.BufferGeometry {
+  const n = Math.min(a.length, b.length);
+  const pos = new Float32Array(n * 6);
+  for (let i = 0; i < n; i++) {
+    pos.set([a[i].x, a[i].y, a[i].z], i * 6);
+    pos.set([b[i].x, b[i].y, b[i].z], i * 6 + 3);
+  }
+  const index: number[] = [];
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const j = (i + 1) % n;
+    index.push(2 * i, 2 * i + 1, 2 * j, 2 * j, 2 * i + 1, 2 * j + 1);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
@@ -370,11 +451,36 @@ const FINISH_LOOK: Record<Finish, { color: string; metalness: number; roughness:
   other: { color: "#b08a52", metalness: 1, roughness: 0.46, name: "Altro" },
 };
 
+type Look = (typeof FINISH_LOOK)[Finish];
+/** Aspetto di una finitura su questo pezzo (alluminio grezzo: grigio, non color ottone). */
+function lookFor(spec: PartSpec, finish: Finish): Look {
+  const base = FINISH_LOOK[finish] ?? FINISH_LOOK.raw;
+  return spec.material === "al" && finish === "raw" ? { ...base, color: "#bfc4c8", roughness: 0.42, name: "Alluminio grezzo" } : base;
+}
+
+/**
+ * Finitura con cui si disegnano le FLANGE (05/12/2026, regola del titolare: le flange non sono mai
+ * verniciate). La vernice va solo sul corpo esterno del tubo: con «verniciatura» fuori, le flange restano
+ * metallo e prendono l'aspetto del trattamento interno (il pezzo si tratta prima, la vernice arriva dopo).
+ */
+export function flangeFinishOf(spec: PartSpec): Finish {
+  return spec.finish === "painted" ? finishInOf(spec) : spec.finish;
+}
+
+/** Colori indicativi di interno ed esterno (per i campioni nella legenda della vista esplosa). */
+export function treatmentColors(spec: PartSpec): { inside: string; outside: string } {
+  return { inside: lookFor(spec, finishInOf(spec)).color, outside: lookFor(spec, spec.finish).color };
+}
+
+/**
+ * Materiali del pezzo, uno per zona:
+ *  - body   = corpo ESTERNO del tubo (trattamento esterno, l'unico che può essere vernice)
+ *  - inner  = parete INTERNA della cavità, anche dentro il foro delle flange (trattamento interno)
+ *  - flange = flange, manicotti, connettori: sempre metallo, mai vernice
+ *  - cut    = metallo base, per lo spessore di parete messo a nudo dallo spaccato
+ */
 function materials(spec: PartSpec) {
-  const base = FINISH_LOOK[spec.finish] ?? FINISH_LOOK.raw;
-  // alluminio grezzo: grigio, non color ottone
-  const look = spec.material === "al" && spec.finish === "raw" ? { ...base, color: "#bfc4c8", roughness: 0.42, name: "Alluminio grezzo" } : base;
-  const metal = (roughness: number) =>
+  const metal = (look: Look, roughness = look.roughness, name = look.name) =>
     new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(look.color),
       metalness: look.metalness,
@@ -384,13 +490,23 @@ function materials(spec: PartSpec) {
       iridescence: look.iridescence ?? 0,
       iridescenceIOR: 1.25,
       side: THREE.DoubleSide,
-      name: look.name,
+      name,
     });
-  const body = metal(look.roughness);
-  const flange = metal(Math.min(1, look.roughness + 0.05));
+  const out = lookFor(spec, spec.finish);
+  const inn = lookFor(spec, finishInOf(spec));
+  const fl = lookFor(spec, flangeFinishOf(spec));
+  const base = lookFor(spec, "raw");
+  const body = metal(out);
+  // la cavità è in ombra e uno specchio vi rifletterebbe solo il buio dello studio: un poco meno speculare
+  // e con un filo di luce propria, così il colore del trattamento interno si legge a colpo d'occhio
+  const inner = metal(inn, Math.max(inn.roughness, 0.3), `${inn.name} (interno)`);
+  inner.metalness = Math.min(inn.metalness, 0.8);
+  inner.emissive = new THREE.Color(inn.color).multiplyScalar(0.16);
+  const flange = metal(fl, Math.min(1, fl.roughness + 0.05));
+  const cut = metal(base, 0.55, "Sezione");
   const rubber = new THREE.MeshStandardMaterial({ color: new THREE.Color("#141619"), metalness: 0, roughness: 0.85, name: "O-ring" });
   const jacket = new THREE.MeshPhysicalMaterial({ color: new THREE.Color("#1d2024"), metalness: 0, roughness: 0.6, sheen: 0.4, sheenRoughness: 0.6, side: THREE.DoubleSide, name: "Guaina" });
-  return { body, flange, rubber, jacket };
+  return { body, inner, flange, cut, rubber, jacket };
 }
 
 /** Texture di rilievo a righe per la corrugazione quando la geometria supererebbe il limite di triangoli. */
@@ -418,6 +534,8 @@ export type BuildOptions = {
   ghostJacket?: boolean;
   /** solo la flangia 1 con un accessorio davanti (copertura, guarnizione, shim) oppure la transizione guida-cavo */
   accessory?: Accessory;
+  /** costruisce anche il corpo spaccato della vista esplosa (nascosto finché il viewer non lo mostra) */
+  cutaway?: boolean;
 };
 /** Accessorio da mostrare sulla flangia (proporzioni da data/catalogo-ditta.ts, mai mostrate come quote). */
 export type Accessory =
@@ -438,6 +556,10 @@ export type PartInfo = {
   box: THREE.Box3;
   /** punto a metà del corpo */
   mid: Frame;
+  /** spaccato della vista esplosa: punto a metà della finestra e profili di cavità e corpo in quel punto; null = non c'è */
+  cutaway: { frame: Frame; inner: Profile; outer: Profile } | null;
+  /** vero se il pezzo è stato costruito chiedendo lo spaccato (anche quando il corpo è troppo corto per farlo) */
+  cutAsked: boolean;
 };
 
 /** Copertura di protezione: fondo più bordo che abbraccia la flangia, aperta verso la flangia (+z). */
@@ -510,7 +632,7 @@ function buildAccessory(spec: PartSpec, acc: Exclude<Accessory, { kind: "coax" }
   group.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(group);
   const origin: Frame = { p: new V3(0, 0, 0), t: new V3(0, 0, 1), u: new V3(1, 0, 0), v: new V3(0, 1, 0) };
-  return { group, triangles: Math.round(triangles), ends: [origin, origin], size, total: 0, flanges: [def, def], box, mid: origin };
+  return { group, triangles: Math.round(triangles), ends: [origin, origin], size, total: 0, flanges: [def, def], box, mid: origin, cutaway: null, cutAsked: false };
 }
 
 export function buildPart(spec: PartSpec, opts: BuildOptions = {}): PartInfo {
@@ -549,41 +671,108 @@ export function buildPart(spec: PartSpec, opts: BuildOptions = {}): PartInfo {
   ds.push(total);
   const between = (d0: number, d1: number) => [d0, ...ds.filter((d) => d > d0 && d < d1), d1];
   const bodyD = between(from, to);
+  const bodyLen = to - from;
+  const flexible = isFlexible(spec.type);
+  const ringAt = (d: number, p: Profile) => rectPoints(p.w, p.h, p.r, k).map((q) => onFrame(at(d), q));
+  /** Testata del tubo: corona piana tra il profilo esterno e la cavità (si vede quando le flange si staccano). */
+  const endCap = (d: number, outer: Profile, inner: Profile) => add(ribbon(ringAt(d, outer), ringAt(d, inner), true), mats.flange, "Testata");
 
-  if (isFlexible(spec.type)) {
+  /*
+   * SPACCATO (05/12/2026, richiesta del titolare: nella vista esplosa deve essere evidente cosa c'è DENTRO).
+   * A metà del corpo, per un tratto, si staccano le due pareti rivolte a chi guarda (quella in alto e quella
+   * di fianco): si sollevano come un coperchio e lasciano vedere la cavità con il suo trattamento interno e
+   * lo spessore di parete (metallo base); il coperchio mostra il trattamento esterno. Il pezzo intero e quello
+   * spaccato convivono nel gruppo (userData.cut = "full" | "open"): il viewer mostra l'uno o l'altro.
+   * Con il pressurizzatore e la transizione guida-cavo la finestra si sposta verso la flangia 1, lontano
+   * dall'ingresso dell'aria e dal connettore.
+   */
+  const offCentre = spec.type === "pressure" || coax;
+  const cutOn = Boolean(opts.cutaway) && bodyLen > 8;
+  const winMid = from + bodyLen * (offCentre ? 0.21 : 0.5);
+  const winLen = bodyLen * (offCentre ? 0.26 : 0.46);
+  const w0 = winMid - winLen / 2;
+  const w1 = winMid + winLen / 2;
+  const lid = new THREE.Group();
+  const cutInfo: { v: PartInfo["cutaway"] } = { v: null };
+  const mark = <T extends THREE.Object3D>(o: T, cut: "full" | "open") => {
+    o.userData.cut = cut;
+    if (cut === "open") o.visible = false;
+    return o;
+  };
+  type Wall = { ds: number[]; prof: (d: number) => Profile; mat: THREE.Material; name: string; inward: boolean; v?: (d: number) => number };
+  /** Tubo = parete esterna + parete interna (la cavità). Con lo spaccato, anche la versione aperta. */
+  const tube = (outer: Wall, inner: Wall) => {
+    const wall = (w: Wall, ds: number[]) => sweep(at, ds.map((d) => ({ d, ...w.prof(d) })), k, w.inward, w.v);
+    const full = [outer, inner].map((w) => add(wall(w, w.ds), w.mat, w.name));
+    if (!cutOn) return;
+    full.forEach((m) => mark(m, "full"));
+    // nella finestra le due pareti usano gli stessi passi: i bordi del taglio combaciano
+    const inside = [w0, ...[...new Set([...outer.ds, ...inner.ds])].filter((d) => d > w0 + 1e-3 && d < w1 - 1e-3).sort((a, b) => a - b), w1];
+    for (const w of [outer, inner]) {
+      const before = [...w.ds.filter((d) => d < w0 - 1e-3), w0];
+      const after = [w1, ...w.ds.filter((d) => d > w1 + 1e-3)];
+      if (before.length > 1) mark(add(wall(w, before), w.mat, w.name), "open");
+      if (after.length > 1) mark(add(wall(w, after), w.mat, w.name), "open");
+      const vs = w.v ? inside.map(w.v) : undefined;
+      mark(add(sweepOpen(inside.map((d) => quarterPoints(at, d, w.prof(d), k, "main")), vs), w.mat, w.name), "open");
+      const piece = new THREE.Mesh(sweepOpen(inside.map((d) => quarterPoints(at, d, w.prof(d), k, "lid")), vs), w.mat);
+      piece.castShadow = true;
+      lid.add(piece);
+    }
+    // sezioni di taglio: i due bordi lunghi e le due testate del coperchio (sul corpo e sul coperchio)
+    const rowsO = inside.map((d) => quarterPoints(at, d, outer.prof(d), k, "lid"));
+    const rowsI = inside.map((d) => quarterPoints(at, d, inner.prof(d), k, "lid"));
+    const end = rowsO[0].length - 1;
+    const faces = [
+      ribbon(rowsO.map((r) => r[0]), rowsI.map((r) => r[0])),
+      ribbon(rowsO.map((r) => r[end]), rowsI.map((r) => r[end])),
+      ribbon(rowsO[0], rowsI[0]),
+      ribbon(rowsO[rowsO.length - 1], rowsI[rowsI.length - 1]),
+    ];
+    for (const geo of faces) {
+      mark(add(geo, mats.cut, "Sezione"), "open");
+      lid.add(new THREE.Mesh(geo, mats.cut));
+    }
+    cutInfo.v = { frame: at(winMid), inner: inner.prof(winMid), outer: outer.prof(winMid) };
+  };
+
+  if (flexible) {
     const f = size.flex;
     // corrugazioni vere, passo P della tabella TLFX: creste larghe e gole strette per la twistabile
     // (nastro aggraffato), onda morbida per la seamless (soffietto senza saldature)
     const sharp = spec.type === "twistable" ? 0.55 : 1;
-    const pitches = (to - from) / f.P;
+    const pitches = bodyLen / f.P;
     const perPitch = Math.max(2, Math.min(6, Math.floor((TRIANGLE_BUDGET * 0.66) / (2 * M) / Math.max(1, pitches))));
     const ringsCount = Math.round(pitches * perPitch) + 1;
+    const vOf = (d: number) => (d - from) / bodyLen;
+    // cavità interna: sezione rettangolare a × b dentro le gole della corrugazione, con il suo trattamento
+    // (il passo delle corrugazioni si legge come rilievo, senza altri triangoli)
+    const bore: Profile = { w: Math.min(size.s.a, f.C - 0.6), h: Math.min(size.s.b, f.D - 0.6), r: Math.min(f.r, 0.8) };
+    const boreMat = mats.inner.clone();
+    boreMat.bumpMap = corrugationBump(pitches);
+    boreMat.bumpScale = 1.4;
+    const inner: Wall = { ds: bodyD, prof: () => bore, mat: boreMat, name: "Guida interno", inward: true, v: vOf };
     if (ringsCount * M * 2 <= TRIANGLE_BUDGET * 0.7 && perPitch >= 2) {
-      const rings: Ring[] = [];
-      for (let i = 0; i < ringsCount; i++) {
-        const d = from + ((to - from) * i) / (ringsCount - 1);
+      const corrugation = (d: number): Profile => {
         const s = Math.pow(0.5 + 0.5 * Math.cos((2 * Math.PI * (d - from)) / f.P), sharp);
-        rings.push({ d, w: f.C + (f.A - f.C) * s, h: f.D + (f.B - f.D) * s, r: f.r + (f.R - f.r) * s });
-      }
-      add(sweep(at, rings, k), mats.body, "Guida corrugata");
+        return { w: f.C + (f.A - f.C) * s, h: f.D + (f.B - f.D) * s, r: f.r + (f.R - f.r) * s };
+      };
+      const ds = Array.from({ length: ringsCount }, (_, i) => from + (bodyLen * i) / (ringsCount - 1));
+      tube({ ds, prof: corrugation, mat: mats.body, name: "Guida corrugata", inward: false }, inner);
     } else {
       // troppo lunga per la corrugazione in geometria: tubo liscio con rilievo a righe
-      const mid = { w: (f.A + f.C) / 2, h: (f.B + f.D) / 2, r: (f.R + f.r) / 2 };
-      const geo = sweep(at, bodyD.map((d) => ({ d, ...mid })), k);
-      const uv = new Float32Array(geo.attributes.position.count * 2);
-      bodyD.forEach((d, i) => {
-        for (let j = 0; j < M; j++) uv.set([j / M, (d - from) / (to - from)], (i * M + j) * 2);
-      });
-      geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+      const mid: Profile = { w: (f.A + f.C) / 2, h: (f.B + f.D) / 2, r: (f.R + f.r) / 2 };
       const m = mats.body.clone();
       m.bumpMap = corrugationBump(pitches);
       m.bumpScale = 2;
-      add(geo, m, "Guida corrugata");
+      tube({ ds: bodyD, prof: () => mid, mat: m, name: "Guida corrugata", inward: false, v: vOf }, inner);
     }
     // manicotti di attacco alle flange
     const collarLen = Math.min(f.B * 0.9, 12, (to - from) / 6);
     const sleeve = { w: f.A + 1.6, h: f.B + 1.6, r: f.R + 0.8 };
     const neck = { w: f.A, h: f.B, r: f.R };
+    endCap(from, sleeve, bore);
+    endCap(to, sleeve, bore);
     add(sweep(at, [{ d: from, ...sleeve }, { d: from + collarLen, ...sleeve }, { d: from + collarLen + 0.8, ...neck }], k), mats.flange, "Manicotto 1");
     add(sweep(at, [{ d: to - collarLen - 0.8, ...neck }, { d: to - collarLen, ...sleeve }, { d: to, ...sleeve }], k), mats.flange, "Manicotto 2");
     // guaina in gomma tra i due manicotti
@@ -607,35 +796,58 @@ export function buildPart(spec: PartSpec, opts: BuildOptions = {}): PartInfo {
       }
     }
   } else {
-    // guida rigida: parete esterna e parete interna con le proporzioni reali a × b
-    const outer = { w: size.rigid.w, h: size.rigid.h, r: 0.6 };
-    const inner = { w: size.s.a, h: size.s.b, r: 0.2 };
+    // guida rigida: parete esterna (trattamento esterno) e cavità a × b con le proporzioni reali
+    // (trattamento interno); tra le due lo spessore di parete
+    const outer: Profile = { w: size.rigid.w, h: size.rigid.h, r: 0.6 };
+    const inner: Profile = { w: size.s.a, h: size.s.b, r: 0.2 };
+    let ds = bodyD;
+    let outerAt: (d: number) => Profile = () => outer;
+    let innerAt: (d: number) => Profile = () => inner;
     if (wr2 !== spec.wr) {
       // transizione: la sezione passa da a × b della misura 1 a quella della misura 2 nel tratto centrale
       const o2 = rigidOuter(s2);
-      const mix = (d: number) => THREE.MathUtils.smoothstep(d, from + (to - from) * 0.15, to - (to - from) * 0.15);
+      const mix = (d: number) => THREE.MathUtils.smoothstep(d, from + bodyLen * 0.15, to - bodyLen * 0.15);
       const lerp = (x: number, y: number, d: number) => x + (y - x) * mix(d);
-      const taper = between(from, to).flatMap((d, i, all) => (i ? [(all[i - 1] + d) / 2, d] : [d]));
-      add(sweep(at, taper.map((d) => ({ d, w: lerp(outer.w, o2.w, d), h: lerp(outer.h, o2.h, d), r: 0.6 })), k), mats.body, "Guida");
-      add(sweep(at, taper.map((d) => ({ d, w: lerp(inner.w, s2.a, d), h: lerp(inner.h, s2.b, d), r: 0.2 })), k, true), mats.body, "Guida interno");
-    } else {
-      add(sweep(at, bodyD.map((d) => ({ d, ...outer })), k), mats.body, "Guida");
-      add(sweep(at, bodyD.map((d) => ({ d, ...inner })), k, true), mats.body, "Guida interno");
+      ds = bodyD.flatMap((d, i, all) => (i ? [(all[i - 1] + d) / 2, d] : [d]));
+      outerAt = (d) => ({ w: lerp(outer.w, o2.w, d), h: lerp(outer.h, o2.h, d), r: 0.6 });
+      innerAt = (d) => ({ w: lerp(inner.w, s2.a, d), h: lerp(inner.h, s2.b, d), r: 0.2 });
     }
+    tube({ ds, prof: outerAt, mat: mats.body, name: "Guida", inward: false }, { ds, prof: innerAt, mat: mats.inner, name: "Guida interno", inward: true });
+    endCap(from, outerAt(from), innerAt(from));
+    endCap(to, outerAt(to), innerAt(to));
+  }
+  if (cutInfo.v) {
+    // il coperchio si solleva (verso l'alto e un poco verso chi guarda) insieme alle flange
+    const mf = at(winMid);
+    lid.name = "Spaccato";
+    lid.traverse((o) => {
+      o.userData.cut = "open";
+    });
+    lid.visible = false;
+    lid.userData.axis = mf.v.clone().addScaledVector(mf.u, 0.35).normalize();
+    lid.userData.dist = size.outerH * (flexible ? 1.1 : 1.15) + (flexible ? 6 : 8);
+    lid.userData.kind = "lid";
+    group.add(lid);
   }
 
   // flange alle due estremità, con la faccia di accoppiamento sul fondo del percorso
   const startF = at(0);
   const endF = at(total);
   const geos = new Map<string, ReturnType<typeof flangeGeometry>>();
-  const flangeGroup = (def: FlangeDef, frame: Frame, outward: boolean, name: string) => {
-    const geo = geos.get(def.id) ?? flangeGeometry(def, size.s.a, size.s.b);
+  const LOCAL = (d: number): Frame => ({ p: new V3(0, 0, d), t: new V3(0, 0, 1), u: new V3(1, 0, 0), v: new V3(0, 1, 0) });
+  const flangeGroup = (def: FlangeDef, frame: Frame, outward: boolean, name: string, a = size.s.a, b = size.s.b) => {
+    const geo = geos.get(def.id) ?? flangeGeometry(def, a, b);
     geos.set(def.id, geo);
     const g = new THREE.Group();
     g.name = name;
     const plate = new THREE.Mesh(geo.plate, mats.flange);
     plate.castShadow = true;
     g.add(plate);
+    // il foro della flangia è cavità: prende il trattamento interno (una pelle appena dentro il foro)
+    const inset = Math.max(0.08, a * 0.006);
+    const liner = new THREE.Mesh(sweep(LOCAL, [0.02, def.C].map((d) => ({ d, w: a - 2 * inset, h: b - 2 * inset, r: 0.2 })), k, true), mats.inner);
+    liner.name = "Foro interno";
+    g.add(liner);
     if (geo.seal) {
       const seal = new THREE.Mesh(geo.seal, mats.rubber);
       seal.name = "O-ring";
@@ -644,7 +856,7 @@ export function buildPart(spec: PartSpec, opts: BuildOptions = {}): PartInfo {
     g.applyMatrix4(frameMatrix(frame, outward));
     const { w, h } = flangeOutline(def);
     g.userData.axis = outward ? frame.t.clone() : frame.t.clone().negate();
-    g.userData.dist = Math.max(w, h) * 0.9 + 8;
+    g.userData.dist = Math.max(w, h) * 0.75 + 7;
     g.userData.kind = "flange";
     group.add(g);
   };
@@ -652,7 +864,7 @@ export function buildPart(spec: PartSpec, opts: BuildOptions = {}): PartInfo {
   if (spec.type === "termination") {
     // terminazione: lato 2 chiuso da un fondello (il carico è all'interno)
     const capT = Math.max(2, size.flangeT * 0.5);
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(size.rigid.w + 1.2, size.rigid.h + 1.2, capT), mats.flange);
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(size.rigid.w + 1.2, size.rigid.h + 1.2, capT), mats.body);
     cap.applyMatrix4(frameMatrix(at(Math.max(0, total - capT / 2)), true));
     cap.name = "Fondello";
     cap.castShadow = true;
@@ -662,7 +874,7 @@ export function buildPart(spec: PartSpec, opts: BuildOptions = {}): PartInfo {
       const geo = flangeGeometry(defs[1], s2.a, s2.b);
       geos.set(defs[1].id, geo);
     }
-    flangeGroup(defs[1], endF, true, "Flangia 2");
+    flangeGroup(defs[1], endF, true, "Flangia 2", s2.a, s2.b);
   }
   if (coax) {
     // connettore coassiale sul lato largo, verso il fondo chiuso: base quadrata, corpo filettato e foro del contatto
@@ -702,9 +914,10 @@ export function buildPart(spec: PartSpec, opts: BuildOptions = {}): PartInfo {
     group.add(inlet);
   }
 
+  // i triangoli dello spaccato non contano: si disegnano AL POSTO del corpo intero, mai insieme
   let triangles = 0;
   group.traverse((o) => {
-    if (o instanceof THREE.Mesh) {
+    if (o instanceof THREE.Mesh && o.userData.cut !== "open") {
       const g = o.geometry as THREE.BufferGeometry;
       triangles += (g.index ? g.index.count : g.attributes.position.count) / 3;
     }
@@ -714,7 +927,7 @@ export function buildPart(spec: PartSpec, opts: BuildOptions = {}): PartInfo {
   group.traverse((o) => {
     if (o instanceof THREE.Mesh && !o.userData.ghost) box.expandByObject(o);
   });
-  return { group, triangles: Math.round(triangles), ends: [startF, endF], size, total, flanges: defs, box, mid: at(total / 2) };
+  return { group, triangles: Math.round(triangles), ends: [startF, endF], size, total, flanges: defs, box, mid: at(total / 2), cutaway: cutInfo.v, cutAsked: Boolean(opts.cutaway) };
 }
 
 export function disposeGroup(group: THREE.Object3D) {
@@ -744,7 +957,20 @@ export function disposeGroup(group: THREE.Object3D) {
 export type ViewPreset = "iso" | "front" | "side";
 export type ViewFocus = "all" | "f1" | "f2";
 /** Testi delle etichette ancorate al modello (già tradotti). */
-export type ViewerLabels = { flange1: string; flange2: string; f1: string; f2: string; body?: string; jacket?: string; /** nome e codice dell'accessorio */ accessory?: string; accessoryCode?: string };
+export type ViewerLabels = {
+  flange1: string;
+  flange2: string;
+  f1: string;
+  f2: string;
+  body?: string;
+  jacket?: string;
+  /** legenda della vista esplosa: «Trattamento interno» / «Trattamento esterno» con il nome del trattamento scelto */
+  inside?: { title: string; name: string };
+  outside?: { title: string; name: string };
+  /** nome e codice dell'accessorio */
+  accessory?: string;
+  accessoryCode?: string;
+};
 export type ViewerOptions = {
   /** ruota da solo e riparte qualche secondo dopo l'ultimo tocco */
   autoRotate?: boolean;
@@ -860,6 +1086,10 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, opts: 
   /** oggetti che si spostano nell'esploso: flange, guaina e le loro etichette */
   let movers: THREE.Object3D[] = [];
   let explodedTags: HTMLElement[] = [];
+  /** linee di richiamo che compaiono solo nella vista esplosa */
+  let explodedLines: THREE.Line[] = [];
+  /** corpo intero e corpo spaccato: se ne vede uno solo (vedi buildPart, SPACCATO) */
+  let cutParts: THREE.Object3D[] = [];
   /** etichette FLANGIA 1 / FLANGIA 2 da ridisegnare nella foto del datasheet (le CSS2D non sono nel canvas) */
   let snapTags: { obj: THREE.Object3D; title: string; code: string }[] = [];
   const camAnim = { from: new V3(), to: new V3(), tFrom: new V3(), tTo: new V3(), start: 0, ms: 600, active: false };
@@ -873,7 +1103,7 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, opts: 
     const sz = box.getSize(new V3());
     const spread = explodedTarget ? Math.max(...movers.map((m) => (m.userData.kind === "flange" ? (m.userData.dist as number) : 0)), 0) : 0;
     const rxz = Math.hypot(sz.x, sz.z) / 2 + spread;
-    const hy = sz.y / 2 + (explodedTarget ? Math.max(...movers.map((m) => (m.userData.kind === "jacket" ? (m.userData.dist as number) : 0)), 0) : 0);
+    const hy = sz.y / 2 + (explodedTarget ? Math.max(...movers.map((m) => (m.userData.kind === "jacket" || m.userData.kind === "lid" ? (m.userData.dist as number) : 0)), 0) : 0);
     const vf = THREE.MathUtils.degToRad(camera.fov / 2);
     const elev = view === "iso" ? 0.36 : 0.06;
     const dist = Math.max(rxz / Math.tan(hfov() / 2), (hy * 1.5 + rxz * Math.sin(elev)) / Math.tan(vf)) * (labels ? 1.22 : 1.08) + rxz * 0.18;
@@ -941,7 +1171,9 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, opts: 
     if (!current) return;
     const info = current;
     movers = info.group.children.filter((c) => c.userData.axis);
+    cutParts = info.group.children.filter((c) => c.userData.cut);
     explodedTags = [];
+    explodedLines = [];
     snapTags = [];
     if (labels) {
       // FLANGIA 1 / FLANGIA 2 con la sigla scelta, ancorate sopra ogni flangia
@@ -985,8 +1217,54 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, opts: 
         info.group.add(anchor);
         movers.push(anchor);
       }
-      // corpo e guaina: nominati solo nella vista esplosa
-      if (labels.body && !accessory) {
+      // vista esplosa: legenda dei trattamenti sotto il corpo, con il richiamo che entra nella cavità
+      // («Trattamento interno: …» è quello che si vede DENTRO lo spaccato, mai fuori)
+      if (labels.inside && !accessory) {
+        const colors = treatmentColors(currentSpec);
+        const el = document.createElement("div");
+        el.className = "p3d-tag p3d-tag-part p3d-tag-treat";
+        el.dataset.treatmentTag = "";
+        const row = (zone: "in" | "out", text: { title: string; name: string }, color: string) => {
+          const p = document.createElement("p");
+          p.dataset.zone = zone;
+          const sw = document.createElement("i");
+          sw.style.background = color;
+          const b = document.createElement("b");
+          b.textContent = `${text.title}:`;
+          const name = document.createElement("span");
+          name.textContent = text.name;
+          p.append(sw, b, name);
+          return p;
+        };
+        el.append(row("in", labels.inside, colors.inside));
+        if (labels.outside) el.append(row("out", labels.outside, colors.outside));
+        const cw = info.cutaway;
+        const obj = new CSS2DObject(el);
+        obj.center.set(0.5, 0);
+        // sotto il punto dello spaccato, più in basso del pezzo intero (flange comprese): non copre mai il corpo
+        const from = (cw?.frame ?? info.mid).p;
+        obj.position.set(from.x, Math.min(from.y - info.size.outerH * 0.5 - Math.max(16, info.size.outerH * 1.1), info.box.min.y - 4), from.z);
+        info.group.add(obj);
+        explodedTags.push(el);
+        if (cw) {
+          // punto sul fondo della cavità, dalla parte che lo spaccato lascia vedere
+          const inside = cw.frame.p.clone().addScaledVector(cw.frame.u, -cw.inner.w * 0.12).addScaledVector(cw.frame.v, -cw.inner.h / 2);
+          const leader = line([inside, obj.position.clone()]);
+          const lm = leader.material as THREE.LineBasicMaterial;
+          lm.depthTest = false;
+          lm.transparent = true;
+          lm.opacity = 0;
+          leader.renderOrder = 5;
+          info.group.add(leader);
+          explodedLines.push(leader);
+          const dot = document.createElement("div");
+          dot.className = "p3d-dot";
+          const dotObj = new CSS2DObject(dot);
+          dotObj.position.copy(inside);
+          info.group.add(dotObj);
+          explodedTags.push(dot);
+        }
+      } else if (labels.body && !accessory) {
         const el = tag(labels.body, "", "p3d-tag-part");
         const obj = new CSS2DObject(el);
         obj.center.set(0.5, 0);
@@ -1025,11 +1303,20 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, opts: 
         (m.material as THREE.Material).opacity = Math.min(0.55, exploded * 0.55);
       }
     }
-    for (const el of explodedTags) el.style.opacity = String(Math.max(0, Math.min(1, exploded * 2 - 0.6)));
+    const shown = Math.max(0, Math.min(1, exploded * 2 - 0.6));
+    for (const el of explodedTags) el.style.opacity = String(shown);
+    for (const l of explodedLines) {
+      l.visible = shown > 0;
+      (l.material as THREE.LineBasicMaterial).opacity = shown;
+    }
+    // corpo intero finché il pezzo è montato, corpo spaccato appena le parti si staccano
+    const open = exploded > 0.02;
+    for (const o of cutParts) o.visible = o.userData.cut === "open" ? open : !open;
   };
 
   /* -------------------------------------------------------------- ciclo */
-  const rotating = () => Boolean(opts.autoRotate) && !reduced && !touching && focus === "all" && onScreen && !document.hidden && !camAnim.active;
+  // nella vista esplosa il pezzo sta fermo, con lo spaccato rivolto a chi guarda (si gira sempre con mouse e dito)
+  const rotating = () => Boolean(opts.autoRotate) && !reduced && !touching && focus === "all" && explodedTarget === 0 && onScreen && !document.hidden && !camAnim.active;
   let frame = 0;
   let last = performance.now();
   /** falso finché gli shader non sono compilati: prima non si disegna */
@@ -1094,6 +1381,18 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, opts: 
     ground.scale.setScalar(r * 12);
   };
 
+  // lo spaccato si costruisce solo quando serve: alla prima vista esplosa e finché resta aperta
+  const build = () => buildPart(currentSpec, { ghostJacket: Boolean(labels?.jacket), accessory: accessory ?? undefined, cutaway: explodedTarget > 0 && !accessory });
+  const rebuild = () => {
+    if (!current) return;
+    scene.remove(current.group);
+    removeTags(current.group);
+    disposeGroup(current.group);
+    current = build();
+    scene.add(current.group);
+    stage();
+    decorate();
+  };
   const setSpec = (next: PartSpec, nextLabels?: ViewerLabels, nextAccessory?: Accessory | null) => {
     const prev = currentSpec;
     const had = current;
@@ -1105,7 +1404,7 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, opts: 
       removeTags(had.group);
       disposeGroup(had.group);
     }
-    current = buildPart(next, { ghostJacket: Boolean(labels?.jacket), accessory: accessory ?? undefined });
+    current = build();
     scene.add(current.group);
     stage();
     decorate();
@@ -1186,6 +1485,7 @@ export async function mountViewer(container: HTMLElement, spec: PartSpec, opts: 
     },
     setExploded: (on) => {
       explodedTarget = on ? 1 : 0;
+      if (on && current && !current.cutAsked && !accessory) rebuild();
       placeCamera(false, 700);
       tick();
     },

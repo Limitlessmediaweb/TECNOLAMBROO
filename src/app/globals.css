@@ -712,6 +712,58 @@ html:has(dialog[open]:modal) {
 .p3d-tag-part b {
   color: var(--c-fg);
 }
+/* Vista esplosa: legenda «Trattamento interno: … / Trattamento esterno: …» con il campione del colore */
+.p3d-tag-treat {
+  justify-items: start;
+  gap: 0.25rem;
+  padding: 0.4375rem 0.75rem;
+  border-color: var(--c-accent);
+}
+.p3d-tag-treat p {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+}
+.p3d-tag-treat i {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 50%;
+}
+.p3d-tag-treat p[data-zone="in"] b {
+  color: var(--c-primary-ink);
+}
+.p3d-tag-treat p[data-zone="out"] {
+  opacity: 0.82;
+}
+.p3d-tag-treat span {
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.p3d-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid var(--c-surface);
+  border-radius: 50%;
+  background: var(--c-accent);
+  box-shadow: 0 0 0 1px var(--c-accent);
+  opacity: 0;
+}
+@media (max-width: 40rem) {
+  .p3d-tag-treat {
+    padding: 0.3125rem 0.5rem;
+  }
+  .p3d-tag-treat b {
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+  }
+  .p3d-tag-treat span {
+    font-size: 0.6875rem;
+  }
+}
 
 /* Logo aziendale su targhetta bianca piena (Header, menu mobile, Footer) */
 .logo-targa {

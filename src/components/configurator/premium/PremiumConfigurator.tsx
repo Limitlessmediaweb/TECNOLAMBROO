@@ -432,9 +432,17 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   const accFlangeName = accFlange ? flangeLabel(accFlange) : "";
   const flangeTag = t("stage.flange");
   const accLabelCode = cover?.code ?? gasket?.code ?? shim?.code ?? coax?.code ?? "";
+  // legenda della vista esplosa: cosa c'è dentro la cavità e cosa fuori (testi già usati al passo Trattamenti)
+  const insideTitle = t("finish.inside");
+  const insideName = t(`finish.${finIn}.name`);
+  const outsideTitle = t("finish.outside");
+  const outsideName = t(`finish.${spec.finish}.name`);
   const labels: ViewerLabels = useMemo(
-    () => (accTag ? { flange1: flangeTag, flange2: flangeTag, f1: accFlangeName, f2: accFlangeName, accessory: accTag, accessoryCode: accLabelCode } : { flange1: f1Tag, flange2: f2Tag, f1: f1Name, f2: f2Name, body: bodyLabel, jacket: jacketLabel }),
-    [accTag, flangeTag, accFlangeName, accLabelCode, f1Tag, f2Tag, f1Name, f2Name, bodyLabel, jacketLabel],
+    () =>
+      accTag
+        ? { flange1: flangeTag, flange2: flangeTag, f1: accFlangeName, f2: accFlangeName, accessory: accTag, accessoryCode: accLabelCode }
+        : { flange1: f1Tag, flange2: f2Tag, f1: f1Name, f2: f2Name, body: bodyLabel, jacket: jacketLabel, inside: { title: insideTitle, name: insideName }, outside: { title: outsideTitle, name: outsideName } },
+    [accTag, flangeTag, accFlangeName, accLabelCode, f1Tag, f2Tag, f1Name, f2Name, bodyLabel, jacketLabel, insideTitle, insideName, outsideTitle, outsideName],
   );
 
   /* ------------------------------------------------------------- file */
