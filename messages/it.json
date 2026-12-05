@@ -390,7 +390,7 @@
       "tablesLink": "Tutte le tabelle tecniche",
       "onRequestTitle": "Su richiesta o su disegno",
       "onRequestBody": "Indicate tipo di pezzo, misura, angolo o disassamento e flange, oppure caricate il disegno: vi mandiamo il preventivo in %quoteTime%.",
-      "applicationsTitle": "Dove si usa",
+      "applicationsTitle": "Applicazioni",
       "quoteTitle": "Serve una misura o una versione diversa?",
       "quoteBody": "Indicate misura, lunghezza, flange e quantità: preventivo in %quoteTime%. Prezzi su richiesta: ogni preventivo è personalizzato.",
       "shopTitle": "Configura il tuo pezzo",
@@ -654,7 +654,7 @@
   "customPage": {
     "title": "Componenti a microonde su disegno",
     "intro": "Quando il pezzo non è a catalogo, lo costruiamo: progettiamo, costruiamo e collaudiamo i nostri componenti.",
-    "sendTitle": "Cosa mandarci",
+    "sendTitle": "Cosa serve per il preventivo",
     "send": [
       {
         "title": "Il disegno",
@@ -1288,7 +1288,7 @@
     "body": "Vi rispondiamo con il preventivo in %quoteTimeWorking%.",
     "number": "Numero di richiesta",
     "copy": "Vi abbiamo mandato una conferma per email con il riepilogo e i disegni dei pezzi configurati.",
-    "nextTitle": "Cosa succede adesso",
+    "nextTitle": "Prossimi passi",
     "next": [
       {
         "title": "Preventivo in %quoteTime%",
@@ -1661,9 +1661,9 @@
       "inside": "Trattamento interno",
       "outside": "Trattamento esterno",
       "insideHint": "Dentro la guida, dove passa il segnale.",
-      "outsideHint": "Fuori: corpo e flange.",
+      "outsideHint": "Fuori: corpo e flange. La vernice va solo sul corpo.",
       "paintNo": "La verniciatura non si fa all’interno: dentro la guida passa il segnale.",
-      "paintRule": "La flangia si vernicia solo all’esterno: mai all’interno né sulla faccia frontale di accoppiamento, che resta metallo nudo.",
+      "paintRule": "Le flange non si verniciano: restano metallo. La vernice va solo sul corpo esterno della guida, mai all’interno.",
       "surtecNote": "Surtec 650 è per pezzi in alluminio.",
       "otherNote": "Descrivi il trattamento nelle note dell’ultimo passo."
     },
@@ -1793,7 +1793,7 @@
     "plane": "piano {plane}",
     "wrTitle": "Misure WR",
     "wrText": "Sigle e banda di frequenza della guida d’onda, misura per misura.",
-    "customTitle": "Il pezzo che cercate non c’è?",
+    "customTitle": "Il pezzo che cercate non è a catalogo?",
     "customText": "Lo costruiamo dal vostro disegno: STEP, IGES, STL, PDF, DWG o DXF.",
     "customCta": "Su misura",
     "families": {
@@ -1861,7 +1861,7 @@
         "verniciatura": "Solo all’esterno.",
         "rivestimento": "Protezione esterna in più, se serve."
       },
-      "regolaFlange": "Sulla flangia la verniciatura va solo all’esterno: mai all’interno e mai sulla faccia di accoppiamento.",
+      "regolaFlange": "Le flange non si verniciano: restano metallo. La verniciatura va solo sul corpo esterno della guida.",
       "interno-argentatura": "Argentatura",
       "interno-nichelatura": "Nichelatura",
       "interno-stagnatura": "Stagnatura",
@@ -1970,8 +1970,8 @@
   "flangePage": {
     "title": "Flange",
     "intro": "Tutte le flange per guida rettangolare, misura per misura: sigla, norma e tipo, ognuna con il suo modello 3D. Sul configuratore si scelgono quelle della misura del pezzo.",
-    "regolaTitolo": "Verniciatura delle flange",
-    "regola": "La verniciatura e il colore vanno solo sull’esterno della flangia: mai all’interno della guida e mai sulla faccia di accoppiamento, che resta metallo nudo per il contatto elettrico.",
+    "regolaTitolo": "Flange e verniciatura",
+    "regola": "Le flange non si verniciano: restano metallo, e la faccia di accoppiamento resta nuda per il contatto elettrico. Verniciatura e colore vanno solo sul corpo esterno della guida, mai all’interno.",
     "stili": {
       "piana": "Piana",
       "gola": "Con gola",
@@ -2015,7 +2015,7 @@
       "title": "Tutta la linea, dalla flangia alla flessibile.",
       "text": "Standard o su misura, in tutte le misure WR. Passate sopra un pezzo per vederlo in 3D.",
       "sizes": "{count, plural, one {# misura} other {# misure}}",
-      "flangeTitle": "{count} flange, ognuna con il suo 3D",
+      "flangeTitle": "Quale flangia monta il vostro impianto?",
       "flangeText": "Piane, con gola e choke, secondo le norme IEC, EIA e MIL. Quote e tolleranze vengono indicate nel preventivo.",
       "hintMouse": "Passa sopra per il 3D",
       "hintTouch": "Tocca per il 3D",
@@ -2048,7 +2048,7 @@
     },
     "sectors": {
       "eyebrow": "Settori",
-      "title": "Dove lavorano i nostri pezzi.",
+      "title": "Dal radar al banco di misura.",
       "items": [
         {
           "title": "Radar",
@@ -2070,7 +2070,7 @@
     },
     "why": {
       "eyebrow": "Perché Tecnolambro",
-      "title": "Chi fa il pezzo risponde al telefono.",
+      "title": "Un solo interlocutore, dal progetto al collaudo.",
       "text": "Siamo un’azienda di famiglia: progettazione, officina e collaudo sono sotto lo stesso tetto, a Miradolo Terme (PV).",
       "points": [
         {
@@ -2101,7 +2101,7 @@
       }
     },
     "cta": {
-      "title": "Avete un pezzo in mente?",
+      "title": "Che guida d’onda vi serve?",
       "text": "Mandateci la configurazione, il codice o il disegno: il preventivo arriva in %quoteTime%.",
       "quote": "Richiedi un preventivo",
       "config": "Configura il tuo pezzo",

@@ -654,7 +654,7 @@
   "customPage": {
     "title": "Mikrowellenkomponenten nach Zeichnung",
     "intro": "Wenn das Teil nicht im Katalog ist, fertigen wir es: Wir entwickeln, fertigen und prüfen unsere eigenen Komponenten.",
-    "sendTitle": "Was Sie uns senden",
+    "sendTitle": "Was wir für das Angebot brauchen",
     "send": [
       {
         "title": "Die Zeichnung",
@@ -1288,7 +1288,7 @@
     "body": "Wir antworten mit einem Angebot innerhalb von %quoteTimeWorking%.",
     "number": "Anfragenummer",
     "copy": "Wir haben Ihnen eine Bestätigung mit der Übersicht und den Zeichnungen der konfigurierten Teile per E-Mail gesendet.",
-    "nextTitle": "Wie es weitergeht",
+    "nextTitle": "Nächste Schritte",
     "next": [
       {
         "title": "Angebot in %quoteTime%",
@@ -1661,9 +1661,9 @@
       "inside": "Oberfläche innen",
       "outside": "Oberfläche außen",
       "insideHint": "Im Hohlleiter, wo das Signal läuft.",
-      "outsideHint": "Außen: Körper und Flansche.",
+      "outsideHint": "Außen: Körper und Flansche. Lack kommt nur auf den Körper.",
       "paintNo": "Innen wird nie lackiert: dort läuft das Signal.",
-      "paintRule": "Flansche werden nur außen lackiert: nie innen und nie auf der Dichtfläche, die blankes Metall bleibt.",
+      "paintRule": "Flansche werden nie lackiert: Sie bleiben Metall. Lack kommt nur außen auf den Körper des Hohlleiters, nie innen.",
       "surtecNote": "Surtec 650 ist für Aluminiumteile.",
       "otherNote": "Beschreiben Sie die Oberfläche in den Notizen im letzten Schritt."
     },
@@ -1793,7 +1793,7 @@
     "plane": "{plane}-Ebene",
     "wrTitle": "WR-Größen",
     "wrText": "Bezeichnungen und Frequenzband des Hohlleiters, Größe für Größe.",
-    "customTitle": "Sie finden das gesuchte Teil nicht?",
+    "customTitle": "Das gesuchte Teil ist nicht im Katalog?",
     "customText": "Wir fertigen es nach Ihrer Zeichnung: STEP, IGES, STL, PDF, DWG oder DXF.",
     "customCta": "Sonderanfertigung",
     "families": {
@@ -1861,7 +1861,7 @@
         "verniciatura": "Nur außen.",
         "rivestimento": "Zusätzlicher Schutz außen, falls nötig."
       },
-      "regolaFlange": "Am Flansch wird nur außen lackiert: nie innen und nie auf der Dichtfläche.",
+      "regolaFlange": "Flansche werden nie lackiert: Sie bleiben Metall. Lackiert wird nur der Körper des Hohlleiters, außen.",
       "interno-argentatura": "Versilberung",
       "interno-nichelatura": "Vernickelung",
       "interno-stagnatura": "Verzinnung",
@@ -1970,8 +1970,8 @@
   "flangePage": {
     "title": "Flansche",
     "intro": "Alle Flansche für Rechteckhohlleiter, Größe für Größe: Bezeichnung, Norm und Typ, jeweils mit 3D-Modell. Im Konfigurator wählen Sie unter denen der Größe Ihres Teils.",
-    "regolaTitolo": "Lackierung der Flansche",
-    "regola": "Lack und Farbe kommen nur außen auf den Flansch: nie in den Hohlleiter und nie auf die Dichtfläche, die für den elektrischen Kontakt blankes Metall bleibt.",
+    "regolaTitolo": "Flansche und Lackierung",
+    "regola": "Flansche werden nie lackiert: Sie bleiben Metall, und die Dichtfläche bleibt für den elektrischen Kontakt blank. Lack und Farbe kommen nur außen auf den Körper des Hohlleiters, nie innen.",
     "stili": {
       "piana": "Glatt",
       "gola": "Mit Nut",
@@ -2015,7 +2015,7 @@
       "title": "Das ganze Programm, vom Flansch bis zum flexiblen Hohlleiter.",
       "text": "Standard oder nach Maß, in allen WR-Größen. Fahren Sie über ein Teil, um es in 3D zu sehen.",
       "sizes": "{count, plural, one {# Größe} other {# Größen}}",
-      "flangeTitle": "{count} Flansche, jeder mit 3D-Modell",
+      "flangeTitle": "Welchen Flansch hat Ihre Anlage?",
       "flangeText": "Plan-, Nut- und Choke-Flansche nach IEC, EIA und MIL. Maße und Toleranzen werden im Angebot angegeben.",
       "hintMouse": "Für 3D darüberfahren",
       "hintTouch": "Für 3D tippen",
@@ -2048,7 +2048,7 @@
     },
     "sectors": {
       "eyebrow": "Branchen",
-      "title": "Wo unsere Teile arbeiten.",
+      "title": "Vom Radar bis zum Messplatz.",
       "items": [
         {
           "title": "Radar",
@@ -2070,7 +2070,7 @@
     },
     "why": {
       "eyebrow": "Warum Tecnolambro",
-      "title": "Wer das Teil baut, geht auch ans Telefon.",
+      "title": "Alles aus einer Hand, vom Entwurf bis zur Prüfung.",
       "text": "Wir sind ein Familienunternehmen: Entwicklung, Werkstatt und Prüfung sind unter einem Dach, in Miradolo Terme (Pavia, Italien).",
       "points": [
         {
@@ -2101,7 +2101,7 @@
       }
     },
     "cta": {
-      "title": "Haben Sie ein Teil im Kopf?",
+      "title": "Welchen Hohlleiter brauchen Sie?",
       "text": "Senden Sie uns die Konfiguration, den Code oder die Zeichnung: Das Angebot kommt innerhalb von %quoteTime%.",
       "quote": "Angebot anfordern",
       "config": "Teil konfigurieren",

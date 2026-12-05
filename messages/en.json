@@ -390,7 +390,7 @@
       "tablesLink": "All technical tables",
       "onRequestTitle": "On request or to your drawing",
       "onRequestBody": "Tell us the type of part, size, angle or offset and flanges, or upload your drawing: we send a quote in %quoteTime%.",
-      "applicationsTitle": "Where it is used",
+      "applicationsTitle": "Applications",
       "quoteTitle": "Need a different size or version?",
       "quoteBody": "Tell us size, length, flanges and quantity: quote in %quoteTime%. Prices on request: every quote is tailored.",
       "shopTitle": "Configure your part",
@@ -654,7 +654,7 @@
   "customPage": {
     "title": "Custom microwave components",
     "intro": "When the part is not in the catalogue, we build it: we design, build and test our own components.",
-    "sendTitle": "What to send us",
+    "sendTitle": "What we need for a quote",
     "send": [
       {
         "title": "The drawing",
@@ -1288,7 +1288,7 @@
     "body": "We will reply with a quote in %quoteTimeWorking%.",
     "number": "Request number",
     "copy": "We have emailed you a confirmation with the summary and the drawings of the configured parts.",
-    "nextTitle": "What happens next",
+    "nextTitle": "Next steps",
     "next": [
       {
         "title": "Quote in %quoteTime%",
@@ -1661,9 +1661,9 @@
       "inside": "Inside finish",
       "outside": "Outside finish",
       "insideHint": "Inside the guide, where the signal travels.",
-      "outsideHint": "Outside: body and flanges.",
+      "outsideHint": "Outside: body and flanges. Paint goes on the body only.",
       "paintNo": "Painting is never applied inside: the signal travels there.",
-      "paintRule": "Flanges are painted on the outside only: never inside nor on the mating face, which stays bare metal.",
+      "paintRule": "Flanges are never painted: they stay metal. Paint goes on the outside of the guide body only, never inside.",
       "surtecNote": "Surtec 650 is for aluminium parts.",
       "otherNote": "Describe the finish in the notes of the last step."
     },
@@ -1793,7 +1793,7 @@
     "plane": "{plane}-plane",
     "wrTitle": "WR sizes",
     "wrText": "Waveguide designations and frequency band, size by size.",
-    "customTitle": "Can’t find the part you need?",
+    "customTitle": "Need a part that’s not in the catalogue?",
     "customText": "We build it from your drawing: STEP, IGES, STL, PDF, DWG or DXF.",
     "customCta": "Custom-built",
     "families": {
@@ -1861,7 +1861,7 @@
         "verniciatura": "Outside only.",
         "rivestimento": "Extra outer protection, if needed."
       },
-      "regolaFlange": "On the flange, paint goes on the outside only: never inside and never on the mating face.",
+      "regolaFlange": "Flanges are never painted: they stay metal. Paint goes on the outside of the guide body only.",
       "interno-argentatura": "Silver plating",
       "interno-nichelatura": "Nickel plating",
       "interno-stagnatura": "Tin plating",
@@ -1970,8 +1970,8 @@
   "flangePage": {
     "title": "Flanges",
     "intro": "All flanges for rectangular waveguide, size by size: designation, standard and type, each with its 3D model. In the configurator you choose among those of your part’s size.",
-    "regolaTitolo": "Flange painting",
-    "regola": "Paint and colour go on the outside of the flange only: never inside the guide and never on the mating face, which stays bare metal for electrical contact.",
+    "regolaTitolo": "Flanges and painting",
+    "regola": "Flanges are never painted: they stay metal, and the mating face stays bare for electrical contact. Paint and colour go on the outside of the guide body only, never inside.",
     "stili": {
       "piana": "Plain",
       "gola": "Grooved",
@@ -2015,7 +2015,7 @@
       "title": "The whole line, from flange to flexible.",
       "text": "Standard or custom, in every WR size. Hover a part to see it in 3D.",
       "sizes": "{count, plural, one {# size} other {# sizes}}",
-      "flangeTitle": "{count} flanges, each with its 3D model",
+      "flangeTitle": "Which flange does your system use?",
       "flangeText": "Plain, gasket-groove and choke flanges to IEC, EIA and MIL standards. Dimensions and tolerances are stated in the quote.",
       "hintMouse": "Hover for 3D",
       "hintTouch": "Tap for 3D",
@@ -2048,7 +2048,7 @@
     },
     "sectors": {
       "eyebrow": "Sectors",
-      "title": "Where our parts work.",
+      "title": "From radar to the test bench.",
       "items": [
         {
           "title": "Radar",
@@ -2070,7 +2070,7 @@
     },
     "why": {
       "eyebrow": "Why Tecnolambro",
-      "title": "The people who build the part answer the phone.",
+      "title": "One point of contact, from design to testing.",
       "text": "We are a family company: design, workshop and testing are under one roof, in Miradolo Terme (Pavia, Italy).",
       "points": [
         {
@@ -2101,7 +2101,7 @@
       }
     },
     "cta": {
-      "title": "Have a part in mind?",
+      "title": "Which waveguide do you need?",
       "text": "Send us the configuration, the code or the drawing: the quote arrives within %quoteTime%.",
       "quote": "Request a quote",
       "config": "Configure your part",

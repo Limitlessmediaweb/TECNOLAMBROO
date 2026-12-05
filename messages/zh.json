@@ -654,7 +654,7 @@
   "customPage": {
     "title": "定制微波元件",
     "intro": "产品目录中没有的部件，我们来制造：我们自主设计、制造和检测元件。",
-    "sendTitle": "需要提供的资料",
+    "sendTitle": "报价所需资料",
     "send": [
       {
         "title": "图纸",
@@ -1661,9 +1661,9 @@
       "inside": "内部处理",
       "outside": "外部处理",
       "insideHint": "波导内部，信号经过的地方。",
-      "outsideHint": "外部：本体和法兰。",
+      "outsideHint": "外部：本体和法兰。喷漆只用于本体。",
       "paintNo": "内部从不喷漆：信号在内部传输。",
-      "paintRule": "法兰只在外部喷漆：内部和对接面从不喷漆，保持裸金属。",
+      "paintRule": "法兰从不喷漆，保持金属表面。喷漆只用于波导本体外侧，内部从不喷漆。",
       "surtecNote": "Surtec 650 用于铝制零件。",
       "otherNote": "请在最后一步的备注中说明处理方式。"
     },
@@ -1793,7 +1793,7 @@
     "plane": "{plane} 面",
     "wrTitle": "WR 规格",
     "wrText": "各规格波导的型号标识及频段。",
-    "customTitle": "找不到所需零件？",
+    "customTitle": "目录中没有您需要的零件？",
     "customText": "我们按您的图纸制造：STEP、IGES、STL、PDF、DWG 或 DXF。",
     "customCta": "定制",
     "families": {
@@ -1861,7 +1861,7 @@
         "verniciatura": "仅限外部。",
         "rivestimento": "如有需要，增加外部防护。"
       },
-      "regolaFlange": "法兰仅在外侧喷漆：内侧和配合面一律不喷漆。",
+      "regolaFlange": "法兰从不喷漆，保持金属表面。喷漆只用于波导本体外侧。",
       "interno-argentatura": "镀银",
       "interno-nichelatura": "镀镍",
       "interno-stagnatura": "镀锡",
@@ -1970,8 +1970,8 @@
   "flangePage": {
     "title": "法兰",
     "intro": "矩形波导的全部法兰，按规格排列：型号、标准和类型，每款均配有 3D 模型。在配置器中可选择与部件规格相符的法兰。",
-    "regolaTitolo": "法兰喷漆",
-    "regola": "喷漆和颜色只用于法兰外侧：波导内部和配合面一律不喷漆，配合面保持裸金属以保证电接触。",
+    "regolaTitolo": "法兰与喷漆",
+    "regola": "法兰从不喷漆，保持金属表面；配合面保持裸金属以保证电接触。喷漆和颜色只用于波导本体外侧，内部从不喷漆。",
     "stili": {
       "piana": "平面",
       "gola": "带槽",
@@ -2015,7 +2015,7 @@
       "title": "从法兰到软波导的完整产品线。",
       "text": "标准件或定制件，覆盖全部 WR 规格。将鼠标移到部件上即可查看 3D。",
       "sizes": "{count, plural, other {# 种规格}}",
-      "flangeTitle": "{count} 种法兰，每种都有 3D 模型",
+      "flangeTitle": "您的设备使用哪种法兰？",
       "flangeText": "平面、密封槽和扼流法兰，符合 IEC、EIA 和 MIL 标准。尺寸和公差在报价中注明。",
       "hintMouse": "移到上方查看 3D",
       "hintTouch": "点击查看 3D",
@@ -2048,7 +2048,7 @@
     },
     "sectors": {
       "eyebrow": "应用领域",
-      "title": "我们的部件在哪里工作。",
+      "title": "从雷达到测试台。",
       "items": [
         {
           "title": "雷达",
@@ -2070,7 +2070,7 @@
     },
     "why": {
       "eyebrow": "为什么选择 Tecnolambro",
-      "title": "制造部件的人，就是接您电话的人。",
+      "title": "从设计到检测，全程直接对接。",
       "text": "我们是一家家族企业：设计、车间和检测都在同一屋檐下，位于意大利帕维亚省 Miradolo Terme。",
       "points": [
         {
@@ -2101,7 +2101,7 @@
       }
     },
     "cta": {
-      "title": "已经有想要的部件？",
+      "title": "您需要哪种波导？",
       "text": "把配置、编号或图纸发给我们：报价将在 %quoteTime% 内送达。",
       "quote": "获取报价",
       "config": "配置您的部件",

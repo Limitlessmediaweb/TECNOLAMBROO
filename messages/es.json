@@ -390,7 +390,7 @@
       "tablesLink": "Todas las tablas técnicas",
       "onRequestTitle": "A petición o según plano",
       "onRequestBody": "Indíquenos el tipo de pieza, tamaño, ángulo o desplazamiento y bridas, o cargue su plano: le enviamos el presupuesto en %quoteTime%.",
-      "applicationsTitle": "Dónde se utiliza",
+      "applicationsTitle": "Aplicaciones",
       "quoteTitle": "¿Necesita otro tamaño o versión?",
       "quoteBody": "Indíquenos tamaño, longitud, bridas y cantidad: presupuesto en %quoteTime%. Precios a petición: cada presupuesto es personalizado.",
       "shopTitle": "Configure su pieza",
@@ -654,7 +654,7 @@
   "customPage": {
     "title": "Componentes de microondas según plano",
     "intro": "Cuando la pieza no está en catálogo, la fabricamos: diseñamos, fabricamos y probamos nuestros propios componentes.",
-    "sendTitle": "Qué debe enviarnos",
+    "sendTitle": "Qué necesitamos para el presupuesto",
     "send": [
       {
         "title": "El plano",
@@ -1661,9 +1661,9 @@
       "inside": "Tratamiento interior",
       "outside": "Tratamiento exterior",
       "insideHint": "Dentro de la guía, por donde pasa la señal.",
-      "outsideHint": "Fuera: cuerpo y bridas.",
+      "outsideHint": "Fuera: cuerpo y bridas. La pintura va solo en el cuerpo.",
       "paintNo": "La pintura nunca se aplica en el interior: por ahí pasa la señal.",
-      "paintRule": "La brida se pinta solo por fuera: nunca por dentro ni en la cara de acoplamiento, que queda en metal desnudo.",
+      "paintRule": "Las bridas no se pintan: quedan en metal. La pintura va solo en el exterior del cuerpo de la guía, nunca por dentro.",
       "surtecNote": "Surtec 650 es para piezas de aluminio.",
       "otherNote": "Describa el tratamiento en las notas del último paso."
     },
@@ -1793,7 +1793,7 @@
     "plane": "plano {plane}",
     "wrTitle": "Tamaños WR",
     "wrText": "Designaciones y banda de frecuencia de la guía de ondas, tamaño por tamaño.",
-    "customTitle": "¿No encuentra la pieza que necesita?",
+    "customTitle": "¿La pieza que busca no está en el catálogo?",
     "customText": "La fabricamos según su plano: STEP, IGES, STL, PDF, DWG o DXF.",
     "customCta": "A medida",
     "families": {
@@ -1861,7 +1861,7 @@
         "verniciatura": "Solo en el exterior.",
         "rivestimento": "Protección exterior adicional, si hace falta."
       },
-      "regolaFlange": "En la brida la pintura va solo por fuera: nunca por dentro ni en la cara de acoplamiento.",
+      "regolaFlange": "Las bridas no se pintan: quedan en metal. La pintura va solo en el exterior del cuerpo de la guía.",
       "interno-argentatura": "Plateado",
       "interno-nichelatura": "Niquelado",
       "interno-stagnatura": "Estañado",
@@ -1970,8 +1970,8 @@
   "flangePage": {
     "title": "Bridas",
     "intro": "Todas las bridas para guía rectangular, medida por medida: sigla, norma y tipo, cada una con su modelo 3D. En el configurador se eligen las de la medida de la pieza.",
-    "regolaTitolo": "Pintura de las bridas",
-    "regola": "La pintura y el color van solo en el exterior de la brida: nunca dentro de la guía ni en la cara de acoplamiento, que queda en metal desnudo para el contacto eléctrico.",
+    "regolaTitolo": "Bridas y pintura",
+    "regola": "Las bridas no se pintan: quedan en metal, y la cara de acoplamiento queda desnuda para el contacto eléctrico. La pintura y el color van solo en el exterior del cuerpo de la guía, nunca por dentro.",
     "stili": {
       "piana": "Plana",
       "gola": "Con ranura",
@@ -2015,7 +2015,7 @@
       "title": "Toda la línea, de la brida a la flexible.",
       "text": "Estándar o a medida, en todas las medidas WR. Pase el ratón sobre una pieza para verla en 3D.",
       "sizes": "{count, plural, one {# medida} other {# medidas}}",
-      "flangeTitle": "{count} bridas, cada una con su 3D",
+      "flangeTitle": "¿Qué brida utiliza su instalación?",
       "flangeText": "Planas, con ranura y choke, según las normas IEC, EIA y MIL. Las cotas y tolerancias se indican en el presupuesto.",
       "hintMouse": "Pase el ratón para el 3D",
       "hintTouch": "Toque para el 3D",
@@ -2048,7 +2048,7 @@
     },
     "sectors": {
       "eyebrow": "Sectores",
-      "title": "Dónde trabajan nuestras piezas.",
+      "title": "Del radar al banco de medida.",
       "items": [
         {
           "title": "Radar",
@@ -2070,7 +2070,7 @@
     },
     "why": {
       "eyebrow": "Por qué Tecnolambro",
-      "title": "Quien fabrica la pieza contesta al teléfono.",
+      "title": "Un solo interlocutor, del diseño al ensayo.",
       "text": "Somos una empresa familiar: diseño, taller y ensayos están bajo el mismo techo, en Miradolo Terme (Pavía, Italia).",
       "points": [
         {
@@ -2101,7 +2101,7 @@
       }
     },
     "cta": {
-      "title": "¿Tiene una pieza en mente?",
+      "title": "¿Qué guía de ondas necesita?",
       "text": "Envíenos la configuración, el código o el plano: el presupuesto llega en %quoteTime%.",
       "quote": "Pedir un presupuesto",
       "config": "Configure su pieza",
