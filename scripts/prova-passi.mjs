@@ -13,7 +13,8 @@ const BASE = (process.env.BASE ?? "http://localhost:3471").replace(/\/$/, "");
 const OUT = process.argv[2] ?? join("test-output", "premium");
 mkdirSync(OUT, { recursive: true });
 let falliti = 0;
-const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+// GPU=1 usa la scheda video vera (così nelle schermate si vede il 3D); senza, WebGL in software
+const browser = await chromium.launch({ args: process.env.GPU === "1" ? ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 
 for (const [w, h] of [[375, 812], [768, 1024], [1440, 900]]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: w < 800, hasTouch: w < 800, deviceScaleFactor: w < 800 ? 2 : 1 });
