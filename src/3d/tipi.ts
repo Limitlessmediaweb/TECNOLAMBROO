@@ -86,6 +86,8 @@ export interface Modello {
   /** cose corrette o ignorate mentre si costruiva (es. verniciatura chiesta all'interno) */
   avvisi: string[];
   triangoli: number;
+  /** asse della guida da flangia A a flangia B, campionato (solo resa: impulso luminoso dell'hero) */
+  asse?: THREE.Vector3[];
 }
 
 /** Prefisso dell'id per aprire nel visore una flangia da sola: { prodottoId: "flangia:UG-39" }. */

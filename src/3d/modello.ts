@@ -41,6 +41,8 @@ type Contesto = {
   /** l'esterno del corpo è rivestito (guaina): gruppo «gomma» */
   rivestito: boolean;
   verso: 1 | -1;
+  /** asse campionato del percorso (lo riempie montaFlange) */
+  asse?: THREE.Vector3[];
 };
 
 /* ------------------------------------------------------------------ quote */
@@ -91,6 +93,8 @@ function quoteFrontali(c: Contesto, sez: SezioneWR, fl: SchemaFlangia | undefine
 
 /** Monta le flange ai due estremi del percorso (se scelte). */
 function montaFlange(c: Contesto, percorso: Percorso, sezB: SezioneWR = c.sez) {
+  // asse della guida, da un estremo all'altro (48 tratti: liscio anche sulle curve)
+  c.asse = Array.from({ length: 49 }, (_, i) => percorso.a((percorso.lunghezza * i) / 48).p);
   if (c.flA) {
     const r = percorso.a(0);
     const pz = new Pezzo();
@@ -438,7 +442,7 @@ export function costruisciModello(config: Configurazione, cat: Catalogo): Modell
 
 function chiudi(id: string, nome: string, famiglia: string, wr: string, c: Contesto): Modello {
   const triangoli = c.parti.reduce((s, p) => s + p.geometria.getAttribute("position").count / 3, 0);
-  return { id, nome, famiglia, wr, parti: c.parti, quote: c.quote, avvisi: [...c.avvisi, ...c.P.avvisi], triangoli };
+  return { id, nome, famiglia, wr, parti: c.parti, quote: c.quote, avvisi: [...c.avvisi, ...c.P.avvisi], triangoli, asse: c.asse };
 }
 
 /** Libera le geometrie di un modello che esce di scena. */

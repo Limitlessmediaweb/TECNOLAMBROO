@@ -2,6 +2,7 @@
 /**
  * Immagini statiche della home (05/12/2026), prese dal 3D vero con la scheda video:
  *   public/home/hero-pezzo-{640,1200}.{avif,webp}  → il pezzo dell'hero nella posa di partenza
+ *   src/components/home/hero-traccia.json           → il percorso dell'impulso luminoso sopra il poster
  *   public/home/config-pezzo.webp                   → il pezzo della sezione «Configuratore»
  * Sono quello che vede chi non ha una scheda video (o prima che parta il 3D).
  *
@@ -11,7 +12,7 @@
  */
 import { chromium } from "playwright";
 import sharp from "sharp";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const BASE = (process.env.BASE ?? "http://localhost:3140").replace(/\/$/, "");
@@ -47,7 +48,10 @@ for (const w of [640, 1200]) {
   await sharp(hero).resize(w, w).avif({ quality: w === 640 ? 52 : 50, effort: 6 }).toFile(join(OUT, `hero-pezzo-${w}.avif`));
   await sharp(hero).resize(w, w).webp({ quality: 78, alphaQuality: 90 }).toFile(join(OUT, `hero-pezzo-${w}.webp`));
 }
-console.log("hero ok");
+// percorso dell'impulso sopra il poster: l'asse della guida nella stessa posa (src/components/home/hero-traccia.json)
+const traccia = await page.evaluate(() => window.__tlHeroTraccia());
+if (traccia.length > 1) writeFileSync(join(process.cwd(), "src", "components", "home", "hero-traccia.json"), JSON.stringify(traccia));
+console.log("hero ok, traccia", traccia.length, "punti");
 
 // 2) pezzo del configuratore: il motore condiviso si crea quando le card entrano nello schermo
 await page.evaluate(() => document.querySelector("#prodotti-principali")?.scrollIntoView());

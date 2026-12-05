@@ -1,22 +1,25 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowRight, Factory, FileUp, FlaskConical, Mail, MessageCircle, Phone, Radar, SatelliteDish, ShieldCheck } from "lucide-react";
+import { ArrowRight, Box, Factory, FileUp, FlaskConical, Mail, MessageCircle, Phone, Radar, SatelliteDish, ShieldCheck } from "lucide-react";
 import { LocalLink as Link } from "@/components/ui/LocalLink";
 import { localizedHref } from "@/components/ui/TrackedLink";
 import { InlineScript } from "@/components/ui/InlineScript";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import type { Locale } from "@/i18n/routing";
 import { CERTIFICATIONS } from "@/data/certifications";
-import { COMPANY, whatsappHref } from "@/data/site";
+import { COMPANY, ENV, whatsappHref } from "@/data/site";
 import { FLANGE, flangiaUsabile } from "@/data/flange";
 import { WR } from "@/data/wr";
 import { productFamilies } from "@/lib/product-families";
 import type { PartType } from "@/data/configurator/types";
 import { CATALOGO, configurazioneBase, configurazioneFlangia, prodottoDi } from "@/3d/dati";
 import { disegnoDi } from "@/3d/disegni-interni";
+import { urlMiniatura } from "@/3d/percorsi";
 import { FlangeCards3D, type CardFlangia } from "./FlangeCards3D";
 import { HeroPezzo } from "./HeroPezzo";
 import { Rivela } from "./Rivela";
+import TRACCIA from "./hero-traccia.json";
 import "./home-v5.css";
 
 /** Famiglie in home (le altre in /prodotti). */
@@ -39,6 +42,33 @@ const PEZZO_3D: Partial<Record<PartType, string>> = {
 const FORMATI = ["STEP", "IGES", "STL", "PDF", "DWG", "DXF"];
 const ICONE_SETTORI = [Radar, SatelliteDish, FlaskConical, Factory];
 
+/**
+ * Keyframe dell'impulso sopra il poster: gli stessi punti che percorre l'impulso 3D (asse della guida
+ * proiettato nella posa di partenza, scripts/render-home-v5.mjs → hero-traccia.json), con la stessa
+ * accelerazione e gli stessi tempi di src/3d/hero.ts (VIAGGIO 6% → 60% del ciclo). Solo transform e opacity.
+ */
+function cssImpulso(punti: [number, number][]): string {
+  const N = 18;
+  const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+  const a = (u: number): [number, number] => {
+    const f = u * (punti.length - 1);
+    const i = Math.min(punti.length - 2, Math.floor(f));
+    const k = f - i;
+    return [punti[i][0] + (punti[i + 1][0] - punti[i][0]) * k, punti[i][1] + (punti[i + 1][1] - punti[i][1]) * k];
+  };
+  const riga = (pct: number, u: number, o: number) => {
+    const [x, y] = a(u);
+    return `${pct.toFixed(1)}%{transform:translate(${(x * 100).toFixed(1)}%,${(y * 100).toFixed(1)}%);opacity:${o.toFixed(2)}}`;
+  };
+  const righe = [riga(0, 0, 0), riga(6, 0, 0)];
+  for (let j = 1; j < N; j++) {
+    const u = ease(j / N);
+    righe.push(riga(6 + (j / N) * 54, u, Math.min(1, u * 9, (1 - u) * 9)));
+  }
+  righe.push(riga(60, 1, 0), riga(100, 1, 0));
+  return `@keyframes hv-impulso{${righe.join("")}}`;
+}
+
 /** Il pezzo dell'hero: curva in rame con l'interno argentato (forma generica, nessuna quota). */
 const PEZZO_HERO = "curva-e";
 
@@ -52,6 +82,7 @@ const PEZZO_HERO = "curva-e";
 export async function HomeV5() {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("homeV5");
+  const tr = await getTranslations("trust");
   const types = await getTranslations("configurator.types");
   const ts = await getTranslations("schede");
   const tutte = productFamilies(locale);
@@ -90,38 +121,78 @@ export async function HomeV5() {
   }
 
   const numeri = [
-    { v: "1987", k: t("stats.since") },
-    { v: "24/48", u: "h", k: t("stats.quote") },
-    { v: String(CERTIFICATIONS.length), u: "ISO", k: t("stats.iso", { list: CERTIFICATIONS.map((c) => c.standard).join(" · ") }) },
-    { v: String(tutte.length), k: t("stats.range", { sizes: WR.length, flanges: nFlange }) },
-  ];
+    { v: [COMPANY.founded], k: t("stats.since") },
+    { v: [24, "/", 48], u: "h", k: t("stats.quote") },
+    { v: [CERTIFICATIONS.length], u: "ISO", k: t("stats.iso", { list: CERTIFICATIONS.map((c) => c.standard).join(" · ") }) },
+    { v: [tutte.length], k: t("stats.range", { sizes: WR.length, flanges: nFlange }) },
+  ] satisfies { v: (number | string)[]; u?: string; k: string }[];
   const passi = t.raw("config.steps") as string[];
   const settori = t.raw("sectors.items") as { title: string; text: string }[];
   const punti = t.raw("why.points") as { k: string; v: string }[];
 
+  // dati strutturati: le famiglie di prodotto mostrate in home (schema.org ItemList di Product, senza prezzi)
+  const assoluto = (percorso: string) => new URL(percorso, ENV.siteUrl).toString();
+  const elencoProdotti = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: t("products.title"),
+    itemListElement: prodotti.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Product",
+        name: p.nome,
+        description: `${p.tipo}. ${p.meta}`,
+        url: assoluto(p.href),
+        image: assoluto(urlMiniatura(p.id)),
+        category: t("hero.eyebrow"),
+        brand: { "@type": "Brand", name: COMPANY.brand },
+        manufacturer: { "@id": `${ENV.siteUrl}/#organization` },
+      },
+    })),
+  };
+
   return (
     <Rivela className="hv">
+      <JsonLd data={elencoProdotti} />
       {/* 1) Hero */}
       <section className="hv-hero hv-dark" data-tone="dark" aria-labelledby="hv-title">
         {/* header scuro già al primo disegno (DarkHeaderSync lo farebbe solo dopo l'idratazione) */}
         <InlineScript html={'document.documentElement.dataset.darkHeader="on"'} />
+        {/* percorso dell'impulso sul poster: stessi punti del 3D (hero-traccia.json) */}
+        <style dangerouslySetInnerHTML={{ __html: cssImpulso(TRACCIA as [number, number][]) }} />
         <div className="hv-hero-in">
           <div className="hv-hero-copy">
             <p className="hv-eyebrow">{t("hero.eyebrow")}</p>
             <h1 id="hv-title" className="hv-h1">
-              {t("hero.title1")} <span className="hv-rame">{t("hero.title2")}</span>
+              <span className="hv-h1-a">
+                {t("hero.title1")
+                  .split(" ")
+                  .map((p, i) => (
+                    <span key={i} className="hv-w" style={{ "--w": i } as React.CSSProperties}>
+                      {p}{" "}
+                    </span>
+                  ))}
+              </span>{" "}
+              {/* «Collaudate una per una»: il testo pieno arriva con una passata di scansione (solo transform) */}
+              <span className="hv-scan">
+                <span className="hv-scan-base">{t("hero.title2")}</span>
+                <span className="hv-scan-pieno" data-testo={t("hero.title2")} aria-hidden="true" />
+              </span>
             </h1>
             <p className="hv-hero-text">{t("hero.text")}</p>
-            <div className="hv-cta">
-              <Link href="/configuratore" className="hv-btn hv-btn--rame" data-track="cta_shop_click" data-source="home_hero">
-                {t("hero.ctaConfig")}
+            <div className="hv-cta hv-hero-cta">
+              <Link href={{ pathname: "/contatti", hash: "preventivo" }} className="hv-btn hv-btn--azione" data-track="cta_quote_click" data-source="home_hero">
+                {t("cta.quote")}
                 <ArrowRight aria-hidden="true" strokeWidth={2} />
               </Link>
-              <Link href={{ pathname: "/contatti", hash: "preventivo" }} className="hv-btn hv-btn--linea" data-track="cta_quote_click" data-source="home_hero">
-                {t("hero.ctaQuote")}
+              <Link href="/configuratore" className="hv-btn hv-btn--linea" data-track="cta_shop_click" data-source="home_hero">
+                <Box aria-hidden="true" strokeWidth={1.75} />
+                {t("hero.ctaConfig")}
               </Link>
             </div>
             <ul className="hv-hero-iso">
+              <li className="hv-hero-tempo">{tr("quote24")}</li>
               {CERTIFICATIONS.map((c) => (
                 <li key={c.id}>
                   <ShieldCheck aria-hidden="true" strokeWidth={1.75} />
@@ -141,14 +212,27 @@ export async function HomeV5() {
         </div>
       </section>
 
-      {/* 2) Numeri */}
-      <section className="hv-numeri" aria-label={t("stats.aria")}>
-        <dl className="hv-numeri-in">
+      {/* 2) Numeri: blocco scuro attaccato all'hero, cifre grandi con contatore */}
+      <section className="hv-numeri hv-dark" data-tone="dark" aria-label={t("stats.aria")}>
+        <dl className="hv-numeri-in" data-rv>
           {numeri.map((n, i) => (
-            <div key={n.k} data-rv style={{ "--i": i } as React.CSSProperties}>
+            <div key={n.k} style={{ "--i": i } as React.CSSProperties}>
               <dt>
-                {n.v}
-                {n.u ? <small>{n.u}</small> : null}
+                <span className="hv-num-i" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="hv-num-v">
+                  {n.v.map((x, j) =>
+                    typeof x === "number" ? (
+                      <span key={j} data-conta={x} data-da={x > 1000 ? x - 60 : 0} style={{ minWidth: `${String(x).length}ch` }}>
+                        {x}
+                      </span>
+                    ) : (
+                      <span key={j}>{x}</span>
+                    ),
+                  )}
+                  {n.u ? <small>{n.u}</small> : null}
+                </span>
               </dt>
               <dd>{n.k}</dd>
             </div>
@@ -179,10 +263,14 @@ export async function HomeV5() {
           </div>
         ) : null}
 
-        <p className="hv-more" data-rv>
-          <Link href="/prodotti" className="hv-btn hv-btn--blu">
-            {t("products.all")}
+        <p className="hv-azioni" data-rv>
+          <Link href={{ pathname: "/contatti", hash: "preventivo" }} className="hv-btn hv-btn--azione" data-track="cta_quote_click" data-source="home_products">
+            {t("cta.quote")}
             <ArrowRight aria-hidden="true" strokeWidth={2} />
+          </Link>
+          <Link href="/prodotti" className="hv-link">
+            {t("products.all")}
+            <ArrowRight aria-hidden="true" strokeWidth={1.75} />
           </Link>
           <Link href="/flange" className="hv-link">
             {t("products.allFlange")}
@@ -208,7 +296,7 @@ export async function HomeV5() {
             ))}
           </ol>
           <div className="hv-cta">
-            <Link href="/configuratore" className="hv-btn hv-btn--rame" data-track="cta_shop_click" data-source="home_config">
+            <Link href="/configuratore" className="hv-btn hv-btn--azione" data-track="cta_shop_click" data-source="home_config">
               {t("config.cta")}
               <ArrowRight aria-hidden="true" strokeWidth={2} />
             </Link>
@@ -221,7 +309,7 @@ export async function HomeV5() {
       </section>
 
       {/* 5) Su misura */}
-      <section className="hv-sec hv-misura" aria-labelledby="hv-custom">
+      <section className="hv-sec hv-light hv-misura" aria-labelledby="hv-custom">
         <div className="hv-misura-in" data-rv>
           <FileUp className="hv-misura-icona" aria-hidden="true" strokeWidth={1.25} />
           <div>
@@ -237,7 +325,7 @@ export async function HomeV5() {
               ))}
             </p>
             <div className="hv-cta">
-              <Link href={{ pathname: "/configuratore", hash: "disegno" }} className="hv-btn hv-btn--chiaro" data-track="cta_drawing_click" data-source="home_custom">
+              <Link href={{ pathname: "/configuratore", hash: "disegno" }} className="hv-btn hv-btn--azione" data-track="cta_drawing_click" data-source="home_custom">
                 {t("custom.cta")}
                 <ArrowRight aria-hidden="true" strokeWidth={2} />
               </Link>
@@ -251,7 +339,7 @@ export async function HomeV5() {
       </section>
 
       {/* 6) Settori */}
-      <section className="hv-sec hv-light hv-light--2" aria-labelledby="hv-sectors">
+      <section className="hv-sec hv-light" aria-labelledby="hv-sectors">
         <header className="hv-head" data-rv>
           <p className="hv-eyebrow">{t("sectors.eyebrow")}</p>
           <h2 id="hv-sectors" className="hv-h2">
@@ -270,6 +358,16 @@ export async function HomeV5() {
             );
           })}
         </ul>
+        <p className="hv-azioni" data-rv>
+          <Link href={{ pathname: "/contatti", hash: "preventivo" }} className="hv-btn hv-btn--azione" data-track="cta_quote_click" data-source="home_sectors">
+            {t("cta.quote")}
+            <ArrowRight aria-hidden="true" strokeWidth={2} />
+          </Link>
+          <Link href="/configuratore" className="hv-link" data-track="cta_shop_click" data-source="home_sectors">
+            {t("hero.ctaConfig")}
+            <ArrowRight aria-hidden="true" strokeWidth={1.75} />
+          </Link>
+        </p>
       </section>
 
       {/* 7) Perché Tecnolambro */}
@@ -300,6 +398,12 @@ export async function HomeV5() {
               <ArrowRight aria-hidden="true" strokeWidth={1.75} />
             </Link>
           </div>
+          <div className="hv-cta">
+            <Link href={{ pathname: "/contatti", hash: "preventivo" }} className="hv-btn hv-btn--azione" data-track="cta_quote_click" data-source="home_why">
+              {t("cta.quote")}
+              <ArrowRight aria-hidden="true" strokeWidth={2} />
+            </Link>
+          </div>
         </div>
         {/* foto vere dell'officina (public/foto/officina) */}
         <div className="hv-foto" data-rv style={{ "--i": 1 } as React.CSSProperties}>
@@ -310,14 +414,14 @@ export async function HomeV5() {
       </section>
 
       {/* 8) Preventivo e contatti */}
-      <section className="hv-sec hv-finale" data-tone="dark" aria-labelledby="hv-cta">
+      <section className="hv-sec hv-dark hv-finale" data-tone="dark" aria-labelledby="hv-cta">
         <div className="hv-finale-in" data-rv>
           <h2 id="hv-cta" className="hv-h2 hv-h2--xl">
             {t("cta.title")}
           </h2>
           <p className="hv-lead">{t("cta.text")}</p>
           <div className="hv-cta">
-            <Link href={{ pathname: "/contatti", hash: "preventivo" }} className="hv-btn hv-btn--rame" data-track="cta_quote_click" data-source="home_final">
+            <Link href={{ pathname: "/contatti", hash: "preventivo" }} className="hv-btn hv-btn--azione" data-track="cta_quote_click" data-source="home_final">
               {t("cta.quote")}
               <ArrowRight aria-hidden="true" strokeWidth={2} />
             </Link>
