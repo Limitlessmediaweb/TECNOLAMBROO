@@ -32,7 +32,7 @@ if (process.env.SCRIPT_SUBITO === "1") {
   process.exit(0);
 }
 // cartelle dove possono stare le pagine già scritte: quella di Next e quelle di uscita di Vercel
-const RADICI = [...new Set([APP, join(DIST, "server", "pages"), join(".vercel", "output"), "/vercel/output"])].filter((d) => existsSync(d));
+const RADICI = [...new Set([APP, join(DIST, "server", "pages"), join(DIST, "output"), join(DIST, "adapter"), join(".vercel", "output"), "/vercel/output"])].filter((d) => existsSync(d));
 if (!RADICI.length) {
   console.error(`script-dopo-primo-fotogramma: manca ${APP} (lanciare dopo next build)`);
   process.exit(1);
