@@ -3,7 +3,7 @@
 import { Moon, Sun } from "lucide-react";
 import { useT } from "@/lib/client-i18n";
 
-/** Alterna tema scuro/chiaro. Le icone si scambiano via CSS per evitare mismatch di idratazione. */
+/** Alterna tema scuro/chiaro (scuro di base; la scelta resta in localStorage, con try/catch). Le icone si scambiano via CSS per evitare mismatch di idratazione. */
 export function ThemeToggle() {
   const t = useT("nav");
 
@@ -12,6 +12,7 @@ export function ThemeToggle() {
     const next = html.dataset.theme === "light" ? "dark" : "light";
     const apply = () => {
       html.dataset.theme = next;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#f4f7f9" : "#060b11");
       try {
         localStorage.setItem("tl-theme", next);
       } catch {

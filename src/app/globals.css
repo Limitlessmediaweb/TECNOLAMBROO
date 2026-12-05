@@ -5,7 +5,7 @@
  * Colori estratti da public/brand/logo.png (scripts/extract-logo-colors.mjs):
  *   blu logo #0070bd · grigio guida corrugata #a1adb7 · grafite testo #3c404c
  * Neutri tinti di blu (tonalità 207-210), un solo accento per le CTA: il blu del logo più
- * saturo (#0066cc), verificato AA. Tema chiaro predefinito, scuro con gli stessi colori.
+ * saturo, verificato AA. Tema SCURO predefinito (05/12/2026), chiaro dal tasto.
  * Dal 05/12/2026 un secondo accento caldo, il rame dei pezzi (--c-copper), usato nella home e nei dettagli.
  * I valori grezzi stanno su :root / [data-theme]; @theme li espone come utility Tailwind.
  * Nessun colore va scritto a mano nei componenti: si usano solo questi token.
@@ -18,63 +18,72 @@
   --logo-graphite: #3c404c;
 }
 
+/*
+ * Dal 05/12/2026 (versione premium) il tema di base è lo SCURO: vale al primo accesso, qualunque sia
+ * l'impostazione del sistema. Il chiaro si sceglie dal tasto (ThemeToggle, ricordato in localStorage).
+ * Scuro: blu notte/grafite su tre piani, rame per materia ed energia, azzurro tecnico per le azioni.
+ */
 :root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: #060b11;
+  --c-surface: #0b131c;
+  --c-surface-2: #111c28;
+  --c-line: #1e2c3a;
+  --c-line-strong: #5d768c; /* 4,1:1 sullo sfondo: bordi dei campi */
+  --c-fg: #eaf0f5;
+  --c-muted: #9aabbb; /* 8,1:1 sullo sfondo, 7,5:1 su superficie */
+  --c-primary: #5cb6f0; /* blu del logo schiarito per il fondo scuro */
+  --c-primary-ink: #6dc0f5;
+  --c-secondary: var(--logo-grey);
+  --c-secondary-ink: var(--logo-grey);
+  --c-accent: #4cc2ff; /* azzurro tecnico delle azioni: 9,6:1 con il testo scuro */
+  --c-accent-hi: #84d6ff;
+  --c-on-accent: #03111b;
+  --c-copper: #f0a368; /* rame: 9,2:1 sullo sfondo */
+  --c-copper-ink: #f0a368;
+  --c-copper-deep: #d9834a;
+  --c-grid: rgb(92 182 240 / 0.035);
+  --c-grid-major: rgb(92 182 240 / 0.06);
+  --c-todo-bg: #f5d547;
+  --c-todo-fg: #1d1a05;
+  --c-error: #ff8a7a;
+  --c-ok: #7fd6a0;
+  --c-scrim: rgb(6 11 17 / 0.78);
+  --c-plate: #ffffff; /* targhetta bianca del logo */
+  --c-shadow: rgb(0 0 0 / 0.45);
+  --c-glow: rgb(76 194 255 / 0.22);
+}
+
 :root[data-theme="light"] {
   color-scheme: light;
-  --c-bg: #f5f8fa;
-  --c-surface: #fbfdfd;
-  --c-surface-2: #e5ebf0;
-  --c-line: #ced7de;
+  --c-bg: #f4f7f9;
+  --c-surface: #fcfdfe;
+  --c-surface-2: #e6ecf1;
+  --c-line: #ccd6de;
   --c-line-strong: #6e8191; /* 3,8:1 sullo sfondo: bordi dei campi */
-  --c-fg: #171e2c;
-  --c-muted: #495765;
+  --c-fg: #101823;
+  --c-muted: #475564;
   --c-primary: var(--logo-blue); /* 4,9:1 sullo sfondo */
   --c-primary-ink: #005fa3; /* testo piccolo blu anche su superficie-2 (5,5:1) */
   --c-secondary: var(--logo-grey);
   --c-secondary-ink: #586774;
-  --c-accent: #0066cc; /* CTA: 5,45:1 con il testo chiaro */
-  --c-accent-hi: #0054a8;
-  --c-on-accent: #fbfdfd;
+  --c-accent: #0062c4; /* CTA: 5,8:1 con il testo chiaro */
+  --c-accent-hi: #004f9e;
+  --c-on-accent: #fcfdfe;
   --c-copper: #b3541e; /* rame: 5,0:1 con il testo chiaro */
   --c-copper-ink: #9a4517; /* testo rame su fondo chiaro: 6,0:1 */
+  --c-copper-deep: #9a4517;
   --c-grid: rgb(0 112 189 / 0.05);
   --c-grid-major: rgb(0 112 189 / 0.085);
   --c-todo-bg: #f5d547;
   --c-todo-fg: #1d1a05;
   --c-error: #b42318;
   --c-ok: #1d7a45;
-  --c-scrim: rgb(245 248 250 / 0.86);
-  --c-plate: #fbfdfd; /* targhetta del logo PNG (sfondo bianco) */
-  --c-shadow: rgb(23 30 44 / 0.12);
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --c-bg: #09121a;
-  --c-surface: #0f1a24;
-  --c-surface-2: #162431;
-  --c-line: #273949;
-  --c-line-strong: #5e778d; /* 4,0:1 */
-  --c-fg: #ebf0f4;
-  --c-muted: #99a9b8;
-  --c-primary: #55ade7; /* blu del logo schiarito per il fondo scuro: 7,6:1 */
-  --c-primary-ink: #55ade7;
-  --c-secondary: var(--logo-grey);
-  --c-secondary-ink: var(--logo-grey);
-  --c-accent: #3daef5; /* CTA: 7,7:1 con il testo scuro */
-  --c-accent-hi: #6ac3fb;
-  --c-on-accent: #09121a;
-  --c-copper: #f0a368; /* rame schiarito per il fondo scuro */
-  --c-copper-ink: #f0a368;
-  --c-grid: rgb(85 173 231 / 0.045);
-  --c-grid-major: rgb(85 173 231 / 0.075);
-  --c-todo-bg: #f5d547;
-  --c-todo-fg: #1d1a05;
-  --c-error: #ff8a7a;
-  --c-ok: #7fd6a0;
-  --c-scrim: rgb(9 18 26 / 0.84);
-  --c-plate: #f5f8fa;
-  --c-shadow: rgb(0 0 0 / 0.35);
+  --c-scrim: rgb(244 247 249 / 0.86);
+  --c-plate: #ffffff;
+  --c-shadow: rgb(16 24 35 / 0.12);
+  --c-glow: rgb(0 98 196 / 0.16);
 }
 
 @theme inline {
@@ -102,7 +111,8 @@
   --color-on-todo: var(--c-todo-fg);
 
   --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
-  --font-sans: var(--font-plex-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* due sole famiglie: Archivo (titoli e testo) e IBM Plex Mono (dati tecnici) */
+  --font-sans: var(--font-archivo), Arial, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
@@ -155,10 +165,15 @@
   }
 
   /* Griglia da disegno tecnico appena visibile, fissa e senza costi di repaint in scroll */
+  /* Altezza in lvh (schermo con la barra del browser nascosta): su telefono, quando la barra degli
+     indirizzi compare o scompare, lo sfondo NON cambia misura e la sua maschera non si sposta
+     (con inset: 0 la griglia «respirava» di qualche pixel durante lo scorrimento). */
   body::before {
     content: "";
     position: fixed;
-    inset: 0;
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100lvh;
     z-index: -1;
     pointer-events: none;
     background-image:
@@ -563,23 +578,23 @@
  */
 html[data-dark-header] header.fixed {
   color-scheme: dark;
-  --c-bg: #070d13;
-  --c-surface: #0f1a24;
-  --c-surface-2: #162431;
-  --c-line: #273949;
-  --c-line-strong: #5e778d;
-  --c-fg: #ebf0f4;
-  --c-muted: #99a9b8;
-  --c-primary: #55ade7;
-  --c-primary-ink: #55ade7;
+  --c-bg: #060b11;
+  --c-surface: #0b131c;
+  --c-surface-2: #111c28;
+  --c-line: #1e2c3a;
+  --c-line-strong: #5d768c;
+  --c-fg: #eaf0f5;
+  --c-muted: #9aabbb;
+  --c-primary: #5cb6f0;
+  --c-primary-ink: #6dc0f5;
   --c-secondary-ink: #a1adb7;
-  --c-accent: #3daef5;
-  --c-accent-hi: #6ac3fb;
-  --c-on-accent: #09121a;
-  --c-scrim: rgb(7 13 19 / 0.55);
-  --c-shadow: rgb(0 0 0 / 0.35);
+  --c-accent: #4cc2ff;
+  --c-accent-hi: #84d6ff;
+  --c-on-accent: #03111b;
+  --c-scrim: rgb(6 11 17 / 0.6);
+  --c-shadow: rgb(0 0 0 / 0.45);
   color: var(--c-fg);
-  border-bottom-color: rgb(169 185 199 / 0.14);
+  border-bottom-color: rgb(169 185 199 / 0.12);
 }
 
 /* --------------------------------------------------------------- motion */
@@ -701,10 +716,51 @@ html:has(dialog[open]:modal) {
   color: var(--c-fg);
 }
 
+/* Logo aziendale su targhetta bianca piena (Header, menu mobile, Footer) */
+.logo-targa {
+  display: inline-flex;
+  flex: none;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  background: var(--c-plate);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--c-line-strong) 45%, transparent),
+    0 8px 20px -12px var(--c-shadow);
+}
+.logo-targa img {
+  display: block;
+  width: auto;
+  height: 2.25rem;
+}
+@media (min-width: 64rem) {
+  .logo-targa img {
+    height: 2.5rem;
+  }
+}
+footer .logo-targa img {
+  height: 3.25rem;
+}
+
 /* Con una barra fissa in basso (configuratore, "La tua richiesta") o il banner dei cookie aperto il pulsante WhatsApp non compare */
 html[data-fixed-bar] [data-whatsapp-float],
 html[data-consent-open] [data-whatsapp-float] {
   display: none;
+}
+
+/* Banner dei cookie compatto: pulsanti bassi (44 px) e di pari peso; i dettagli aperti occupano tutta la riga */
+.consent-btn {
+  min-height: 2.75rem;
+  padding: 0.4rem 1.15rem;
+  font-size: 0.875rem;
+}
+.consent-details[open] {
+  flex-basis: 100%;
+}
+.consent-details summary::-webkit-details-marker {
+  display: none;
+}
+.consent-details summary {
+  list-style: none;
 }
 
 /* Scelta dei cookie già fatta (BOOT_SCRIPT): il banner scritto dal server non si vede nemmeno per un frame */
@@ -732,7 +788,7 @@ html[data-consent-done] [data-consent-banner] {
 html:lang(zh) {
   /* lettere latine e numeri dai font del sito, caratteri cinesi dai font di sistema */
   --font-display: var(--font-archivo), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
-  --font-sans: var(--font-plex-sans), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
+  --font-sans: var(--font-archivo), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), "PingFang SC", "Microsoft YaHei", ui-monospace, monospace;
 }
 :lang(zh) :is(em, i, .italic) {

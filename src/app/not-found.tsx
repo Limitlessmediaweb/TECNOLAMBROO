@@ -15,7 +15,7 @@ export const metadata: Metadata = {
  */
 export default function GlobalNotFound() {
   return (
-    <html lang="it" data-theme="light" className={fontVariables}>
+    <html lang="it" data-theme="dark" className={fontVariables}>
       <body>
         <main className="container-site grid min-h-[100dvh] content-center gap-6 py-20">
           <p className="annot text-accent">404</p>

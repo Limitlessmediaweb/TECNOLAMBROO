@@ -11,8 +11,8 @@ export const LOGO = {
 } as const;
 
 export const THEME = {
-  light: { bg: "#f5f8fa", surface: "#fbfdfd", surface2: "#e5ebf0", line: "#ced7de", lineStrong: "#6e8191", fg: "#171e2c", muted: "#495765", primary: LOGO.blue, accent: "#0066cc" },
-  dark: { bg: "#09121a", surface2: "#162431", line: "#273949", fg: "#ebf0f4", muted: "#99a9b8", primary: "#55ade7", accent: "#3daef5" },
+  light: { bg: "#f4f7f9", surface: "#fcfdfe", surface2: "#e6ecf1", line: "#ccd6de", lineStrong: "#6e8191", fg: "#101823", muted: "#475564", primary: LOGO.blue, accent: "#0062c4" },
+  dark: { bg: "#060b11", surface: "#0b131c", surface2: "#111c28", line: "#1e2c3a", fg: "#eaf0f5", muted: "#9aabbb", primary: "#5cb6f0", accent: "#4cc2ff", copper: "#f0a368" },
 } as const;
 
 /**

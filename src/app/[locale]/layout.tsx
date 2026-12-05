@@ -32,11 +32,9 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: THEME.light.bg },
-    { media: "(prefers-color-scheme: dark)", color: THEME.dark.bg },
-  ],
-  colorScheme: "light dark",
+  // tema scuro di base, qualunque sia l'impostazione del sistema (ThemeToggle aggiorna il meta se si passa al chiaro)
+  themeColor: THEME.dark.bg,
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -72,7 +70,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const highlightTodo = ENV.demo || process.env.NODE_ENV === "development";
 
   return (
-    <html lang={LOCALE_META[locale as Locale].hreflang} data-theme="light" data-demo={highlightTodo ? "true" : "false"} className={fontVariables} suppressHydrationWarning>
+    <html lang={LOCALE_META[locale as Locale].hreflang} data-theme="dark" data-demo={highlightTodo ? "true" : "false"} className={fontVariables} suppressHydrationWarning>
       <head>
         <InlineScript html={BOOT_SCRIPT} />
       </head>
