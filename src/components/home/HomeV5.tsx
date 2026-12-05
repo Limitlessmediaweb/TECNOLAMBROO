@@ -45,7 +45,7 @@ const ICONE_SETTORI = [Radar, SatelliteDish, FlaskConical, Factory];
  * così i telefoni, anche con schermo 3x o 4x, prendono sempre la versione in linea (640 px su ~290 px
  * di lato: oltre 2x) e non vanno a scaricare quella da 1200 px. Tablet e PC scelgono come prima.
  * decoding="sync": l'immagine è già in pagina, va disegnata insieme al testo e non un fotogramma dopo.
- * Chi non legge l'AVIF usa i WebP dell'<img>, come prima.
+ * Chi non legge l'AVIF usa i WebP del tag img, come prima.
  */
 function PosterHero({ alt }: { alt: string }) {
   return (

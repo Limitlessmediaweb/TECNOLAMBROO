@@ -44,11 +44,11 @@ export default async function OgImage({ params }: { params: Promise<{ locale: st
         <div style={{ position: "absolute", right: 60, top: 35, width: 560, height: 560, borderRadius: 280, border: "1px solid rgba(240,163,104,0.35)", display: "flex" }} />
         <div style={{ position: "absolute", right: 140, top: 115, width: 400, height: 400, borderRadius: 200, border: "1px solid rgba(132,214,255,0.22)", display: "flex" }} />
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- immagine generata sul server (satori) */}
-        <img src={pezzo} width={580} height={580} style={{ position: "absolute", right: 50, top: 25 }} />
+        <img alt="" src={pezzo} width={580} height={580} style={{ position: "absolute", right: 50, top: 25 }} />
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "56px 64px", width: 760, height: "100%" }}>
           <div style={{ display: "flex", backgroundColor: "#ffffff", borderRadius: 10, padding: "10px 16px", alignSelf: "flex-start" }}>
             {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- immagine generata sul server (satori) */}
-            <img src={logo} height={72} />
+            <img alt="" src={logo} height={72} />
           </div>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 68, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2 }}>
             <span>{t("title1")}</span>
