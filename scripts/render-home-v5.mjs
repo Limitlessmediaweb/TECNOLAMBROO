@@ -56,7 +56,8 @@ console.log("hero ok, traccia", traccia.length, "punti");
 // 2) pezzo del configuratore: il motore condiviso si crea quando le card entrano nello schermo
 await page.evaluate(() => document.querySelector("#prodotti-principali")?.scrollIntoView());
 await page.waitForFunction(() => Boolean(window.__tl3d), null, { timeout: 60000 });
-const scatta = (config, w, h) => page.evaluate(([c, w, h]) => window.__tl3d.scatta(c, { larghezza: w, altezza: h, vista: "iso", trasparente: true }), [config, w, h]);
+// stile «vetrina»: luce da studio scura e riflessi sul metallo, come il 3D delle card (la sezione ha il fondo scuro)
+const scatta = (config, w, h) => page.evaluate(([c, w, h]) => window.__tl3d.scatta(c, { larghezza: w, altezza: h, vista: "iso", trasparente: true, stile: "vetrina" }), [config, w, h]);
 await sharp(png(await scatta(CONFIG, 2100, 1500))).resize(1400, 1000).webp({ quality: 80, alphaQuality: 90 }).toFile(join(OUT, "config-pezzo.webp"));
 console.log("config ok");
 

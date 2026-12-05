@@ -135,8 +135,22 @@ function studioScuro(): THREE.Scene {
   const s = new THREE.Scene();
   const stanza = new THREE.Mesh(new THREE.BoxGeometry(24, 24, 24), new THREE.MeshBasicMaterial({ color: 0x2a323c, side: THREE.BackSide }));
   s.add(stanza);
-  const pannello = (w: number, h: number, pos: [number, number, number], colore: number, forza: number) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(colore).multiplyScalar(forza) }));
+  // sfumatura dall'alto (piena) al basso (quasi spenta): su una faccia piana di metallo si legge come un
+  // riflesso che degrada, non come una tinta uniforme (che sembrerebbe vernice)
+  const tela = document.createElement("canvas");
+  tela.width = 4;
+  tela.height = 64;
+  const g = tela.getContext("2d")!;
+  const grad = g.createLinearGradient(0, 0, 0, 64);
+  grad.addColorStop(0, "#ffffff");
+  grad.addColorStop(0.45, "#8f8f8f");
+  grad.addColorStop(1, "#1c1c1c");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 4, 64);
+  const sfumatura = new THREE.CanvasTexture(tela);
+  sfumatura.colorSpace = THREE.SRGBColorSpace;
+  const pannello = (w: number, h: number, pos: [number, number, number], colore: number, forza: number, sfumato = false) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(colore).multiplyScalar(forza), map: sfumato ? sfumatura : null }));
     m.position.set(...pos);
     m.lookAt(0, 0, 0);
     s.add(m);
@@ -147,8 +161,8 @@ function studioScuro(): THREE.Scene {
   pannello(2.4, 11, [11, 2, -2], 0xfff0da, 6); // striscia calda a destra
   pannello(12, 6, [3, 1.5, 11], 0xffffff, 2.4); // schiarita davanti
   // due cartoncini bassi (come nello studio dei render): sono quelli che le facce verticali riflettono
-  pannello(15, 10, [-7, -5.5, 11.5], 0xfff8ee, 2.3);
-  pannello(13, 9, [11.5, -5.5, -6], 0xfff8ee, 1.5);
+  pannello(15, 11, [-7, -5, 11.5], 0xfff8ee, 3.4, true);
+  pannello(13, 10, [11.5, -5, -6], 0xfff8ee, 2.3, true);
   pannello(22, 22, [0, -11.5, 0], 0x556070, 1); // piano: schiarisce le facce che guardano in basso
   return s;
 }
@@ -187,7 +201,9 @@ function creaMotore(cat: Catalogo) {
           studio.traverse((o) => {
             const mesh = o as THREE.Mesh;
             mesh.geometry?.dispose?.();
-            (mesh.material as THREE.Material | undefined)?.dispose?.();
+            const mat = mesh.material as (THREE.Material & { map?: THREE.Texture | null }) | undefined;
+            mat?.map?.dispose();
+            mat?.dispose?.();
           });
         });
     })());
@@ -241,6 +257,8 @@ function creaMotore(cat: Catalogo) {
   const giro = { angolo: 0, inizio: 0, ultimo: 0 };
   let trascina = false;
   let inVista = true;
+  /** vero mentre si scatta un'immagine ferma (miniature, immagini della home) */
+  let scatto = false;
   const VEL_GIRO = 0.2; // rad/s: un giro in mezzo minuto
   const fermo = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -405,7 +423,8 @@ function creaMotore(cat: Catalogo) {
       d = posizione.distanceTo(controls.target);
     } else {
       controls.target.copy(centro);
-      if (vetrina) d = distanzaGiro(centro, DIREZIONI[vista]);
+      // lo scatto di un'immagine ferma (scatta) inquadra il pezzo com'è, non il suo giro
+      if (vetrina && !scatto) d = distanzaGiro(centro, DIREZIONI[vista]);
       posizione = centro.clone().addScaledVector(DIREZIONI[vista], d);
     }
     controls.minDistance = d * 0.25;
@@ -680,36 +699,39 @@ function creaMotore(cat: Catalogo) {
      * Immagine PNG di una configurazione (miniature): stessa scena, sfondo trasparente.
      * Funziona anche senza visore attivo; se ce n'è uno, dopo lo scatto torna com'era.
      */
-    async scatta(config: Configurazione, opz: { larghezza: number; altezza: number; vista?: VistaVisore; quote?: boolean; trasparente?: boolean }): Promise<string> {
-      const chiaro = await ambienteDi("chiaro");
+    async scatta(config: Configurazione, opz: { larghezza: number; altezza: number; vista?: VistaVisore; quote?: boolean; trasparente?: boolean; stile?: Stile }): Promise<string> {
+      const stile = opz.stile ?? "chiaro";
+      const ambiente = await ambienteDi(stile);
       const prima = { titolare, stato };
       const finto: Titolare = { el: document.createElement("div") };
       if (titolare) stacca();
-      applicaStile("chiaro");
-      scene.environment = chiaro;
+      applicaStile(stile);
+      scene.environment = ambiente;
       titolare = finto;
-      const s: Stato = { config, quote: Boolean(opz.quote), vista: opz.vista ?? "iso" };
+      const s: Stato = { config, quote: Boolean(opz.quote), vista: opz.vista ?? "iso", stile };
       renderer.setPixelRatio(1);
       renderer.setSize(opz.larghezza, opz.altezza, false);
       camera.aspect = opz.larghezza / opz.altezza;
       camera.updateProjectionMatrix();
       componi(s);
       stato = s;
+      scatto = true;
       inquadra(s.vista, false);
+      scatto = false;
       cancelAnimationFrame(frame);
       frame = 0;
       if (sprites.length) {
         const k = (22 / opz.altezza) * 2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
         for (const e of sprites) e.sprite.scale.set(k * e.rapporto, k, 1);
       }
-      scene.background = opz.trasparente === false ? sfondo : null;
-      ombra.visible = opz.trasparente === false && s.vista === "iso";
+      scene.background = opz.trasparente === false && stile === "chiaro" ? sfondo : null;
+      ombra.visible = opz.trasparente === false && s.vista === "iso" && stile === "chiaro";
       controls.update();
       luce.position.copy(camera.position).add(new V3(0, raggio * 2, 0));
       sistemaEtichette(opz.larghezza, opz.altezza);
       renderer.render(scene, camera);
       const url = canvas.toDataURL("image/png");
-      scene.background = sfondo;
+      scene.background = stile === "chiaro" ? sfondo : null;
       titolare = null;
       stato = null;
       daAnnunciare = false;
