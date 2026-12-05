@@ -23,13 +23,18 @@ const fail = (msg) => {
 const ok = (msg) => console.log("  ✓", msg);
 const check = (cond, msg) => (cond ? ok(msg) : fail(msg));
 
-const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const browser = await chromium.launch({ args: process.env.GL_SOFTWARE === "1" ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] : ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const errors = [];
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 page.on("pageerror", (e) => errors.push(String(e)));
 
-const ready = () => page.waitForSelector('.p3d-stage[data-stage-state="ready"]', { timeout: 60000 });
+// il 3D parte al tocco (pulsante sul poster): se c'è lo si preme, poi si aspetta il modello
+const ready = async () => {
+  const avvio = await page.waitForSelector('[data-stage-start], .p3d-stage[data-stage-state="ready"]', { timeout: 60000 });
+  if (await avvio.getAttribute("data-stage-start") !== null) await avvio.click().catch(() => {});
+  return page.waitForSelector('.p3d-stage[data-stage-state="ready"]', { timeout: 60000 });
+};
 const triangles = async () => Number(await page.getAttribute(".p3d-stage", "data-triangles"));
 const step = () => page.getAttribute("[data-premium-configurator]", "data-step");
 const next = () => page.click("[data-next]");
@@ -117,6 +122,7 @@ console.log("Accessori e su richiesta");
   await page.click("[data-added] button");
   await page.click('[data-acc="cover"]', { force: true });
   await next();
+  await page.waitForSelector("[data-acc-code]", { timeout: 15000 }).catch(() => {});
   const covers = await page.$$eval("[data-acc-code]", (els) => els.map((e) => e.getAttribute("data-acc-code")));
   check(covers.join() === "TCF-320,TCF-140,TCF-100,TCF-48", `coperture a catalogo: ${covers.join(", ")}`);
   await page.click('[data-acc-code="TCF-100"]', { force: true });
