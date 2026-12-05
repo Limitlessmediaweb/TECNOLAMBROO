@@ -22,3 +22,28 @@ Perché A: il primo fotogramma è già completo (poster = LCP), il wow è il met
 ## Correzioni previste
 
 Scorrimento (hero che trema), configuratore (scroll a ogni passo, riepilogo), logo vero su targhetta bianca, sede legale separata, cartella `public/foto-nuove/`, banner cookie compatto, blocco numeri con contatori, SEO (Product, Open Graph nuova).
+
+## Com'è andata (05/12/2026, fine giornata)
+
+**Fatto e verificato**
+
+- Tema scuro di base, hero «Percorso del segnale» con poster = primo fotogramma, blocco numeri, pulsanti verso preventivo/configuratore in ogni sezione.
+- Logo vero (`public/brand/logo.png`) su targhetta bianca; banner cookie compatto in basso (stesse scelte, stessa logica).
+- Sede legale separata dalla sede operativa (pagina Azienda `#sedi`, footer, sezione preventivo).
+- Cartella `public/foto-nuove/`: le foto messe lì compaiono da sole in Azienda.
+- Configuratore: ogni Continua/Indietro porta all'inizio del passo (provato a 375/768/1440, anche dopo una delle ultime flange).
+- Scorrimento iPhone (WebKit): 0 salti su home, configuratore, azienda, contatti, /en. Testi a 360/390/430: niente che sfora.
+- Modulo preventivo fino alla pagina di conferma (invio intercettato) a 375/768/1440; 0 errori in console.
+
+**Prestazioni**
+
+- JS iniziale della home: da 184 a 166 KB gzip (obiettivo < 170).
+- Font: Archivo variabile da 72 a 50 KB; tolto il ripiego «Arial corretto» che pesava quasi metà del primo layout.
+- PC: Performance 100, LCP 0,7 s, CLS 0 (misure del mattino, PC a piena velocità).
+- Telefono (Lighthouse simulato, 4G lento, CPU 4×): Performance 86–89, LCP ≈ 3,5–3,9 s. **L'obiettivo LCP < 2,0 s non è raggiunto.**
+  Motivo: il simulatore conta come bloccanti tutti gli script che partono prima del primo fotogramma
+  (su localhost arrivano in pochi millisecondi) e moltiplica per 4 il primo layout. Con Next.js il solo
+  framework pesa 118 KB gzip. Le strade rimaste: ridurre il primo layout (meno elementi sopra la piega al primo
+  disegno) e misurare sull'anteprima Vercel (HTTP/2 e brotli, più vicina al vero).
+- Le misure del pomeriggio non valgono come standard: PC a batteria e Blender in rendering (indice PC ~850 invece di ~2500).
+  Confronto prima/dopo a condizioni uguali in `lighthouse/premium-confronto.json` (`scripts/lighthouse-confronto.mjs`).
