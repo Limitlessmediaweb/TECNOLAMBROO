@@ -81,7 +81,14 @@ const nextConfig: NextConfig = {
   // Cartella di build alternativa (NEXT_DIST_DIR), per avviare due server di sviluppo sulla stessa copia senza che si sovrascrivano.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   // Build in locale su PC con poca memoria: BUILD_CPUS=4 limita i processi che generano le pagine. Su Vercel non è impostata.
-  ...(process.env.BUILD_CPUS ? { experimental: { cpus: Number(process.env.BUILD_CPUS) } } : {}),
+  experimental: {
+    ...(process.env.BUILD_CPUS ? { cpus: Number(process.env.BUILD_CPUS) } : {}),
+    // CSS dentro la pagina (<style>) invece che in due file esterni: il primo fotogramma non aspetta altre
+    // richieste. Il CSS compare due volte nell'HTML (style + dati RSC): con la compressione Brotli di Vercel
+    // la seconda copia pesa poche centinaia di byte. Il 03/12/2026 era stato provato e tolto misurando in
+    // locale, dove `next start` comprime in gzip e la copia doppia pesa davvero. Si spegne con CSS_ESTERNO=1.
+    inlineCss: process.env.CSS_ESTERNO !== "1",
+  },
   poweredByHeader: false,
   env: { TL_DEMO: DEMO ? "true" : "false" },
   // Il catalogo (catalogo/catalogo.csv) si legge alla build; incluso anche nelle funzioni che rendono
@@ -168,7 +175,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // inlineCss provato il 03/12/2026 e tolto: il CSS finiva due volte nella pagina (style + dati RSC), FCP peggiore
   images: {
     formats: ["image/avif", "image/webp"],
     // 60: foto dell'hero A (più leggera su telefono); 75: tutte le altre (valore predefinito)

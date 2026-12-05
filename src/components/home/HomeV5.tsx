@@ -18,6 +18,7 @@ import { disegnoDi } from "@/3d/disegni-interni";
 import { urlMiniatura } from "@/3d/percorsi";
 import { FlangeCards3D, type CardFlangia } from "./FlangeCards3D";
 import { HeroPezzo } from "./HeroPezzo";
+import { POSTER_HERO_AVIF_640 } from "@/data/poster-hero";
 import { Rivela } from "./Rivela";
 import TRACCIA from "./hero-traccia.json";
 import "./home-v5.css";
@@ -47,6 +48,34 @@ const ICONE_SETTORI = [Radar, SatelliteDish, FlaskConical, Factory];
  * proiettato nella posa di partenza, scripts/render-home-v5.mjs → hero-traccia.json), con la stessa
  * accelerazione e gli stessi tempi di src/3d/hero.ts (VIAGGIO 6% → 60% del ciclo). Solo transform e opacity.
  */
+/**
+ * Poster dell'hero: è l'elemento più grande del primo schermo (LCP). La versione AVIF da 640 px è scritta
+ * dentro la pagina (data URI, src/data/poster-hero.ts): arriva con l'HTML e si disegna nel primo fotogramma,
+ * senza aspettare un'altra richiesta. «sizes» sotto i 40rem dichiara apposta uno spazio piccolo (10rem):
+ * così i telefoni, anche con schermo 3x o 4x, prendono sempre la versione in linea (640 px su ~290 px
+ * di lato: oltre 2x) e non vanno a scaricare quella da 1200 px. Tablet e PC scelgono come prima.
+ * decoding="sync": l'immagine è già in pagina, va disegnata insieme al testo e non un fotogramma dopo.
+ * Chi non legge l'AVIF usa i WebP dell'<img>, come prima.
+ */
+function PosterHero({ alt }: { alt: string }) {
+  return (
+    <picture className="hv-pezzo-poster">
+      <source type="image/avif" srcSet={`${POSTER_HERO_AVIF_640} 640w, /home/hero-pezzo-1200.avif 1200w`} sizes="(min-width: 64rem) 42vw, (min-width: 40rem) 22rem, 10rem" />
+      <img
+        src="/home/hero-pezzo-1200.webp"
+        srcSet="/home/hero-pezzo-640.webp 640w, /home/hero-pezzo-1200.webp 1200w"
+        sizes="(min-width: 64rem) 42vw, (min-width: 40rem) 22rem, 70vw"
+        alt={alt}
+        width={1200}
+        height={1200}
+        fetchPriority="high"
+        decoding="sync"
+        className="hv-pezzo-img"
+      />
+    </picture>
+  );
+}
+
 function cssImpulso(punti: [number, number][]): string {
   const N = 18;
   const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
@@ -203,7 +232,11 @@ export async function HomeV5() {
             </ul>
           </div>
           <div className="hv-hero-stage">
-            {configHero ? <HeroPezzo config={configHero} alt={t("hero.imgAlt")} /> : null}
+            {configHero ? (
+              <HeroPezzo config={configHero}>
+                <PosterHero alt={t("hero.imgAlt")} />
+              </HeroPezzo>
+            ) : null}
             <p className="hv-hero-tag" aria-hidden="true">
               <span />
               {t("hero.tag")}
