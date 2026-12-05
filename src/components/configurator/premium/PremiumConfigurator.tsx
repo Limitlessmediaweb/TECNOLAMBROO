@@ -191,6 +191,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   const uid = useId();
   const text = usePartText();
   const root = useRef<HTMLDivElement>(null);
+  const stepChanged = useRef(false);
   const router = useRouter();
 
   const [spec, setSpecState] = useState<PartSpec>(() => withCatalog({ ...defaultSpec("twistable", firstSize("twistable")), length: 300, finish: "bright" }).spec);
@@ -351,9 +352,55 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
     setStep(next);
     setReached((r) => Math.max(r, next));
     track("config_step", { step: steps[next] });
-    // su telefono il pannello dei passi torna in vista
-    if (window.matchMedia("(max-width: 1023px)").matches) root.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    if (next !== step) stepChanged.current = true;
   };
+  // A ogni «Continua» / «Indietro» (e ai clic sui passi in alto) la pagina va all'inizio del nuovo passo.
+  // Dopo il render (il nuovo passo ha già la sua altezza), tenendo conto della testata fissa e, su telefono,
+  // del 3D che resta fisso sotto la testata: il titolo del passo è sempre subito visibile.
+  useEffect(() => {
+    if (!stepChanged.current) return;
+    stepChanged.current = false;
+    const el = root.current;
+    const panel = el?.querySelector<HTMLElement>("[data-step-panel]");
+    if (!el || !panel) return;
+    // l'obiettivo si ricalcola a ogni fotogramma: se durante lo scorrimento la pagina cambia altezza
+    // (il nuovo passo è più corto, il riepilogo si aggiorna) l'arrivo resta giusto
+    const target = () => {
+      const header = document.querySelector<HTMLElement>("header.fixed")?.getBoundingClientRect().height ?? 68;
+      const phone = window.matchMedia("(max-width: 1023px)").matches;
+      const stageBox = el.querySelector<HTMLElement>(".p3d-stage");
+      const top = phone
+        ? panel.getBoundingClientRect().top + window.scrollY - (header + 4 + (stageBox?.offsetHeight ?? 0)) - 12
+        : el.getBoundingClientRect().top + window.scrollY - header - 16;
+      return Math.max(0, Math.min(Math.round(top), document.documentElement.scrollHeight - window.innerHeight));
+    };
+    let frame = 0;
+    let stopped = false;
+    const stop = () => {
+      stopped = true;
+      cancelAnimationFrame(frame);
+      for (const ev of ["wheel", "touchstart", "keydown"] as const) window.removeEventListener(ev, stop);
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.scrollTo({ top: target(), behavior: "instant" });
+    else {
+      const from = window.scrollY;
+      const t0 = performance.now();
+      const duration = Math.min(650, 280 + Math.abs(target() - from) * 0.3);
+      // chi tocca rotella, schermo o tastiera riprende subito il controllo
+      for (const ev of ["wheel", "touchstart", "keydown"] as const) window.addEventListener(ev, stop, { passive: true, once: true });
+      const tick = (now: number) => {
+        if (stopped) return;
+        const k = Math.min(1, (now - t0) / duration);
+        window.scrollTo({ top: Math.round(from + (target() - from) * (1 - (1 - k) ** 3)), behavior: "instant" });
+        if (k < 1) frame = requestAnimationFrame(tick);
+        else stop();
+      };
+      frame = requestAnimationFrame(tick);
+    }
+    // il titolo del passo prende il fuoco (senza spostare la pagina): tastiera e lettori di schermo ripartono da lì
+    panel.querySelector<HTMLElement>("[data-step-title]")?.focus({ preventScroll: true });
+    return stop;
+  }, [step]);
 
   /* ------------------------------------------------------------- 3D */
   const focus: ViewFocus = id === "flange1" ? "f1" : id === "flange2" ? "f2" : "all";
@@ -436,8 +483,9 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
     setFiles([]);
     setNotes("");
     setQty(1);
+    if (step !== 0) stepChanged.current = true;
+    else root.current?.scrollIntoView({ block: "start" });
     setStep(0);
-    root.current?.scrollIntoView({ block: "start" });
   };
   const copyLink = async () => {
     try {
@@ -934,9 +982,10 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
           </div>
         ) : (
           <div className="grid gap-2">
-            <button type="button" className="btn btn-primary w-full" onClick={async () => { if (await add()) router.push(requestPath); }} disabled={!allOk} data-continue-request>
+            {/* azione principale del configuratore: grande, piena, sempre l'ultima cosa del percorso */}
+            <button type="button" className="btn btn-primary min-h-14 w-full text-base shadow-[0_16px_36px_-18px_var(--c-accent)]" onClick={async () => { if (await add()) router.push(requestPath); }} disabled={!allOk} data-continue-request>
               {t("final.continue")}
-              <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
+              <ArrowRight aria-hidden="true" className="size-5" strokeWidth={2} />
             </button>
             <button type="button" className="btn btn-ghost w-full" onClick={add} disabled={!allOk} data-add-premium>
               <Plus aria-hidden="true" className="size-4" strokeWidth={1.75} />
@@ -1016,7 +1065,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   return (
     <div ref={root} className="scroll-mt-24" data-premium-configurator data-step={id} data-type={spec.type}>
       {/* ------------------------------------------------------------ 7 passi */}
-      <ol className="mb-6 flex gap-px overflow-x-auto border border-line bg-line [scrollbar-width:none]" aria-label={t("stepsLabel")}>
+      <ol className="flex gap-px overflow-x-auto rounded-t-[4px] border border-line bg-line [scrollbar-width:none]" aria-label={t("stepsLabel")}>
         {steps.map((s, i) => {
           const done = i < step && stepOk[s];
           const open = i <= reached;
@@ -1044,6 +1093,10 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
           );
         })}
       </ol>
+      {/* avanzamento: una riga che si allunga a ogni passo (solo transform) */}
+      <div className="mb-6 h-[3px] overflow-hidden rounded-b-[4px] bg-line" aria-hidden="true">
+        <div className="h-full origin-left bg-gradient-to-r from-copper to-accent transition-transform duration-500 ease-[var(--ease-out-quart)]" style={{ transform: `scaleX(${(step + 1) / steps.length})` }} data-step-progress />
+      </div>
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:items-start xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]">
         {/* ------------------------------------------------- 3D e riepilogo */}
@@ -1051,7 +1104,8 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
         <div className="grid min-w-0 gap-4 max-lg:contents lg:sticky lg:top-24">
           {/* 3D sempre acceso: modello generico, senza quote, per ogni prodotto e ogni flangia */}
           <Stage3D spec={stageSpec} labels={labels} focus={acc ? "all" : focus} code={code} accessory={accessory} api={stage} className="w-full max-lg:sticky max-lg:top-[4.25rem] max-lg:z-20 max-lg:h-[40svh] max-lg:min-h-56 max-lg:shadow-[0_10px_24px_var(--c-shadow)] lg:h-[min(62vh,40rem)]" />
-          <section aria-label={t("summary.title")} className="border border-line bg-surface p-4 max-lg:order-last sm:p-5">
+          <section aria-label={t("summary.title")} className={cn("relative rounded-[4px] border bg-surface p-4 max-lg:order-last sm:p-5", allOk && step === steps.length - 1 ? "border-accent/60" : "border-line")} data-summary-box>
+            <span aria-hidden="true" className="absolute -top-px left-0 h-0.5 w-14 bg-copper" />
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <h2 className="annot uppercase tracking-[0.14em] text-muted">{t("summary.title")}</h2>
@@ -1092,10 +1146,15 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
         </div>
 
         {/* ------------------------------------------------- passo corrente */}
-        <div className="grid min-w-0 scroll-mt-24 content-start gap-5 border border-line bg-surface p-5 sm:p-6" data-step-panel={id}>
+        <div className="grid min-w-0 scroll-mt-24 content-start gap-5 rounded-[4px] border border-line bg-surface p-5 sm:p-6" data-step-panel={id}>
           <header className="grid gap-2">
-            <p className="annot uppercase tracking-[0.16em] text-primary-ink">{t("stepOf", { n: step + 1, total: steps.length })}</p>
-            <h2 className="text-display-s font-bold">{question}</h2>
+            <p className="annot flex items-center gap-2 uppercase tracking-[0.16em] text-copper-ink">
+              <span aria-hidden="true" className="h-px w-6 bg-current" />
+              {t("stepOf", { n: step + 1, total: steps.length })}
+            </p>
+            <h2 className="text-display-s font-bold outline-none" tabIndex={-1} data-step-title>
+              {question}
+            </h2>
             <p className="text-sm text-muted">{t(`hint.${id}`)}</p>
           </header>
           <div className="grid min-w-0 gap-4">{body[id]}</div>
