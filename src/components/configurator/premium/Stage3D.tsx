@@ -8,6 +8,7 @@ import { useT } from "@/lib/client-i18n";
 import { fileSafe } from "@/lib/part";
 import { cn } from "@/lib/cn";
 import { NoFastWebGL, webglLento } from "@/lib/gpu";
+import { POSTER_CONFIG_AVIF_720 } from "@/data/poster-config";
 
 /**
  * Palco 3D del configuratore premium: modello procedurale GENERICO con riflessi da studio, ombra a terra,
@@ -118,8 +119,12 @@ export function Stage3D({
       {state === "idle" ? (
         <button type="button" onClick={() => setArmed(true)} className="absolute inset-0 grid place-items-center" data-stage-start>
           {spec.type === "twistable" ? (
-            // eslint-disable-next-line @next/next/no-img-element -- immagine ferma leggera, già usata dalla home
-            <img src="/home/config-pezzo.webp" alt="" width={1400} height={1000} decoding="async" className="pointer-events-none absolute inset-0 size-full object-contain p-6 opacity-90" />
+            // Immagine ferma: è l'elemento più grande del primo schermo (LCP). La versione AVIF da 720 px è in
+            // linea (data URI) e si disegna nel primo fotogramma; gli schermi densi da tablet/PC prendono il WebP da 1400.
+            <picture className="contents">
+              <source type="image/avif" srcSet={POSTER_CONFIG_AVIF_720} media="(max-width: 47.99rem), (max-resolution: 1.5dppx)" />
+              <img src="/home/config-pezzo.webp" alt="" width={1400} height={1000} decoding="sync" className="pointer-events-none absolute inset-0 size-full object-contain p-6 opacity-90" />
+            </picture>
           ) : null}
           <span className="relative inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-[color-mix(in_srgb,var(--c-surface)_88%,transparent)] px-4 text-sm font-medium backdrop-blur">
             <Rotate3d aria-hidden="true" className="size-4" strokeWidth={1.75} />

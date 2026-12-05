@@ -765,29 +765,46 @@ html:has(dialog[open]:modal) {
   }
 }
 
-/* Logo aziendale su targhetta bianca piena (Header, menu mobile, Footer) */
+/* Logo aziendale su targhetta bianca piena (Header, menu mobile, Footer).
+   Telefono: 140 px di logo (targhetta 150×53 in un header di 64 px; prima 116 px in 128×46). Se accanto non
+   c'è posto (schermi da 360 px, lingue con il pulsante più largo) la targhetta si stringe da sola invece di
+   spingere i pulsanti: larghezza massima + proporzioni fisse dell'immagine, quindi nessuno spostamento.
+   PC: 164 px (targhetta 176×61 in un header di 72 px; prima 141×50). */
 .logo-targa {
   display: inline-flex;
-  flex: none;
-  padding: 0.3rem 0.5rem;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0.25rem 0.3125rem;
   border-radius: 6px;
   background: var(--c-plate);
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--c-line-strong) 45%, transparent),
     0 8px 20px -12px var(--c-shadow);
 }
+.logo-targa picture {
+  display: block;
+  min-width: 0;
+}
 .logo-targa img {
   display: block;
-  width: auto;
-  height: 2.25rem;
+  width: 8.75rem;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 504 / 162;
 }
 @media (min-width: 64rem) {
+  .logo-targa {
+    padding: 0.3125rem 0.375rem;
+  }
   .logo-targa img {
-    height: 2.5rem;
+    width: 10.25rem;
   }
 }
+footer .logo-targa {
+  padding: 0.375rem 0.5rem;
+}
 footer .logo-targa img {
-  height: 3.25rem;
+  width: 12.5rem;
 }
 
 /* Con una barra fissa in basso (configuratore, "La tua richiesta") o il banner dei cookie aperto il pulsante WhatsApp non compare */
@@ -796,7 +813,63 @@ html[data-consent-open] [data-whatsapp-float] {
   display: none;
 }
 
-/* Banner dei cookie compatto: pulsanti bassi (44 px) e di pari peso; i dettagli aperti occupano tutta la riga */
+/* Banner dei cookie compatto (components/ui/CookieBanner.tsx). Non deve coprire titolo, testo e pulsanti
+   dell'hero: telefono e tablet in basso al centro (circa 110 px a 375 px), PC scheda nell'angolo in basso a
+   destra, sopra il pezzo dell'hero. Controllo: scripts/banner-hero.mjs. */
+.consent-banner {
+  position: fixed;
+  z-index: 70;
+  inset-inline: 0.5rem;
+  bottom: max(0.5rem, env(safe-area-inset-bottom));
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 0.375rem 0.75rem 0.5rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 0.5rem;
+  background: var(--c-surface);
+  box-shadow: 0 16px 40px var(--c-shadow);
+}
+.consent-text {
+  display: flow-root;
+  font-size: 0.78125rem;
+  line-height: 1.3;
+  color: var(--c-muted);
+}
+.consent-text p {
+  padding-top: 0.25rem;
+  text-wrap: wrap;
+}
+/* la X sta nell'angolo in alto a destra: area da 44 px, ma «occupa» solo le prime due righe di testo */
+.consent-close {
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.25rem -0.625rem -0.875rem 0.125rem;
+  border-radius: 50%;
+}
+.consent-close:hover {
+  background: var(--c-surface-2);
+}
+@media (min-width: 40rem) {
+  .consent-banner {
+    inset-inline: 1.5rem;
+    padding: 0.5rem 1rem 0.75rem;
+  }
+  .consent-text {
+    font-size: 0.8125rem;
+    line-height: 1.375;
+  }
+}
+@media (min-width: 64rem) {
+  .consent-banner {
+    inset-inline: auto 1.25rem;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    width: 23.5rem;
+    margin: 0;
+  }
+}
 .consent-btn {
   min-height: 2.75rem;
   padding: 0.4rem 1.15rem;

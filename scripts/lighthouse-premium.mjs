@@ -8,6 +8,11 @@
  *
  * Uscita: lighthouse/premium-<nome>.json e una tabella in console.
  * GPU=1 usa la scheda video vera (senza, Chromium headless disegna il WebGL in software).
+ * CPU_MULT regola il rallentamento della CPU del profilo telefono quando il PC è lento o occupato
+ * (indice Lighthouse sotto ~2500): un numero fisso (es. CPU_MULT=1.4) oppure CPU_MULT=auto, che fa una
+ * misura di taratura e usa 4 × indice / 2500 (minimo 1), come indica la documentazione di Lighthouse.
+ * Senza CPU_MULT resta il profilo standard (4×). Il PC (preset desktop) è già a 1× e non cambia.
+ * SOLO=telefono (o SOLO=pc) misura un solo modo.
  */
 import { chromium } from "playwright";
 import lighthouse from "lighthouse";
@@ -21,17 +26,30 @@ const pagine = (process.argv[4] ?? "/,/configuratore").split(",");
 const port = 9400 + Math.floor(Math.random() * 60);
 const gpu = process.env.GPU === "1" ? ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] : [];
 
+/** Profilo telefono standard con un rallentamento CPU diverso da 4× (per PC lenti: vedi CPU_MULT). */
+const telefonoCon = (cpu) => ({ extends: "lighthouse:default", settings: { throttling: { rttMs: 150, throughputKbps: 1638.4, requestLatencyMs: 562.5, downloadThroughputKbps: 1474.56, uploadThroughputKbps: 675, cpuSlowdownMultiplier: cpu } } });
+let cpuMult = 4;
+let indiceTaratura = null;
+
 const mediana = (v) => [...v].sort((a, b) => a - b)[Math.floor(v.length / 2)];
 const CAMPI = ["performance", "accessibility", "bestPractices", "seo", "lcp", "tbt", "cls", "fcp", "si", "inp", "jsKiB", "pesoKiB", "indicePC"];
 
 const browser = await chromium.launch({ args: [`--remote-debugging-port=${port}`, ...gpu] });
 const risultati = [];
 try {
+  if (process.env.CPU_MULT === "auto") {
+    // taratura: due misure brevi, si tiene l'indice più alto (il più vicino al PC senza disturbi)
+    const indici = [];
+    for (let i = 0; i < 2; i++) indici.push((await lighthouse(BASE + pagine[0], { port, output: [], logLevel: "error", onlyAudits: ["first-contentful-paint"] })).lhr.environment.benchmarkIndex);
+    indiceTaratura = Math.round(Math.max(...indici));
+    cpuMult = Math.max(1, Math.min(4, Math.round(((4 * indiceTaratura) / 2500) * 100) / 100));
+  } else if (process.env.CPU_MULT) cpuMult = Math.max(1, Number(process.env.CPU_MULT));
+  console.log(`Telefono: rallentamento CPU ${cpuMult}×${indiceTaratura ? ` (taratura: indice PC ${indiceTaratura}, riferimento 2500)` : cpuMult === 4 ? " (profilo standard)" : " (CPU_MULT)"}`);
   for (const pagina of pagine) {
-    for (const modo of ["telefono", "pc"]) {
+    for (const modo of ["telefono", "pc"].filter((m) => !process.env.SOLO || process.env.SOLO === m)) {
       const misure = [];
       for (let i = 0; i < N; i++) {
-        const r = await lighthouse(BASE + pagina, { port, output: ["html"], logLevel: "error" }, modo === "pc" ? desktopConfig : undefined);
+        const r = await lighthouse(BASE + pagina, { port, output: ["html"], logLevel: "error" }, modo === "pc" ? desktopConfig : cpuMult === 4 ? undefined : telefonoCon(cpuMult));
         const a = r.lhr.audits;
         const c = r.lhr.categories;
         const richieste = a["network-requests"]?.details?.items ?? [];
@@ -70,9 +88,10 @@ try {
   await browser.close();
 }
 mkdirSync("lighthouse", { recursive: true });
-writeFileSync(`lighthouse/premium-${nome}.json`, JSON.stringify({ base: BASE, quando: new Date().toISOString(), risultati }, null, 2));
-console.log("\n| Pagina | Modo | Perf | A11y | BP | SEO | LCP | TBT | CLS | JS |\n|---|---|---|---|---|---|---|---|---|---|");
+writeFileSync(`lighthouse/premium-${nome}.json`, JSON.stringify({ base: BASE, quando: new Date().toISOString(), cpuTelefono: cpuMult, indiceTaratura, risultati }, null, 2));
+console.log(`\nTelefono a CPU ${cpuMult}×${indiceTaratura ? ` (indice di taratura ${indiceTaratura})` : ""}`);
+console.log("| Pagina | Modo | Perf | A11y | BP | SEO | LCP | FCP | TBT | CLS | JS | Indice PC |\n|---|---|---|---|---|---|---|---|---|---|---|---|");
 for (const r of risultati) {
   const m = r.mediana;
-  console.log(`| ${r.pagina} | ${r.modo} | ${m.performance} | ${m.accessibility} | ${m.bestPractices} | ${m.seo} | ${(m.lcp / 1000).toFixed(2)} s | ${m.tbt} ms | ${m.cls} | ${m.jsKiB} KiB |`);
+  console.log(`| ${r.pagina} | ${r.modo} | ${m.performance} | ${m.accessibility} | ${m.bestPractices} | ${m.seo} | ${(m.lcp / 1000).toFixed(2)} s | ${(m.fcp / 1000).toFixed(2)} s | ${m.tbt} ms | ${m.cls} | ${m.jsKiB} KiB | ${m.indicePC} |`);
 }

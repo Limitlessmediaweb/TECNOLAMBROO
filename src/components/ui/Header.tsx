@@ -20,16 +20,31 @@ const PRIMARY: { href: StaticPathname; key: string }[] = [
   { href: "/contatti", key: "contact" },
 ];
 
+/** Larghezza a schermo del logo: header (telefono e PC) e, più grande, footer. Le stesse misure di globals.css (.logo-targa). */
+const LOGO_SIZES = { header: "(min-width: 64rem) 10.25rem, 8.75rem", footer: "12.5rem" } as const;
+
 /**
  * Logo aziendale vero (public/brand/logo.png, a colori) dentro una targhetta bianca piena: si legge
- * su qualsiasi fondo, scuro o chiaro. File ottimizzati: public/brand/logo-targa(.avif|.webp), 1x e 2x.
+ * su qualsiasi fondo, scuro o chiaro. File ottimizzati a 160, 320 e 480 px di larghezza
+ * (public/brand/logo-targa-*.avif|webp, rifatti da scripts/brand/logo-targa.mjs): il browser sceglie
+ * quello giusto per lo schermo, così sui telefoni a 3× il logo è nitido.
  */
-export function Wordmark({ className }: { className?: string }) {
+export function Wordmark({ className, where = "header" }: { className?: string; where?: keyof typeof LOGO_SIZES }) {
+  const set = (ext: "avif" | "webp") => [160, 320, 480].map((w) => `/brand/logo-targa-${w}.${ext} ${w}w`).join(", ");
   return (
     <span className={cn("logo-targa", className)}>
       <picture>
-        <source type="image/avif" srcSet="/brand/logo-targa.avif 1x, /brand/logo-targa-2x.avif 2x" />
-        <img src="/brand/logo-targa.webp" srcSet="/brand/logo-targa.webp 1x, /brand/logo-targa-2x.webp 2x" alt="Tecnolambro Microwave Components" width={162} height={52} decoding="async" />
+        <source type="image/avif" srcSet={set("avif")} sizes={LOGO_SIZES[where]} />
+        <img
+          src="/brand/logo-targa-320.webp"
+          srcSet={set("webp")}
+          sizes={LOGO_SIZES[where]}
+          alt="Tecnolambro Microwave Components"
+          width={504}
+          height={162}
+          decoding="async"
+          loading={where === "footer" ? "lazy" : undefined}
+        />
       </picture>
     </span>
   );
@@ -51,7 +66,7 @@ export async function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-scrim backdrop-blur-md transition-colors duration-300">
       <DarkHeaderSync />
       <div className="container-site flex h-16 items-center gap-2 sm:gap-4 lg:h-[4.5rem]">
-        <NextLink href={home} className="mr-auto inline-flex min-h-11 shrink-0 items-center rounded-sm">
+        <NextLink href={home} className="mr-auto inline-flex min-h-11 min-w-0 items-center rounded-sm">
           <Wordmark />
           <span className="sr-only">, {t("homeShort")}</span>
         </NextLink>

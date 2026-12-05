@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Configurazione } from "@/data/types";
 import type { ScenaHero } from "@/3d/hero";
 import { webglLento } from "@/lib/gpu";
@@ -10,12 +10,13 @@ const PERIODO_MS = 3600;
 
 /**
  * Il pezzo dell'hero. Subito il poster statico (è lui il primo disegno della pagina, entra con una
- * rotazione in solo transform) con l'impulso e gli anelli in CSS; poi, a pagina caricata e browser
+ * rotazione in solo transform; lo scrive il server e arriva qui come children, così l'immagine in linea
+ * non finisce nel JavaScript) con l'impulso e gli anelli in CSS; poi, a pagina caricata e browser
  * libero, la scena 3D nella STESSA posa (src/3d/hero.ts): le flange si serrano, l'impulso corre dentro la
  * guida a tempo con gli anelli, il pezzo segue mouse o inclinazione.
  * Resta il poster (versione leggera) senza scheda video vera, con «risparmio dati» e sui telefoni deboli.
  */
-export function HeroPezzo({ config, alt }: { config: Configurazione; alt: string }) {
+export function HeroPezzo({ config, children }: { config: Configurazione; children: ReactNode }) {
   const scena = useRef<HTMLDivElement>(null);
   const anelli = useRef<HTMLSpanElement>(null);
   const [pronto, setPronto] = useState(false);
@@ -78,20 +79,8 @@ export function HeroPezzo({ config, alt }: { config: Configurazione; alt: string
         <i />
         <i />
       </span>
-      <picture className="hv-pezzo-poster">
-        <source type="image/avif" srcSet="/home/hero-pezzo-640.avif 640w, /home/hero-pezzo-1200.avif 1200w" sizes="(min-width: 64rem) 42vw, (min-width: 40rem) 22rem, 70vw" />
-        <img
-          src="/home/hero-pezzo-1200.webp"
-          srcSet="/home/hero-pezzo-640.webp 640w, /home/hero-pezzo-1200.webp 1200w"
-          sizes="(min-width: 64rem) 42vw, (min-width: 40rem) 22rem, 70vw"
-          alt={alt}
-          width={1200}
-          height={1200}
-          fetchPriority="high"
-          decoding="async"
-          className="hv-pezzo-img"
-        />
-      </picture>
+      {/* il poster (<picture class="hv-pezzo-poster">) lo scrive il server: vedi PosterHero in HomeV5 */}
+      {children}
       {/* impulso in CSS sopra il poster (stesso percorso del 3D, generato da scripts/render-home-v5.mjs) */}
       <span className="hv-impulso" aria-hidden="true">
         <i />

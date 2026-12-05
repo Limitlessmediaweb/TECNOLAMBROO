@@ -29,6 +29,9 @@ export function ClickTracker() {
       else if (href.startsWith("https://wa.me/")) track("whatsapp_click", { source });
     };
     document.addEventListener("click", onClick, { capture: true });
+    // Pagina idratata: lo script in linea che fa partire il JavaScript dopo il primo fotogramma
+    // (scripts/script-dopo-primo-fotogramma.mjs) ripete i clic sui pulsanti arrivati prima di adesso.
+    (window as Window & { __tlPronta?: () => void }).__tlPronta?.();
     return () => document.removeEventListener("click", onClick, { capture: true });
   }, []);
   return null;
