@@ -27,7 +27,7 @@ export async function Footer() {
     <footer data-area="footer" className="border-t border-line bg-surface pb-[max(5.5rem,env(safe-area-inset-bottom))] pt-14 lg:pb-[max(2rem,env(safe-area-inset-bottom))]">
       <div className="container-site grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Wordmark />
+          <Wordmark where="footer" />
           <p className="mt-5 max-w-[34ch] text-sm text-muted">{t("tagline")}</p>
           <IsoBadges href={await localizedHref({ pathname: "/azienda", hash: "qualita" })} className="mt-4" />
         </div>
