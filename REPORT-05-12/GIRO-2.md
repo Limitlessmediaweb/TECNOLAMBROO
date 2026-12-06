@@ -40,6 +40,19 @@ Il PC era occupato per tutta la sessione (indice Lighthouse 600–1250; sotto ~1
 
 Lettura: LCP sotto 2,0 s su entrambe le pagine in tutte e due le misure. Performance ≥ 90 da telefono raggiunta nel profilo tarato (98 e 96), **non confermata nel profilo standard** perché il PC era occupato: va rimisurata a PC libero. Home da PC 95 (obiettivo 98) per lo stesso motivo: il tempo di blocco dipende dalla CPU. Accessibilità e Best Practices 100; SEO 69 perché l'anteprima Vercel è «noindex».
 
+**Rimisura del 06/12/2026 a PC scarico (profilo standard, CPU 4×, 3 giri, mediana)**
+
+CPU all'11% a riposo, PC a corrente, ma l'indice Lighthouse è rimasto 1250–1330 (piano energetico «Bilanciato»): sotto la soglia di ~1500, quindi i valori da telefono restano pessimistici.
+
+| Pagina | Modo | Performance | LCP | TBT | CLS | Indice PC |
+|---|---|---|---|---|---|---|
+| / | telefono | 84 (78, 84, 84) | 1,68 s | 596 ms | 0 | 1256 |
+| /configuratore | telefono | 88 (88, 89, 84) | 1,60 s | 437 ms | 0 | 1324 |
+| / | PC | 100 (100, 100, 100) | 0,44 s | 40 ms | 0 | 1299 |
+| /configuratore | PC | 100 (100, 100, 100) | 0,44 s | 19 ms | 0,028 | 1313 |
+
+Lettura: PC ≥ 98 raggiunto (100 su entrambe le pagine). LCP da telefono sotto 2,0 s raggiunto. Performance da telefono 84 e 88 nel profilo standard: **sotto 90**, con un PC che misura a metà della velocità di riferimento; il profilo tarato dà 98 e 96.
+
 ## Titoli: prima → dopo (italiano; en/de/es/zh allineati)
 
 | Dove | Prima | Dopo |
