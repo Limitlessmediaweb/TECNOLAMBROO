@@ -77,3 +77,22 @@ Lettura:
 - Il profilo standard a PC davvero libero (indice ≈ 2500) resta da fare.
 
 Misure: `lighthouse/premium-finale-standard.json`, `lighthouse/premium-finale-tarato.json`.
+
+## Rimisura del 06/12/2026 a PC libero (commit e4d0183, profilo standard)
+
+PC senza render né altri lavori (CPU al 2–19%), alimentato a corrente. Build di produzione locale, 3 giri, mediana.
+L'indice Lighthouse del PC resta però a circa 1300 anche da libero: Windows è in modalità "Bilanciato" e la CPU
+gira a circa 1,5 GHz su 2,4. Quindi il profilo standard (CPU 4×) è ancora più severo del dovuto, circa il doppio.
+
+| Pagina | Modo | Performance | LCP | FCP | TBT | CLS | Indice PC |
+|---|---|---|---|---|---|---|---|
+| Home | telefono, standard 4× | 90 (71 / 90 / 91) | 2,43 s | 1,98 s | 295 ms | 0 | 1282 |
+| Home | PC | 100 | 0,55 s | 0,47 s | 36 ms | 0 | 1312 |
+| Configuratore | telefono, standard 4× | 88 (81 / 91 / 88) | 1,97 s | 1,82 s | 408 ms | 0 | 1292 |
+| Configuratore | PC | 100 | 0,47 s | 0,43 s | 15 ms | 0,028 | 1283 |
+
+Accessibilità, Best Practices e SEO: 100 in tutti i giri. JS trasferito: 290 KiB telefono, 340 KiB PC.
+
+Lettura: PC a posto (100). Telefono in profilo standard: home 90, configuratore 88 con un PC che vale la metà del
+riferimento; con il profilo tarato sullo stesso PC erano 96 e 98. Restano sopra obiettivo, in locale, l'LCP della
+home (2,43 s contro 2,0 s; 1,69 s sull'anteprima Vercel nel giro 2) e il TBT nel profilo standard (295–408 ms contro 150 ms).
