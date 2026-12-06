@@ -53,6 +53,8 @@ CPU all'11% a riposo, PC a corrente, ma l'indice Lighthouse è rimasto 1250–13
 
 Lettura: PC ≥ 98 raggiunto (100 su entrambe le pagine). LCP da telefono sotto 2,0 s raggiunto. Performance da telefono 84 e 88 nel profilo standard: **sotto 90**, con un PC che misura a metà della velocità di riferimento; il profilo tarato dà 98 e 96.
 
+Seconda prova lo stesso giorno con la modalità di alimentazione di Windows su «Prestazioni migliori» (il piano «Prestazioni elevate» su questo PC non esiste): l'indice non è salito (860–1300) e i giri sono stati più irregolari. Mediane: home telefono 82 (67, 84, 82), configuratore telefono 81 (81, 85, 70), home PC 97 (91, 97, 99), configuratore PC 100. La modalità è stata rimessa com'era. Su questo PC il profilo standard da telefono non arriva a una misura valida: serve un altro PC o PageSpeed Insights sul dominio pubblico.
+
 ## Titoli: prima → dopo (italiano; en/de/es/zh allineati)
 
 | Dove | Prima | Dopo |
