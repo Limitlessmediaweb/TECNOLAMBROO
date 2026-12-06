@@ -40,6 +40,7 @@ La propagazione richiede da pochi minuti a qualche ora. Vercel emette il certifi
 | `NEXT_PUBLIC_SITE_URL` | `https://tecnolambro.it` |
 | `NEXT_PUBLIC_DEMO` | `false` |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | `true` |
+| `NEXT_PUBLIC_NEW_LOCALES_NOINDEX` | `false` (deciso il 06/12/2026: al lancio si indicizzano tutte le lingue; con `true` ES, DE e ZH restano noindex e fuori dalla sitemap) |
 | `CANONICAL_REDIRECT` | `true` |
 | `REDIRECT_HOSTS` | `www.tecnolambro.it,tecnolambro.com,www.tecnolambro.com,tecnolambroooo.vercel.app` |
 | `QUOTE_TO_EMAIL` | `info@tecnolambro.it` |
@@ -47,6 +48,7 @@ La propagazione richiede da pochi minuti a qualche ora. Vercel emette il certifi
 | `QUOTE_BCC_EMAIL` | facoltativa |
 | `RESEND_API_KEY` **oppure** `SMTP_PASS` | chiave Resend o password della casella Aruba |
 | `BLOB_READ_WRITE_TOKEN` | da Vercel → Storage → Blob |
+| `CRON_SECRET` | stringa lunga a caso (protegge la pulizia automatica degli allegati) |
 
 Dopo aver cambiato le variabili: **Deployments → Redeploy**.
 
@@ -62,3 +64,17 @@ Dopo aver cambiato le variabili: **Deployments → Redeploy**.
 - [ ] **Scheda Google Business** di Tecnolambro: aggiorna il sito con `https://tecnolambro.it` e controlla gli orari (lun–ven 8:00–12:00 e 13:30–17:30)
 - [ ] Vercel → Analytics → Enable
 - [ ] Testi legali rivisti da un legale; traduzioni riviste da madrelingua (se le lingue nuove vanno online)
+
+## Stato al 06/12/2026 e ordine dei passi
+
+- Il sito premium è in produzione su `https://tecnolambroooo.vercel.app` (ramo `main`), ancora **non indicizzabile**.
+- Su Vercel (Production) ci sono solo `NEXT_PUBLIC_DEMO` e `NEXT_PUBLIC_NEW_LOCALES_NOINDEX`: mancano tutte le
+  altre del punto 4, comprese quelle dell'invio preventivi (senza, il modulo mostra un errore e non invia).
+- DNS oggi: `tecnolambro.it` e `www` → Aruba `31.11.36.13` (record A entrambi), posta su `mx.tecnolambro.it`.
+- Verificato in locale con le variabili del punto 4: robots.txt aperto con sitemap, tutte le pagine `index, follow`
+  nelle 5 lingue, canonical e hreflang sul dominio, sitemap con 1515 indirizzi (303 per lingua), redirect 308 da
+  `www`, `tecnolambro.com` e `tecnolambroooo.vercel.app`.
+
+Ordine consigliato: 1) variabili del punto 4 **tranne** `CANONICAL_REDIRECT` → Redeploy → prova di invio preventivo
+su vercel.app; 2) dominio su Vercel (punto 1) e DNS su Aruba (punto 2); 3) quando `https://tecnolambro.it` risponde,
+`CANONICAL_REDIRECT=true` → Redeploy; 4) checklist del punto 5, Search Console e sitemap.
