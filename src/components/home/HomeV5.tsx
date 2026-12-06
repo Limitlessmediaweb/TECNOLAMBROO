@@ -21,6 +21,7 @@ import { fotoFlangia, fotoProdotto, inquadraturaFoto } from "@/lib/foto-prodotti
 import { FlangeCards3D, type CardFlangia } from "./FlangeCards3D";
 import { HeroPezzo } from "./HeroPezzo";
 import { POSTER_HERO_AVIF_640 } from "@/data/poster-hero";
+import { FONT_HERO_BASE64 } from "@/data/font-hero";
 import { Rivela } from "./Rivela";
 import TRACCIA from "./hero-traccia.json";
 import "./home-v5.css";
@@ -188,6 +189,15 @@ export async function HomeV5() {
         <InlineScript html={'document.documentElement.dataset.darkHeader="on"'} />
         {/* percorso dell'impulso sul poster: stessi punti del 3D (hero-traccia.json) */}
         <style dangerouslySetInnerHTML={{ __html: cssImpulso(TRACCIA as [number, number][]) }} />
+        {/* Carattere del titolo dentro l'HTML (8 KB) e registrato da uno script in linea PRIMA del primo disegno:
+            passato come dati binari il browser lo ha pronto subito, quindi il titolo non cambia mai gli a capo a
+            pagina aperta e l'hero non si sposta. Prima era un file a parte: quando arrivava tardi il titolo andava
+            a capo in modo diverso e l'hero si spostava (CLS 0,15, PageSpeed del 06/12/2026). Un @font-face con
+            data: non basta: viene attivato un attimo dopo il primo disegno. Senza JavaScript il titolo usa
+            l'Archivo variabile (stesso disegno). */}
+        <InlineScript
+          html={`try{var b=atob("${FONT_HERO_BASE64}"),a=new Uint8Array(b.length),i=0;for(;i<b.length;i++)a[i]=b.charCodeAt(i);document.fonts.add(new FontFace("TL Hero",a,{weight:"800",style:"normal"}))}catch(e){}`}
+        />
         <div className="hv-hero-in">
           <div className="hv-hero-copy">
             <p className="hv-eyebrow">{t("hero.eyebrow")}</p>

@@ -20,20 +20,14 @@ export const archivo = localFont({
   // costava quasi metà del primo layout a freddo (misurato il 05/12/2026 con scripts/prova-freddo.mjs).
   // Arial semplice è largo quasi uguale (differenza 2,8%): lo scambio non sposta i blocchi (CLS verificato).
   adjustFontFallback: false,
-  // niente preload: sopra la piega della home il titolo usa il font statico qui sotto (8 KB invece di 72)
+  // niente preload: sopra la piega della home il titolo usa il font statico scritto nell'HTML (8 KB invece di 50)
   preload: false,
 });
 
-/**
- * Titolo dell'hero: Archivo statico 800 largo (istanza del variabile a wght 800 / wdth 116), solo latino,
- * 6,6 KB, con preload. Creato con fontTools da archivo-var-latin.woff2 (varLib.instancer + subset).
+/*
+ * Il carattere del titolo dell'hero (Archivo statico 800 largo, src/app/fonts/archivo-800-hero.woff2) non passa
+ * più da next/font: dal 06/12/2026 è scritto dentro l'HTML della home (src/data/font-hero.ts, HomeV5.tsx).
  */
-export const archivoHero = localFont({
-  src: [{ path: "./fonts/archivo-800-hero.woff2", weight: "800", style: "normal" }],
-  variable: "--font-hero",
-  display: "swap",
-  adjustFontFallback: "Arial",
-});
 
 /** IBM Plex Mono 400 e 500 (dati tecnici, numeri tabulari). */
 export const plexMono = localFont({
@@ -48,4 +42,4 @@ export const plexMono = localFont({
   adjustFontFallback: false,
 });
 
-export const fontVariables = `${archivo.variable} ${archivoHero.variable} ${plexMono.variable}`;
+export const fontVariables = `${archivo.variable} ${plexMono.variable}`;
