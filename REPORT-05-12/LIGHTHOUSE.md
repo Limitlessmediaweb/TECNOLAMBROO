@@ -96,3 +96,26 @@ Accessibilità, Best Practices e SEO: 100 in tutti i giri. JS trasferito: 290 Ki
 Lettura: PC a posto (100). Telefono in profilo standard: home 90, configuratore 88 con un PC che vale la metà del
 riferimento; con il profilo tarato sullo stesso PC erano 96 e 98. Restano sopra obiettivo, in locale, l'LCP della
 home (2,43 s contro 2,0 s; 1,69 s sull'anteprima Vercel nel giro 2) e il TBT nel profilo standard (295–408 ms contro 150 ms).
+
+## Misura con PageSpeed Insights sull'anteprima Vercel (06/12/2026, ore 10:35)
+
+Server di Google (Lighthouse 13.6, Moto G Power emulato, 4G lenta), 3 analisi per pagina dalla pagina web
+pagespeed.web.dev, mediana. Indirizzo: anteprima del ramo `tecno-premium-05-12`.
+
+| Pagina | Modo | Performance | LCP | FCP | TBT | CLS |
+|---|---|---|---|---|---|---|
+| Home | telefono | 100 (100 / 100 / 100) | 1,5 s (1,1 / 1,5 / 1,5) | 1,1 s | 10 ms | 0,001 |
+| Home | PC | 100 (93 / 100 / 100) | 0,4 s | 0,3 s | 10 ms | 0,001 (0,156 / 0,001 / 0,001) |
+| Configuratore | telefono | 99 (100 / 99 / 99) | 1,5 s | 1,1 s | 120 ms (10 / 120 / 120) | 0 |
+| Configuratore | PC | 100 (100 / 100 / 100) | 0,4 s | 0,3 s | 0 ms | 0,028 |
+
+Accessibilità e Best Practices: 100 in tutte le analisi. SEO: 69 sull'anteprima, 100 in locale: sull'anteprima
+la pagina non è indicizzabile (com'è giusto per un'anteprima), da ricontrollare sul dominio vero dopo la pubblicazione.
+
+Note:
+- Obiettivi raggiunti su entrambe le pagine: telefono ≥ 90, PC ≥ 98, LCP < 2,0 s, CLS < 0,05, TBT < 150 ms.
+- Un giro su tre della home da PC ha dato CLS 0,156 (Performance 93); gli altri due 0,001. In locale non è mai
+  comparso (CLS 0 in tutti i giri). Da tenere d'occhio: è uno spostamento saltuario, non sistematico.
+- Il secondo e il terzo giro del configuratore hanno valori identici: il terzo potrebbe essere una risposta
+  in cache di PageSpeed.
+- L'API di PageSpeed senza chiave aveva la quota giornaliera esaurita (errore 429): usata la pagina web.
