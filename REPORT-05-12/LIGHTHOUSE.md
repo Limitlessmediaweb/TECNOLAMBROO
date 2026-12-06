@@ -119,3 +119,34 @@ Note:
 - Il secondo e il terzo giro del configuratore hanno valori identici: il terzo potrebbe essere una risposta
   in cache di PageSpeed.
 - L'API di PageSpeed senza chiave aveva la quota giornaliera esaurita (errore 429): usata la pagina web.
+
+## Spostamento saltuario dell'hero: causa e correzione (06/12/2026, commit eac7a35)
+
+Causa: il carattere del titolo (Archivo 800 largo) era un file a parte. Quando arrivava dopo il primo disegno,
+il titolo veniva prima scritto con il carattere di riserva, che in italiano da PC occupa una riga in più; all'arrivo
+del carattere vero il titolo tornava su meno righe e tutto il blocco dell'hero si spostava di 60–85 px.
+Riprodotto ritardando ad arte il file: CLS 0,144 a 1350 px (PageSpeed aveva visto 0,156). Stesso difetto in
+spagnolo a 768 px.
+
+Correzione: il carattere (8 KB) viaggia dentro l'HTML della home ed è registrato da uno script in linea come dati
+binari, quindi è pronto prima del primo disegno (verificato in Chromium e WebKit). Un @font-face con `data:` non
+bastava: veniva attivato un attimo dopo il primo disegno. Una richiesta in meno; senza JavaScript il titolo usa
+l'Archivo variabile, stesso disegno.
+
+Verifica (tutti i file dei caratteri ritardati di 2 s, 5 lingue × 6 larghezze da 360 a 1920 px):
+- locale: titolo fermo ovunque, CLS peggiore 0,029 (banner cookie in spagnolo a 360 px);
+- anteprima Vercel: titolo fermo ovunque, CLS peggiore 0,016 (spagnolo a 1350 px, etichette che cambiano carattere).
+Restano piccoli spostamenti solo in spagnolo (0,006–0,016) quando gli altri due caratteri arrivano tardi: sotto
+l'obiettivo di 0,05, non toccati.
+
+### Prima misura standard valida in locale (indice PC 2700–2800, build con la correzione)
+
+| Pagina | Modo | Performance | LCP | FCP | TBT | CLS | Indice PC |
+|---|---|---|---|---|---|---|---|
+| Home | telefono, standard 4× | 96 | 2,28 s | 1,83 s | 63 ms | 0 | 2811 |
+| Home | PC | 100 | 0,54 s | 0,47 s | 0 ms | 0 | 2696 |
+| Configuratore | telefono, standard 4× | 97 | 1,97 s | 1,82 s | 142 ms | 0 | 2727 |
+| Configuratore | PC | 100 | 0,42 s | 0,42 s | 0 ms | 0,028 | 2758 |
+
+Accessibilità, Best Practices e SEO: 100. Unico valore sopra obiettivo in locale: LCP della home da telefono,
+2,28 s contro 2,0 s (1,5 s con PageSpeed sull'anteprima, misurato prima della correzione).
