@@ -48,3 +48,32 @@ Il simulatore di Lighthouse però conta come «bloccanti» tutti gli script eseg
 (in locale arrivano in pochi millisecondi) e moltiplica per 4 il primo calcolo di stile e layout.
 Con Next.js il solo framework pesa 118 KB gzip. Per scendere sotto 2 s servono: meno lavoro di layout al primo
 disegno e una misura sull'anteprima Vercel (HTTP/2 + brotli), più vicina al caso reale.
+
+## Rimisura del 06/12/2026, ore 01:45 (commit e4d0183, dopo il giro 2)
+
+Build di produzione in locale con il passo «JavaScript dopo il primo fotogramma», PC collegato alla corrente,
+3 giri, mediana. Il PC non era del tutto libero (un server di sviluppo di un'altra sessione occupava circa 3 core):
+indice PC ≈ 1300 invece di ≈ 2500, quindi il profilo standard da telefono **non è ancora una misura valida**.
+Il profilo tarato usa il rallentamento CPU 4 × indice / 2500 = 2,09×, come indica la documentazione di Lighthouse.
+
+| Pagina | Modo | Profilo | Performance | LCP | TBT | CLS | A11y / BP / SEO |
+|---|---|---|---|---|---|---|---|
+| Home | telefono | tarato (2,09×) | 96 | 2,42 s | 96 ms | 0 | 100 / 100 / 100 |
+| Home | telefono | standard (4×), non valido | 82 | 2,43 s | 562 ms | 0 | 100 / 100 / 100 |
+| Home | PC | desktop | 100 | 0,55 s | 10 ms | 0 | 100 / 100 / 100 |
+| Configuratore | telefono | tarato (2,09×) | 98 | 1,97 s | 95 ms | 0 | 100 / 100 / 100 |
+| Configuratore | telefono | standard (4×), non valido | 87 | 1,97 s | 472 ms | 0 | 100 / 100 / 100 |
+| Configuratore | PC | desktop | 100 | 0,47 s | 14 ms | 0,028 | 100 / 100 / 100 |
+
+Lettura:
+
+- PC: 100 su entrambe le pagine, LCP 0,47–0,55 s (obiettivo ≥ 98: raggiunto).
+- Telefono, profilo tarato: 96 e 98 (obiettivo ≥ 90: raggiunto in questo profilo), TBT sotto 150 ms, CLS 0.
+- LCP da telefono: configuratore 1,97 s (sotto 2,0 s per poco); **home 2,42 s in locale, sopra l'obiettivo**.
+  Sull'anteprima Vercel il giro 2 aveva misurato 1,69 s (vedi GIRO-2.md): la differenza è il server
+  (locale HTTP/1.1 senza brotli contro Vercel HTTP/2 + brotli). L'LCP simulato non dipende dalla CPU del PC:
+  2,42–2,44 s in tutti i sei giri.
+- Rispetto alla mattina del 05/12 (LCP 3,5–3,9 s da telefono) il primo fotogramma è sceso di oltre un secondo.
+- Il profilo standard a PC davvero libero (indice ≈ 2500) resta da fare.
+
+Misure: `lighthouse/premium-finale-standard.json`, `lighthouse/premium-finale-tarato.json`.
