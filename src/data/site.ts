@@ -47,7 +47,7 @@ export const COMPANY = {
   whatsappDisplay: MOBILE,
   /** WhatsApp sul cellulare */
   whatsapp: MOBILE.replace(/\D/g, ""),
-  /** Officina aperta dalle 8 (l'ufficio dalle 9) */
+  /** Reparto produttivo aperto dalle 8 (l'ufficio dalle 9). Nei testi: «Reparto produttivo aperto dalle 8» (07/12/2026) */
   workshopOpens: "08:00",
   /**
    * Orari dell'ufficio (lunedì-venerdì 9:00-12:00 e 13:30-17:30, sabato e domenica chiuso).

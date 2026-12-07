@@ -130,7 +130,7 @@
     "pauseMotion": "暂停动画",
     "playMotion": "播放动画",
     "hoursTitle": "营业时间",
-    "hoursWeek": "%officeDays%：办公室 %officeHours%，车间 %workshopOpens% 起",
+    "hoursWeek": "%officeDays%：办公室 %officeHours%，生产部门 %workshopOpens% 起开放",
     "hoursWeekend": "%closedDays%：休息",
     "missing": "缺少：{what}",
     "whatsappLabel": "通过 WhatsApp 联系我们",
@@ -172,7 +172,7 @@
       "twistable": {
         "name": "可扭转软波导",
         "short": "可弯曲、可扭转：连接未对准或有旋转的法兰。WR-22 至 WR-284。",
-        "description": "Tecnolambro 自产的黄铜可扭转软波导。可在E面和H面弯曲，并可绕自身轴线扭转：在法兰未对准或有旋转时连接无线电设备与天线，并吸收振动和热膨胀。",
+        "description": "Tecnolambro 自产的镀银 Copper Alloy 可扭转软波导。可在E面和H面弯曲，并可绕自身轴线扭转：在法兰未对准或有旋转时连接无线电设备与天线，并吸收振动和热膨胀。",
         "applications": [
           "微波接力中的设备与天线连接",
           "存在振动的安装场合",
@@ -192,10 +192,10 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "本体为 OT 80 UNI 4897 黄铜",
+          "本体为 Copper Alloy",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "[DA COMPLETARE – foto/scheda: guarnizioni e rivestimento esterno: ci sono? di che materiale?]",
-          "表面处理：光亮处理、喷漆、热处理和电镀处理"
+          "表面处理：镀银"
         ]
       },
       "seamless": {
@@ -222,7 +222,7 @@
         "materials": [
           "[DA COMPLETARE – foto/scheda: materiale del corpo e della guaina della seamless]",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "表面处理：光亮处理、喷漆、热处理和电镀处理"
+          "表面处理：光亮处理、镀银、镀锡、喷漆（颜色按需定制）"
         ]
       },
       "bends": {
@@ -250,9 +250,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "本体为 Copper Alloy 或铝",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "表面处理：光亮处理、喷漆、热处理和电镀处理"
+          "表面处理：光亮处理（仅 Copper Alloy）、镀银、镀锡、Surtec 650（仅铝）、喷漆（颜色按需定制）"
         ]
       },
       "pending": {
@@ -287,9 +287,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "本体为 Copper Alloy 或铝",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "表面处理：光亮处理、喷漆、热处理和电镀处理"
+          "表面处理：光亮处理（仅 Copper Alloy）、镀银、镀锡、Surtec 650（仅铝）、喷漆（颜色按需定制）"
         ]
       },
       "offsets": {
@@ -316,9 +316,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "本体为 Copper Alloy 或铝",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "表面处理：光亮处理、喷漆、热处理和电镀处理"
+          "表面处理：光亮处理（仅 Copper Alloy）、镀银、镀锡、Surtec 650（仅铝）、喷漆（颜色按需定制）"
         ]
       },
       "straight": {
@@ -544,7 +544,7 @@
       },
       "materials": {
         "q": "使用哪些材料和表面处理？",
-        "a": "我们的软波导采用 OT 80 UNI 4897 黄铜。表面处理及工艺：光亮处理、喷漆、热处理和电镀处理。"
+        "a": "软波导采用 Copper Alloy；硬波导、弯波导、扭波导、偏置波导和过渡采用 Copper Alloy 或铝。先选材料，再选表面处理：光亮处理（仅 Copper Alloy）、镀银、镀锡、Surtec 650（仅铝）和喷漆（颜色按需定制）。可扭软波导仅提供镀银。"
       },
       "testing": {
         "q": "部件经过检测吗？",
@@ -568,7 +568,7 @@
       },
       "hours": {
         "q": "办公时间是？",
-        "a": "办公室：%officeDays%，%officeHours%（欧洲中部时间）。车间 %workshopOpens% 起。%closedDays%休息。非办公时间也可通过网站提交询价。"
+        "a": "办公室：%officeDays%，%officeHours%（欧洲中部时间）。生产部门 %workshopOpens% 起开放。%closedDays%休息。非办公时间也可通过网站提交询价。"
       }
     }
   },
@@ -710,7 +710,7 @@
     "finishes": [
       {
         "name": "抛光",
-        "text": "镜面抛光黄铜。"
+        "text": "镜面抛光金属。"
       },
       {
         "name": "喷漆",
@@ -726,8 +726,8 @@
       }
     ],
     "photos": {
-      "site": "Miradolo Terme 厂区",
-      "siteAlt": "Tecnolambro Miradolo Terme 厂区外景",
+      "site": "运营基地",
+      "siteAlt": "Tecnolambro 运营基地外景",
       "cnc": "CNC 铣削",
       "cncAlt": "波导零件的 CNC 铣削",
       "flanges": "法兰装配",
@@ -1153,7 +1153,7 @@
       "tin": "镀锡",
       "other": "其他"
     },
-    "paintedHint": "颜色和涂料类型将在报价中与您确定。",
+    "paintedHint": "颜色按需定制：在报价中与您确定。",
     "treatment": "工艺处理",
     "treatments": {
       "none": "无",
@@ -1205,7 +1205,11 @@
     "freqPlaceholder": "例如 {value}",
     "otherRef": "其他",
     "finishIn": "内部处理",
-    "finishOut": "外部处理"
+    "finishOut": "外部处理",
+    "materials": {
+      "cu": "Copper Alloy",
+      "al": "铝"
+    }
   },
   "request": {
     "title": "您的询价单",
@@ -1364,7 +1368,7 @@
     "designations": "标准型号",
     "code": "编码",
     "material": "材料",
-    "brass": "黄铜",
+    "brass": "Copper Alloy",
     "electricalTitle": "电气数据",
     "twistable": "可扭转",
     "seamless": "无缝",
@@ -1501,7 +1505,8 @@
       "length": "长度",
       "finish": "表面处理",
       "final": "数量",
-      "item": "型号"
+      "item": "型号",
+      "material": "材料"
     },
     "q": {
       "type": "您需要哪种零件？",
@@ -1517,7 +1522,8 @@
       "item_cover": "您需要哪种法兰盖？",
       "item_gasket": "您需要哪种密封垫？",
       "item_shim": "您需要哪种垫片？",
-      "item_coax": "您需要哪种波导同轴转换？"
+      "item_coax": "您需要哪种波导同轴转换？",
+      "material": "选择什么材料？"
     },
     "hint": {
       "type": "旁边的 3D 模型会立即变化。",
@@ -1527,7 +1533,8 @@
       "length": "3D 模型会随选择更新。",
       "finish": "内部和外部各选一种处理。3D 模型显示外部。",
       "final": "可以附上您的图纸或 3D 文件，并填写备注。",
-      "item": "以下为目录中的型号。其他规格可按需定制，请与我们联系。"
+      "item": "以下为目录中的型号。其他规格可按需定制，请与我们联系。",
+      "material": "请先选择材料：下一步的表面处理取决于材料。"
     },
     "types": {
       "twistable": {
@@ -1620,12 +1627,13 @@
       "planeH": "H 面",
       "offset": "偏移量 X",
       "offsetTooShort": "该偏移量需要更长的零件。",
-      "stdNote": "标准尺寸，Tecnolambro 可酌情略作调整。"
+      "stdNote": "标准尺寸，Tecnolambro 可酌情略作调整。",
+      "offsetHNote": "可应要求将偏置波导制作为 H 面。"
     },
     "finish": {
       "bright": {
         "name": "光亮处理",
-        "note": "镜面抛光黄铜"
+        "note": "镜面抛光"
       },
       "silver": {
         "name": "镀银",
@@ -1633,7 +1641,7 @@
       },
       "painted": {
         "name": "喷漆",
-        "note": "颜色可定制"
+        "note": "颜色按需定制"
       },
       "surtec": {
         "name": "Surtec 650",
@@ -1647,7 +1655,7 @@
       "jacketOn": "带护套",
       "jacketOff": "不带护套",
       "material": "本体材料",
-      "cu": "黄铜 / 铜",
+      "cu": "Copper Alloy",
       "al": "铝",
       "onRequest": "按需",
       "tin": {
@@ -1661,11 +1669,14 @@
       "inside": "内部处理",
       "outside": "外部处理",
       "insideHint": "波导内部，信号经过的地方。",
-      "outsideHint": "外部：本体和法兰。喷漆只用于本体。",
+      "outsideHint": "外部：本体和法兰外轮廓。",
       "paintNo": "内部从不喷漆：信号在内部传输。",
-      "paintRule": "法兰从不喷漆，保持金属表面。喷漆只用于波导本体外侧，内部从不喷漆。",
+      "paintRule": "整个外表面都喷漆：本体和法兰外轮廓。只有法兰正面的配合面不喷漆。内部从不喷漆。",
       "surtecNote": "Surtec 650 用于铝制零件。",
-      "otherNote": "请在最后一步的备注中说明处理方式。"
+      "otherNote": "请在最后一步的备注中说明处理方式。",
+      "onlySilver": "可扭软波导仅提供镀银，材料为 Copper Alloy。",
+      "straightOut": "直段：外部喷漆（颜色按需定制）。",
+      "alNote": "铝：不可光亮处理。Surtec 650 是铝件的表面处理。"
     },
     "final": {
       "qty": "数量",
@@ -1755,7 +1766,7 @@
       "onRequestBody": "该配置的电气数据（驻波比、损耗、功率）将随报价提供。",
       "note": "由 Tecnolambro 网站生成的配置。",
       "dateLabel": "日期",
-      "brass": "黄铜",
+      "brass": "Copper Alloy",
       "rows": {
         "waveguide": "波导",
         "band": "频段",
@@ -1777,6 +1788,17 @@
       "tbc": "待确认",
       "sizeOff": "该类型无此规格",
       "flangeOff": "该零件在 {size} 规格下无此法兰，不可选择"
+    },
+    "material": {
+      "cu": {
+        "name": "Copper Alloy",
+        "note": "可做所有表面处理，包括光亮处理"
+      },
+      "al": {
+        "name": "铝",
+        "note": "重量轻。可做 Surtec 650，不可光亮处理"
+      },
+      "fixed": "材料：Copper Alloy。软波导仅提供 Copper Alloy。"
     }
   },
   "productsPage": {
@@ -1808,10 +1830,10 @@
       "pressure": "带进气口的短段，用于给线路加压。",
       "spacer": "安装在两个法兰之间的薄垫片。"
     },
-    "photoAlt": "{name}：黄铜部件",
+    "photoAlt": "{name}：Copper Alloy 部件",
     "flangesTitle": "法兰",
     "flangesText": "我们波导上安装的法兰：平面、带O形圈槽、扼流和圆形法兰，符合IEC、UG和CPR标准。在配置器中可为每一端选择法兰。",
-    "flangeAlt": "{name} 黄铜法兰",
+    "flangeAlt": "{name} Copper Alloy 法兰",
     "gasket": "O形密封圈"
   },
   "cfg": {
@@ -1858,24 +1880,25 @@
       "aiuto": {
         "interno": "波导内表面，即信号传输的表面。",
         "esterno": "本体和法兰的外表面。",
-        "verniciatura": "仅限外部。",
+        "verniciatura": "仅外部：本体和法兰外轮廓，配合面从不喷漆。",
         "rivestimento": "如有需要，增加外部防护。"
       },
-      "regolaFlange": "法兰从不喷漆，保持金属表面。喷漆只用于波导本体外侧。",
+      "regolaFlange": "喷漆：本体和法兰整个外轮廓喷漆；只有正面配合面不喷漆。内部从不喷漆。",
       "interno-argentatura": "镀银",
-      "interno-nichelatura": "镀镍",
       "interno-stagnatura": "镀锡",
-      "interno-surtec650": "SURTEC 650 钝化",
+      "interno-surtec650": "Surtec 650",
       "interno-nessun-trattamento": "无处理",
       "esterno-argentatura": "镀银",
-      "esterno-nichelatura": "镀镍",
       "esterno-stagnatura": "镀锡",
-      "esterno-surtec650": "SURTEC 650 钝化",
+      "esterno-surtec650": "Surtec 650",
       "esterno-nessun-trattamento": "无处理",
       "verniciatura-nessuna": "不喷漆",
-      "verniciatura-nero": "黑色喷漆",
       "rivestimento-nessuno": "无涂层",
-      "rivestimento-silicone": "黑色硅橡胶（MIL-S-23586）"
+      "rivestimento-silicone": "黑色硅橡胶（MIL-S-23586）",
+      "coloreRichiesta": "颜色按需定制",
+      "verniciatura": "喷漆",
+      "interno-brillantatura": "光亮处理",
+      "esterno-brillantatura": "光亮处理"
     },
     "codice": "部件代码",
     "codiceNota": "这是配置代码：正式料号随报价提供。",
@@ -1918,7 +1941,11 @@
       "transizione-90-75": "过渡 WR-90 → WR-75",
       "terminazione": "终端负载",
       "pressurizzatore": "充气段",
-      "spessore": "法兰垫片"
+      "spessore": "法兰垫片",
+      "transizione-75-62": "过渡 WR-75 → WR-62",
+      "transizione-62-51": "过渡 WR-62 → WR-51",
+      "transizione-51-42": "过渡 WR-51 → WR-42",
+      "transizione-42-28": "过渡 WR-42 → WR-28"
     },
     "param": {
       "lunghezza": "长度",
@@ -1936,7 +1963,14 @@
     },
     "suRichiestaTitolo": "索取图纸",
     "suRichiestaTesto": "选择法兰并发送询价：我们将在 24/48 小时内回复。",
-    "flangia3d": "法兰 {nome} 的示意 3D 模型。"
+    "flangia3d": "法兰 {nome} 的示意 3D 模型。",
+    "notaDisassatoH": "可应要求将偏置波导制作为 H 面。",
+    "materiali": {
+      "titolo": "材料",
+      "cu": "Copper Alloy",
+      "al": "铝",
+      "solo": "仅限{m}"
+    }
   },
   "schede": {
     "codiceBase": "参考：{id}",
@@ -1971,7 +2005,7 @@
     "title": "法兰",
     "intro": "矩形波导的全部法兰，按规格排列：型号、标准和类型，每款均配有 3D 模型。在配置器中可选择与部件规格相符的法兰。",
     "regolaTitolo": "法兰与喷漆",
-    "regola": "法兰从不喷漆，保持金属表面；配合面保持裸金属以保证电接触。喷漆和颜色只用于波导本体外侧，内部从不喷漆。",
+    "regola": "喷漆（颜色按需定制）：法兰整个外轮廓喷漆；正面配合面保持裸金属以保证电接触。内部从不喷漆。",
     "stili": {
       "piana": "平面",
       "gola": "带槽",

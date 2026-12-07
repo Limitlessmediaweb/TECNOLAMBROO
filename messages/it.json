@@ -130,7 +130,7 @@
     "pauseMotion": "Metti in pausa l’animazione",
     "playMotion": "Riprendi l’animazione",
     "hoursTitle": "Orari",
-    "hoursWeek": "%officeDays%: ufficio %officeHours%, officina dalle %workshopOpens%",
+    "hoursWeek": "%officeDays%: ufficio %officeHours%, reparto produttivo aperto dalle %workshopOpens%",
     "hoursWeekend": "%closedDays%: chiuso",
     "missing": "manca: {what}",
     "whatsappLabel": "Scrivici su WhatsApp",
@@ -172,7 +172,7 @@
       "twistable": {
         "name": "Guida d’onda flessibile twistabile",
         "short": "Si piega e si torce: collega flange non allineate o ruotate. Da WR-22 a WR-284.",
-        "description": "Guida d’onda flessibile e twistabile di produzione propria, in ottone. Si piega nei piani E e H e si torce attorno al proprio asse: collega radio e antenna quando le flange non sono allineate o sono ruotate, e assorbe vibrazioni e dilatazioni termiche.",
+        "description": "Guida d’onda flessibile e twistabile di produzione propria, in Copper Alloy argentata. Si piega nei piani E e H e si torce attorno al proprio asse: collega radio e antenna quando le flange non sono allineate o sono ruotate, e assorbe vibrazioni e dilatazioni termiche.",
         "applications": [
           "Collegamento radio-antenna nei ponti radio",
           "Installazioni soggette a vibrazioni",
@@ -192,10 +192,10 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "Corpo in ottone OT 80 UNI 4897",
+          "Corpo in Copper Alloy",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "[DA COMPLETARE – foto/scheda: guarnizioni e rivestimento esterno: ci sono? di che materiale?]",
-          "Finiture: brillantatura, verniciatura, trattamenti termici e galvanici"
+          "Trattamento: argentatura"
         ]
       },
       "seamless": {
@@ -222,7 +222,7 @@
         "materials": [
           "[DA COMPLETARE – foto/scheda: materiale del corpo e della guaina della seamless]",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Finiture: brillantatura, verniciatura, trattamenti termici e galvanici"
+          "Trattamenti: brillantatura, argentatura, stagnatura, verniciatura (colore su richiesta)"
         ]
       },
       "bends": {
@@ -250,9 +250,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "Corpo in Copper Alloy o alluminio",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Finiture: brillantatura, verniciatura, trattamenti termici e galvanici"
+          "Trattamenti: brillantatura (solo Copper Alloy), argentatura, stagnatura, Surtec 650 (solo alluminio), verniciatura (colore su richiesta)"
         ]
       },
       "pending": {
@@ -287,9 +287,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "Corpo in Copper Alloy o alluminio",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Finiture: brillantatura, verniciatura, trattamenti termici e galvanici"
+          "Trattamenti: brillantatura (solo Copper Alloy), argentatura, stagnatura, Surtec 650 (solo alluminio), verniciatura (colore su richiesta)"
         ]
       },
       "offsets": {
@@ -316,9 +316,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "Corpo in Copper Alloy o alluminio",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Finiture: brillantatura, verniciatura, trattamenti termici e galvanici"
+          "Trattamenti: brillantatura (solo Copper Alloy), argentatura, stagnatura, Surtec 650 (solo alluminio), verniciatura (colore su richiesta)"
         ]
       },
       "straight": {
@@ -544,7 +544,7 @@
       },
       "materials": {
         "q": "Quali materiali e finiture usate?",
-        "a": "La guida flessibile è in ottone OT 80 UNI 4897. Finiture e trattamenti: brillantatura, verniciatura, trattamenti termici e galvanici."
+        "a": "Le flessibili sono in Copper Alloy; le guide rigide, le curve, i twist, i disassati e le transizioni in Copper Alloy o in alluminio. Si sceglie prima il materiale, poi i trattamenti: brillantatura (solo Copper Alloy), argentatura, stagnatura, Surtec 650 (solo alluminio) e verniciatura (colore su richiesta). La flessibile twistabile è solo argentata."
       },
       "testing": {
         "q": "I pezzi vengono collaudati?",
@@ -568,7 +568,7 @@
       },
       "hours": {
         "q": "Quali sono gli orari dell’ufficio?",
-        "a": "Ufficio: %officeDays%, %officeHours%. Officina dalle %workshopOpens%. %closedDays% chiuso. Le richieste dal sito arrivano anche fuori dalle ore d’ufficio."
+        "a": "Ufficio: %officeDays%, %officeHours%. Reparto produttivo aperto dalle %workshopOpens%. %closedDays% chiuso. Le richieste dal sito arrivano anche fuori dalle ore d’ufficio."
       }
     }
   },
@@ -710,7 +710,7 @@
     "finishes": [
       {
         "name": "Brillantatura",
-        "text": "Ottone lucidato a specchio."
+        "text": "Metallo lucidato a specchio."
       },
       {
         "name": "Verniciatura",
@@ -726,8 +726,8 @@
       }
     ],
     "photos": {
-      "site": "La sede di Miradolo Terme",
-      "siteAlt": "Esterno della sede Tecnolambro a Miradolo Terme",
+      "site": "Sede operativa",
+      "siteAlt": "Esterno della sede operativa Tecnolambro",
       "cnc": "Fresatura CNC",
       "cncAlt": "Fresatura CNC di un componente in guida d’onda",
       "flanges": "Montaggio delle flange",
@@ -1153,7 +1153,7 @@
       "tin": "Stagnata",
       "other": "Altro"
     },
-    "paintedHint": "Colore e tipo di vernice li definiamo insieme nel preventivo.",
+    "paintedHint": "Colore su richiesta: lo definiamo insieme nel preventivo.",
     "treatment": "Trattamento",
     "treatments": {
       "none": "Nessuno",
@@ -1205,7 +1205,11 @@
     "freqPlaceholder": "Es. {value}",
     "otherRef": "ALTRA",
     "finishIn": "Tratt. interno",
-    "finishOut": "Tratt. esterno"
+    "finishOut": "Tratt. esterno",
+    "materials": {
+      "cu": "Copper Alloy",
+      "al": "Alluminio"
+    }
   },
   "request": {
     "title": "La tua richiesta",
@@ -1364,7 +1368,7 @@
     "designations": "Designazioni",
     "code": "Codice",
     "material": "Materiale",
-    "brass": "Ottone",
+    "brass": "Copper Alloy",
     "electricalTitle": "Dati elettrici",
     "twistable": "Twistabile",
     "seamless": "Seamless",
@@ -1501,7 +1505,8 @@
       "length": "Lunghezza",
       "finish": "Trattamenti",
       "final": "Quantità",
-      "item": "Modello"
+      "item": "Modello",
+      "material": "Materiale"
     },
     "q": {
       "type": "Che pezzo ti serve?",
@@ -1517,7 +1522,8 @@
       "item_cover": "Quale copertura ti serve?",
       "item_gasket": "Quale guarnizione ti serve?",
       "item_shim": "Quale shim ti serve?",
-      "item_coax": "Quale transizione guida-cavo ti serve?"
+      "item_coax": "Quale transizione guida-cavo ti serve?",
+      "material": "In che materiale?"
     },
     "hint": {
       "type": "Il modello 3D a fianco cambia subito.",
@@ -1527,7 +1533,8 @@
       "length": "Il modello 3D si aggiorna mentre scegli.",
       "finish": "Scegli un trattamento per l’interno e uno per l’esterno. Il metallo del modello 3D mostra l’esterno.",
       "final": "Puoi allegare il tuo disegno o il file 3D e scrivere una nota.",
-      "item": "Sono i codici a catalogo. Per le altre misure scrivici: le facciamo su richiesta."
+      "item": "Sono i codici a catalogo. Per le altre misure scrivici: le facciamo su richiesta.",
+      "material": "Prima il materiale: i trattamenti del passo dopo dipendono da questo."
     },
     "types": {
       "twistable": {
@@ -1620,12 +1627,13 @@
       "planeH": "Piano H",
       "offset": "Spostamento X",
       "offsetTooShort": "Per questo spostamento serve un pezzo più lungo.",
-      "stdNote": "Misure standard che possono variare leggermente a discrezione di Tecnolambro."
+      "stdNote": "Misure standard che possono variare leggermente a discrezione di Tecnolambro.",
+      "offsetHNote": "A richiesta anche il disassato può essere realizzato in piano H."
     },
     "finish": {
       "bright": {
         "name": "Brillantatura",
-        "note": "Ottone lucidato a specchio"
+        "note": "Lucidato a specchio"
       },
       "silver": {
         "name": "Argentatura",
@@ -1633,7 +1641,7 @@
       },
       "painted": {
         "name": "Verniciatura",
-        "note": "Colore a richiesta"
+        "note": "Colore su richiesta"
       },
       "surtec": {
         "name": "Surtec 650",
@@ -1647,7 +1655,7 @@
       "jacketOn": "Con guaina",
       "jacketOff": "Senza guaina",
       "material": "Materiale del corpo",
-      "cu": "Ottone / rame",
+      "cu": "Copper Alloy",
       "al": "Alluminio",
       "onRequest": "su richiesta",
       "tin": {
@@ -1661,11 +1669,14 @@
       "inside": "Trattamento interno",
       "outside": "Trattamento esterno",
       "insideHint": "Dentro la guida, dove passa il segnale.",
-      "outsideHint": "Fuori: corpo e flange. La vernice va solo sul corpo.",
+      "outsideHint": "Fuori: il corpo e il contorno delle flange.",
       "paintNo": "La verniciatura non si fa all’interno: dentro la guida passa il segnale.",
-      "paintRule": "Le flange non si verniciano: restano metallo. La vernice va solo sul corpo esterno della guida, mai all’interno.",
+      "paintRule": "Si vernicia tutto l’esterno: il corpo e il contorno delle flange. Resta senza vernice solo la faccia frontale di accoppiamento della flangia. Mai all’interno.",
       "surtecNote": "Surtec 650 è per pezzi in alluminio.",
-      "otherNote": "Descrivi il trattamento nelle note dell’ultimo passo."
+      "otherNote": "Descrivi il trattamento nelle note dell’ultimo passo.",
+      "onlySilver": "La flessibile twistabile si fa solo argentata, in Copper Alloy.",
+      "straightOut": "Tratto dritto: all’esterno si vernicia (colore su richiesta).",
+      "alNote": "Alluminio: niente brillantatura. Surtec 650 è il trattamento dell’alluminio."
     },
     "final": {
       "qty": "Quantità",
@@ -1755,7 +1766,7 @@
       "onRequestBody": "Per questa configurazione i dati elettrici (VSWR, perdite, potenza) si comunicano con l’offerta.",
       "note": "Configurazione generata dal sito Tecnolambro.",
       "dateLabel": "Data",
-      "brass": "Ottone",
+      "brass": "Copper Alloy",
       "rows": {
         "waveguide": "Guida",
         "band": "Banda",
@@ -1777,6 +1788,17 @@
       "tbc": "Da confermare",
       "sizeOff": "Non a catalogo per questo tipo",
       "flangeOff": "Non a catalogo su questo pezzo in {size}: non selezionabile"
+    },
+    "material": {
+      "cu": {
+        "name": "Copper Alloy",
+        "note": "Tutti i trattamenti, brillantatura compresa"
+      },
+      "al": {
+        "name": "Alluminio",
+        "note": "Leggero. Surtec 650 sì, brillantatura no"
+      },
+      "fixed": "Materiale: Copper Alloy. Le flessibili si fanno solo in Copper Alloy."
     }
   },
   "productsPage": {
@@ -1808,10 +1830,10 @@
       "pressure": "Tronchetto con ingresso aria per pressurizzare la linea.",
       "spacer": "Spessore sottile da montare tra due flange."
     },
-    "photoAlt": "{name}: pezzo in ottone",
+    "photoAlt": "{name}: pezzo in Copper Alloy",
     "flangesTitle": "Flange",
     "flangesText": "Le flange che montiamo sulle nostre guide: piane, con gola per o-ring, choke e tonde, secondo norma IEC, UG e CPR. Nel configuratore scegliete la flangia per ogni estremità.",
-    "flangeAlt": "Flangia {name} in ottone",
+    "flangeAlt": "Flangia {name} in Copper Alloy",
     "gasket": "Guarnizione o-ring"
   },
   "cfg": {
@@ -1858,24 +1880,25 @@
       "aiuto": {
         "interno": "La superficie dentro la guida, dove passa il segnale.",
         "esterno": "La superficie esterna del corpo e delle flange.",
-        "verniciatura": "Solo all’esterno.",
+        "verniciatura": "Solo all’esterno: corpo e contorno delle flange, mai la faccia di accoppiamento.",
         "rivestimento": "Protezione esterna in più, se serve."
       },
-      "regolaFlange": "Le flange non si verniciano: restano metallo. La verniciatura va solo sul corpo esterno della guida.",
+      "regolaFlange": "Verniciatura: si vernicia il corpo e tutto il contorno delle flange; resta senza vernice solo la faccia frontale di accoppiamento. Mai all’interno.",
       "interno-argentatura": "Argentatura",
-      "interno-nichelatura": "Nichelatura",
       "interno-stagnatura": "Stagnatura",
-      "interno-surtec650": "Passivazione SURTEC 650",
+      "interno-surtec650": "Surtec 650",
       "interno-nessun-trattamento": "Nessun trattamento",
       "esterno-argentatura": "Argentatura",
-      "esterno-nichelatura": "Nichelatura",
       "esterno-stagnatura": "Stagnatura",
-      "esterno-surtec650": "Passivazione SURTEC 650",
+      "esterno-surtec650": "Surtec 650",
       "esterno-nessun-trattamento": "Nessun trattamento",
       "verniciatura-nessuna": "Nessuna verniciatura",
-      "verniciatura-nero": "Verniciatura nera",
       "rivestimento-nessuno": "Nessun rivestimento",
-      "rivestimento-silicone": "Gomma siliconica nera (MIL-S-23586)"
+      "rivestimento-silicone": "Gomma siliconica nera (MIL-S-23586)",
+      "coloreRichiesta": "colore su richiesta",
+      "verniciatura": "Verniciatura",
+      "interno-brillantatura": "Brillantatura",
+      "esterno-brillantatura": "Brillantatura"
     },
     "codice": "Codice del pezzo",
     "codiceNota": "È un codice di configurazione: il codice definitivo arriva con l’offerta.",
@@ -1918,7 +1941,11 @@
       "transizione-90-75": "Transizione WR-90 → WR-75",
       "terminazione": "Terminazione (carico)",
       "pressurizzatore": "Tronchetto pressurizzatore",
-      "spessore": "Spessore tra flange"
+      "spessore": "Spessore tra flange",
+      "transizione-75-62": "Transizione WR-75 → WR-62",
+      "transizione-62-51": "Transizione WR-62 → WR-51",
+      "transizione-51-42": "Transizione WR-51 → WR-42",
+      "transizione-42-28": "Transizione WR-42 → WR-28"
     },
     "param": {
       "lunghezza": "Lunghezza",
@@ -1936,7 +1963,14 @@
     },
     "suRichiestaTitolo": "Richiedi il disegno",
     "suRichiestaTesto": "Scegli la flangia e mandaci la richiesta: rispondiamo entro 24/48 ore.",
-    "flangia3d": "Modello 3D indicativo della flangia {nome}."
+    "flangia3d": "Modello 3D indicativo della flangia {nome}.",
+    "notaDisassatoH": "A richiesta anche il disassato può essere realizzato in piano H.",
+    "materiali": {
+      "titolo": "Materiale",
+      "cu": "Copper Alloy",
+      "al": "Alluminio",
+      "solo": "solo {m}"
+    }
   },
   "schede": {
     "codiceBase": "Riferimento: {id}",
@@ -1971,7 +2005,7 @@
     "title": "Flange",
     "intro": "Tutte le flange per guida rettangolare, misura per misura: sigla, norma e tipo, ognuna con il suo modello 3D. Sul configuratore si scelgono quelle della misura del pezzo.",
     "regolaTitolo": "Flange e verniciatura",
-    "regola": "Le flange non si verniciano: restano metallo, e la faccia di accoppiamento resta nuda per il contatto elettrico. Verniciatura e colore vanno solo sul corpo esterno della guida, mai all’interno.",
+    "regola": "Verniciatura (colore su richiesta): si vernicia tutto il contorno esterno della flangia; la faccia frontale di accoppiamento resta nuda per il contatto elettrico. Mai all’interno.",
     "stili": {
       "piana": "Piana",
       "gola": "Con gola",

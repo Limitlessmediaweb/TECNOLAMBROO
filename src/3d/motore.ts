@@ -509,7 +509,7 @@ function creaMotore(cat: Catalogo) {
     modello = m;
     const zone = creaMateriali(aspetto);
     materiali = zone;
-    // le flange non prendono mai la vernice: per loro l'esterno è sempre metallo
+    // flange: contorno come il corpo (vernice compresa, 07/12/2026), faccia di accoppiamento sempre metallo
     const perFlange = materialiFlangia(zone, aspetto);
     usaEGetta.push(perFlange[1]);
     const vetrina = s.stile === "vetrina";

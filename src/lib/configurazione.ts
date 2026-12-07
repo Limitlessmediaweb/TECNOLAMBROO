@@ -171,8 +171,8 @@ const corto = (s: string) => s.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
 /** Sigle brevi dei prodotti nel codice (solo per il codice di configurazione). */
 const SIGLA: Record<string, string> = { dritto: "DR", "curva-e": "CE", "curva-h": "CH", twist: "TW", disassato: "DS", twistabile: "FT", seamless: "FS", terminazione: "TE", pressurizzatore: "PR", spessore: "SP" };
 const siglaProdotto = (id: string) => SIGLA[id] ?? (id.startsWith("transizione") ? "TT" : corto(id).slice(0, 4));
-/** Lettera del trattamento (I = interno, E = esterno): S argento, N nichel, T stagno, P SURTEC 650, U nessuno. */
-const TRATT: Record<string, string> = { argentatura: "S", nichelatura: "N", stagnatura: "T", surtec650: "P", "nessun-trattamento": "U" };
+/** Lettera del trattamento (I = interno, E = esterno): B brillantatura, S argento, T stagno, P Surtec 650, U nessuno. */
+const TRATT: Record<string, string> = { brillantatura: "B", argentatura: "S", stagnatura: "T", surtec650: "P", "nessun-trattamento": "U" };
 
 /**
  * Codice del pezzo, a blocchi: TL-<prodotto>-<misura>[-<misura B>]-<flangia A>[-<flangia B>]-<parametri>[-RH|LH]-I<int>E<est>[K][SR].
@@ -193,7 +193,7 @@ export function codicePezzo(cfg: Configurazione): string {
   if (cfg.verso) parts.push(cfg.verso === "destrorso" ? "RH" : "LH");
   const tr = (lista: string[], zona: string) => TRATT[lista.find((id) => id.startsWith(`${zona}-`))?.slice(zona.length + 1) ?? ""] ?? "";
   let fin = `I${tr(cfg.finitureInterne, "interno")}E${tr(cfg.finitureEsterne, "esterno")}`;
-  if (cfg.finitureEsterne.includes("verniciatura-nero")) fin += "K";
+  if (cfg.finitureEsterne.includes("verniciatura")) fin += "K";
   if (cfg.finitureEsterne.includes("rivestimento-silicone")) fin += "SR";
   parts.push(fin);
   return parts.join("-");

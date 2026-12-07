@@ -122,7 +122,8 @@ async function wrSheet(locale, t, size) {
     [t("wrPage.band"), `${band} GHz`],
     [t("wrPage.designations"), `${size.wr} · ${size.iec} · ${size.wg}`],
     ...(dim ? [[t("wrPage.code"), dim.code]] : []),
-    [t("wrPage.material"), `${t("wrPage.brass")} ${D.MATERIAL}`],
+    // materiale (decisione del titolare, 07/12/2026): «Copper Alloy», scritto così in tutte le lingue
+    [t("wrPage.material"), t("wrPage.brass")],
   ];
   const kv = (list) => `<table class="kv">${list.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>`;
   const twist = tw

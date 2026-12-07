@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft, ArrowRight, FileDown } from "lucide-react";
 import { routing, type Locale } from "@/i18n/routing";
-import { DIM_BY_WR, MATERIAL, SEAMLESS_TABLE, SIZES, SIZE_BY_WR, TWIST_TABLE, isOnRequest, num, range } from "@/data/waveguides";
+import { DIM_BY_WR, SEAMLESS_TABLE, SIZES, SIZE_BY_WR, TWIST_TABLE, isOnRequest, num, range } from "@/data/waveguides";
 import { flangesFor } from "@/data/flanges";
+import { NOME_MATERIALE } from "@/data/materiali";
 import { familyByKey, familySlug } from "@/data/families";
 import { COMPANY, ENV } from "@/data/site";
 import { absoluteUrl, buildMetadata } from "@/lib/seo";
@@ -68,7 +69,7 @@ export default async function WrPage({ params }: Props) {
     [t("band"), `${band} GHz`],
     [t("designations"), `${size.wr} · ${size.iec} · ${size.wg}`],
     ...(dim ? ([[t("code"), dim.code]] as [string, string][]) : []),
-    [t("material"), `${t("brass")} ${MATERIAL}`],
+    [t("material"), NOME_MATERIALE.cu.it],
   ];
 
   const productJsonLd = {
@@ -82,7 +83,7 @@ export default async function WrPage({ params }: Props) {
     ...(dim ? { sku: dim.code, mpn: dim.code } : {}),
     brand: { "@type": "Brand", name: COMPANY.brand },
     manufacturer: { "@id": `${ENV.siteUrl}/#organization` },
-    material: `${t("brass")} ${MATERIAL}`,
+    material: NOME_MATERIALE.cu.it,
     additionalProperty: [
       { "@type": "PropertyValue", name: t("band"), minValue: size.min, maxValue: size.max, unitCode: "A86", unitText: "GHz" },
       { "@type": "PropertyValue", name: "IEC 60153-2", value: size.iec },

@@ -22,6 +22,7 @@ import { configCode } from "@/lib/config-code";
 import { drawingDate } from "@/lib/drawing";
 import { COAX, COVERS, GASKETS, SHIMS, TGR_LENGTHS, rigidSheets } from "@/data/catalogo-ditta";
 import { COMPANY, ENV } from "@/data/site";
+import { MATERIALI, conTrattamenti, materialeDi, materialeFisso, trattamentiPer } from "@/data/materiali";
 
 /** sito nel piè di pagina del datasheet, senza https:// */
 const COMPANY_SITE = ENV.siteUrl.replace(/^https?:\/\//, "").replace(/^www\./, "");
@@ -29,8 +30,8 @@ import { usePartText } from "../Configurator";
 import { FlangeIcon } from "./FlangeIcon";
 import { Stage3D, type StageApi } from "./Stage3D";
 
-/** I 7 passi, nell'ordine. */
-const STEPS = ["type", "size", "flange1", "flange2", "length", "finish", "final"] as const;
+/** Gli 8 passi, nell'ordine: il materiale prima dei trattamenti (07/12/2026); per le flessibili si salta. */
+const STEPS = ["type", "size", "flange1", "flange2", "length", "material", "finish", "final"] as const;
 /** Accessori e pezzi su richiesta: tipo, modello, quantità. */
 const ACC_STEPS = ["type", "item", "final"] as const;
 type StepId = (typeof STEPS)[number] | "item";
@@ -75,6 +76,12 @@ const SWATCH: Record<Finish, string> = {
   raw: "linear-gradient(135deg,#d2ad74,#b08a52 55%,#7a5c33)",
   tin: "linear-gradient(135deg,#f4f5f3,#d4d6d3 55%,#9fa29e)",
   other: "repeating-linear-gradient(135deg,#d9dde1 0 6px,#b9c0c6 6px 12px)",
+};
+
+/** Campione del materiale del corpo. */
+const MATERIAL_SWATCH: Record<"cu" | "al", string> = {
+  cu: "linear-gradient(135deg,#e7b98a,#c07b4f 55%,#7f4a2c)",
+  al: "linear-gradient(135deg,#f1f3f5,#c3c9ce 55%,#8d959c)",
 };
 
 /** Limiti geometrici: sotto o sopra questi il pezzo non si può costruire così (si passa da "su disegno"). */
@@ -130,9 +137,11 @@ function TypeGlyph({ tile }: { tile: TileKey }) {
       ) : null}
       {tile === "bendH" ? (
         <>
-          {flange(6, 28)}
-          {flange(58, 12)}
-          <path {...stroke} d="M8 24 H22 Q34 24 38 16 Q42 8 56 8 M8 32 H26 Q38 32 42 24 Q46 16 56 16" />
+          {/* curva a 90° sul lato largo (era disegnata a S, come un disassato): guida più larga della curva E */}
+          {flange(6, 29)}
+          {flange(47, 4, false)}
+          <path {...stroke} d="M8 22 H24 Q38 22 38 8 V6 M8 36 H30 Q56 36 56 12 V6" />
+          <path {...stroke} strokeWidth={0.9} strokeDasharray="2 2" d="M8 29 H27 Q47 29 47 9" />
         </>
       ) : null}
       {tile === "twist" ? (
@@ -194,7 +203,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   const stepChanged = useRef(false);
   const router = useRouter();
 
-  const [spec, setSpecState] = useState<PartSpec>(() => withCatalog({ ...defaultSpec("twistable", firstSize("twistable")), length: 300, finish: "bright" }).spec);
+  const [spec, setSpecState] = useState<PartSpec>(() => conTrattamenti(withCatalog({ ...defaultSpec("twistable", firstSize("twistable")), length: 300 }).spec));
   const [step, setStep] = useState(0);
   const [reached, setReached] = useState(0);
   const [same, setSame] = useState(true);
@@ -235,7 +244,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
       if (!fromUrl || fromUrl.type === "custom") return;
       if (!typeInCatalog(fromUrl.type, fromUrl.plane)) return;
       const next = withCatalog(fromUrl, { f1: fromUrl.f1, f2: fromUrl.f2 });
-      setSpecState(next.spec);
+      setSpecState(conTrattamenti(next.spec));
       setSame(next.same);
       setReached(STEPS.length - 1);
     }, 0);
@@ -252,7 +261,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   const geo = TYPE_DEF[spec.type].geometry;
   const flex = isFlexible(spec.type);
   const tile = tileOf(spec);
-  const steps: readonly StepId[] = acc ? ACC_STEPS : hasFlange2(spec.type) ? STEPS : STEPS.filter((s) => s !== "flange2");
+  const steps: readonly StepId[] = acc ? ACC_STEPS : STEPS.filter((s) => (s !== "flange2" || hasFlange2(spec.type)) && (s !== "material" || !materialeFisso(spec.type)));
   const cover = acc === "cover" ? COVERS.find((c) => c.code === accCode) : undefined;
   const gasket = acc === "gasket" ? GASKETS.find((g) => g.code === accCode) : undefined;
   const shim = acc === "shim" ? SHIMS.find((g) => g.code === accCode) : undefined;
@@ -262,14 +271,17 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
   const size2 = spec.type === "transition" && spec.wr2 ? SIZE_BY_WR.get(spec.wr2) : undefined;
   const rigidNew = isRigidNew(spec.type) ? spec.type : null;
   const finIn = finishInOf(spec);
-  /** sceglie il trattamento interno o esterno; Surtec 650 → corpo in alluminio */
+  /** materiale del corpo (scelto prima dei trattamenti) e trattamenti ammessi per quel materiale */
+  const material = materialeDi(spec);
+  const outList = trattamentiPer(spec.type, material, "out");
+  const inList = trattamentiPer(spec.type, material, "in");
+  /** sceglie il trattamento interno o esterno (solo tra quelli ammessi per pezzo e materiale) */
   const chooseFinish = (zone: "in" | "out", f: Finish) => {
-    if (zone === "in" && f === "painted") return;
-    const next = zone === "in" ? { finishIn: f } : { finish: f, finishIn: finIn };
-    const out = zone === "out" ? f : spec.finish;
-    const inn = zone === "in" ? f : finIn;
-    patch({ ...next, material: out === "surtec" || inn === "surtec" ? "al" : undefined });
+    if (!(zone === "in" ? inList : outList).includes(f)) return;
+    patch(zone === "in" ? { finishIn: f } : { finish: f, finishIn: finIn });
   };
+  /** cambio materiale: i trattamenti non più ammessi passano al primo ammesso */
+  const chooseMaterial = (m: (typeof MATERIALI)[number]) => setSpec((s) => conTrattamenti({ ...s, material: m === "al" ? "al" : undefined }));
   const id = steps[Math.min(step, steps.length - 1)];
   const mm = (v: number) => num(v, locale, 0, 2);
   const flangeName = (fid: string) => (fid === OTHER_FLANGE ? t("flange.other") : flangeLabel(fid));
@@ -291,14 +303,14 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
     setSame(cat.same);
     setSpec((s) => {
       const next = { ...cat.spec };
-      // i trattamenti scelti restano passando da un tipo all'altro
+      // materiale e trattamenti scelti restano passando da un tipo all'altro, se il nuovo pezzo li ammette
       next.finish = s.finish;
       next.finishIn = s.finishIn;
-      next.material = s.finish === "surtec" || s.finishIn === "surtec" ? "al" : undefined;
+      next.material = s.material;
       if ("plane" in k) next.plane = k.plane;
       if (isFlexible(k.type) && s.jacket) next.jacket = 1;
       if (isFlexible(k.type) && isFlexible(s.type) && s.length) next.length = s.length;
-      return next;
+      return conTrattamenti(next);
     });
     track("config_type", { type: k.key });
   };
@@ -342,7 +354,8 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
     flange1: flangeAllowed(spec, 1, spec.f1, OTHER_FLANGE),
     flange2: !hasFlange2(spec.type) || flangeAllowed(spec, 2, spec.f2, OTHER_FLANGE),
     length: lengthOk && specValid(spec),
-    finish: true,
+    material: true,
+    finish: outList.includes(spec.finish) && inList.includes(finIn),
     final: qty >= 1,
   };
   const allOk = steps.every((s) => stepOk[s]);
@@ -809,6 +822,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
               {numberField("leg2", t("length.leg2"), LIMITS.leg)}
             </div>
             <p className="annot text-muted">{t("length.radiusNote")}</p>
+            {spec.plane === "H" ? <p className="text-sm text-primary-ink" data-nota-piano-h>{t("length.offsetHNote")}</p> : null}
           </>
         ) : null}
         {geo === "twist" ? (
@@ -845,14 +859,32 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
               {numberField("length", t("length.label"), LIMITS.rigidLength)}
             </div>
             {(spec.length ?? 0) < (spec.offset ?? 0) * 1.5 ? <p className="field-error">{t("length.offsetTooShort")}</p> : null}
+            <p className="text-sm text-primary-ink" data-nota-piano-h>{t("length.offsetHNote")}</p>
           </>
         ) : null}
       </>
     ),
+    material: (
+      <div role="radiogroup" aria-label={t("steps.material")} className="grid gap-2.5 sm:grid-cols-2">
+        {MATERIALI.map((m) => (
+          <button key={m} type="button" role="radio" aria-checked={material === m} onClick={() => chooseMaterial(m)} className={cn(card(material === m), "gap-3")} data-material={m}>
+            <span aria-hidden="true" className="size-9 shrink-0 rounded-full border border-line-strong shadow-inner" style={{ background: MATERIAL_SWATCH[m] }} />
+            <span className="grid min-w-0 gap-0.5">
+              <span className="font-semibold leading-tight">{t(`material.${m}.name`)}</span>
+              <span className="text-xs text-muted">{t(`material.${m}.note`)}</span>
+            </span>
+            {dot(material === m)}
+          </button>
+        ))}
+      </div>
+    ),
     finish: (
       <>
+        {materialeFisso(spec.type) ? <p className="annot text-muted" data-material-fixed>{t("material.fixed")}</p> : null}
         {(["in", "out"] as const).map((zone) => {
           const value = zone === "in" ? finIn : spec.finish;
+          // dentro: i trattamenti ammessi, più la verniciatura bloccata (per spiegare che dentro non si fa)
+          const shown = TREATMENT_LIST.filter((f) => (zone === "in" ? inList.includes(f) || (f === "painted" && outList.includes("painted") && outList.length > 1) : outList.includes(f)));
           return (
             <fieldset key={zone} className="grid gap-2.5" data-finish-zone={zone}>
               <legend className="mb-1 grid gap-0.5">
@@ -863,7 +895,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
                 <span className="text-xs text-muted">{t(zone === "in" ? "finish.insideHint" : "finish.outsideHint")}</span>
               </legend>
               <div role="radiogroup" aria-label={t(zone === "in" ? "finish.inside" : "finish.outside")} className="grid gap-2 sm:grid-cols-2">
-                {TREATMENT_LIST.map((f) => {
+                {shown.map((f) => {
                   const blocked = zone === "in" && f === "painted";
                   return (
                     <button
@@ -896,7 +928,9 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
             {t("finish.paintRule")}
           </p>
         ) : null}
-        {spec.finish === "surtec" || finIn === "surtec" ? <p className="annot text-muted">{t("finish.surtecNote")}</p> : null}
+        {spec.type === "twistable" ? <p className="annot text-muted" data-finish-only>{t("finish.onlySilver")}</p> : null}
+        {spec.type === "straight" ? <p className="annot text-muted" data-finish-only>{t("finish.straightOut")}</p> : null}
+        {material === "al" ? <p className="annot text-muted">{t("finish.alNote")}</p> : null}
         {spec.finish === "other" || finIn === "other" ? <p className="annot text-primary-ink">{t("finish.otherNote")}</p> : null}
         {flex ? (
           <div className="grid gap-2">
@@ -1022,6 +1056,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
     flange1: f1Name,
     flange2: f2Name,
     length: lengthText,
+    material: t(`material.${material}.name`),
     finish: `${t("finish.inside")}: ${t(`finish.${finIn}.name`)} · ${t("finish.outside")}: ${t(`finish.${spec.finish}.name`)}${flex && spec.jacket ? ` · ${t("finish.jacketOn")}` : ""}`,
     final: `${qty} ${t("final.pieces")}${files.length ? ` · ${t("final.attached", { n: files.length })}` : ""}`,
   };

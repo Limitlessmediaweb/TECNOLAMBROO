@@ -102,7 +102,7 @@ export async function avviaHero(
   const modello = costruisciModello(config, CATALOGO);
   const aspetto = aspettoZone(config, CATALOGO);
   const zone = creaMateriali(aspetto);
-  // le flange non prendono mai la vernice (regola del titolare, 05/12/2026)
+  // flange: contorno come il corpo, faccia di accoppiamento sempre metallo (regola del titolare, 07/12/2026)
   const perFlange = materialiFlangia(zone, aspetto);
   const materiali = [...zone, perFlange[1]];
   for (const m of materiali) m.polygonOffset = false;

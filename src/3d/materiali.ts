@@ -4,10 +4,10 @@
  *
  * REGOLE (contratto comune):
  *  - finitureEsterne colora SOLO l'esterno del CORPO (il tubo);
- *  - le FLANGE non sono mai verniciate né rivestite (regola del titolare, 05/12/2026): bordo e retro
- *    restano metallo (`flangia`), anche quando il corpo è verniciato;
- *  - la faccia frontale di accoppiamento resta SEMPRE metallo lavorato, dello stesso metallo della flangia
- *    (una flangia argentata è argentata anche sulla faccia: niente flange a due colori);
+ *  - le FLANGE si verniciano su tutto il contorno (bordo e retro) quando il pezzo è verniciato
+ *    (regola del titolare, 07/12/2026; prima, dal 05/12, restavano metallo); non si rivestono mai;
+ *  - la faccia frontale di accoppiamento resta SEMPRE metallo lavorato, mai vernice: è il metallo sotto
+ *    la vernice (trattamento esterno o interno, altrimenti metallo base);
  *  - l'interno mostra il trattamento interno (es. argentatura); una verniciatura chiesta all'interno
  *    viene ignorata e segnalata negli avvisi: la vernice non va MAI all'interno.
  */
@@ -48,7 +48,7 @@ export interface Aspetto {
 export interface AspettoZone {
   interno: Aspetto;
   esterno: Aspetto;
-  /** bordo e retro delle flange: come l'esterno ma MAI vernice o rivestimento */
+  /** bordo e retro delle flange: come l'esterno (vernice compresa) ma MAI rivestimento */
   flangia: Aspetto;
   faccia: Aspetto;
   gomma: Aspetto;
@@ -68,6 +68,7 @@ export function aspettoZone(config: Configurazione, cat: Catalogo): AspettoZone 
   // metallo dell'esterno senza vernice: è quello che resta sulle flange
   let esternoMetallo: Aspetto | null = null;
   let verniciato = false;
+  let vernice: Aspetto | null = null;
 
   const trova = (id: string, lista: string): OpzioneFinitura | undefined => {
     const f = finituraDi(cat, id);
@@ -83,7 +84,7 @@ export function aspettoZone(config: Configurazione, cat: Catalogo): AspettoZone 
       continue;
     }
     if (f.tipo === "verniciatura") {
-      esterno = { colore: f.colore ?? "#cbd0cc", metallo: 0, ruvido: 0.5 };
+      vernice = { colore: f.colore ?? "#cbd0cc", metallo: 0, ruvido: 0.5 };
       verniciato = true;
     } else if (f.tipo === "rivestimento") gomma = { colore: f.colore ?? gomma.colore, metallo: 0, ruvido: 0.7 };
     else {
@@ -109,17 +110,21 @@ export function aspettoZone(config: Configurazione, cat: Catalogo): AspettoZone 
     interno = { colore: t?.colore ?? base.colore, metallo: 1, ruvido: t?.ruvido ?? 0.24 };
     trattatoDentro = true;
   }
-  // flange: il trattamento galvanico esterno se c'è; con il corpo verniciato e un trattamento interno,
-  // l'aspetto di quel trattamento (il pezzo si tratta prima, la vernice arriva dopo); altrimenti metallo base
+  // la vernice vince sul trattamento esterno (si stende sopra), qualunque sia l'ordine delle scelte
+  if (vernice) esterno = vernice;
+  // metallo sotto la vernice: il trattamento galvanico esterno se c'è, altrimenti quello interno
+  // (il pezzo si tratta prima, la vernice arriva dopo), altrimenti metallo base
   const nudo: Aspetto = { colore: base.colore, metallo: 1, ruvido: base.ruvido + 0.08 };
-  const flangia: Aspetto = esternoMetallo ?? (!verniciato ? esterno : trattatoDentro ? { ...interno, ruvido: interno.ruvido + 0.06 } : nudo);
-  // faccia di accoppiamento: lo stesso metallo della flangia, lavorato (un poco più liscio)
-  const faccia: Aspetto = { colore: flangia.colore, metallo: 1, ruvido: Math.max(0.2, flangia.ruvido - 0.12) };
+  const metallo: Aspetto = esternoMetallo ?? (!verniciato ? esterno : trattatoDentro ? { ...interno, ruvido: interno.ruvido + 0.06 } : nudo);
+  // flange (07/12/2026, titolare): verniciate su tutto il contorno come il corpo
+  const flangia: Aspetto = verniciato ? esterno : metallo;
+  // faccia di accoppiamento: sempre metallo lavorato, mai vernice (un poco più liscio)
+  const faccia: Aspetto = { colore: metallo.colore, metallo: 1, ruvido: Math.max(0.2, metallo.ruvido - 0.12) };
   return { interno, esterno, flangia, faccia, gomma, avvisi };
 }
 
 /**
- * Materiali delle FLANGE: gli stessi del corpo, ma al posto dell'esterno il metallo `flangia` (mai vernice).
+ * Materiali delle FLANGE: gli stessi del corpo, ma al posto dell'esterno l'aspetto `flangia` (vernice sì, rivestimento no).
  * Il materiale nuovo è il secondo dell'elenco: va liberato con dispose() insieme agli altri.
  */
 export function materialiFlangia(materiali: THREE.MeshStandardMaterial[], aspetto: AspettoZone): THREE.MeshStandardMaterial[] {

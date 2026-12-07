@@ -13,7 +13,7 @@ export type PartType = "twistable" | "seamless" | "bend" | "twist" | "offset" | 
 export type Plane = "E" | "H";
 /** grezzo · brillantatura · argentatura · verniciatura · Surtec 650 · stagnatura · altro (nelle note) */
 export type Finish = "raw" | "bright" | "silver" | "painted" | "surtec" | "tin" | "other";
-/** materiale del corpo: ottone/rame (cu) o alluminio (al) */
+/** materiale del corpo: Copper Alloy (cu) o alluminio (al) — vedi src/data/materiali.ts */
 export type Material = "cu" | "al";
 export type Treatment = "none" | "galvanic" | "thermal";
 export type TwistDirection = "cw" | "ccw";
@@ -50,7 +50,7 @@ export type PartSpec = {
   jacket?: 0 | 1;
   /** transizione: misura del lato 2 (la flangia 2 è di questa misura) */
   wr2?: string;
-  /** materiale del corpo (premium); assente = ottone/rame */
+  /** materiale del corpo (premium); assente = Copper Alloy */
   material?: Material;
 };
 
@@ -87,19 +87,13 @@ export const TYPE_DEF: Record<PartType, PartTypeDef> = Object.fromEntries(PART_T
 
 /** Finiture del configuratore classico. */
 export const FINISHES: readonly Finish[] = ["bright", "silver", "painted", "surtec", "raw"];
-/**
- * Finiture Tecnolambro per materiale (configuratore premium): ottone/rame → brillantatura,
- * verniciatura, stagnatura, argentatura su richiesta; alluminio → Surtec 650 o argentatura; più grezzo.
- */
-export const FINISHES_BY_MATERIAL: Readonly<Record<Material, readonly Finish[]>> = {
-  cu: ["bright", "painted", "tin", "silver", "raw"],
-  al: ["surtec", "silver", "raw"],
-};
 export const ALL_FINISHES: readonly Finish[] = ["bright", "silver", "painted", "surtec", "tin", "raw", "other"];
 /**
  * Trattamenti del configuratore (decisione del titolare, 04/12/2026), uguali per interno ed esterno:
  * brillantatura, argentatura, verniciatura, stagnatura, Surtec 650 (alluminio), grezzo, altro.
- * REGOLA: la verniciatura va SOLO all'esterno; sulla flangia mai all'interno né sulla faccia frontale.
+ * Quali si possono scegliere dipende dal materiale e dal pezzo (07/12/2026): src/data/materiali.ts.
+ * REGOLA: la verniciatura va SOLO all'esterno (corpo e contorno delle flange), mai all'interno né sulla
+ * faccia frontale di accoppiamento della flangia.
  */
 export const TREATMENT_LIST: readonly Finish[] = ["bright", "silver", "painted", "tin", "surtec", "raw", "other"];
 /** trattamento interno effettivo (la verniciatura interna non esiste: si torna al grezzo) */
@@ -107,8 +101,6 @@ export const finishInOf = (s: Pick<PartSpec, "finish" | "finishIn">): Finish => 
   const f = s.finishIn ?? (s.finish === "painted" ? "raw" : s.finish);
   return f === "painted" ? "raw" : f;
 };
-/** Finiture che per quel materiale si fanno su richiesta. */
-export const FINISH_ON_REQUEST: Readonly<Record<Material, readonly Finish[]>> = { cu: ["silver"], al: [] };
 export const TREATMENTS: readonly Treatment[] = ["none", "galvanic", "thermal"];
 export const BEND_ANGLES = [30, 45, 60, 90] as const;
 export const TWIST_ROTATIONS = [45, 90] as const;

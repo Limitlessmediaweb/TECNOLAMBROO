@@ -43,6 +43,7 @@ export type RegolaParametro =
 const APEX_CONF = "apex-pes.com, configuratore guide d'onda (wg-config.js), letto il 01/12/2026";
 const APEX_FLEX = "apex-pes.com, schede delle guide flessibili (wg-sheet.js), letto il 01/12/2026";
 const CAT_TL = "catalogo ufficiale Tecnolambro nel sito (src/data/catalogo-ufficiale.json, righe confermate)";
+const TIT_0712 = "decisione del titolare, visita in ditta del 07/12/2026 (CORREZIONI-07-12.md)";
 
 const TUTTE_WR = WR.map((w) => w.id);
 /** Misure con i dati pubblicati da Apex per la flessibile twistabile e la seamless. */
@@ -68,6 +69,11 @@ export const PRODOTTI: readonly Prodotto[] = [
   p({ id: "transizione-137-112", famiglia: "transitions", nome: "Transizione WR-137 → WR-112", misureWR: ["WR-137"], parametri: { wr2: "WR-112", lunghezza: 100 }, fonte: `${CAT_TL}; datasheet TTG-70-84`, daVerificare: ["Apex non pubblica transizioni"] }, ["WR-112"]),
   p({ id: "transizione-112-90", famiglia: "transitions", nome: "Transizione WR-112 → WR-90", misureWR: ["WR-112"], parametri: { wr2: "WR-90", lunghezza: 100 }, fonte: `${CAT_TL}; datasheet TTG-84-100`, daVerificare: ["Apex non pubblica transizioni"] }, ["WR-90"]),
   p({ id: "transizione-90-75", famiglia: "transitions", nome: "Transizione WR-90 → WR-75", misureWR: ["WR-90"], parametri: { wr2: "WR-75", lunghezza: 100 }, fonte: `${CAT_TL}; datasheet TTG-100-120`, daVerificare: ["Apex non pubblica transizioni"] }, ["WR-75"]),
+  // 07/12/2026: le altre coppie decise dal titolare (src/data/transizioni.ts)
+  p({ id: "transizione-75-62", famiglia: "transitions", nome: "Transizione WR-75 → WR-62", misureWR: ["WR-75"], parametri: { wr2: "WR-62", lunghezza: 100 }, fonte: TIT_0712 }, ["WR-62"]),
+  p({ id: "transizione-62-51", famiglia: "transitions", nome: "Transizione WR-62 → WR-51", misureWR: ["WR-62"], parametri: { wr2: "WR-51", lunghezza: 100 }, fonte: TIT_0712 }, ["WR-51"]),
+  p({ id: "transizione-51-42", famiglia: "transitions", nome: "Transizione WR-51 → WR-42", misureWR: ["WR-51"], parametri: { wr2: "WR-42", lunghezza: 100 }, fonte: TIT_0712 }, ["WR-42"]),
+  p({ id: "transizione-42-28", famiglia: "transitions", nome: "Transizione WR-42 → WR-28", misureWR: ["WR-42"], parametri: { wr2: "WR-28", lunghezza: 100 }, fonte: TIT_0712 }, ["WR-28"]),
   p({ id: "terminazione", famiglia: "terminations", nome: "Terminazione (carico)", misureWR: ["WR-42", "WR-62", "WR-112"], parametri: { bocche: 1 }, fonte: `${CAT_TL}; datasheet TR-220, TR-140, TR-84`, daVerificare: ["Apex non pubblica terminazioni", "lunghezza secondo il datasheet della misura (74 / 60 / 70 mm)"] }),
   p({ id: "pressurizzatore", famiglia: "pressurizers", nome: "Tronchetto pressurizzatore", misureWR: ["WR-22", "WR-34", "WR-51"], parametri: { lunghezza: 100 }, fonte: `${CAT_TL}; datasheet TGP-400, TGP-260, TGP-180`, daVerificare: ["Apex non pubblica pressurizzatori"] }),
   p({ id: "spessore", famiglia: "spacers", nome: "Spessore tra flange", misureWR: ["WR-42", "WR-90", "WR-112", "WR-187"], parametri: { spessore: 10 }, fonte: `${CAT_TL}; datasheet TSP-220, TSP-100, TLSPBR84, TSP-48`, daVerificare: ["Apex non pubblica spessori", "limiti 1–50 mm del vecchio configuratore"] }),

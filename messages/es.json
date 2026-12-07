@@ -130,7 +130,7 @@
     "pauseMotion": "Pausar la animación",
     "playMotion": "Reanudar la animación",
     "hoursTitle": "Horas de atención",
-    "hoursWeek": "%officeDays%: oficina %officeHours%, taller desde las %workshopOpens%",
+    "hoursWeek": "%officeDays%: oficina %officeHours%, departamento de producción abierto desde las %workshopOpens%",
     "hoursWeekend": "%closedDays%: cerrado",
     "missing": "falta: {what}",
     "whatsappLabel": "Escríbanos por WhatsApp",
@@ -172,7 +172,7 @@
       "twistable": {
         "name": "Guía de ondas flexible torsionable",
         "short": "Se dobla y se tuerce: une bridas desalineadas o giradas. De WR-22 a WR-284.",
-        "description": "Guía de ondas flexible y torsionable de fabricación propia, en latón. Se dobla en los planos E y H y se tuerce sobre su propio eje: une radio y antena cuando las bridas no están alineadas o están giradas, y absorbe vibraciones y dilataciones térmicas.",
+        "description": "Guía de ondas flexible y torsionable de fabricación propia, en Copper Alloy plateado. Se dobla en los planos E y H y se tuerce sobre su propio eje: une radio y antena cuando las bridas no están alineadas o están giradas, y absorbe vibraciones y dilataciones térmicas.",
         "applications": [
           "Conexión radio-antena en radioenlaces",
           "Instalaciones sometidas a vibraciones",
@@ -192,10 +192,10 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "Cuerpo de latón OT 80 UNI 4897",
+          "Cuerpo de Copper Alloy",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "[DA COMPLETARE – foto/scheda: guarnizioni e rivestimento esterno: ci sono? di che materiale?]",
-          "Acabados: abrillantado, pintura, tratamientos térmicos y galvánicos"
+          "Tratamiento: plateado"
         ]
       },
       "seamless": {
@@ -222,7 +222,7 @@
         "materials": [
           "[DA COMPLETARE – foto/scheda: materiale del corpo e della guaina della seamless]",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Acabados: abrillantado, pintura, tratamientos térmicos y galvánicos"
+          "Tratamientos: abrillantado, plateado, estañado, pintura (color bajo pedido)"
         ]
       },
       "bends": {
@@ -250,9 +250,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "Cuerpo de Copper Alloy o aluminio",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Acabados: abrillantado, pintura, tratamientos térmicos y galvánicos"
+          "Tratamientos: abrillantado (solo Copper Alloy), plateado, estañado, Surtec 650 (solo aluminio), pintura (color bajo pedido)"
         ]
       },
       "pending": {
@@ -287,9 +287,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "Cuerpo de Copper Alloy o aluminio",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Acabados: abrillantado, pintura, tratamientos térmicos y galvánicos"
+          "Tratamientos: abrillantado (solo Copper Alloy), plateado, estañado, Surtec 650 (solo aluminio), pintura (color bajo pedido)"
         ]
       },
       "offsets": {
@@ -316,9 +316,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "Cuerpo de Copper Alloy o aluminio",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Acabados: abrillantado, pintura, tratamientos térmicos y galvánicos"
+          "Tratamientos: abrillantado (solo Copper Alloy), plateado, estañado, Surtec 650 (solo aluminio), pintura (color bajo pedido)"
         ]
       },
       "straight": {
@@ -544,7 +544,7 @@
       },
       "materials": {
         "q": "¿Qué materiales y acabados utilizan?",
-        "a": "La guía de ondas flexible es de latón OT 80 UNI 4897. Acabados y tratamientos: abrillantado, pintura, tratamientos térmicos y galvánicos."
+        "a": "Los flexibles son de Copper Alloy; la guía rígida, los codos, las torsiones, los desplazamientos y las transiciones, de Copper Alloy o aluminio. Primero se elige el material y luego los tratamientos: abrillantado (solo Copper Alloy), plateado, estañado, Surtec 650 (solo aluminio) y pintura (color bajo pedido). El flexible torsionable solo se fabrica plateado."
       },
       "testing": {
         "q": "¿Se prueban las piezas?",
@@ -568,7 +568,7 @@
       },
       "hours": {
         "q": "¿En qué horas atiende la oficina?",
-        "a": "Oficina: %officeDays%, %officeHours% (CET). Taller desde las %workshopOpens%. %closedDays%: cerrado. Las solicitudes desde el sitio web se reciben también fuera de esas horas."
+        "a": "Oficina: %officeDays%, %officeHours% (CET). Departamento de producción abierto desde las %workshopOpens%. %closedDays%: cerrado. Las solicitudes desde el sitio web se reciben también fuera de esas horas."
       }
     }
   },
@@ -710,7 +710,7 @@
     "finishes": [
       {
         "name": "Pulido",
-        "text": "Latón pulido a espejo."
+        "text": "Metal pulido a espejo."
       },
       {
         "name": "Pintura",
@@ -726,8 +726,8 @@
       }
     ],
     "photos": {
-      "site": "Nuestra sede en Miradolo Terme",
-      "siteAlt": "Exterior de la sede de Tecnolambro en Miradolo Terme",
+      "site": "Sede operativa",
+      "siteAlt": "Exterior de la sede operativa de Tecnolambro",
       "cnc": "Fresado CNC",
       "cncAlt": "Fresado CNC de un componente en guía de onda",
       "flanges": "Montaje de las bridas",
@@ -1153,7 +1153,7 @@
       "tin": "Estañada",
       "other": "Otro"
     },
-    "paintedHint": "El color y el tipo de pintura los acordamos en el presupuesto.",
+    "paintedHint": "Color bajo pedido: lo definimos juntos en el presupuesto.",
     "treatment": "Tratamiento",
     "treatments": {
       "none": "Ninguno",
@@ -1205,7 +1205,11 @@
     "freqPlaceholder": "Ej.: {value}",
     "otherRef": "OTRA",
     "finishIn": "Trat. interior",
-    "finishOut": "Trat. exterior"
+    "finishOut": "Trat. exterior",
+    "materials": {
+      "cu": "Copper Alloy",
+      "al": "Aluminio"
+    }
   },
   "request": {
     "title": "Su solicitud",
@@ -1364,7 +1368,7 @@
     "designations": "Designaciones",
     "code": "Código",
     "material": "Material",
-    "brass": "Latón",
+    "brass": "Copper Alloy",
     "electricalTitle": "Datos eléctricos",
     "twistable": "Torsionable",
     "seamless": "Sin costura",
@@ -1501,7 +1505,8 @@
       "length": "Longitud",
       "finish": "Tratamientos",
       "final": "Cantidad",
-      "item": "Modelo"
+      "item": "Modelo",
+      "material": "Material"
     },
     "q": {
       "type": "¿Qué pieza necesita?",
@@ -1517,7 +1522,8 @@
       "item_cover": "¿Qué tapa necesita?",
       "item_gasket": "¿Qué junta necesita?",
       "item_shim": "¿Qué shim necesitas?",
-      "item_coax": "¿Qué transición guía-coaxial necesitas?"
+      "item_coax": "¿Qué transición guía-coaxial necesitas?",
+      "material": "¿En qué material?"
     },
     "hint": {
       "type": "El modelo 3D de al lado cambia al instante.",
@@ -1527,7 +1533,8 @@
       "length": "El modelo 3D se actualiza mientras elige.",
       "finish": "Elija un tratamiento para el interior y otro para el exterior. El modelo 3D muestra el exterior.",
       "final": "Puede adjuntar su plano o archivo 3D y escribir una nota.",
-      "item": "Son los códigos de catálogo. Para otros tamaños, escríbanos: los hacemos bajo pedido."
+      "item": "Son los códigos de catálogo. Para otros tamaños, escríbanos: los hacemos bajo pedido.",
+      "material": "Primero el material: los tratamientos del paso siguiente dependen de él."
     },
     "types": {
       "twistable": {
@@ -1620,12 +1627,13 @@
       "planeH": "Plano H",
       "offset": "Desplazamiento X",
       "offsetTooShort": "Para este desplazamiento hace falta una pieza más larga.",
-      "stdNote": "Medidas estándar que pueden variar ligeramente a criterio de Tecnolambro."
+      "stdNote": "Medidas estándar que pueden variar ligeramente a criterio de Tecnolambro.",
+      "offsetHNote": "Bajo pedido, el desplazamiento también puede fabricarse en plano H."
     },
     "finish": {
       "bright": {
         "name": "Abrillantado",
-        "note": "Latón pulido a espejo"
+        "note": "Pulido a espejo"
       },
       "silver": {
         "name": "Plateado",
@@ -1633,7 +1641,7 @@
       },
       "painted": {
         "name": "Pintura",
-        "note": "Color a petición"
+        "note": "Color bajo pedido"
       },
       "surtec": {
         "name": "Surtec 650",
@@ -1647,7 +1655,7 @@
       "jacketOn": "Con funda",
       "jacketOff": "Sin funda",
       "material": "Material del cuerpo",
-      "cu": "Latón / cobre",
+      "cu": "Copper Alloy",
       "al": "Aluminio",
       "onRequest": "bajo pedido",
       "tin": {
@@ -1661,11 +1669,14 @@
       "inside": "Tratamiento interior",
       "outside": "Tratamiento exterior",
       "insideHint": "Dentro de la guía, por donde pasa la señal.",
-      "outsideHint": "Fuera: cuerpo y bridas. La pintura va solo en el cuerpo.",
+      "outsideHint": "Fuera: el cuerpo y el contorno de las bridas.",
       "paintNo": "La pintura nunca se aplica en el interior: por ahí pasa la señal.",
-      "paintRule": "Las bridas no se pintan: quedan en metal. La pintura va solo en el exterior del cuerpo de la guía, nunca por dentro.",
+      "paintRule": "Se pinta todo el exterior: el cuerpo y el contorno de las bridas. Solo la cara frontal de acoplamiento de la brida queda sin pintar. Nunca por dentro.",
       "surtecNote": "Surtec 650 es para piezas de aluminio.",
-      "otherNote": "Describa el tratamiento en las notas del último paso."
+      "otherNote": "Describa el tratamiento en las notas del último paso.",
+      "onlySilver": "El flexible torsionable solo se fabrica plateado, en Copper Alloy.",
+      "straightOut": "Tramo recto: el exterior se pinta (color bajo pedido).",
+      "alNote": "Aluminio: sin abrillantado. Surtec 650 es el tratamiento del aluminio."
     },
     "final": {
       "qty": "Cantidad",
@@ -1755,7 +1766,7 @@
       "onRequestBody": "Para esta configuración los datos eléctricos (VSWR, pérdidas, potencia) se comunican con la oferta.",
       "note": "Configuración generada en el sitio de Tecnolambro.",
       "dateLabel": "Fecha",
-      "brass": "Latón",
+      "brass": "Copper Alloy",
       "rows": {
         "waveguide": "Guía",
         "band": "Banda",
@@ -1777,6 +1788,17 @@
       "tbc": "Por confirmar",
       "sizeOff": "No está en catálogo para este tipo",
       "flangeOff": "No está en catálogo para esta pieza en {size}: no seleccionable"
+    },
+    "material": {
+      "cu": {
+        "name": "Copper Alloy",
+        "note": "Todos los tratamientos, abrillantado incluido"
+      },
+      "al": {
+        "name": "Aluminio",
+        "note": "Ligero. Surtec 650 sí, abrillantado no"
+      },
+      "fixed": "Material: Copper Alloy. Los flexibles se fabrican solo en Copper Alloy."
     }
   },
   "productsPage": {
@@ -1808,10 +1830,10 @@
       "pressure": "Tramo corto con entrada de aire para presurizar la línea.",
       "spacer": "Calce fino montado entre dos bridas."
     },
-    "photoAlt": "{name}: pieza de latón",
+    "photoAlt": "{name}: pieza de Copper Alloy",
     "flangesTitle": "Bridas",
     "flangesText": "Las bridas que montamos en nuestras guías: planas, con ranura para junta tórica, choke y redondas, según normas IEC, UG y CPR. En el configurador elegís la brida de cada extremo.",
-    "flangeAlt": "Brida {name} de latón",
+    "flangeAlt": "Brida {name} de Copper Alloy",
     "gasket": "Junta tórica"
   },
   "cfg": {
@@ -1858,24 +1880,25 @@
       "aiuto": {
         "interno": "La superficie dentro de la guía, por donde pasa la señal.",
         "esterno": "La superficie exterior del cuerpo y de las bridas.",
-        "verniciatura": "Solo en el exterior.",
+        "verniciatura": "Solo por fuera: cuerpo y contorno de las bridas, nunca la cara de acoplamiento.",
         "rivestimento": "Protección exterior adicional, si hace falta."
       },
-      "regolaFlange": "Las bridas no se pintan: quedan en metal. La pintura va solo en el exterior del cuerpo de la guía.",
+      "regolaFlange": "Pintura: se pintan el cuerpo y todo el contorno de las bridas; solo la cara frontal de acoplamiento queda sin pintar. Nunca por dentro.",
       "interno-argentatura": "Plateado",
-      "interno-nichelatura": "Niquelado",
       "interno-stagnatura": "Estañado",
-      "interno-surtec650": "Pasivado SURTEC 650",
+      "interno-surtec650": "Surtec 650",
       "interno-nessun-trattamento": "Sin tratamiento",
       "esterno-argentatura": "Plateado",
-      "esterno-nichelatura": "Niquelado",
       "esterno-stagnatura": "Estañado",
-      "esterno-surtec650": "Pasivado SURTEC 650",
+      "esterno-surtec650": "Surtec 650",
       "esterno-nessun-trattamento": "Sin tratamiento",
       "verniciatura-nessuna": "Sin pintura",
-      "verniciatura-nero": "Pintura negra",
       "rivestimento-nessuno": "Sin recubrimiento",
-      "rivestimento-silicone": "Goma de silicona negra (MIL-S-23586)"
+      "rivestimento-silicone": "Goma de silicona negra (MIL-S-23586)",
+      "coloreRichiesta": "color bajo pedido",
+      "verniciatura": "Pintura",
+      "interno-brillantatura": "Abrillantado",
+      "esterno-brillantatura": "Abrillantado"
     },
     "codice": "Código de la pieza",
     "codiceNota": "Es un código de configuración: el código definitivo llega con la oferta.",
@@ -1918,7 +1941,11 @@
       "transizione-90-75": "Transición WR-90 → WR-75",
       "terminazione": "Terminación (carga)",
       "pressurizzatore": "Tramo presurizador",
-      "spessore": "Espaciador entre bridas"
+      "spessore": "Espaciador entre bridas",
+      "transizione-75-62": "Transición WR-75 → WR-62",
+      "transizione-62-51": "Transición WR-62 → WR-51",
+      "transizione-51-42": "Transición WR-51 → WR-42",
+      "transizione-42-28": "Transición WR-42 → WR-28"
     },
     "param": {
       "lunghezza": "Longitud",
@@ -1936,7 +1963,14 @@
     },
     "suRichiestaTitolo": "Solicite el plano",
     "suRichiestaTesto": "Elija la brida y envíenos la solicitud: respondemos en 24/48 horas.",
-    "flangia3d": "Modelo 3D orientativo de la brida {nome}."
+    "flangia3d": "Modelo 3D orientativo de la brida {nome}.",
+    "notaDisassatoH": "Bajo pedido, el desplazamiento también puede fabricarse en plano H.",
+    "materiali": {
+      "titolo": "Material",
+      "cu": "Copper Alloy",
+      "al": "Aluminio",
+      "solo": "solo {m}"
+    }
   },
   "schede": {
     "codiceBase": "Referencia: {id}",
@@ -1971,7 +2005,7 @@
     "title": "Bridas",
     "intro": "Todas las bridas para guía rectangular, medida por medida: sigla, norma y tipo, cada una con su modelo 3D. En el configurador se eligen las de la medida de la pieza.",
     "regolaTitolo": "Bridas y pintura",
-    "regola": "Las bridas no se pintan: quedan en metal, y la cara de acoplamiento queda desnuda para el contacto eléctrico. La pintura y el color van solo en el exterior del cuerpo de la guía, nunca por dentro.",
+    "regola": "Pintura (color bajo pedido): se pinta todo el contorno exterior de la brida; la cara frontal de acoplamiento queda desnuda para el contacto eléctrico. Nunca por dentro.",
     "stili": {
       "piana": "Plana",
       "gola": "Con ranura",

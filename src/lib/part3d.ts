@@ -390,7 +390,7 @@ function flangeGeometry(def: FlangeDef, a: number, b: number): { plate: THREE.Bu
     const bevel = Math.min(0.4, def.C * 0.08);
     const plate = new THREE.ExtrudeGeometry(s, { depth: def.C - 2 * bevel, bevelEnabled: true, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments });
     plate.translate(0, 0, bevel);
-    return { plate, seal: null };
+    return { plate: splitMatingFace(plate, def, 0), seal: null };
   }
 
   // strato davanti (profondo quanto la gola) fatto di isole separate dalle gole, e piastra piena dietro
@@ -423,7 +423,54 @@ function flangeGeometry(def: FlangeDef, a: number, b: number): { plate: THREE.Bu
     const curve = new THREE.CatmullRomCurve3(gk.center.map(([x, y]) => new V3(x, y, g - tube)), true, "centripetal");
     seal = new THREE.TubeGeometry(curve, 96, tube, 8, true);
   }
-  return { plate, seal };
+  return { plate: splitMatingFace(plate, def, g), seal };
+}
+
+/**
+ * Divide la piastra della flangia in due gruppi di triangoli (07/12/2026, regola del titolare sulla
+ * verniciatura): gruppo 0 = faccia frontale di accoppiamento (piano z = 0, e con le gole lo strato davanti
+ * fino al fondo delle gole, tranne il bordo esterno) → resta metallo; gruppo 1 = tutto il resto (contorno,
+ * retro, fori) → prende la vernice. Con un solo materiale i gruppi non contano.
+ */
+function splitMatingFace(geo: THREE.BufferGeometry, def: FlangeDef, frontDepth: number): THREE.BufferGeometry {
+  const src = geo.index ? geo.toNonIndexed() : geo;
+  const pos = src.getAttribute("position");
+  const { w, h } = flangeOutline(def);
+  const r = Math.min(w, h) * 0.07;
+  const onContour = (x: number, y: number) => {
+    if (def.shape === "round") return Math.abs(Math.hypot(x, y) - def.A / 2) < 0.05;
+    const qx = Math.abs(x) - (w / 2 - r);
+    const qy = Math.abs(y) - (h / 2 - r);
+    return Math.abs(Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r) < 0.05;
+  };
+  const eps = 1e-3;
+  const face: number[] = [];
+  const rest: number[] = [];
+  for (let i = 0; i < pos.count / 3; i++) {
+    let zMax = -Infinity;
+    let contour = true;
+    for (let k = 0; k < 3; k++) {
+      const j = i * 3 + k;
+      zMax = Math.max(zMax, pos.getZ(j));
+      if (!onContour(pos.getX(j), pos.getY(j))) contour = false;
+    }
+    const isFace = zMax <= eps || (frontDepth > 0 && zMax <= frontDepth + eps && !contour);
+    (isFace ? face : rest).push(i);
+  }
+  const out = new THREE.BufferGeometry();
+  const order = [...face, ...rest];
+  for (const [name, attr] of Object.entries(src.attributes) as [string, THREE.BufferAttribute][]) {
+    const n = attr.itemSize;
+    const from = attr.array as Float32Array;
+    const arr = new Float32Array(from.length);
+    order.forEach((t, o) => arr.set(from.subarray(t * 3 * n, (t + 1) * 3 * n), o * 3 * n));
+    out.setAttribute(name, new THREE.BufferAttribute(arr, n, attr.normalized));
+  }
+  out.addGroup(0, face.length * 3, 0);
+  out.addGroup(face.length * 3, rest.length * 3, 1);
+  if (src !== geo) src.dispose();
+  geo.dispose();
+  return out;
 }
 
 /** Matrice che porta la geometria della flangia (piano XY, spessore lungo +Z) sul fotogramma f. */
@@ -459,9 +506,9 @@ function lookFor(spec: PartSpec, finish: Finish): Look {
 }
 
 /**
- * Finitura con cui si disegnano le FLANGE (05/12/2026, regola del titolare: le flange non sono mai
- * verniciate). La vernice va solo sul corpo esterno del tubo: con «verniciatura» fuori, le flange restano
- * metallo e prendono l'aspetto del trattamento interno (il pezzo si tratta prima, la vernice arriva dopo).
+ * Metallo della FACCIA DI ACCOPPIAMENTO delle flange (mai vernice). Regola del titolare del 07/12/2026: con
+ * «verniciatura» fuori si vernicia anche tutto il contorno della flangia (`flangeMaterial`), ma la faccia
+ * frontale resta metallo con l'aspetto del trattamento interno (il pezzo si tratta prima, la vernice dopo).
  */
 export function flangeFinishOf(spec: PartSpec): Finish {
   return spec.finish === "painted" ? finishInOf(spec) : spec.finish;
@@ -476,8 +523,9 @@ export function treatmentColors(spec: PartSpec): { inside: string; outside: stri
  * Materiali del pezzo, uno per zona:
  *  - body   = corpo ESTERNO del tubo (trattamento esterno, l'unico che può essere vernice)
  *  - inner  = parete INTERNA della cavità, anche dentro il foro delle flange (trattamento interno)
- *  - flange = flange, manicotti, connettori: sempre metallo, mai vernice
+ *  - flange = flange, manicotti, connettori: metallo (la faccia di accoppiamento lo è sempre)
  *  - cut    = metallo base, per lo spessore di parete messo a nudo dallo spaccato
+ * Con la verniciatura le piastre delle flange e i manicotti prendono la vernice sul contorno: `plateMat`.
  */
 function materials(spec: PartSpec) {
   const metal = (look: Look, roughness = look.roughness, name = look.name) =>
@@ -506,7 +554,12 @@ function materials(spec: PartSpec) {
   const cut = metal(base, 0.55, "Sezione");
   const rubber = new THREE.MeshStandardMaterial({ color: new THREE.Color("#141619"), metalness: 0, roughness: 0.85, name: "O-ring" });
   const jacket = new THREE.MeshPhysicalMaterial({ color: new THREE.Color("#1d2024"), metalness: 0, roughness: 0.6, sheen: 0.4, sheenRoughness: 0.6, side: THREE.DoubleSide, name: "Guaina" });
-  return { body, inner, flange, cut, rubber, jacket };
+  // piastra della flangia: gruppo 0 = faccia di accoppiamento (metallo), gruppo 1 = contorno (vernice se verniciato)
+  const painted = spec.finish === "painted";
+  const plateMat: THREE.Material | THREE.Material[] = painted ? [flange, body] : flange;
+  /** manicotti delle flessibili: fanno parte del contorno della flangia */
+  const collar = painted ? body : flange;
+  return { body, inner, flange, cut, rubber, jacket, plateMat, collar };
 }
 
 /** Texture di rilievo a righe per la corrugazione quando la geometria supererebbe il limite di triangoli. */
@@ -773,8 +826,8 @@ export function buildPart(spec: PartSpec, opts: BuildOptions = {}): PartInfo {
     const neck = { w: f.A, h: f.B, r: f.R };
     endCap(from, sleeve, bore);
     endCap(to, sleeve, bore);
-    add(sweep(at, [{ d: from, ...sleeve }, { d: from + collarLen, ...sleeve }, { d: from + collarLen + 0.8, ...neck }], k), mats.flange, "Manicotto 1");
-    add(sweep(at, [{ d: to - collarLen - 0.8, ...neck }, { d: to - collarLen, ...sleeve }, { d: to, ...sleeve }], k), mats.flange, "Manicotto 2");
+    add(sweep(at, [{ d: from, ...sleeve }, { d: from + collarLen, ...sleeve }, { d: from + collarLen + 0.8, ...neck }], k), mats.collar, "Manicotto 1");
+    add(sweep(at, [{ d: to - collarLen - 0.8, ...neck }, { d: to - collarLen, ...sleeve }, { d: to, ...sleeve }], k), mats.collar, "Manicotto 2");
     // guaina in gomma tra i due manicotti
     if (spec.jacket || opts.ghostJacket) {
       const j = { w: f.A + 2.6, h: f.B + 2.6, r: f.R + 1.3 };
@@ -840,7 +893,7 @@ export function buildPart(spec: PartSpec, opts: BuildOptions = {}): PartInfo {
     geos.set(def.id, geo);
     const g = new THREE.Group();
     g.name = name;
-    const plate = new THREE.Mesh(geo.plate, mats.flange);
+    const plate = new THREE.Mesh(geo.plate, mats.plateMat);
     plate.castShadow = true;
     g.add(plate);
     // il foro della flangia è cavità: prende il trattamento interno (una pelle appena dentro il foro)
@@ -943,8 +996,9 @@ export function disposeGroup(group: THREE.Object3D) {
       (o.geometry as THREE.BufferGeometry).dispose();
       seen.add(o.geometry);
     }
-    const m = o.material as THREE.MeshStandardMaterial;
-    if (!seen.has(m)) {
+    // le piastre delle flange verniciate hanno due materiali (faccia e contorno)
+    for (const m of (Array.isArray(o.material) ? o.material : [o.material]) as THREE.MeshStandardMaterial[]) {
+      if (seen.has(m)) continue;
       m.bumpMap?.dispose();
       m.dispose();
       seen.add(m);

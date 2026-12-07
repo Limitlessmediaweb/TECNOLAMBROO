@@ -9,6 +9,7 @@ import { localizedHref } from "@/components/ui/TrackedLink";
 import { LocalLink as Link } from "@/components/ui/LocalLink";
 import { finiturePer, flangePer, misurePer, unaSolaFlangia } from "@/lib/configurazione";
 import { intlLocale } from "@/i18n/locales";
+import { materialiPerFamiglia } from "@/data/materiali";
 
 const GRUPPI = [
   ["interno", "trattamento", "interno"],
@@ -46,6 +47,7 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
   for (const w of misure) for (const f of flangePer(p, w.id)) flangeGruppi.set(f.famigliaNorma, (flangeGruppi.get(f.famigliaNorma) ?? new Set()).add(f.standard));
   const parametri = Object.entries(p.parametri).filter(([k]) => k !== "bocche");
   const p3d = prodottoDi(CATALOGO, p.id);
+  const materiali = materialiPerFamiglia(p.famiglia);
 
   return (
     <article className="grid gap-10 border-t border-line py-14 lg:grid-cols-12 lg:gap-8 lg:py-20" aria-labelledby={`p-${p.id}`} data-scheda={p.id}>
@@ -64,6 +66,11 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
             <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-3 bg-surface px-4 py-3">
               <dt className="text-muted">{t("bocche")}</dt>
               <dd>{unaSolaFlangia(p) ? t("unaFlangia") : t("dueFlange")}</dd>
+            </div>
+            {/* materiale del corpo (07/12/2026): si sceglie prima dei trattamenti */}
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-3 bg-surface px-4 py-3" data-materiale>
+              <dt className="text-muted">{c("materiali.titolo")}</dt>
+              <dd>{materiali.map((m) => c(`materiali.${m}`)).join(" · ")}</dd>
             </div>
             {parametri.map(([k, v]) => {
               const r = REGOLE_PARAMETRI[p.id]?.[k];
@@ -138,17 +145,24 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
           <h3 className="annot mb-3 uppercase tracking-[0.14em] text-muted">{t("finiture")}</h3>
           <dl className="grid gap-px overflow-hidden border border-line bg-line text-sm">
             {GRUPPI.map(([zona, tipo, chiave]) => {
-              const opts = finiturePer(zona, tipo, p).filter((o) => !/nessun/.test(o.id));
+              const opts = finiturePer(zona, tipo, p).filter((o) => !/nessun/.test(o.id) && (!o.materiali || o.materiali.some((m) => materiali.includes(m))));
               if (!opts.length) return null;
+              // con due materiali: i trattamenti che valgono per uno solo lo dicono («solo Alluminio»)
+              const nome = (o: (typeof opts)[number]) => {
+                const base = tOr(`finiture.${o.id}`, o.nome);
+                const solo = o.materiali && materiali.length > 1 && o.materiali.length === 1 ? ` (${c("materiali.solo", { m: c(`materiali.${o.materiali[0]}`) })})` : "";
+                return o.tipo === "verniciatura" ? `${base}, ${c("finiture.coloreRichiesta")}` : `${base}${solo}`;
+              };
               return (
                 <div key={chiave} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-3 bg-surface px-4 py-3">
                   <dt className="text-muted">{c(`finiture.titolo.${chiave}`)}</dt>
-                  <dd>{opts.map((o) => tOr(`finiture.${o.id}`, o.nome)).join(" · ")}</dd>
+                  <dd>{opts.map(nome).join(" · ")}</dd>
                 </div>
               );
             })}
           </dl>
-          <p className="mt-2 text-sm text-muted">{c("finiture.regolaFlange")}</p>
+          {finiturePer("esterno", "verniciatura", p).some((o) => o.id === "verniciatura") ? <p className="mt-2 text-sm text-muted">{c("finiture.regolaFlange")}</p> : null}
+          {p.id === "curva-h" || p.id === "disassato" ? <p className="mt-2 text-sm text-primary-ink" data-nota-piano-h>{c("notaDisassatoH")}</p> : null}
         </section>
       </div>
 

@@ -18,6 +18,7 @@
 import prodotti from "@/data/prodotti.json";
 import { SIZE_BY_WR, cutoffGHz } from "@/data/waveguides";
 import { finishInOf, isFlexible, type Finish, type PartSpec, type PartType } from "@/data/configurator/types";
+import { NOME_MATERIALE, materialeDi } from "@/data/materiali";
 
 export type SheetRow = { it: string; en: string; value: string };
 export type SheetData = { product: { it: string; en: string }; config: SheetRow[]; tech: SheetRow[] };
@@ -45,7 +46,7 @@ export const PRODUCT: Record<PartType, [string, string]> = {
 const FINISH: Record<Finish, [string, string]> = {
   bright: ["Brillantatura", "Bright dip"],
   silver: ["Argentatura", "Silver plating"],
-  painted: ["Verniciatura", "Painting"],
+  painted: ["Verniciatura (colore su richiesta)", "Painting (colour on request)"],
   surtec: ["Surtec 650", "Surtec 650"],
   raw: ["Grezzo", "Untreated"],
   tin: ["Stagnatura", "Tin plating"],
@@ -105,7 +106,9 @@ export function sheetData({ spec, code, f1, f2, qty }: FieldInput): SheetData {
   const size = SIZE_BY_WR.get(spec.wr);
   const size2 = spec.type === "transition" && spec.wr2 ? SIZE_BY_WR.get(spec.wr2) : undefined;
   const flex = isFlexible(spec.type);
-  const material: [string, string] = flex ? ["Ottone OT 80", "Brass OT 80"] : spec.material === "al" ? ["Alluminio", "Aluminium"] : ["Ottone / rame", "Brass / copper"];
+  // materiale scelto nel configuratore (07/12/2026): Copper Alloy o Alluminio; flessibili sempre Copper Alloy
+  const m = NOME_MATERIALE[materialeDi(spec)];
+  const material: [string, string] = [m.it, m.en];
   const wg = (s: NonNullable<typeof size>) => `${s.wr.replace("-", "")} · ${s.iec} · ${s.wg}`;
   const plane = spec.plane === "H" ? "piano H / H-plane" : "piano E / E-plane";
 

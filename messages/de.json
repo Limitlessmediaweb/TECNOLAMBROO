@@ -130,7 +130,7 @@
     "pauseMotion": "Animation anhalten",
     "playMotion": "Animation abspielen",
     "hoursTitle": "Öffnungszeiten",
-    "hoursWeek": "%officeDays%: Büro %officeHours%, Werkstatt ab %workshopOpens% Uhr",
+    "hoursWeek": "%officeDays%: Büro %officeHours%, Produktion geöffnet ab %workshopOpens% Uhr",
     "hoursWeekend": "%closedDays%: geschlossen",
     "missing": "fehlt: {what}",
     "whatsappLabel": "Schreiben Sie uns auf WhatsApp",
@@ -172,7 +172,7 @@
       "twistable": {
         "name": "Flexibler verdrehbarer Hohlleiter",
         "short": "Biegbar und verdrehbar: verbindet nicht fluchtende oder verdrehte Flansche. WR-22 bis WR-284.",
-        "description": "Flexibler, verdrehbarer Hohlleiter aus Messing aus eigener Fertigung. Er lässt sich in der E- und H-Ebene biegen und um die eigene Achse verdrehen: Er verbindet Funkgerät und Antenne, wenn die Flansche nicht fluchten oder verdreht sind, und nimmt Vibrationen und Wärmedehnungen auf.",
+        "description": "Flexibler, verdrehbarer Hohlleiter aus versilbertem Copper Alloy aus eigener Fertigung. Er lässt sich in der E- und H-Ebene biegen und um die eigene Achse verdrehen: Er verbindet Funkgerät und Antenne, wenn die Flansche nicht fluchten oder verdreht sind, und nimmt Vibrationen und Wärmedehnungen auf.",
         "applications": [
           "Verbindung zwischen Funkgerät und Antenne in Richtfunkstrecken",
           "Installationen mit Vibrationen",
@@ -192,10 +192,10 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "Körper aus Messing OT 80 UNI 4897",
+          "Körper aus Copper Alloy",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "[DA COMPLETARE – foto/scheda: guarnizioni e rivestimento esterno: ci sono? di che materiale?]",
-          "Oberflächen: Glanzbeizen, Lackieren, Wärme- und galvanische Behandlungen"
+          "Oberfläche: Versilberung"
         ]
       },
       "seamless": {
@@ -222,7 +222,7 @@
         "materials": [
           "[DA COMPLETARE – foto/scheda: materiale del corpo e della guaina della seamless]",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Oberflächen: Glanzbeizen, Lackieren, Wärme- und galvanische Behandlungen"
+          "Oberflächen: Glanzbeize, Versilberung, Verzinnung, Lackierung (Farbe auf Anfrage)"
         ]
       },
       "bends": {
@@ -250,9 +250,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "Körper aus Copper Alloy oder Aluminium",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Oberflächen: Glanzbeizen, Lackieren, Wärme- und galvanische Behandlungen"
+          "Oberflächen: Glanzbeize (nur Copper Alloy), Versilberung, Verzinnung, Surtec 650 (nur Aluminium), Lackierung (Farbe auf Anfrage)"
         ]
       },
       "pending": {
@@ -287,9 +287,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "Körper aus Copper Alloy oder Aluminium",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Oberflächen: Glanzbeizen, Lackieren, Wärme- und galvanische Behandlungen"
+          "Oberflächen: Glanzbeize (nur Copper Alloy), Versilberung, Verzinnung, Surtec 650 (nur Aluminium), Lackierung (Farbe auf Anfrage)"
         ]
       },
       "offsets": {
@@ -316,9 +316,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "Körper aus Copper Alloy oder Aluminium",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Oberflächen: Glanzbeizen, Lackieren, Wärme- und galvanische Behandlungen"
+          "Oberflächen: Glanzbeize (nur Copper Alloy), Versilberung, Verzinnung, Surtec 650 (nur Aluminium), Lackierung (Farbe auf Anfrage)"
         ]
       },
       "straight": {
@@ -544,7 +544,7 @@
       },
       "materials": {
         "q": "Welche Werkstoffe und Oberflächen verwenden Sie?",
-        "a": "Unser flexibler Hohlleiter besteht aus Messing OT 80 UNI 4897. Oberflächen und Behandlungen: Glanzbeizen, Lackieren, Wärme- und galvanische Behandlungen."
+        "a": "Flexible bestehen aus Copper Alloy; starre Hohlleiter, Bögen, Twists, Versatzstücke und Übergänge aus Copper Alloy oder Aluminium. Zuerst wird der Werkstoff gewählt, dann die Oberfläche: Glanzbeize (nur Copper Alloy), Versilberung, Verzinnung, Surtec 650 (nur Aluminium) und Lackierung (Farbe auf Anfrage). Der verdrehbare Flexible wird nur versilbert gefertigt."
       },
       "testing": {
         "q": "Werden die Teile geprüft?",
@@ -568,7 +568,7 @@
       },
       "hours": {
         "q": "Wann ist Ihr Büro besetzt?",
-        "a": "Büro: %officeDays%, %officeHours% Uhr (MEZ). Werkstatt ab %workshopOpens% Uhr. %closedDays% geschlossen. Anfragen über die Website gehen auch außerhalb der Bürozeiten ein."
+        "a": "Büro: %officeDays%, %officeHours% Uhr (MEZ). Produktion geöffnet ab %workshopOpens% Uhr. %closedDays% geschlossen. Anfragen über die Website gehen auch außerhalb der Bürozeiten ein."
       }
     }
   },
@@ -710,7 +710,7 @@
     "finishes": [
       {
         "name": "Polieren",
-        "text": "Hochglanzpoliertes Messing."
+        "text": "Hochglanzpoliertes Metall."
       },
       {
         "name": "Lackierung",
@@ -726,8 +726,8 @@
       }
     ],
     "photos": {
-      "site": "Unser Standort in Miradolo Terme",
-      "siteAlt": "Außenansicht des Tecnolambro-Standorts in Miradolo Terme",
+      "site": "Betriebsstätte",
+      "siteAlt": "Außenansicht der Tecnolambro-Betriebsstätte",
       "cnc": "CNC-Fräsen",
       "cncAlt": "CNC-Fräsen eines Hohlleiterbauteils",
       "flanges": "Flanschmontage",
@@ -1153,7 +1153,7 @@
       "tin": "Verzinnt",
       "other": "Andere"
     },
-    "paintedHint": "Farbe und Lackart legen wir gemeinsam im Angebot fest.",
+    "paintedHint": "Farbe auf Anfrage: Wir stimmen sie im Angebot ab.",
     "treatment": "Behandlung",
     "treatments": {
       "none": "Keine",
@@ -1205,7 +1205,11 @@
     "freqPlaceholder": "z. B. {value}",
     "otherRef": "ANDERE",
     "finishIn": "Oberfläche innen",
-    "finishOut": "Oberfläche außen"
+    "finishOut": "Oberfläche außen",
+    "materials": {
+      "cu": "Copper Alloy",
+      "al": "Aluminium"
+    }
   },
   "request": {
     "title": "Ihre Anfrage",
@@ -1364,7 +1368,7 @@
     "designations": "Bezeichnungen",
     "code": "Code",
     "material": "Werkstoff",
-    "brass": "Messing",
+    "brass": "Copper Alloy",
     "electricalTitle": "Elektrische Daten",
     "twistable": "Verdrehbar",
     "seamless": "Nahtlos",
@@ -1501,7 +1505,8 @@
       "length": "Länge",
       "finish": "Oberflächen",
       "final": "Menge",
-      "item": "Modell"
+      "item": "Modell",
+      "material": "Werkstoff"
     },
     "q": {
       "type": "Welches Teil benötigen Sie?",
@@ -1517,7 +1522,8 @@
       "item_cover": "Welche Abdeckung benötigen Sie?",
       "item_gasket": "Welche Dichtung benötigen Sie?",
       "item_shim": "Welchen Shim brauchen Sie?",
-      "item_coax": "Welchen Hohlleiter-Koax-Übergang brauchen Sie?"
+      "item_coax": "Welchen Hohlleiter-Koax-Übergang brauchen Sie?",
+      "material": "Welcher Werkstoff?"
     },
     "hint": {
       "type": "Das 3D-Modell daneben ändert sich sofort.",
@@ -1527,7 +1533,8 @@
       "length": "Das 3D-Modell ändert sich bei der Auswahl.",
       "finish": "Wählen Sie eine Oberfläche für innen und eine für außen. Das 3D-Modell zeigt die Außenseite.",
       "final": "Sie können Ihre Zeichnung oder 3D-Datei anhängen und eine Notiz schreiben.",
-      "item": "Das sind die Katalogcodes. Andere Größen fertigen wir auf Anfrage: Schreiben Sie uns."
+      "item": "Das sind die Katalogcodes. Andere Größen fertigen wir auf Anfrage: Schreiben Sie uns.",
+      "material": "Zuerst der Werkstoff: Die Oberflächen im nächsten Schritt hängen davon ab."
     },
     "types": {
       "twistable": {
@@ -1620,12 +1627,13 @@
       "planeH": "H-Ebene",
       "offset": "Versatz X",
       "offsetTooShort": "Für diesen Versatz ist ein längeres Teil nötig.",
-      "stdNote": "Standardmaße, die nach Ermessen von Tecnolambro leicht abweichen können."
+      "stdNote": "Standardmaße, die nach Ermessen von Tecnolambro leicht abweichen können.",
+      "offsetHNote": "Auf Anfrage kann auch das Versatzstück in der H-Ebene gefertigt werden."
     },
     "finish": {
       "bright": {
         "name": "Glanzbeize",
-        "note": "Spiegelblankes Messing"
+        "note": "Spiegelblank"
       },
       "silver": {
         "name": "Versilberung",
@@ -1633,7 +1641,7 @@
       },
       "painted": {
         "name": "Lackierung",
-        "note": "Farbe nach Wunsch"
+        "note": "Farbe auf Anfrage"
       },
       "surtec": {
         "name": "Surtec 650",
@@ -1647,7 +1655,7 @@
       "jacketOn": "Mit Mantel",
       "jacketOff": "Ohne Mantel",
       "material": "Werkstoff des Körpers",
-      "cu": "Messing / Kupfer",
+      "cu": "Copper Alloy",
       "al": "Aluminium",
       "onRequest": "auf Anfrage",
       "tin": {
@@ -1661,11 +1669,14 @@
       "inside": "Oberfläche innen",
       "outside": "Oberfläche außen",
       "insideHint": "Im Hohlleiter, wo das Signal läuft.",
-      "outsideHint": "Außen: Körper und Flansche. Lack kommt nur auf den Körper.",
+      "outsideHint": "Außen: Körper und Flanschumriss.",
       "paintNo": "Innen wird nie lackiert: dort läuft das Signal.",
-      "paintRule": "Flansche werden nie lackiert: Sie bleiben Metall. Lack kommt nur außen auf den Körper des Hohlleiters, nie innen.",
+      "paintRule": "Lackiert wird die gesamte Außenseite: Körper und Flanschumriss. Nur die vordere Dichtfläche des Flansches bleibt unlackiert. Nie innen.",
       "surtecNote": "Surtec 650 ist für Aluminiumteile.",
-      "otherNote": "Beschreiben Sie die Oberfläche in den Notizen im letzten Schritt."
+      "otherNote": "Beschreiben Sie die Oberfläche in den Notizen im letzten Schritt.",
+      "onlySilver": "Der verdrehbare Flexible wird nur versilbert gefertigt, in Copper Alloy.",
+      "straightOut": "Gerades Stück: außen wird lackiert (Farbe auf Anfrage).",
+      "alNote": "Aluminium: keine Glanzbeize. Surtec 650 ist die Oberfläche für Aluminium."
     },
     "final": {
       "qty": "Menge",
@@ -1755,7 +1766,7 @@
       "onRequestBody": "Für diese Konfiguration werden die elektrischen Daten (VSWR, Verluste, Leistung) mit dem Angebot mitgeteilt.",
       "note": "Konfiguration auf der Tecnolambro-Website erstellt.",
       "dateLabel": "Datum",
-      "brass": "Messing",
+      "brass": "Copper Alloy",
       "rows": {
         "waveguide": "Hohlleiter",
         "band": "Band",
@@ -1777,6 +1788,17 @@
       "tbc": "Zu bestätigen",
       "sizeOff": "Für diesen Typ nicht im Katalog",
       "flangeOff": "Für dieses Teil in {size} nicht im Katalog: nicht wählbar"
+    },
+    "material": {
+      "cu": {
+        "name": "Copper Alloy",
+        "note": "Alle Oberflächen, Glanzbeize inbegriffen"
+      },
+      "al": {
+        "name": "Aluminium",
+        "note": "Leicht. Surtec 650 ja, keine Glanzbeize"
+      },
+      "fixed": "Werkstoff: Copper Alloy. Flexible gibt es nur in Copper Alloy."
     }
   },
   "productsPage": {
@@ -1808,10 +1830,10 @@
       "pressure": "Kurzes Stück mit Lufteinlass zur Druckbeaufschlagung der Leitung.",
       "spacer": "Dünne Distanzscheibe zwischen zwei Flanschen."
     },
-    "photoAlt": "{name}: Messingteil",
+    "photoAlt": "{name}: Teil aus Copper Alloy",
     "flangesTitle": "Flansche",
     "flangesText": "Die Flansche an unseren Hohlleitern: plan, mit O-Ring-Nut, Choke und rund, nach IEC-, UG- und CPR-Norm. Im Konfigurator wählen Sie den Flansch für jedes Ende.",
-    "flangeAlt": "Messingflansch {name}",
+    "flangeAlt": "Flansch {name} aus Copper Alloy",
     "gasket": "O-Ring-Dichtung"
   },
   "cfg": {
@@ -1858,24 +1880,25 @@
       "aiuto": {
         "interno": "Die Innenfläche des Hohlleiters, in der das Signal läuft.",
         "esterno": "Die Außenfläche von Körper und Flanschen.",
-        "verniciatura": "Nur außen.",
+        "verniciatura": "Nur außen: Körper und Flanschumriss, nie die Dichtfläche.",
         "rivestimento": "Zusätzlicher Schutz außen, falls nötig."
       },
-      "regolaFlange": "Flansche werden nie lackiert: Sie bleiben Metall. Lackiert wird nur der Körper des Hohlleiters, außen.",
+      "regolaFlange": "Lackierung: Körper und gesamter Flanschumriss werden lackiert; nur die vordere Dichtfläche bleibt unlackiert. Nie innen.",
       "interno-argentatura": "Versilberung",
-      "interno-nichelatura": "Vernickelung",
       "interno-stagnatura": "Verzinnung",
-      "interno-surtec650": "SURTEC-650-Passivierung",
+      "interno-surtec650": "Surtec 650",
       "interno-nessun-trattamento": "Ohne Behandlung",
       "esterno-argentatura": "Versilberung",
-      "esterno-nichelatura": "Vernickelung",
       "esterno-stagnatura": "Verzinnung",
-      "esterno-surtec650": "SURTEC-650-Passivierung",
+      "esterno-surtec650": "Surtec 650",
       "esterno-nessun-trattamento": "Ohne Behandlung",
       "verniciatura-nessuna": "Ohne Lackierung",
-      "verniciatura-nero": "Schwarze Lackierung",
       "rivestimento-nessuno": "Ohne Beschichtung",
-      "rivestimento-silicone": "Schwarzer Silikonkautschuk (MIL-S-23586)"
+      "rivestimento-silicone": "Schwarzer Silikonkautschuk (MIL-S-23586)",
+      "coloreRichiesta": "Farbe auf Anfrage",
+      "verniciatura": "Lackierung",
+      "interno-brillantatura": "Glanzbeize",
+      "esterno-brillantatura": "Glanzbeize"
     },
     "codice": "Teilecode",
     "codiceNota": "Das ist ein Konfigurationscode: die endgültige Teilenummer kommt mit dem Angebot.",
@@ -1918,7 +1941,11 @@
       "transizione-90-75": "Übergang WR-90 → WR-75",
       "terminazione": "Abschluss (Last)",
       "pressurizzatore": "Druckstück",
-      "spessore": "Flansch-Distanzstück"
+      "spessore": "Flansch-Distanzstück",
+      "transizione-75-62": "Übergang WR-75 → WR-62",
+      "transizione-62-51": "Übergang WR-62 → WR-51",
+      "transizione-51-42": "Übergang WR-51 → WR-42",
+      "transizione-42-28": "Übergang WR-42 → WR-28"
     },
     "param": {
       "lunghezza": "Länge",
@@ -1936,7 +1963,14 @@
     },
     "suRichiestaTitolo": "Zeichnung anfragen",
     "suRichiestaTesto": "Flansch wählen und Anfrage senden: Antwort innerhalb von 24/48 Stunden.",
-    "flangia3d": "Unverbindliches 3D-Modell des Flansches {nome}."
+    "flangia3d": "Unverbindliches 3D-Modell des Flansches {nome}.",
+    "notaDisassatoH": "Auf Anfrage kann auch das Versatzstück in der H-Ebene gefertigt werden.",
+    "materiali": {
+      "titolo": "Werkstoff",
+      "cu": "Copper Alloy",
+      "al": "Aluminium",
+      "solo": "nur {m}"
+    }
   },
   "schede": {
     "codiceBase": "Referenz: {id}",
@@ -1971,7 +2005,7 @@
     "title": "Flansche",
     "intro": "Alle Flansche für Rechteckhohlleiter, Größe für Größe: Bezeichnung, Norm und Typ, jeweils mit 3D-Modell. Im Konfigurator wählen Sie unter denen der Größe Ihres Teils.",
     "regolaTitolo": "Flansche und Lackierung",
-    "regola": "Flansche werden nie lackiert: Sie bleiben Metall, und die Dichtfläche bleibt für den elektrischen Kontakt blank. Lack und Farbe kommen nur außen auf den Körper des Hohlleiters, nie innen.",
+    "regola": "Lackierung (Farbe auf Anfrage): Der gesamte äußere Flanschumriss wird lackiert; die vordere Dichtfläche bleibt für den elektrischen Kontakt blank. Nie innen.",
     "stili": {
       "piana": "Glatt",
       "gola": "Mit Nut",

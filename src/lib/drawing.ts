@@ -1,4 +1,5 @@
-import { DIM_BY_WR, MATERIAL, SIZE_BY_WR, num, rigidOuter } from "@/data/waveguides";
+import { DIM_BY_WR, SIZE_BY_WR, num, rigidOuter } from "@/data/waveguides";
+import { NOME_MATERIALE, materialeDi } from "@/data/materiali";
 // (num serve solo per gli angoli in gradi: nel disegno non c'è nessuna misura in mm)
 import { PRINT } from "@/data/brand";
 import { visualBendRadius } from "@/data/configurator/defaults";
@@ -236,7 +237,8 @@ export function drawingSvg(input: DrawingInput): string {
   const y0 = by + 40 - ((shown.length - 1) * lh) / 2 + codeSize * 0.35;
   shown.forEach((l, i) => t(bx + 182, y0 + i * lh, l, { size: codeSize, weight: 700 }));
   t(bx + 10, by + 85, L.material.toUpperCase(), { size: 9, color: Pl.muted });
-  t(bx + 10, by + 98, `OT 80 · ${MATERIAL.replace("OT 80 ", "")}`, { size: 11 });
+  // materiale del corpo scelto (07/12/2026): Copper Alloy o Alluminio
+  t(bx + 10, by + 98, NOME_MATERIALE[materialeDi(spec)][loc === "it" ? "it" : "en"], { size: 11 });
   t(bx + 160, by + 85, L.date.toUpperCase(), { size: 9, color: Pl.muted });
   t(bx + 160, by + 98, input.date ?? "", { size: 11 });
   t(bx + 280, by + 98, L.scale, { size: 11 });

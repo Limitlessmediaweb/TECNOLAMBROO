@@ -1,5 +1,7 @@
 import { SIZE_BY_WR, WR_LIST } from "@/data/waveguides";
 import { TTG_PAIRS } from "@/data/catalogo-ditta";
+import { partnerTransizione } from "@/data/transizioni";
+import { conTrattamenti } from "@/data/materiali";
 
 const WR_ORDER: readonly string[] = WR_LIST;
 import { RIGID_GEOMETRY } from "@/data/rigid";
@@ -49,15 +51,12 @@ export function defaultSpec(type: PartType, wr = "WR-90"): PartSpec {
 }
 
 /**
- * Misure con cui una transizione si può fare: solo le misure vicine (la successiva e la precedente
- * nell'elenco delle 14 misure). Prima quelle con un datasheet TTG di catalogo.
+ * Misure con cui una transizione si può fare: solo le coppie a catalogo (src/data/transizioni.ts,
+ * decisione del titolare del 07/12/2026).
  */
 export function transitionPartners(wr: string): string[] {
-  const i = WR_ORDER.indexOf(wr);
-  if (i < 0) return [];
-  const near = [WR_ORDER[i - 1], WR_ORDER[i + 1]].filter((x): x is string => Boolean(x));
-  const cat = near.filter((x) => TTG_PAIRS.some(([a, b]) => (a === wr && b === x) || (b === wr && a === x)));
-  return [...cat, ...near.filter((x) => !cat.includes(x))];
+  if (!WR_ORDER.includes(wr)) return [];
+  return partnerTransizione(wr);
 }
 export function transitionHasSheet(wr: string, wr2: string | undefined): boolean {
   return TTG_PAIRS.some(([a, b]) => (a === wr && b === wr2) || (b === wr && a === wr2));
@@ -175,9 +174,11 @@ export function specFromParams(p: URLSearchParams): PartSpec | null {
     if (w2 && transitionPartners(spec.wr).includes(`WR-${w2}`)) spec.wr2 = `WR-${w2}`;
     else spec.wr2 = transitionPartners(spec.wr)[0];
   }
-  if (p.get("mat") === "alluminio") spec.material = "al" as Material;
+  // link vecchi (prima del 07/12/2026): il Surtec 650 voleva dire alluminio
+  if (p.get("mat") === "alluminio" || (!p.get("mat") && (spec.finish === "surtec" || spec.finishIn === "surtec"))) spec.material = "al" as Material;
   const tr = TREATMENT_FROM[p.get("tr") ?? ""];
   if (tr && TREATMENTS.includes(tr)) spec.treatment = tr;
   if (p.get("guaina") === "si" && (spec.type === "twistable" || spec.type === "seamless")) spec.jacket = 1;
-  return spec;
+  // materiale e trattamenti dentro le regole del pezzo (src/data/materiali.ts)
+  return conTrattamenti(spec);
 }

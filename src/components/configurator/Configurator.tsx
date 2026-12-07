@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "rea
 import NextLink from "next/link";
 import { Box, Check, Download, FileDown, Info, Mail, PencilRuler, Plus, Share2, Smartphone } from "lucide-react";
 import { useClientLocale, useT } from "@/lib/client-i18n";
+import { materialeDi } from "@/data/materiali";
 import { finishInOf, BEND_ANGLES, FINISHES, CLASSIC_PART_TYPES, TREATMENTS, TWIST_ROTATIONS, TYPE_DEF, type PartSpec, type PartType } from "@/data/configurator/types";
 import { defaultSpec, specFromParams, specToParams } from "@/data/configurator/defaults";
 import { FREE_LENGTH, SEAMLESS_TABLE, SIZES, SIZE_BY_WR, TWIST_TABLE, bestSizeFor, isOnRequest, num, range, rlColumn, sizeLabel, sizesFor, standardLengths } from "@/data/waveguides";
@@ -75,6 +76,8 @@ export function usePartText() {
         // flangia 1 e flangia 2 separate, con la sigla ufficiale (possono essere diverse)
         bits.push(`${t("flange1")}: ${flange(spec.f1)}`);
         if (spec.type !== "termination") bits.push(`${t("flange2")}: ${flange(spec.f2)}`);
+        // materiale del corpo (07/12/2026): prima dei trattamenti, che dipendono da lui
+        bits.push(`${t("drawingMaterial")}: ${t(`materials.${materialeDi(spec)}`)}`);
         bits.push(`${t("finishIn")}: ${t(`finishes.${finishInOf(spec)}`)}`);
         bits.push(`${t("finishOut")}: ${t(`finishes.${spec.finish}`)}`);
       }

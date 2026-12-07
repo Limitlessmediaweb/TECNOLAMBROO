@@ -130,7 +130,7 @@
     "pauseMotion": "Pause animation",
     "playMotion": "Play animation",
     "hoursTitle": "Opening hours",
-    "hoursWeek": "%officeDays%: office %officeHours%, workshop from %workshopOpens%",
+    "hoursWeek": "%officeDays%: office %officeHours%, production department open from %workshopOpens%",
     "hoursWeekend": "%closedDays%: closed",
     "missing": "missing: {what}",
     "whatsappLabel": "Message us on WhatsApp",
@@ -172,7 +172,7 @@
       "twistable": {
         "name": "Twistable flexible waveguide",
         "short": "Bends and twists: connects misaligned or rotated flanges. WR-22 to WR-284.",
-        "description": "Flexible, twistable brass waveguide made by Tecnolambro. It bends in the E and H planes and twists around its own axis: it connects radio and antenna when the flanges are misaligned or rotated, and absorbs vibration and thermal expansion.",
+        "description": "Flexible, twistable silver-plated Copper Alloy waveguide made by Tecnolambro. It bends in the E and H planes and twists around its own axis: it connects radio and antenna when the flanges are misaligned or rotated, and absorbs vibration and thermal expansion.",
         "applications": [
           "Radio-to-antenna links in microwave radio links",
           "Installations subject to vibration",
@@ -192,10 +192,10 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "Body in OT 80 UNI 4897 brass",
+          "Copper Alloy body",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "[DA COMPLETARE – foto/scheda: guarnizioni e rivestimento esterno: ci sono? di che materiale?]",
-          "Finishes: bright dipping, painting, heat and galvanic treatments"
+          "Finish: silver plating"
         ]
       },
       "seamless": {
@@ -222,7 +222,7 @@
         "materials": [
           "[DA COMPLETARE – foto/scheda: materiale del corpo e della guaina della seamless]",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Finishes: bright dipping, painting, heat and galvanic treatments"
+          "Finishes: bright dip, silver plating, tin plating, painting (colour on request)"
         ]
       },
       "bends": {
@@ -250,9 +250,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "Copper Alloy or aluminium body",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Finishes: bright dipping, painting, heat and galvanic treatments"
+          "Finishes: bright dip (Copper Alloy only), silver plating, tin plating, Surtec 650 (aluminium only), painting (colour on request)"
         ]
       },
       "pending": {
@@ -287,9 +287,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "Copper Alloy or aluminium body",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Finishes: bright dipping, painting, heat and galvanic treatments"
+          "Finishes: bright dip (Copper Alloy only), silver plating, tin plating, Surtec 650 (aluminium only), painting (colour on request)"
         ]
       },
       "offsets": {
@@ -316,9 +316,9 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale della guida rigida (ottone? rame? alluminio?)]",
+          "Copper Alloy or aluminium body",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "Finishes: bright dipping, painting, heat and galvanic treatments"
+          "Finishes: bright dip (Copper Alloy only), silver plating, tin plating, Surtec 650 (aluminium only), painting (colour on request)"
         ]
       },
       "straight": {
@@ -544,7 +544,7 @@
       },
       "materials": {
         "q": "Which materials and finishes do you use?",
-        "a": "Our flexible waveguide is made of OT 80 UNI 4897 brass. Finishes and treatments: bright dipping, painting, heat and galvanic treatments."
+        "a": "Flexibles are made in Copper Alloy; rigid waveguide, bends, twists, offsets and transitions in Copper Alloy or aluminium. You choose the material first, then the finishes: bright dip (Copper Alloy only), silver plating, tin plating, Surtec 650 (aluminium only) and painting (colour on request). The twistable flexible is silver plated only."
       },
       "testing": {
         "q": "Are parts tested?",
@@ -568,7 +568,7 @@
       },
       "hours": {
         "q": "What are your office hours?",
-        "a": "Office: %officeDays%, %officeHours% (CET). Workshop from %workshopOpens%. Closed on %closedDays%. Website requests are received outside office hours too."
+        "a": "Office: %officeDays%, %officeHours% (CET). Production department open from %workshopOpens%. Closed on %closedDays%. Website requests are received outside office hours too."
       }
     }
   },
@@ -710,7 +710,7 @@
     "finishes": [
       {
         "name": "Polishing",
-        "text": "Mirror-polished brass."
+        "text": "Mirror-polished metal."
       },
       {
         "name": "Painting",
@@ -726,8 +726,8 @@
       }
     ],
     "photos": {
-      "site": "Our site in Miradolo Terme",
-      "siteAlt": "Outside the Tecnolambro site in Miradolo Terme",
+      "site": "Operational site",
+      "siteAlt": "Outside the Tecnolambro operational site",
       "cnc": "CNC milling",
       "cncAlt": "CNC milling of a waveguide component",
       "flanges": "Flange assembly",
@@ -1153,7 +1153,7 @@
       "tin": "Tin plated",
       "other": "Other"
     },
-    "paintedHint": "We’ll agree colour and paint type in the quote.",
+    "paintedHint": "Colour on request: we’ll agree it in the quote.",
     "treatment": "Treatment",
     "treatments": {
       "none": "None",
@@ -1205,7 +1205,11 @@
     "freqPlaceholder": "E.g. {value}",
     "otherRef": "OTHER",
     "finishIn": "Inside finish",
-    "finishOut": "Outside finish"
+    "finishOut": "Outside finish",
+    "materials": {
+      "cu": "Copper Alloy",
+      "al": "Aluminium"
+    }
   },
   "request": {
     "title": "Your request",
@@ -1364,7 +1368,7 @@
     "designations": "Designations",
     "code": "Code",
     "material": "Material",
-    "brass": "Brass",
+    "brass": "Copper Alloy",
     "electricalTitle": "Electrical data",
     "twistable": "Twistable",
     "seamless": "Seamless",
@@ -1501,7 +1505,8 @@
       "length": "Length",
       "finish": "Finishes",
       "final": "Quantity",
-      "item": "Model"
+      "item": "Model",
+      "material": "Material"
     },
     "q": {
       "type": "Which part do you need?",
@@ -1517,7 +1522,8 @@
       "item_cover": "Which cover do you need?",
       "item_gasket": "Which gasket do you need?",
       "item_shim": "Which shim do you need?",
-      "item_coax": "Which waveguide-to-coax transition do you need?"
+      "item_coax": "Which waveguide-to-coax transition do you need?",
+      "material": "Which material?"
     },
     "hint": {
       "type": "The 3D model next to it changes at once.",
@@ -1527,7 +1533,8 @@
       "length": "The 3D model updates as you choose.",
       "finish": "Choose one finish for the inside and one for the outside. The 3D model shows the outside.",
       "final": "You can attach your drawing or 3D file and add a note.",
-      "item": "These are the catalogue codes. For other sizes, write to us: we make them on request."
+      "item": "These are the catalogue codes. For other sizes, write to us: we make them on request.",
+      "material": "Material first: the finishes in the next step depend on it."
     },
     "types": {
       "twistable": {
@@ -1620,12 +1627,13 @@
       "planeH": "H-plane",
       "offset": "Offset X",
       "offsetTooShort": "This offset needs a longer part.",
-      "stdNote": "Standard lengths, which may vary slightly at Tecnolambro’s discretion."
+      "stdNote": "Standard lengths, which may vary slightly at Tecnolambro’s discretion.",
+      "offsetHNote": "On request, the offset can also be made in the H-plane."
     },
     "finish": {
       "bright": {
         "name": "Bright dip",
-        "note": "Mirror-polished brass"
+        "note": "Mirror-polished"
       },
       "silver": {
         "name": "Silver plating",
@@ -1647,7 +1655,7 @@
       "jacketOn": "With jacket",
       "jacketOff": "Without jacket",
       "material": "Body material",
-      "cu": "Brass / copper",
+      "cu": "Copper Alloy",
       "al": "Aluminium",
       "onRequest": "on request",
       "tin": {
@@ -1661,11 +1669,14 @@
       "inside": "Inside finish",
       "outside": "Outside finish",
       "insideHint": "Inside the guide, where the signal travels.",
-      "outsideHint": "Outside: body and flanges. Paint goes on the body only.",
+      "outsideHint": "Outside: the body and the flange contour.",
       "paintNo": "Painting is never applied inside: the signal travels there.",
-      "paintRule": "Flanges are never painted: they stay metal. Paint goes on the outside of the guide body only, never inside.",
+      "paintRule": "The whole outside is painted: the body and the flange contour. Only the front mating face of the flange stays unpainted. Never inside.",
       "surtecNote": "Surtec 650 is for aluminium parts.",
-      "otherNote": "Describe the finish in the notes of the last step."
+      "otherNote": "Describe the finish in the notes of the last step.",
+      "onlySilver": "The twistable flexible is silver plated only, in Copper Alloy.",
+      "straightOut": "Straight section: the outside is painted (colour on request).",
+      "alNote": "Aluminium: no bright dip. Surtec 650 is the aluminium finish."
     },
     "final": {
       "qty": "Quantity",
@@ -1755,7 +1766,7 @@
       "onRequestBody": "For this configuration the electrical data (VSWR, losses, power) are provided with the offer.",
       "note": "Configuration generated on the Tecnolambro website.",
       "dateLabel": "Date",
-      "brass": "Brass",
+      "brass": "Copper Alloy",
       "rows": {
         "waveguide": "Waveguide",
         "band": "Band",
@@ -1777,6 +1788,17 @@
       "tbc": "To be confirmed",
       "sizeOff": "Not in our catalogue for this type",
       "flangeOff": "Not in our catalogue for this part in {size}: not selectable"
+    },
+    "material": {
+      "cu": {
+        "name": "Copper Alloy",
+        "note": "All finishes, bright dip included"
+      },
+      "al": {
+        "name": "Aluminium",
+        "note": "Lightweight. Surtec 650 yes, no bright dip"
+      },
+      "fixed": "Material: Copper Alloy. Flexibles are made in Copper Alloy only."
     }
   },
   "productsPage": {
@@ -1808,10 +1830,10 @@
       "pressure": "Short section with air inlet to pressurise the line.",
       "spacer": "Thin shim fitted between two flanges."
     },
-    "photoAlt": "{name}: brass part",
+    "photoAlt": "{name}: Copper Alloy part",
     "flangesTitle": "Flanges",
     "flangesText": "The flanges we fit on our waveguides: flat, o-ring groove, choke and round, to IEC, UG and CPR standards. In the configurator you choose the flange for each end.",
-    "flangeAlt": "{name} brass flange",
+    "flangeAlt": "{name} Copper Alloy flange",
     "gasket": "O-ring gasket"
   },
   "cfg": {
@@ -1858,24 +1880,25 @@
       "aiuto": {
         "interno": "The surface inside the guide, where the signal travels.",
         "esterno": "The outer surface of the body and flanges.",
-        "verniciatura": "Outside only.",
+        "verniciatura": "Outside only: body and flange contour, never the mating face.",
         "rivestimento": "Extra outer protection, if needed."
       },
-      "regolaFlange": "Flanges are never painted: they stay metal. Paint goes on the outside of the guide body only.",
+      "regolaFlange": "Painting: the body and the whole flange contour are painted; only the front mating face stays unpainted. Never inside.",
       "interno-argentatura": "Silver plating",
-      "interno-nichelatura": "Nickel plating",
       "interno-stagnatura": "Tin plating",
-      "interno-surtec650": "SURTEC 650 passivation",
+      "interno-surtec650": "Surtec 650",
       "interno-nessun-trattamento": "No treatment",
       "esterno-argentatura": "Silver plating",
-      "esterno-nichelatura": "Nickel plating",
       "esterno-stagnatura": "Tin plating",
-      "esterno-surtec650": "SURTEC 650 passivation",
+      "esterno-surtec650": "Surtec 650",
       "esterno-nessun-trattamento": "No treatment",
       "verniciatura-nessuna": "No paint",
-      "verniciatura-nero": "Black paint",
       "rivestimento-nessuno": "No coating",
-      "rivestimento-silicone": "Black silicone rubber (MIL-S-23586)"
+      "rivestimento-silicone": "Black silicone rubber (MIL-S-23586)",
+      "coloreRichiesta": "colour on request",
+      "verniciatura": "Painting",
+      "interno-brillantatura": "Bright dip",
+      "esterno-brillantatura": "Bright dip"
     },
     "codice": "Part code",
     "codiceNota": "This is a configuration code: the final part number comes with the quotation.",
@@ -1918,7 +1941,11 @@
       "transizione-90-75": "Transition WR-90 → WR-75",
       "terminazione": "Termination (load)",
       "pressurizzatore": "Pressurizer section",
-      "spessore": "Flange spacer"
+      "spessore": "Flange spacer",
+      "transizione-75-62": "Transition WR-75 → WR-62",
+      "transizione-62-51": "Transition WR-62 → WR-51",
+      "transizione-51-42": "Transition WR-51 → WR-42",
+      "transizione-42-28": "Transition WR-42 → WR-28"
     },
     "param": {
       "lunghezza": "Length",
@@ -1936,7 +1963,14 @@
     },
     "suRichiestaTitolo": "Request the drawing",
     "suRichiestaTesto": "Choose the flange and send us your request: we reply within 24/48 hours.",
-    "flangia3d": "Indicative 3D model of flange {nome}."
+    "flangia3d": "Indicative 3D model of flange {nome}.",
+    "notaDisassatoH": "On request, the offset can also be made in the H-plane.",
+    "materiali": {
+      "titolo": "Material",
+      "cu": "Copper Alloy",
+      "al": "Aluminium",
+      "solo": "{m} only"
+    }
   },
   "schede": {
     "codiceBase": "Reference: {id}",
@@ -1971,7 +2005,7 @@
     "title": "Flanges",
     "intro": "All flanges for rectangular waveguide, size by size: designation, standard and type, each with its 3D model. In the configurator you choose among those of your part’s size.",
     "regolaTitolo": "Flanges and painting",
-    "regola": "Flanges are never painted: they stay metal, and the mating face stays bare for electrical contact. Paint and colour go on the outside of the guide body only, never inside.",
+    "regola": "Painting (colour on request): the whole outer contour of the flange is painted; the front mating face stays bare for electrical contact. Never inside.",
     "stili": {
       "piana": "Plain",
       "gola": "Grooved",

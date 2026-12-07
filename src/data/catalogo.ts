@@ -15,6 +15,7 @@ import { FLANGES, type FlangeDef } from "./flanges";
 import { WR_LIST } from "./waveguides";
 import type { PartType, Plane } from "./configurator/types";
 import { familyActive } from "./famiglie-attive";
+import { TRANSIZIONI } from "./transizioni";
 
 export type CatStatus = "ok" | "tbc";
 
@@ -43,8 +44,22 @@ function showTbc(): boolean {
 /** In questa build si vedono anche le righe da confermare (anteprima). */
 export const SHOW_TBC = showTbc();
 
+/**
+ * Transizioni: SOLO le coppie decise dal titolare il 07/12/2026 (src/data/transizioni.ts). Se il CSV ha la
+ * riga si tengono le sue flange consigliate; le coppie che il CSV non ha entrano con tutte le flange della misura.
+ */
+function transizioni(rows: RawProduct[]): RawProduct[] {
+  return TRANSIZIONI.map(([wr, wr2]) => {
+    const row = rows.find((p) => p.type === "transition" && ((p.wr === wr && p.wr2 === wr2) || (p.wr === wr2 && p.wr2 === wr)));
+    if (!row) return { type: "transition", wr, wr2, status: "ok", flanges: ["*"], flanges2: ["*"], rec: [], rec2: [], generic: true } satisfies RawProduct;
+    const flip = row.wr !== wr;
+    return { ...row, wr, wr2, status: "ok", rec: flip ? (row.rec2 ?? row.rec) : row.rec, rec2: flip ? row.rec : (row.rec2 ?? row.rec) };
+  });
+}
+
 // le famiglie spente (src/data/famiglie-attive.ts) non esistono per il sito
-const ALL = (data.products as RawProduct[]).filter((p) => familyActive(p.type));
+const RAW = data.products as RawProduct[];
+const ALL = [...RAW.filter((p) => p.type !== "transition"), ...transizioni(RAW)].filter((p) => familyActive(p.type));
 const PRODUCTS = ALL.filter((p) => SHOW_TBC || p.status === "ok");
 const FLANGE_STATUS = data.flanges as Record<string, CatStatus>;
 
