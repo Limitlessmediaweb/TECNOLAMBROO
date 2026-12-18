@@ -1,6 +1,6 @@
 import { SIZE_BY_WR, iecNumber } from "@/data/waveguides";
 import { OTHER_FLANGE, flangeById } from "@/data/flanges";
-import { finishInOf, isFlexible, type Finish, type PartSpec } from "@/data/configurator/types";
+import { finishInOf, type Finish, type PartSpec } from "@/data/configurator/types";
 import { FLANGE_LETTER } from "@/data/catalogo-ditta";
 
 /**
@@ -110,6 +110,6 @@ function readableParts(spec: PartSpec): CodeParts {
     family = FAMILY[spec.type] ?? "TL";
     geometry = n(spec.length);
   }
-  const tail = [spec.material === "al" ? "AL" : "", ...finTail(spec), isFlexible(spec.type) && spec.jacket ? "G" : ""].filter(Boolean);
+  const tail = [spec.material === "al" ? "AL" : "", ...finTail(spec), spec.type === "seamless" && spec.jacket ? "G" : ""].filter(Boolean);
   return { family, sizes: [iec], geometry, flanges, tail };
 }

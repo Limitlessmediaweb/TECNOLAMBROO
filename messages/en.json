@@ -187,14 +187,16 @@
           "Standard or custom lengths",
           "100% of parts tested before shipping, with electrical and dimensional checks",
           "[DA COMPLETARE – foto/scheda: dimensioni di WR-51 (TLFX-180) e codici TLFX di WR-34 e WR-159]",
-          "[DA COMPLETARE – foto/scheda: raggio minimo di curvatura e torsione massima per misura]",
+          "Minimum static bend radius (E and H plane) and maximum twist per size: e.g. WR-90 44 / 63 mm, 230°/m",
+          "Pressurization max 30 psi, operating 5.8 psi",
           "[DA COMPLETARE – foto/scheda: WR-22: vale ancora il limite di lunghezza massima?]",
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
           "Copper Alloy body",
-          "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "[DA COMPLETARE – foto/scheda: guarnizioni e rivestimento esterno: ci sono? di che materiale?]",
+          "Copper Alloy flanges",
+          "Silicone rubber jacket MIL-S-23586, always included",
+          "Silicone rubber or NBR gaskets; stainless steel screws",
           "Finish: silver plating"
         ]
       },
@@ -210,7 +212,7 @@
         "specs": [
           "14 sizes, from WR-284 (2.6–3.95 GHz) to WR-22 (33–50.1 GHz)",
           "No welds along the body",
-          "With outer jacket",
+          "Silicone rubber jacket on request",
           "CW power up to 10 kW",
           "For each size: VSWR, attenuation and power in the seamless table",
           "Standard or custom lengths",
@@ -220,8 +222,8 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale del corpo e della guaina della seamless]",
-          "[DA COMPLETARE – foto/scheda: materiale delle flange]",
+          "Copper Alloy body; silicone rubber jacket on request",
+          "Copper Alloy flanges",
           "Finishes: bright dip, silver plating, tin plating, painting (colour on request)"
         ]
       },
@@ -1071,7 +1073,7 @@
       },
       "seamless": {
         "name": "Seamless flexible",
-        "short": "No seams, with jacket"
+        "short": "No seams, jacket on request"
       },
       "bend": {
         "name": "Bend",
@@ -1670,13 +1672,14 @@
       "outside": "Outside finish",
       "insideHint": "Inside the guide, where the signal travels.",
       "outsideHint": "Outside: the body and the flange contour.",
-      "paintNo": "Painting is never applied inside: the signal travels there.",
+      "paintNo": "Not applicable inside.",
       "paintRule": "The whole outside is painted: the body and the flange contour. Only the front mating face of the flange stays unpainted. Never inside.",
       "surtecNote": "Surtec 650 is for aluminium parts.",
       "otherNote": "Describe the finish in the notes of the last step.",
       "onlySilver": "The twistable flexible is silver plated only, in Copper Alloy.",
       "straightOut": "Straight section: the outside is painted (colour on request).",
-      "alNote": "Aluminium: no bright dip. Surtec 650 is the aluminium finish."
+      "alNote": "Aluminium: no bright dip. Surtec 650 is the aluminium finish.",
+      "jacketFixed": "Silicone rubber jacket MIL-S-23586: always fitted, included."
     },
     "final": {
       "qty": "Quantity",
@@ -1821,7 +1824,7 @@
     "families": {
       "straight": "Straight rigid waveguide with flanges at both ends, in the length you need.",
       "twistable": "Bends and twists: connects flanges that are misaligned or rotated.",
-      "seamless": "Seamless flexible waveguide with jacket, for links that need to bend.",
+      "seamless": "Seamless flexible waveguide, jacket on request.",
       "bend": "E-plane or H-plane bends, at 90° or at the angle you need.",
       "twist": "Rotates the polarisation plane between the two flanges.",
       "offset": "Connects two parallel but offset flanges.",

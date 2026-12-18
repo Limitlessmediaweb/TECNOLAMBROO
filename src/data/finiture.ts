@@ -13,6 +13,8 @@ import type { Material } from "./configurator/types";
  *  - Verniciatura: una sola voce, «Verniciatura», colore su richiesta. Si vernicia l'esterno del corpo e
  *    TUTTO il contorno delle flange; resta senza vernice solo la faccia frontale di accoppiamento. Mai all'interno.
  *  - Rivestimento: gomma siliconica nera (MIL-S-23586), solo sulle flessibili.
+ *  - 19/12/2026: sulla twistabile la guaina è sempre montata e inclusa (tutti i datasheet TFTG): niente
+ *    «nessun rivestimento» per la twistabile (src/data/materiali.ts → guainaFissa).
  */
 export interface FinituraDati extends OpzioneFinitura {
   /** famiglie su cui si può scegliere; assente = tutte */
@@ -45,7 +47,7 @@ export const FINITURE: readonly FinituraDati[] = [
   { id: "verniciatura-nessuna", nome: "Nessuna verniciatura", zona: "esterno", tipo: "verniciatura", fonte: FONTE, famiglie: [...RIGIDE_NO_DRITTO, ...FLESSIBILI] },
   // colore indicativo del 3D: il colore vero è su richiesta
   { id: "verniciatura", nome: "Verniciatura", zona: "esterno", tipo: "verniciatura", colore: "#2b3442", fonte: FONTE, famiglie: [...RIGIDE, "seamless"] },
-  { id: "rivestimento-nessuno", nome: "Nessun rivestimento", zona: "esterno", tipo: "rivestimento", fonte: FONTE },
+  { id: "rivestimento-nessuno", nome: "Nessun rivestimento", zona: "esterno", tipo: "rivestimento", fonte: FONTE, famiglie: [...RIGIDE, "seamless"] },
   { id: "rivestimento-silicone", nome: "Gomma siliconica nera (MIL-S-23586)", zona: "esterno", tipo: "rivestimento", colore: "#202124", fonte: FONTE, famiglie: FLESSIBILI },
 ];
 

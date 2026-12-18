@@ -22,7 +22,7 @@ import { configCode } from "@/lib/config-code";
 import { drawingDate } from "@/lib/drawing";
 import { COAX, COVERS, GASKETS, SHIMS, TGR_LENGTHS, rigidSheets } from "@/data/catalogo-ditta";
 import { COMPANY, ENV } from "@/data/site";
-import { MATERIALI, conTrattamenti, materialeDi, materialeFisso, trattamentiPer } from "@/data/materiali";
+import { MATERIALI, conTrattamenti, guainaFissa, materialeDi, materialeFisso, trattamentiPer } from "@/data/materiali";
 
 /** sito nel piè di pagina del datasheet, senza https:// */
 const COMPANY_SITE = ENV.siteUrl.replace(/^https?:\/\//, "").replace(/^www\./, "");
@@ -869,10 +869,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
         {MATERIALI.map((m) => (
           <button key={m} type="button" role="radio" aria-checked={material === m} onClick={() => chooseMaterial(m)} className={cn(card(material === m), "gap-3")} data-material={m}>
             <span aria-hidden="true" className="size-9 shrink-0 rounded-full border border-line-strong shadow-inner" style={{ background: MATERIAL_SWATCH[m] }} />
-            <span className="grid min-w-0 gap-0.5">
-              <span className="font-semibold leading-tight">{t(`material.${m}.name`)}</span>
-              <span className="text-xs text-muted">{t(`material.${m}.note`)}</span>
-            </span>
+            <span className="font-semibold leading-tight">{t(`material.${m}.name`)}</span>
             {dot(material === m)}
           </button>
         ))}
@@ -887,12 +884,9 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
           const shown = TREATMENT_LIST.filter((f) => (zone === "in" ? inList.includes(f) || (f === "painted" && outList.includes("painted") && outList.length > 1) : outList.includes(f)));
           return (
             <fieldset key={zone} className="grid gap-2.5" data-finish-zone={zone}>
-              <legend className="mb-1 grid gap-0.5">
-                <span className="font-semibold">
-                  <span className="mr-2 font-mono text-xs text-primary-ink">{zone === "in" ? "A" : "B"}</span>
-                  {t(zone === "in" ? "finish.inside" : "finish.outside")}
-                </span>
-                <span className="text-xs text-muted">{t(zone === "in" ? "finish.insideHint" : "finish.outsideHint")}</span>
+              <legend className="mb-1 font-semibold">
+                <span className="mr-2 font-mono text-xs text-primary-ink">{zone === "in" ? "A" : "B"}</span>
+                {t(zone === "in" ? "finish.inside" : "finish.outside")}
               </legend>
               <div role="radiogroup" aria-label={t(zone === "in" ? "finish.inside" : "finish.outside")} className="grid gap-2 sm:grid-cols-2">
                 {shown.map((f) => {
@@ -913,7 +907,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
                       <span aria-hidden="true" className="size-8 shrink-0 rounded-full border border-line-strong shadow-inner" style={{ background: SWATCH[f] }} />
                       <span className="grid min-w-0 gap-0.5">
                         <span className="font-semibold leading-tight">{t(`finish.${f}.name`)}</span>
-                        <span className="text-xs text-muted">{blocked ? t("finish.paintNo") : t(`finish.${f}.note`)}</span>
+                        {blocked ? <span className="text-xs text-muted">{t("finish.paintNo")}</span> : null}
                       </span>
                       {dot(value === f)}
                     </button>
@@ -932,7 +926,11 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
         {spec.type === "straight" ? <p className="annot text-muted" data-finish-only>{t("finish.straightOut")}</p> : null}
         {material === "al" ? <p className="annot text-muted">{t("finish.alNote")}</p> : null}
         {spec.finish === "other" || finIn === "other" ? <p className="annot text-primary-ink">{t("finish.otherNote")}</p> : null}
-        {flex ? (
+        {flex && guainaFissa(spec.type) ? (
+          <p className="annot text-muted" data-jacket="fixed">
+            {t("finish.jacketFixed")}
+          </p>
+        ) : flex ? (
           <div className="grid gap-2">
             <p className="field-label">{t("finish.jacket")}</p>
             <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t("finish.jacket")}>

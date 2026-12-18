@@ -187,14 +187,16 @@
           "标准长度或定制长度",
           "所有零件发货前 100% 检测，包括电气和尺寸检查",
           "[DA COMPLETARE – foto/scheda: dimensioni di WR-51 (TLFX-180) e codici TLFX di WR-34 e WR-159]",
-          "[DA COMPLETARE – foto/scheda: raggio minimo di curvatura e torsione massima per misura]",
+          "各尺寸的最小静态弯曲半径（E 面和 H 面）及最大扭转：例如 WR-90 44 / 63 mm，230°/m",
+          "最大充气压力 30 psi，工作压力 5.8 psi",
           "[DA COMPLETARE – foto/scheda: WR-22: vale ancora il limite di lunghezza massima?]",
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
           "本体为 Copper Alloy",
-          "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "[DA COMPLETARE – foto/scheda: guarnizioni e rivestimento esterno: ci sono? di che materiale?]",
+          "法兰为 Copper Alloy",
+          "硅橡胶护套 MIL-S-23586，始终包含",
+          "密封垫为硅橡胶或 NBR；不锈钢螺钉",
           "表面处理：镀银"
         ]
       },
@@ -210,7 +212,7 @@
         "specs": [
           "14 种规格，从 WR-284（2.6–3.95 GHz）到 WR-22（33–50.1 GHz）",
           "本体无焊缝",
-          "带外护套",
+          "硅橡胶护套可按需提供",
           "连续波功率最高 10 kW",
           "每种规格的驻波比、衰减和功率见无缝软波导数据表",
           "标准长度或定制长度",
@@ -220,8 +222,8 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale del corpo e della guaina della seamless]",
-          "[DA COMPLETARE – foto/scheda: materiale delle flange]",
+          "本体为 Copper Alloy；硅橡胶护套按需提供",
+          "法兰为 Copper Alloy",
           "表面处理：光亮处理、镀银、镀锡、喷漆（颜色按需定制）"
         ]
       },
@@ -1071,7 +1073,7 @@
       },
       "seamless": {
         "name": "无缝软波导",
-        "short": "无接缝，带护套"
+        "short": "无接缝，护套按需提供"
       },
       "bend": {
         "name": "弯波导",
@@ -1670,13 +1672,14 @@
       "outside": "外部处理",
       "insideHint": "波导内部，信号经过的地方。",
       "outsideHint": "外部：本体和法兰外轮廓。",
-      "paintNo": "内部从不喷漆：信号在内部传输。",
+      "paintNo": "内部不适用。",
       "paintRule": "整个外表面都喷漆：本体和法兰外轮廓。只有法兰正面的配合面不喷漆。内部从不喷漆。",
       "surtecNote": "Surtec 650 用于铝制零件。",
       "otherNote": "请在最后一步的备注中说明处理方式。",
       "onlySilver": "可扭软波导仅提供镀银，材料为 Copper Alloy。",
       "straightOut": "直段：外部喷漆（颜色按需定制）。",
-      "alNote": "铝：不可光亮处理。Surtec 650 是铝件的表面处理。"
+      "alNote": "铝：不可光亮处理。Surtec 650 是铝件的表面处理。",
+      "jacketFixed": "硅橡胶护套 MIL-S-23586：始终安装，已包含。"
     },
     "final": {
       "qty": "数量",
@@ -1821,7 +1824,7 @@
     "families": {
       "straight": "两端带法兰的直刚性波导，长度按需。",
       "twistable": "可弯曲可扭转：连接错位或旋转的法兰。",
-      "seamless": "带护套的无缝柔性波导，适用于需要弯曲的连接。",
+      "seamless": "无缝柔性波导，护套按需提供。",
       "bend": "E 面或 H 面弯头，90° 或任意所需角度。",
       "twist": "在两个法兰之间旋转极化面。",
       "offset": "连接两个平行但错位的法兰。",

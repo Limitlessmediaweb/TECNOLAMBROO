@@ -18,7 +18,7 @@
 import prodotti from "@/data/prodotti.json";
 import { SIZE_BY_WR, cutoffGHz } from "@/data/waveguides";
 import { finishInOf, isFlexible, type Finish, type PartSpec, type PartType } from "@/data/configurator/types";
-import { NOME_MATERIALE, materialeDi } from "@/data/materiali";
+import { NOME_MATERIALE, guainaFissa, materialeDi } from "@/data/materiali";
 
 export type SheetRow = { it: string; en: string; value: string };
 export type SheetData = { product: { it: string; en: string }; config: SheetRow[]; tech: SheetRow[] };
@@ -94,7 +94,7 @@ export function techValues(spec: PartSpec, code: string): Record<string, number 
     Object.assign(out, r.dati);
   }
   // il rivestimento esiste solo se il cliente ha scelto la guaina
-  if (!(isFlexible(spec.type) && spec.jacket)) {
+  if (!(isFlexible(spec.type) && (spec.jacket || guainaFissa(spec.type)))) {
     delete out.rivestimento;
     delete out.ingombroGuaina;
   }
@@ -128,7 +128,9 @@ export function sheetData({ spec, code, f1, f2, qty }: FieldInput): SheetData {
     { it: "Materiale", en: "Material", value: bi(material) },
     { it: "Trattamento interno", en: "Inside finish", value: bi(FINISH[finishInOf(spec)]) },
     { it: "Trattamento esterno", en: "Outside finish", value: bi(FINISH[spec.finish]) },
-    flex ? { it: "Guaina", en: "Jacket", value: spec.jacket ? "Sì / Yes" : "No" } : null,
+    flex
+      ? { it: "Guaina", en: "Jacket", value: guainaFissa(spec.type) ? "Gomma siliconica MIL-S-23586, inclusa / Silicone rubber MIL-S-23586, included" : spec.jacket ? "Sì / Yes" : "No" }
+      : null,
     { it: "Quantità", en: "Quantity", value: `${qty} pz / pcs` },
   ];
 

@@ -187,14 +187,16 @@
           "Lunghezze standard o su misura",
           "Collaudo del 100% dei pezzi prima della spedizione, con controllo elettrico e dimensionale",
           "[DA COMPLETARE – foto/scheda: dimensioni di WR-51 (TLFX-180) e codici TLFX di WR-34 e WR-159]",
-          "[DA COMPLETARE – foto/scheda: raggio minimo di curvatura e torsione massima per misura]",
+          "Raggio minimo di curvatura statico (piani E e H) e torsione massima per misura: es. WR-90 44 / 63 mm, 230°/m",
+          "Pressurizzazione max 30 psi, di esercizio 5,8 psi",
           "[DA COMPLETARE – foto/scheda: WR-22: vale ancora il limite di lunghezza massima?]",
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
           "Corpo in Copper Alloy",
-          "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "[DA COMPLETARE – foto/scheda: guarnizioni e rivestimento esterno: ci sono? di che materiale?]",
+          "Flange in Copper Alloy",
+          "Guaina in gomma siliconica MIL-S-23586, sempre inclusa",
+          "Guarnizioni in gomma siliconica o NBR; viteria inox",
           "Trattamento: argentatura"
         ]
       },
@@ -210,7 +212,7 @@
         "specs": [
           "14 misure, da WR-284 (2,6–3,95 GHz) a WR-22 (33–50,1 GHz)",
           "Senza saldature lungo il corpo",
-          "Con guaina esterna",
+          "Guaina in gomma siliconica a richiesta",
           "Potenze CW fino a 10 kW",
           "Per ogni misura: VSWR, attenuazione e potenza nella tabella seamless",
           "Lunghezze standard o su misura",
@@ -220,8 +222,8 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale del corpo e della guaina della seamless]",
-          "[DA COMPLETARE – foto/scheda: materiale delle flange]",
+          "Corpo in Copper Alloy; guaina in gomma siliconica a richiesta",
+          "Flange in Copper Alloy",
           "Trattamenti: brillantatura, argentatura, stagnatura, verniciatura (colore su richiesta)"
         ]
       },
@@ -1071,7 +1073,7 @@
       },
       "seamless": {
         "name": "Flessibile seamless",
-        "short": "Senza saldature, con guaina"
+        "short": "Senza saldature, guaina a richiesta"
       },
       "bend": {
         "name": "Curva",
@@ -1670,13 +1672,14 @@
       "outside": "Trattamento esterno",
       "insideHint": "Dentro la guida, dove passa il segnale.",
       "outsideHint": "Fuori: il corpo e il contorno delle flange.",
-      "paintNo": "La verniciatura non si fa all’interno: dentro la guida passa il segnale.",
+      "paintNo": "Non applicabile all’interno.",
       "paintRule": "Si vernicia tutto l’esterno: il corpo e il contorno delle flange. Resta senza vernice solo la faccia frontale di accoppiamento della flangia. Mai all’interno.",
       "surtecNote": "Surtec 650 è per pezzi in alluminio.",
       "otherNote": "Descrivi il trattamento nelle note dell’ultimo passo.",
       "onlySilver": "La flessibile twistabile si fa solo argentata, in Copper Alloy.",
       "straightOut": "Tratto dritto: all’esterno si vernicia (colore su richiesta).",
-      "alNote": "Alluminio: niente brillantatura. Surtec 650 è il trattamento dell’alluminio."
+      "alNote": "Alluminio: niente brillantatura. Surtec 650 è il trattamento dell’alluminio.",
+      "jacketFixed": "Guaina in gomma siliconica MIL-S-23586: sempre montata, inclusa."
     },
     "final": {
       "qty": "Quantità",
@@ -1821,7 +1824,7 @@
     "families": {
       "straight": "Guida d’onda rigida dritta, con le flange alle due estremità e la lunghezza che vi serve.",
       "twistable": "Si piega e si torce: collega flange non allineate o ruotate tra loro.",
-      "seamless": "Flessibile senza saldature, con guaina: per collegamenti che devono piegarsi.",
+      "seamless": "Flessibile senza saldature, guaina a richiesta.",
       "bend": "Curve in piano E o H, a 90° o con l’angolo richiesto.",
       "twist": "Ruota il piano di polarizzazione tra le due flange.",
       "offset": "Collega due flange parallele ma sfalsate.",

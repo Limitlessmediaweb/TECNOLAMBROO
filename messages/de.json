@@ -187,14 +187,16 @@
           "Standardlängen oder Längen nach Maß",
           "100 % der Teile vor dem Versand geprüft, elektrisch und maßlich",
           "[DA COMPLETARE – foto/scheda: dimensioni di WR-51 (TLFX-180) e codici TLFX di WR-34 e WR-159]",
-          "[DA COMPLETARE – foto/scheda: raggio minimo di curvatura e torsione massima per misura]",
+          "Minimaler statischer Biegeradius (E- und H-Ebene) und maximale Verdrehung je Größe: z. B. WR-90 44 / 63 mm, 230°/m",
+          "Druckbeaufschlagung max. 30 psi, Betrieb 5,8 psi",
           "[DA COMPLETARE – foto/scheda: WR-22: vale ancora il limite di lunghezza massima?]",
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
           "Körper aus Copper Alloy",
-          "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "[DA COMPLETARE – foto/scheda: guarnizioni e rivestimento esterno: ci sono? di che materiale?]",
+          "Flansche aus Copper Alloy",
+          "Mantel aus Silikonkautschuk MIL-S-23586, immer inklusive",
+          "Dichtungen aus Silikonkautschuk oder NBR; Edelstahlschrauben",
           "Oberfläche: Versilberung"
         ]
       },
@@ -210,7 +212,7 @@
         "specs": [
           "14 Größen, von WR-284 (2,6–3,95 GHz) bis WR-22 (33–50,1 GHz)",
           "Ohne Schweißnähte am Körper",
-          "Mit Außenmantel",
+          "Mantel aus Silikonkautschuk auf Anfrage",
           "CW-Leistung bis 10 kW",
           "Für jede Größe: VSWR, Dämpfung und Leistung in der Tabelle für nahtlose Hohlleiter",
           "Standardlängen oder Längen nach Maß",
@@ -220,8 +222,8 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale del corpo e della guaina della seamless]",
-          "[DA COMPLETARE – foto/scheda: materiale delle flange]",
+          "Körper aus Copper Alloy; Mantel aus Silikonkautschuk auf Anfrage",
+          "Flansche aus Copper Alloy",
           "Oberflächen: Glanzbeize, Versilberung, Verzinnung, Lackierung (Farbe auf Anfrage)"
         ]
       },
@@ -1071,7 +1073,7 @@
       },
       "seamless": {
         "name": "Flexibel nahtlos",
-        "short": "Ohne Nähte, mit Mantel"
+        "short": "Ohne Nähte, Mantel auf Anfrage"
       },
       "bend": {
         "name": "Bogen",
@@ -1670,13 +1672,14 @@
       "outside": "Oberfläche außen",
       "insideHint": "Im Hohlleiter, wo das Signal läuft.",
       "outsideHint": "Außen: Körper und Flanschumriss.",
-      "paintNo": "Innen wird nie lackiert: dort läuft das Signal.",
+      "paintNo": "Innen nicht anwendbar.",
       "paintRule": "Lackiert wird die gesamte Außenseite: Körper und Flanschumriss. Nur die vordere Dichtfläche des Flansches bleibt unlackiert. Nie innen.",
       "surtecNote": "Surtec 650 ist für Aluminiumteile.",
       "otherNote": "Beschreiben Sie die Oberfläche in den Notizen im letzten Schritt.",
       "onlySilver": "Der verdrehbare Flexible wird nur versilbert gefertigt, in Copper Alloy.",
       "straightOut": "Gerades Stück: außen wird lackiert (Farbe auf Anfrage).",
-      "alNote": "Aluminium: keine Glanzbeize. Surtec 650 ist die Oberfläche für Aluminium."
+      "alNote": "Aluminium: keine Glanzbeize. Surtec 650 ist die Oberfläche für Aluminium.",
+      "jacketFixed": "Mantel aus Silikonkautschuk MIL-S-23586: immer montiert, inklusive."
     },
     "final": {
       "qty": "Menge",
@@ -1821,7 +1824,7 @@
     "families": {
       "straight": "Gerader starrer Hohlleiter mit Flanschen an beiden Enden, in der benötigten Länge.",
       "twistable": "Biegt und verdreht sich: verbindet versetzte oder verdrehte Flansche.",
-      "seamless": "Nahtloser flexibler Hohlleiter mit Mantel, für Verbindungen, die sich biegen müssen.",
+      "seamless": "Nahtloser flexibler Hohlleiter, Mantel auf Anfrage.",
       "bend": "E- oder H-Ebenen-Bögen, mit 90° oder dem benötigten Winkel.",
       "twist": "Dreht die Polarisationsebene zwischen den beiden Flanschen.",
       "offset": "Verbindet zwei parallele, aber versetzte Flansche.",

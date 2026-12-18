@@ -187,14 +187,16 @@
           "Longitudes estándar o a medida",
           "Prueba del 100 % de las piezas antes del envío, con control eléctrico y dimensional",
           "[DA COMPLETARE – foto/scheda: dimensioni di WR-51 (TLFX-180) e codici TLFX di WR-34 e WR-159]",
-          "[DA COMPLETARE – foto/scheda: raggio minimo di curvatura e torsione massima per misura]",
+          "Radio mínimo de curvatura estático (planos E y H) y torsión máxima por medida: p. ej. WR-90 44 / 63 mm, 230°/m",
+          "Presurización máx. 30 psi, de servicio 5,8 psi",
           "[DA COMPLETARE – foto/scheda: WR-22: vale ancora il limite di lunghezza massima?]",
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
           "Cuerpo de Copper Alloy",
-          "[DA COMPLETARE – foto/scheda: materiale delle flange]",
-          "[DA COMPLETARE – foto/scheda: guarnizioni e rivestimento esterno: ci sono? di che materiale?]",
+          "Bridas de Copper Alloy",
+          "Funda de goma de silicona MIL-S-23586, siempre incluida",
+          "Juntas de goma de silicona o NBR; tornillería inox",
           "Tratamiento: plateado"
         ]
       },
@@ -210,7 +212,7 @@
         "specs": [
           "14 medidas, de WR-284 (2,6–3,95 GHz) a WR-22 (33–50,1 GHz)",
           "Sin soldaduras a lo largo del cuerpo",
-          "Con funda exterior",
+          "Funda de goma de silicona bajo pedido",
           "Potencias CW de hasta 10 kW",
           "Para cada medida: VSWR, atenuación y potencia en la tabla sin costura",
           "Longitudes estándar o a medida",
@@ -220,8 +222,8 @@
           "[DA COMPLETARE – foto/scheda: elenco delle flange disponibili per ogni misura (oggi il configuratore propone UBR, PBR, PDR, UDR e CPR: da confermare)]"
         ],
         "materials": [
-          "[DA COMPLETARE – foto/scheda: materiale del corpo e della guaina della seamless]",
-          "[DA COMPLETARE – foto/scheda: materiale delle flange]",
+          "Cuerpo de Copper Alloy; funda de goma de silicona bajo pedido",
+          "Bridas de Copper Alloy",
           "Tratamientos: abrillantado, plateado, estañado, pintura (color bajo pedido)"
         ]
       },
@@ -1071,7 +1073,7 @@
       },
       "seamless": {
         "name": "Flexible sin costura",
-        "short": "Sin costuras, con funda"
+        "short": "Sin costuras, funda bajo pedido"
       },
       "bend": {
         "name": "Codo",
@@ -1670,13 +1672,14 @@
       "outside": "Tratamiento exterior",
       "insideHint": "Dentro de la guía, por donde pasa la señal.",
       "outsideHint": "Fuera: el cuerpo y el contorno de las bridas.",
-      "paintNo": "La pintura nunca se aplica en el interior: por ahí pasa la señal.",
+      "paintNo": "No aplicable en el interior.",
       "paintRule": "Se pinta todo el exterior: el cuerpo y el contorno de las bridas. Solo la cara frontal de acoplamiento de la brida queda sin pintar. Nunca por dentro.",
       "surtecNote": "Surtec 650 es para piezas de aluminio.",
       "otherNote": "Describa el tratamiento en las notas del último paso.",
       "onlySilver": "El flexible torsionable solo se fabrica plateado, en Copper Alloy.",
       "straightOut": "Tramo recto: el exterior se pinta (color bajo pedido).",
-      "alNote": "Aluminio: sin abrillantado. Surtec 650 es el tratamiento del aluminio."
+      "alNote": "Aluminio: sin abrillantado. Surtec 650 es el tratamiento del aluminio.",
+      "jacketFixed": "Funda de goma de silicona MIL-S-23586: siempre montada, incluida."
     },
     "final": {
       "qty": "Cantidad",
@@ -1821,7 +1824,7 @@
     "families": {
       "straight": "Guía de onda rígida recta con bridas en ambos extremos, en la longitud que necesite.",
       "twistable": "Se dobla y se tuerce: une bridas desalineadas o giradas.",
-      "seamless": "Guía de onda flexible sin costura con funda, para enlaces que deben curvarse.",
+      "seamless": "Guía de onda flexible sin costura, funda bajo pedido.",
       "bend": "Codos en plano E o plano H, a 90° o al ángulo que necesite.",
       "twist": "Gira el plano de polarización entre las dos bridas.",
       "offset": "Une dos bridas paralelas pero desplazadas.",

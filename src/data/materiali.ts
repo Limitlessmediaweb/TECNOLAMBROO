@@ -12,6 +12,9 @@ import { finishInOf, type Finish, type Material, type PartSpec, type PartType } 
  *  - Flessibile twistabile: trattamento solo argentatura (dentro e fuori), niente verniciatura.
  *  - Tratto dritto: trattamento interno come gli altri pezzi, esterno = Verniciatura.
  *  - La verniciatura non va mai all'interno.
+ *  - Guaina (19/12/2026): sulla twistabile TFTG è SEMPRE montata e inclusa (tutti i datasheet TFTG della ditta,
+ *    ogni misura e lunghezza: «External Jacket: gomma siliconica MIL-S-23586»). Sulla seamless resta a scelta
+ *    (i datasheet TGRF/TGF/TLFX hanno anche versioni senza guaina: Entek, verniciate o nude).
  */
 
 export const MATERIALI: readonly Material[] = ["cu", "al"];
@@ -37,6 +40,9 @@ export const materialeFisso = (type: PartType): boolean => materialiPer(type).le
 
 /** Materiale effettivo della configurazione (assente = Copper Alloy). */
 export const materialeDi = (s: { type: PartType; material?: Material }): Material => (materialiPer(s.type).includes(s.material ?? "cu") ? (s.material ?? "cu") : materialiPer(s.type)[0]);
+
+/** La guaina è fissa e inclusa (niente scelta con/senza)? Solo sulla twistabile. */
+export const guainaFissa = (type: PartType): boolean => type === "twistable";
 
 /** Tutti i trattamenti del configuratore, nell'ordine (decisione del titolare del 04/12/2026). */
 const TUTTI: readonly Finish[] = ["bright", "silver", "painted", "tin", "surtec", "raw", "other"];
@@ -66,5 +72,5 @@ export function conTrattamenti(s: PartSpec): PartSpec {
   const finish = outs.includes(s.finish) ? s.finish : outs[0];
   const prima = finishInOf(s);
   const finishIn = ins.includes(prima) ? prima : ins.includes(finish) ? finish : ins[0];
-  return { ...s, material: material === "al" ? "al" : undefined, finish, finishIn };
+  return { ...s, material: material === "al" ? "al" : undefined, finish, finishIn, ...(guainaFissa(s.type) ? { jacket: 1 as const } : {}) };
 }
