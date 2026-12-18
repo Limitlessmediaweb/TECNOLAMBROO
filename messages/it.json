@@ -2,15 +2,27 @@
   "meta": {
     "siteName": "Tecnolambro Microwave Components",
     "home": {
-      "title": "Guide d’onda flessibili e componenti | Tecnolambro",
-      "description": "Guida d’onda flessibile twistabile e seamless, curve, twist e disassati. Progettiamo, costruiamo e collaudiamo dal 1987. Preventivo in %quoteTime%."
+      "title": "Guide d’onda flessibili e rigide, WR-22 – WR-284 | Tecnolambro",
+      "description": "Guide d’onda flessibili twistabili e seamless, guide rigide, curve, twist e transizioni. Flange UBR/PBR, UDR/PDR, CPR, UG. Collaudo pezzo per pezzo, dal 1987."
     },
     "products": {
-      "title": "Prodotti in guida d’onda flessibile | Tecnolambro",
-      "description": "Guida d’onda flessibile twistabile e seamless da WR-22 a WR-284, curve, twist e disassati su richiesta. Tabelle tecniche e preventivo in %quoteTime%."
+      "title": "Guide d’onda flessibili, rigide e componenti | Tecnolambro",
+      "description": "Flessibili twistabili e seamless da WR-22 a WR-284, guide rigide, curve E/H, twist, disassati, transizioni, terminazioni. Tabelle tecniche e configuratore 3D."
     },
     "family": {
-      "title": "{name} | Tecnolambro"
+      "title": "{name} | Tecnolambro",
+      "byKey": {
+        "twistable": "Guida d’onda flessibile twistabile (flex-twist)",
+        "seamless": "Guida d’onda flessibile seamless",
+        "bends": "Curve in guida d’onda, piano E e H",
+        "twists": "Twist in guida d’onda rigida",
+        "offsets": "Disassati in guida d’onda (offset)",
+        "straight": "Guida d’onda rigida dritta con flange",
+        "transitions": "Transizioni di guida d’onda tra misure WR",
+        "terminations": "Terminazioni (carichi) per guida d’onda",
+        "pressurizers": "Tronchetti pressurizzatori per guida d’onda",
+        "spacers": "Spessori per flange di guida d’onda"
+      }
     },
     "custom": {
       "title": "Componenti a microonde su disegno | Tecnolambro",
@@ -78,7 +90,7 @@
     },
     "configurator3d": {
       "title": "Configuratore 3D di guide d’onda | Tecnolambro",
-      "description": "Configura la tua guida d’onda in 7 passi con il modello 3D: tipo, misura WR, flange, lunghezza e finitura. Nessun prezzo online, preventivo in %quoteTime%."
+      "description": "Configura la guida d’onda con il modello 3D: tipo, misura WR, flange, lunghezza, materiale e trattamenti. Nessun prezzo online, preventivo in %quoteTime%."
     },
     "flanges": {
       "title": "Flange per guida d’onda: sigle e norme | Tecnolambro",
@@ -1901,7 +1913,8 @@
       "coloreRichiesta": "colore su richiesta",
       "verniciatura": "Verniciatura",
       "interno-brillantatura": "Brillantatura",
-      "esterno-brillantatura": "Brillantatura"
+      "esterno-brillantatura": "Brillantatura",
+      "inclusa": "sempre montata, inclusa"
     },
     "codice": "Codice del pezzo",
     "codiceNota": "È un codice di configurazione: il codice definitivo arriva con l’offerta.",

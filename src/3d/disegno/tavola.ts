@@ -423,6 +423,11 @@ export function tavolaScheda(config: Configurazione, cat: Catalogo, dati: DatiTa
     }
     if (flange.length > 14) riga("…", `altre ${flange.length - 14} flange`);
     titolo("Finiture disponibili");
+    // 19/12/2026: solo le finiture ammesse per la famiglia del pezzo (stesse regole di src/data/finiture.ts)
+    const ammesse = cat.finiture.filter((x) => {
+      const fam = (x as { famiglie?: readonly string[] }).famiglie;
+      return !fam || fam.includes(prodotto.famiglia);
+    });
     const meta = colonna / 2 - 3;
     const y0 = y;
     for (const zona of ["interno", "esterno"] as const) {
@@ -430,13 +435,13 @@ export function tavolaScheda(config: Configurazione, cat: Catalogo, dati: DatiTa
       const x0 = zona === "interno" ? mar : mar + colonna / 2 + 3;
       y += 5.4;
       out.push({ t: "testo", x: x0, y, testo: zona === "interno" ? "Interno (solo trattamenti)" : "Esterno", corpo: 3, colore: NERO, grassetto: true });
-      for (const f of cat.finiture.filter((x) => x.zona === zona && !(zona === "interno" && x.tipo === "verniciatura"))) {
+      for (const f of ammesse.filter((x) => x.zona === zona && !(zona === "interno" && x.tipo === "verniciatura"))) {
         y += 5.2;
         if (f.colore) out.push({ t: "rett", x: x0, y: y - 2.6, w: 3, h: 3, riempi: f.colore, bordo: GRIGIO, spessore: 0.1 });
         out.push({ t: "testo", x: x0 + 4.5, y, testo: `${f.nome} (${f.tipo})`, corpo: 2.9, colore: NERO, larghezzaMax: meta - 5 });
       }
     }
-    y = Math.max(y, y0 + 5.4 + 5.2 * Math.max(...(["interno", "esterno"] as const).map((z) => cat.finiture.filter((x) => x.zona === z).length)));
+    y = Math.max(y, y0 + 5.4 + 5.2 * Math.max(...(["interno", "esterno"] as const).map((z) => ammesse.filter((x) => x.zona === z).length)));
     y += 6;
     out.push({ t: "testo", x: mar, y, testo: "La verniciatura va solo all'esterno: mai all'interno della guida, mai sulla faccia di accoppiamento delle flange.", corpo: 2.7, colore: NERO, grassetto: true, larghezzaMax: colonna });
     const scelte = [...config.finitureInterne, ...config.finitureEsterne].map((id) => finituraDi(cat, id)?.nome).filter(Boolean);

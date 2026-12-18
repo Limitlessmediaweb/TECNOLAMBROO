@@ -2,15 +2,27 @@
   "meta": {
     "siteName": "Tecnolambro Microwave Components",
     "home": {
-      "title": "Flexible Hohlleiter und Mikrowellenteile | Tecnolambro",
-      "description": "Flexibler verdrehbarer und nahtloser Hohlleiter, Bögen, Twists und Versätze. Seit 1987 von uns entwickelt, gefertigt und geprüft. Angebot in %quoteTime%."
+      "title": "Flexible und starre Hohlleiter, WR-22 bis WR-284 | Tecnolambro",
+      "description": "Flexible verdrehbare und nahtlose Hohlleiter, starre Hohlleiter, Bögen, Twists und Übergänge. Flansche UBR/PBR, UDR/PDR, CPR, UG. Jedes Teil geprüft, seit 1987."
     },
     "products": {
-      "title": "Produkte aus flexiblem Hohlleiter | Tecnolambro",
-      "description": "Flexibler verdrehbarer und nahtloser Hohlleiter von WR-22 bis WR-284, Bögen, Twists und Versätze auf Anfrage. Technische Tabellen, Angebot in %quoteTimeShort%."
+      "title": "Flexible und starre Hohlleiterkomponenten | Tecnolambro",
+      "description": "Flexible verdrehbare und nahtlose Hohlleiter WR-22 bis WR-284, starre Hohlleiter, Bögen E/H, Twists, Versätze, Übergänge, Abschlüsse. Tabellen und 3D-Konfigurator."
     },
     "family": {
-      "title": "{name} | Tecnolambro"
+      "title": "{name} | Tecnolambro",
+      "byKey": {
+        "twistable": "Flexibler verdrehbarer Hohlleiter (Flex-Twist)",
+        "seamless": "Nahtloser flexibler Hohlleiter",
+        "bends": "Hohlleiterbögen, E- und H-Ebene",
+        "twists": "Twists aus starrem Hohlleiter",
+        "offsets": "Hohlleiter-Versätze (Offsets)",
+        "straight": "Gerader starrer Hohlleiter mit Flanschen",
+        "transitions": "Hohlleiter-Übergänge zwischen WR-Größen",
+        "terminations": "Hohlleiter-Abschlüsse (Lasten)",
+        "pressurizers": "Druckstücke für Hohlleiter",
+        "spacers": "Distanzstücke für Hohlleiterflansche"
+      }
     },
     "custom": {
       "title": "Mikrowellenkomponenten nach Zeichnung | Tecnolambro",
@@ -78,7 +90,7 @@
     },
     "configurator3d": {
       "title": "3D-Konfigurator für Hohlleiter | Tecnolambro",
-      "description": "Konfigurieren Sie Ihren Hohlleiter in 7 Schritten mit 3D-Modell: Typ, WR-Größe, Flansche, Länge und Oberfläche. Keine Online-Preise, Angebot innerhalb von %quoteTime%."
+      "description": "Konfigurieren Sie Ihren Hohlleiter mit 3D-Modell: Typ, WR-Größe, Flansche, Länge, Material und Oberfläche. Keine Online-Preise, Angebot innerhalb von %quoteTime%."
     },
     "flanges": {
       "title": "Hohlleiterflansche: Bezeichnungen und Normen | Tecnolambro",
@@ -1901,7 +1913,8 @@
       "coloreRichiesta": "Farbe auf Anfrage",
       "verniciatura": "Lackierung",
       "interno-brillantatura": "Glanzbeize",
-      "esterno-brillantatura": "Glanzbeize"
+      "esterno-brillantatura": "Glanzbeize",
+      "inclusa": "immer montiert, inklusive"
     },
     "codice": "Teilecode",
     "codiceNota": "Das ist ein Konfigurationscode: die endgültige Teilenummer kommt mit dem Angebot.",

@@ -74,6 +74,12 @@ export const BENDS: readonly BendRow[] = [
   { wr: "WR-28", plane: "E", h: [60], il: 0.25, vswr: 1.15 },
   { wr: "WR-28", plane: "H", h: [40], il: 0.2, vswr: 1.2 },
   { wr: "WR-137", plane: "E", h: [50], vswr: 1.09 },
+  // 19/12/2026: datasheet «esempi gomito» R70 e R84, TCE-48/150-DE, TCH-40/150-DE (VSWR max tra le gambe a catalogo)
+  { wr: "WR-137", plane: "H", h: [50, 100], vswr: 1.09 },
+  { wr: "WR-112", plane: "E", h: [50, 60, 100], vswr: 1.09 },
+  { wr: "WR-112", plane: "H", h: [50, 100], vswr: 1.09 },
+  { wr: "WR-187", plane: "E", h: [150], vswr: 1.06 },
+  { wr: "WR-229", plane: "H", h: [150], vswr: 1.06 },
 ];
 
 export function bendRow(wr: string, plane: Plane | undefined): BendRow | undefined {
@@ -207,9 +213,19 @@ export function rigidSheets(type: "straight" | "pressure" | "termination" | "spa
 
 /**
  * Peso dei TFTG dai datasheet di catalogo (cartella DATASHEET FLEXTWIST PDF), per codice esatto nel
- * formato compatto della ditta. Codice non in tabella = peso «su richiesta». TFTG-48 e TFTG-70: peso non indicato.
+ * formato compatto della ditta. Codice non in tabella = peso «su richiesta». TFTG-48 e TFTG-70 dalla cartella
+ * DATASHEET FLEXTWIST EXAMPLE (19/12/2026). I dati del sito sono in src/data/prodotti.json: questa tabella è solo la fonte.
  */
 export const TFTG_WEIGHT_G: Readonly<Record<string, number>> = {
+  "TFTG-48/600-DF.EF": 1800,
+  "TFTG-48/900-DF.EF": 2300,
+  "TFTG-48/1200-DF.EF": 2850,
+  "TFTG-70/600-DF.EF": 950,
+  "TFTG-70/600-EF.EF": 950,
+  "TFTG-70/900-DF.EF": 1450,
+  "TFTG-70/900-EF.EF": 1450,
+  "TFTG-70/1200-DF.EF": 1730,
+  "TFTG-70/1200-EF.EF": 1730,
   "TFTG-84/600-DF.EF": 750,
   "TFTG-84/600-FF.GF": 730,
   "TFTG-84/600-GF.GF": 730,

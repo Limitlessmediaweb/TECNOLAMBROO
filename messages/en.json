@@ -2,15 +2,27 @@
   "meta": {
     "siteName": "Tecnolambro Microwave Components",
     "home": {
-      "title": "Flexible waveguides and microwave parts | Tecnolambro",
-      "description": "Twistable and seamless flexible waveguide, bends, twists and offsets. Designed, built and tested by us since 1987. Quote in %quoteTime%."
+      "title": "Flexible & rigid waveguide, WR-22 to WR-284 | Tecnolambro",
+      "description": "Twistable and seamless flexible waveguide, rigid waveguide, bends, twists and transitions. UBR/PBR, UDR/PDR, CPR and UG flanges. Every part tested, since 1987."
     },
     "products": {
-      "title": "Flexible waveguide products | Tecnolambro",
-      "description": "Twistable and seamless flexible waveguide from WR-22 to WR-284, bends, twists and offsets on request. Technical tables and a quote in %quoteTime%."
+      "title": "Flexible and rigid waveguide components | Tecnolambro",
+      "description": "Twistable and seamless flexible waveguide WR-22 to WR-284, rigid waveguide, E/H bends, twists, offsets, transitions, terminations. Data tables and 3D configurator."
     },
     "family": {
-      "title": "{name} | Tecnolambro"
+      "title": "{name} | Tecnolambro",
+      "byKey": {
+        "twistable": "Twistable flexible waveguide (flex-twist)",
+        "seamless": "Seamless flexible waveguide",
+        "bends": "Waveguide bends, E-plane and H-plane",
+        "twists": "Rigid waveguide twists",
+        "offsets": "Waveguide offsets",
+        "straight": "Straight rigid waveguide with flanges",
+        "transitions": "Waveguide transitions between WR sizes",
+        "terminations": "Waveguide terminations (loads)",
+        "pressurizers": "Waveguide pressurization sections",
+        "spacers": "Waveguide flange spacers (shims)"
+      }
     },
     "custom": {
       "title": "Custom microwave components | Tecnolambro",
@@ -78,7 +90,7 @@
     },
     "configurator3d": {
       "title": "3D waveguide configurator | Tecnolambro",
-      "description": "Configure your waveguide in 7 steps with a live 3D model: type, WR size, flanges, length and finish. No online prices, quotation in %quoteTime%."
+      "description": "Configure your waveguide with a live 3D model: type, WR size, flanges, length, material and finish. No online prices, quotation in %quoteTime%."
     },
     "flanges": {
       "title": "Waveguide flanges: designations and standards | Tecnolambro",
@@ -1901,7 +1913,8 @@
       "coloreRichiesta": "colour on request",
       "verniciatura": "Painting",
       "interno-brillantatura": "Bright dip",
-      "esterno-brillantatura": "Bright dip"
+      "esterno-brillantatura": "Bright dip",
+      "inclusa": "always fitted, included"
     },
     "codice": "Part code",
     "codiceNota": "This is a configuration code: the final part number comes with the quotation.",

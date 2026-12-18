@@ -2,15 +2,27 @@
   "meta": {
     "siteName": "Tecnolambro Microwave Components",
     "home": {
-      "title": "Guías de ondas flexibles y componentes | Tecnolambro",
-      "description": "Guía de ondas flexible torsionable y sin costura, codos, torsiones y desplazamientos. Diseño, fabricación y prueba desde 1987. Presupuesto en %quoteTime%."
+      "title": "Guías de ondas flexibles y rígidas, WR-22 a WR-284 | Tecnolambro",
+      "description": "Guía de ondas flexible torsionable y sin costura, guía rígida, codos, torsiones y transiciones. Bridas UBR/PBR, UDR/PDR, CPR, UG. Cada pieza probada, desde 1987."
     },
     "products": {
-      "title": "Productos en guía de ondas flexible | Tecnolambro",
-      "description": "Guía de ondas flexible torsionable y sin costura de WR-22 a WR-284, codos, torsiones y desplazamientos a petición. Tablas técnicas y presupuesto en %quoteTimeShort%."
+      "title": "Componentes en guía de ondas flexible y rígida | Tecnolambro",
+      "description": "Guía flexible torsionable y sin costura de WR-22 a WR-284, guía rígida, codos E/H, torsiones, desplazamientos, transiciones, terminaciones. Tablas y configurador 3D."
     },
     "family": {
-      "title": "{name} | Tecnolambro"
+      "title": "{name} | Tecnolambro",
+      "byKey": {
+        "twistable": "Guía de ondas flexible torsionable (flex-twist)",
+        "seamless": "Guía de ondas flexible sin costura",
+        "bends": "Codos de guía de ondas, plano E y H",
+        "twists": "Torsiones en guía de ondas rígida",
+        "offsets": "Desplazamientos (offset) en guía de ondas",
+        "straight": "Guía de ondas rígida recta con bridas",
+        "transitions": "Transiciones de guía de ondas entre tamaños WR",
+        "terminations": "Terminaciones (cargas) para guía de ondas",
+        "pressurizers": "Presurizadores para guía de ondas",
+        "spacers": "Espaciadores para bridas de guía de ondas"
+      }
     },
     "custom": {
       "title": "Componentes de microondas según plano | Tecnolambro",
@@ -78,7 +90,7 @@
     },
     "configurator3d": {
       "title": "Configurador 3D de guías de onda | Tecnolambro",
-      "description": "Configure su guía de onda en 7 pasos con el modelo 3D: tipo, tamaño WR, bridas, longitud y acabado. Sin precios en línea, presupuesto en %quoteTime%."
+      "description": "Configure su guía de onda con el modelo 3D: tipo, tamaño WR, bridas, longitud, material y acabado. Sin precios en línea, presupuesto en %quoteTime%."
     },
     "flanges": {
       "title": "Bridas para guía de ondas: siglas y normas | Tecnolambro",
@@ -1901,7 +1913,8 @@
       "coloreRichiesta": "color bajo pedido",
       "verniciatura": "Pintura",
       "interno-brillantatura": "Abrillantado",
-      "esterno-brillantatura": "Abrillantado"
+      "esterno-brillantatura": "Abrillantado",
+      "inclusa": "siempre montada, incluida"
     },
     "codice": "Código de la pieza",
     "codiceNota": "Es un código de configuración: el código definitivo llega con la oferta.",

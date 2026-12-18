@@ -4,7 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight, Check, FilePlus2 } from "lucide-react";
 import { routing, type Locale } from "@/i18n/routing";
 import { VISIBLE_FAMILIES, familyBySlug, familySlug } from "@/data/families";
-import { buildMetadata } from "@/lib/seo";
+import { absoluteUrl, buildMetadata } from "@/lib/seo";
+import { COMPANY, ENV } from "@/data/site";
 import { breadcrumbsFor } from "@/lib/page";
 import { familyTexts } from "@/lib/families-text";
 import { Breadcrumbs, PageHeader, WithTodo, visibleTexts } from "@/components/ui/Bits";
@@ -37,7 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({
     locale: locale as Locale,
     href: Object.fromEntries(routing.locales.map((l) => [l, { pathname: "/prodotti/[famiglia]" as const, params: { famiglia: familySlug(family, l) } }])) as Record<Locale, { pathname: "/prodotti/[famiglia]"; params: { famiglia: string } }>,
-    title: m("title", { name }),
+    // titolo SEO della famiglia con le parole che cercano i buyer (meta.family.byKey); ripiego sul nome
+    title: m("title", { name: m.has(`byKey.${family.key}`) ? m(`byKey.${family.key}`) : name }),
     description: fitDescription(description),
   });
 }
@@ -79,6 +81,20 @@ export default async function FamilyPage({ params }: Props) {
           { name: page("title"), href: "/prodotti" },
           { name, href },
         ])}
+      />
+      {/* dati strutturati della famiglia: Product senza prezzi (si fa preventivo), produttore = l'organizzazione */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name,
+          description: t(`items.${family.key}.description`),
+          url: absoluteUrl(href, locale as Locale),
+          category: page("title"),
+          brand: { "@type": "Brand", name: COMPANY.brand },
+          manufacturer: { "@id": `${ENV.siteUrl}/#organization` },
+          ...(family.sizes.length ? { additionalProperty: [{ "@type": "PropertyValue", name: "WR", value: family.sizes.join(", ") }] } : {}),
+        }}
       />
       <PageHeader
         crumbs={<Breadcrumbs items={[{ label: page("title"), href: "/prodotti" }, { label: name }]} />}

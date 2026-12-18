@@ -2,15 +2,27 @@
   "meta": {
     "siteName": "Tecnolambro Microwave Components",
     "home": {
-      "title": "软波导及微波元件 | Tecnolambro",
-      "description": "可扭转软波导和无缝软波导、弯波导、扭波导和偏移波导。自1987年起自主设计、制造和检测。%quoteTime%内报价。"
+      "title": "软波导与硬波导 WR-22 至 WR-284 | Tecnolambro",
+      "description": "可扭转软波导、无缝软波导、硬波导、弯波导、扭波导及过渡波导。UBR/PBR、UDR/PDR、CPR、UG 法兰。自1987年起逐件检测。"
     },
     "products": {
-      "title": "软波导产品 | Tecnolambro",
-      "description": "WR-22 至 WR-284 可扭转软波导和无缝软波导，弯波导、扭波导和偏移波导可按需定制。提供技术参数表，%quoteTime%内报价。"
+      "title": "软波导与硬波导元件 | Tecnolambro",
+      "description": "WR-22 至 WR-284 可扭转软波导和无缝软波导、硬波导、E/H 面弯波导、扭波导、偏移波导、过渡波导、终端负载。技术参数表与 3D 配置器。"
     },
     "family": {
-      "title": "{name} | Tecnolambro"
+      "title": "{name} | Tecnolambro",
+      "byKey": {
+        "twistable": "可扭转软波导（flex-twist）",
+        "seamless": "无缝软波导",
+        "bends": "波导弯头（E 面与 H 面）",
+        "twists": "硬波导扭波导",
+        "offsets": "偏移波导",
+        "straight": "带法兰的直硬波导",
+        "transitions": "WR 规格间过渡波导",
+        "terminations": "波导终端负载",
+        "pressurizers": "波导充气段",
+        "spacers": "波导法兰垫片"
+      }
     },
     "custom": {
       "title": "定制微波元件 | Tecnolambro",
@@ -78,7 +90,7 @@
     },
     "configurator3d": {
       "title": "波导 3D 配置器 | Tecnolambro",
-      "description": "通过 3D 模型分 7 步配置波导：类型、WR 规格、法兰、长度和表面处理。不在线报价，%quoteTime%内回复报价。"
+      "description": "通过 3D 模型配置波导：类型、WR 规格、法兰、长度、材料和表面处理。不在线报价，%quoteTime%内回复报价。"
     },
     "flanges": {
       "title": "波导法兰：型号与标准 | Tecnolambro",
@@ -1901,7 +1913,8 @@
       "coloreRichiesta": "颜色按需定制",
       "verniciatura": "喷漆",
       "interno-brillantatura": "光亮处理",
-      "esterno-brillantatura": "光亮处理"
+      "esterno-brillantatura": "光亮处理",
+      "inclusa": "始终安装，已包含"
     },
     "codice": "部件代码",
     "codiceNota": "这是配置代码：正式料号随报价提供。",

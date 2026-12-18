@@ -48,7 +48,8 @@ const TIT_0712 = "decisione del titolare, visita in ditta del 07/12/2026 (CORREZ
 const TUTTE_WR = WR.map((w) => w.id);
 /** Misure con i dati pubblicati da Apex per la flessibile twistabile e la seamless. */
 const WR_TWISTABILE = ["WR-22", "WR-28", "WR-34", "WR-42", "WR-51", "WR-62", "WR-75", "WR-90", "WR-112", "WR-137", "WR-159", "WR-187", "WR-229", "WR-284"];
-const WR_SEAMLESS = ["WR-28", "WR-42", "WR-62", "WR-75", "WR-90", "WR-112", "WR-137"];
+// 19/12/2026: + WR-187 e WR-284, che hanno datasheet Tecnolambro (TLFX-48, TLFX-32 e TGFG-32, cartella DATASHEET FLEX)
+const WR_SEAMLESS = ["WR-28", "WR-42", "WR-62", "WR-75", "WR-90", "WR-112", "WR-137", "WR-187", "WR-284"];
 
 /** Tutte le flange con le quote complete per le misure del prodotto. */
 const flangeDi = (misure: readonly string[]): string[] => FLANGE.filter((f) => flangiaUsabile(f) && f.perWR.some((w) => misure.includes(w))).map((f) => f.id);
@@ -63,7 +64,7 @@ export const PRODOTTI: readonly Prodotto[] = [
   p({ id: "twist", famiglia: "twists", nome: "Twist in guida rigida", misureWR: TUTTE_WR, parametri: { angolo: 90, lunghezza: 100, verso: "destrorso" }, fonte: APEX_CONF, daVerificare: ["Apex non indica il verso: destrorso/sinistrorso è la nomenclatura Tecnolambro"] }),
   /* ------------------------------------------------ flessibili (Apex) */
   p({ id: "twistabile", famiglia: "twistable", nome: "Guida flessibile twistabile", misureWR: WR_TWISTABILE, parametri: { lunghezza: 600 }, fonte: `${APEX_CONF}; ${APEX_FLEX}` }),
-  p({ id: "seamless", famiglia: "seamless", nome: "Guida flessibile seamless", misureWR: WR_SEAMLESS, parametri: { lunghezza: 600 }, fonte: `${APEX_CONF}; ${APEX_FLEX}`, daVerificare: ["Apex pubblica i dati solo per 7 misure; il sito prima ne proponeva 12"] }),
+  p({ id: "seamless", famiglia: "seamless", nome: "Guida flessibile seamless", misureWR: WR_SEAMLESS, parametri: { lunghezza: 600 }, fonte: `${APEX_CONF}; ${APEX_FLEX}`, daVerificare: ["Apex pubblica i dati di 7 misure; WR-187 e WR-284 dai datasheet Tecnolambro; il catalogo ufficiale ne ha 12 (WR-22, WR-51, WR-229 senza datasheet)"] }),
   /* ------------------------------------- famiglie non pubblicate da Apex (catalogo Tecnolambro) */
   p({ id: "disassato", famiglia: "offsets", nome: "Disassato in guida rigida", misureWR: WR_TWISTABILE, parametri: { spostamento: 20, lunghezza: 150 }, fonte: "configuratore Tecnolambro già nel sito (src/data/configurator/defaults.ts)", daVerificare: ["Apex non pubblica disassati", "tutte le misure del catalogo sono «da confermare»", "limiti di spostamento e lunghezza del vecchio configuratore"] }),
   p({ id: "transizione-137-112", famiglia: "transitions", nome: "Transizione WR-137 → WR-112", misureWR: ["WR-137"], parametri: { wr2: "WR-112", lunghezza: 100 }, fonte: `${CAT_TL}; datasheet TTG-70-84`, daVerificare: ["Apex non pubblica transizioni"] }, ["WR-112"]),

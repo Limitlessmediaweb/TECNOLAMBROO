@@ -484,6 +484,60 @@
           }
         },
         {
+          "codice": "TFTG-48/600-DF.EF",
+          "dati": {
+            "peso": 1800
+          }
+        },
+        {
+          "codice": "TFTG-48/900-DF.EF",
+          "dati": {
+            "peso": 2300
+          }
+        },
+        {
+          "codice": "TFTG-48/1200-DF.EF",
+          "dati": {
+            "peso": 2850
+          }
+        },
+        {
+          "codice": "TFTG-70/600-DF.EF",
+          "dati": {
+            "peso": 950
+          }
+        },
+        {
+          "codice": "TFTG-70/600-EF.EF",
+          "dati": {
+            "peso": 950
+          }
+        },
+        {
+          "codice": "TFTG-70/900-DF.EF",
+          "dati": {
+            "peso": 1450
+          }
+        },
+        {
+          "codice": "TFTG-70/900-EF.EF",
+          "dati": {
+            "peso": 1450
+          }
+        },
+        {
+          "codice": "TFTG-70/1200-DF.EF",
+          "dati": {
+            "peso": 1730
+          }
+        },
+        {
+          "codice": "TFTG-70/1200-EF.EF",
+          "dati": {
+            "peso": 1730
+          }
+        },
+        {
           "codice": "TFTG-84/600-DF.EF",
           "dati": {
             "peso": 750
@@ -875,6 +929,30 @@
             "rE": 20,
             "rH": 38
           }
+        },
+        {
+          "misura": "WR-112",
+          "fonte": "TGRF-84/600-DF.DF, TGRF-84/900-DF.DF, TGFG-84/600-HF-IF",
+          "dati": {
+            "il_m": 0.25,
+            "vswr": 1.08
+          }
+        },
+        {
+          "misura": "WR-137",
+          "fonte": "TGRF-70/600-DF.DF, TGF-70/350-DF.EF",
+          "dati": {
+            "il_m": 0.2,
+            "vswr": 1.08
+          }
+        },
+        {
+          "misura": "WR-284",
+          "fonte": "TGFG-32/152.4-IF.IF, TGFG-32/380-IF.IF",
+          "dati": {
+            "il_m": 0.05,
+            "vswr": 1.05
+          }
         }
       ]
     },
@@ -958,6 +1036,51 @@
           "fonte": "TCE-WR137",
           "dati": {
             "vswr": 1.09
+          }
+        },
+        {
+          "misura": "WR-137",
+          "piano": "H",
+          "angolo": 90,
+          "fonte": "TCH-70/100-DE, TCH-70/50-DE, TCH-70/50X100-DE",
+          "dati": {
+            "vswr": 1.09
+          }
+        },
+        {
+          "misura": "WR-112",
+          "piano": "E",
+          "angolo": 90,
+          "fonte": "TCE-84/100-DE, TCE-84/50-DE, TCE-84/50X100-DE, TCE-84/60-HI",
+          "dati": {
+            "vswr": 1.09
+          }
+        },
+        {
+          "misura": "WR-112",
+          "piano": "H",
+          "angolo": 90,
+          "fonte": "TCH-84/100-DE, TCH-84/50-DE, TCH-84/50X100-DE",
+          "dati": {
+            "vswr": 1.09
+          }
+        },
+        {
+          "misura": "WR-187",
+          "piano": "E",
+          "angolo": 90,
+          "fonte": "TCE-48/150-DE",
+          "dati": {
+            "vswr": 1.06
+          }
+        },
+        {
+          "misura": "WR-229",
+          "piano": "H",
+          "angolo": 90,
+          "fonte": "TCH-40/150-DE",
+          "dati": {
+            "vswr": 1.06
           }
         }
       ]

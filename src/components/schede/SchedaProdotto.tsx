@@ -151,7 +151,10 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
               const nome = (o: (typeof opts)[number]) => {
                 const base = tOr(`finiture.${o.id}`, o.nome);
                 const solo = o.materiali && materiali.length > 1 && o.materiali.length === 1 ? ` (${c("materiali.solo", { m: c(`materiali.${o.materiali[0]}`) })})` : "";
-                return o.tipo === "verniciatura" ? `${base}, ${c("finiture.coloreRichiesta")}` : `${base}${solo}`;
+                if (o.tipo === "verniciatura") return `${base}, ${c("finiture.coloreRichiesta")}`;
+                // guaina della twistabile: sempre montata (src/data/materiali.ts → guainaFissa)
+                if (o.tipo === "rivestimento" && p.famiglia === "twistable") return `${base}, ${c("finiture.inclusa")}`;
+                return `${base}${solo}`;
               };
               return (
                 <div key={chiave} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-3 bg-surface px-4 py-3">
