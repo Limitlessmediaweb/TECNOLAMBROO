@@ -18,7 +18,7 @@
     },
     "about": {
       "title": "自1987年起扎根 Miradolo Terme | Tecnolambro",
-      "description": "自1987年起设计、制造和检测波导，与各大电信企业合作。意大利 Miradolo Terme。"
+      "description": "自1987年起设计、制造和检测波导。意大利 Miradolo Terme。"
     },
     "quality": {
       "title": "质量与认证 | Tecnolambro",
@@ -152,7 +152,7 @@
   },
   "company": {
     "title": "从图纸到检测合格的部件。",
-    "body": "Tecnolambro 成立于1987年。我们自主设计、制造和检测元件，与各大电信企业合作。",
+    "body": "Tecnolambro 成立于1987年。我们自主设计、制造和检测元件。",
     "factFounded": "成立年份",
     "factYears": "深耕微波部件的年数",
     "factFlexValue": "100%",
@@ -461,7 +461,7 @@
     "items": [
       {
         "label": "1987",
-        "body": "Tecnolambro 成立，与各大电信企业合作。"
+        "body": "Tecnolambro 成立。"
       },
       {
         "label": "生产",
@@ -684,7 +684,7 @@
   },
   "aboutPage": {
     "title": "自1987年起，自主生产波导。",
-    "intro": "Tecnolambro 设计、制造和检测微波机械元件及波导器件。公司成立于1987年，与各大电信企业合作。",
+    "intro": "Tecnolambro 设计、制造和检测微波机械元件及波导器件。公司成立于1987年。",
     "productionTitle": "生产",
     "productionBody": "切割、铣削、车削、装配与连接。可扭转柔性波导和无缝柔性波导均为自主生产。",
     "labTitle": "100%终检",
@@ -1329,8 +1329,8 @@
     "title": "Tecnolambro 负责人",
     "name": "Marco Pasquini",
     "role": "所有人",
-    "body": "Marco Pasquini 领导 Tecnolambro。公司自1987年起自主设计、制造和检测波导，与各大电信企业合作，所有部件发货前100%检测。",
-    "bodyShort": "自1987年起，Tecnolambro 自主设计、制造和检测波导，与各大电信企业合作。",
+    "body": "Marco Pasquini 领导 Tecnolambro。公司自1987年起自主设计、制造和检测波导，所有部件发货前100%检测。",
+    "bodyShort": "自1987年起，Tecnolambro 自主设计、制造和检测波导。",
     "photoAlt": "Marco Pasquini，Tecnolambro 所有人",
     "more": "了解公司"
   },
@@ -2042,11 +2042,12 @@
       "since": "自 1987 年起设计、制造并检测波导",
       "quote": "即可收到您部件的报价",
       "iso": "项认证：{list}",
-      "range": "个产品系列，{sizes} 种 WR 规格，{flanges} 种法兰"
+      "pieces": "自 {year} 年起制造的部件"
     },
     "products": {
       "eyebrow": "产品",
       "title": "从法兰到软波导的完整产品线。",
+      "range": "{families} 个产品系列 · {sizes} 种 WR 规格 · {flanges} 种法兰",
       "text": "标准件或定制件，覆盖全部 WR 规格。将鼠标移到部件上即可查看 3D。",
       "sizes": "{count, plural, other {# 种规格}}",
       "flangeTitle": "您的设备使用哪种法兰？",
@@ -2061,6 +2062,7 @@
     "config": {
       "eyebrow": "3D 配置器",
       "title": "下单前，先在 3D 中查看您的部件。",
+      "count": "超过 {count} 种可选配置，每种都有 3D 模型和 PDF 数据表",
       "text": "只需几步，部件即可用于报价：每次选择，模型都会随之变化。",
       "steps": [
         "选择部件类型",

@@ -80,3 +80,4 @@ next-env.d.ts
 
 # anteprime dei PDF per /dev/confronto (generate in prebuild)
 /public/dev/anteprime-pdf/
+.swc-native-cache/

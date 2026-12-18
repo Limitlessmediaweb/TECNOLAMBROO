@@ -18,7 +18,7 @@
     },
     "about": {
       "title": "Desde 1987 en Miradolo Terme | Tecnolambro",
-      "description": "Diseñamos, fabricamos y probamos guías de ondas desde 1987, en colaboración con las mayores empresas de telecomunicaciones. Miradolo Terme, Italia."
+      "description": "Diseñamos, fabricamos y probamos guías de ondas desde 1987. Miradolo Terme, Italia."
     },
     "quality": {
       "title": "Calidad y certificaciones | Tecnolambro",
@@ -152,7 +152,7 @@
   },
   "company": {
     "title": "Del plano a la pieza probada.",
-    "body": "Tecnolambro nace en 1987. Diseñamos, fabricamos y probamos nuestros propios componentes, en colaboración con las mayores empresas de telecomunicaciones.",
+    "body": "Tecnolambro nace en 1987. Diseñamos, fabricamos y probamos nuestros propios componentes.",
     "factFounded": "Año de fundación",
     "factYears": "Años fabricando componentes de microondas",
     "factFlexValue": "100 %",
@@ -461,7 +461,7 @@
     "items": [
       {
         "label": "1987",
-        "body": "Nace Tecnolambro, en colaboración con las mayores empresas de telecomunicaciones."
+        "body": "Nace Tecnolambro."
       },
       {
         "label": "Producción",
@@ -684,7 +684,7 @@
   },
   "aboutPage": {
     "title": "Guías de ondas de fabricación propia, desde 1987.",
-    "intro": "Tecnolambro diseña, fabrica y prueba componentes mecánicos de microondas y dispositivos en guía de ondas. Fundada en 1987, trabaja en colaboración con las mayores empresas de telecomunicaciones.",
+    "intro": "Tecnolambro diseña, fabrica y prueba componentes mecánicos de microondas y dispositivos en guía de ondas. Fundada en 1987.",
     "productionTitle": "Producción",
     "productionBody": "Corte, fresado, torneado, montaje y unión. Nuestra guía de onda flexible twistable y seamless se fabrica internamente.",
     "labTitle": "Prueba final al 100 %",
@@ -1329,8 +1329,8 @@
     "title": "Quién dirige Tecnolambro",
     "name": "Marco Pasquini",
     "role": "Titular",
-    "body": "Marco Pasquini dirige Tecnolambro, que desde 1987 diseña, fabrica y prueba guías de ondas de fabricación propia. La empresa trabaja en colaboración con las mayores empresas de telecomunicaciones y prueba el 100 % de las piezas antes del envío.",
-    "bodyShort": "Desde 1987, Tecnolambro diseña, fabrica y prueba guías de ondas de fabricación propia, en colaboración con las mayores empresas de telecomunicaciones.",
+    "body": "Marco Pasquini dirige Tecnolambro, que desde 1987 diseña, fabrica y prueba guías de ondas de fabricación propia. La empresa prueba el 100 % de las piezas antes del envío.",
+    "bodyShort": "Desde 1987, Tecnolambro diseña, fabrica y prueba guías de ondas de fabricación propia.",
     "photoAlt": "Marco Pasquini, titular de Tecnolambro",
     "more": "Conozca la empresa"
   },
@@ -2042,11 +2042,12 @@
       "since": "Desde 1987 diseñamos, fabricamos y probamos guías de onda",
       "quote": "para recibir el presupuesto de su pieza",
       "iso": "certificaciones: {list}",
-      "range": "familias de producto, {sizes} medidas WR y {flanges} bridas"
+      "pieces": "piezas fabricadas desde {year}"
     },
     "products": {
       "eyebrow": "Productos",
       "title": "Toda la línea, de la brida a la flexible.",
+      "range": "{families} familias de producto · {sizes} medidas WR · {flanges} bridas",
       "text": "Estándar o a medida, en todas las medidas WR. Pase el ratón sobre una pieza para verla en 3D.",
       "sizes": "{count, plural, one {# medida} other {# medidas}}",
       "flangeTitle": "¿Qué brida utiliza su instalación?",
@@ -2061,6 +2062,7 @@
     "config": {
       "eyebrow": "Configurador 3D",
       "title": "Su pieza en 3D, antes de pedirla.",
+      "count": "Más de {count} configuraciones posibles, cada una con modelo 3D y ficha técnica en PDF",
       "text": "Unos pocos pasos y la pieza está lista para el presupuesto: el modelo cambia con cada elección.",
       "steps": [
         "Elija el tipo de pieza",

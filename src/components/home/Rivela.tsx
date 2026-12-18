@@ -7,7 +7,8 @@ import { useEffect, useRef, type ReactNode } from "react";
  * entrano nello schermo (una volta sola, solo transform e opacity, nessuna libreria).
  * Lo stato nascosto è in CSS e vale solo con JavaScript attivo e senza prefers-reduced-motion.
  *
- * Contatori: un elemento con data-conta="1987" (e, se serve, data-da="1960") conta fino al suo numero
+ * Contatori: un elemento con data-conta="1987" (e, se serve, data-da="1960"; data-lingua="it" per scrivere
+ * 100.000 con il separatore delle migliaia della lingua) conta fino al suo numero
  * quando entra nello schermo. Il numero vero è già nell'HTML del server: senza JavaScript o con
  * «riduci movimento» si legge subito. Cifre tabulari e larghezza fissa (CSS): nessuno spostamento.
  */
@@ -28,16 +29,19 @@ export function Rivela({ children, className }: { children: ReactNode; className
       const fine = Number(el.dataset.conta);
       if (!Number.isFinite(fine) || fermo) return;
       const inizio = Number(el.dataset.da ?? 0);
-      const durata = 900;
+      // data-lingua: cifre con il separatore delle migliaia della lingua (100.000 / 100,000); senza, come l'anno
+      const lingua = el.dataset.lingua;
+      const scrivi = lingua ? new Intl.NumberFormat(lingua, { useGrouping: true }).format : String;
+      const durata = lingua ? 1400 : 900;
       let t0 = 0;
       const passo = (t: number) => {
         t0 ||= t;
         const k = Math.min(1, (t - t0) / durata);
         // uscita decelerata: rallenta arrivando al numero
-        el.textContent = String(Math.round(inizio + (fine - inizio) * (1 - (1 - k) ** 3)));
+        el.textContent = scrivi(Math.round(inizio + (fine - inizio) * (1 - (1 - k) ** 3)));
         if (k < 1) frame.add(requestAnimationFrame(passo));
       };
-      el.textContent = String(inizio);
+      el.textContent = scrivi(inizio);
       frame.add(requestAnimationFrame(passo));
     };
     const io = new IntersectionObserver(

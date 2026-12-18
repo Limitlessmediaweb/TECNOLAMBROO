@@ -31,6 +31,15 @@ const MAX_FAMIGLIE = 6;
 const SALTA: PartType[] = ["spacer"];
 /** Una flangia per tipo: piana, con gola, con choke. */
 const FLANGE_HOME = ["UBR-100", "PBR-100", "CBR-100"];
+/** Pezzi costruiti dal 1987: il titolare conferma «almeno 100.000» (18/12/2026). Non alzarlo senza conferma. */
+const PEZZI_COSTRUITI = 100000;
+/**
+ * Configurazioni del configuratore, arrotondate PER DIFETTO (calcolo del 18/12/2026, REPORT-18-12.md).
+ * Conteggio più prudente: solo misure confermate del catalogo, flange 1/2 invertite = stesso pezzo,
+ * transizioni in un solo verso, senza guaina, geometria, accessori né voci «altro»: 43.941.
+ * Contando tutto ciò che il configuratore permette sono 181.430. Se il catalogo cambia, ricalcolare.
+ */
+const CONFIGURAZIONI = 40000;
 const FORMATI = ["STEP", "IGES", "STL", "PDF", "DWG", "DXF"];
 const ICONE_SETTORI = [Radar, SatelliteDish, FlaskConical, Factory];
 
@@ -148,8 +157,11 @@ export async function HomeV5() {
     { v: [COMPANY.founded], k: t("stats.since") },
     { v: [24, "/", 48], u: "h", k: t("stats.quote") },
     { v: [CERTIFICATIONS.length], u: "ISO", k: t("stats.iso", { list: CERTIFICATIONS.map((c) => c.standard).join(" · ") }) },
-    { v: [tutte.length], k: t("stats.range", { sizes: WR.length, flanges: nFlange }) },
-  ] satisfies { v: (number | string)[]; u?: string; k: string }[];
+    // dato confermato dal titolare (18/12/2026): «almeno 100.000». Scrivere sempre 100.000+, mai di più.
+    { v: [PEZZI_COSTRUITI, "+"], k: t("stats.pieces", { year: COMPANY.founded }), migliaia: true },
+  ] satisfies { v: (number | string)[]; u?: string; k: string; migliaia?: boolean }[];
+  // separatore delle migliaia della lingua (100.000 in IT/DE/ES, 100,000 in EN/ZH); l'anno resta senza
+  const cifre = new Intl.NumberFormat(locale, { useGrouping: true });
   const passi = t.raw("config.steps") as string[];
   const settori = t.raw("sectors.items") as { title: string; text: string }[];
   const punti = t.raw("why.points") as { k: string; v: string }[];
@@ -262,16 +274,17 @@ export async function HomeV5() {
                 <span className="hv-num-i" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="hv-num-v">
-                  {n.v.map((x, j) =>
-                    typeof x === "number" ? (
-                      <span key={j} data-conta={x} data-da={x > 1000 ? x - 60 : 0} style={{ minWidth: `${String(x).length}ch` }}>
-                        {x}
+                <span className={"migliaia" in n && n.migliaia ? "hv-num-v hv-num-v--lungo" : "hv-num-v"}>
+                  {n.v.map((x, j) => {
+                    if (typeof x !== "number") return <span key={j}>{x}</span>;
+                    const migliaia = "migliaia" in n && n.migliaia;
+                    const testo = migliaia ? cifre.format(x) : String(x);
+                    return (
+                      <span key={j} data-conta={x} data-da={migliaia ? 0 : x > 1000 ? x - 60 : 0} data-lingua={migliaia ? locale : undefined} style={{ minWidth: migliaia ? `calc(${testo.length}ch - ${(testo.length * 0.055).toFixed(3)}em)` : `${testo.length}ch` }}>
+                        {testo}
                       </span>
-                    ) : (
-                      <span key={j}>{x}</span>
-                    ),
-                  )}
+                    );
+                  })}
                   {n.u ? <small>{n.u}</small> : null}
                 </span>
               </dt>
@@ -288,6 +301,7 @@ export async function HomeV5() {
           <h2 id="hv-products" className="hv-h2">
             {t("products.title")}
           </h2>
+          <p className="hv-conteggio">{t("products.range", { families: tutte.length, sizes: WR.length, flanges: nFlange })}</p>
           <p className="hv-lead">{t("products.text")}</p>
         </header>
         <div data-rv>
@@ -327,6 +341,7 @@ export async function HomeV5() {
           <h2 id="hv-config" className="hv-h2 hv-h2--xl">
             {t("config.title")}
           </h2>
+          <p className="hv-conteggio">{t("config.count", { count: cifre.format(CONFIGURAZIONI) })}</p>
           <p className="hv-lead">{t("config.text")}</p>
           <ol className="hv-passi">
             {passi.map((p, i) => (

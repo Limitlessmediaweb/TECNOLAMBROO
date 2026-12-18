@@ -13,6 +13,7 @@ import { FinalCta } from "@/components/sections/HomeSections";
 import { FotoNuove } from "@/components/sections/FotoNuove";
 import { COMPANY } from "@/data/site";
 import { publicExists } from "@/lib/public-files";
+import { MOSTRA_SEDE_PROVVISORIA } from "@/data/photos";
 
 /** Foto vera dell'esterno della sede (verticale), in public/foto/officina-nuove/. */
 const SEDE_VERA = "/foto/officina-nuove/chisiamo-esterno.webp";
@@ -43,7 +44,10 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
   ];
   const finishes = t.raw("finishes") as { name: string; text: string }[];
   // la foto vera dell'esterno è verticale: finché si usa lei la colonna della foto è più stretta
-  const sedeVerticale = !["webp", "jpg", "jpeg", "png"].some((e) => publicExists(`/foto/officina/sede.${e}`)) && publicExists(SEDE_VERA);
+  const sedeVera = ["webp", "jpg", "jpeg", "png"].some((e) => publicExists(`/foto/officina/sede.${e}`));
+  const sedeVerticale = !sedeVera && publicExists(SEDE_VERA);
+  // interruttore in src/data/photos.ts: senza la foto vera della sede il riquadro resta nascosto
+  const mostraSede = sedeVera || (MOSTRA_SEDE_PROVVISORIA && sedeVerticale);
   // sede operativa (visite, mappa) e sede legale, distinte: dati di src/data/site.ts
   const sites = [
     { label: t("operational"), address: COMPANY.operationalAddress, main: true },
@@ -62,7 +66,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
       {/* Storia di famiglia */}
       <section className="section-y border-t border-line" aria-labelledby="family-title">
         <div className="container-site grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <Reveal className={sedeVerticale ? "grid gap-5 lg:col-span-7" : "grid gap-5 lg:col-span-5"}>
+          <Reveal className={!mostraSede ? "grid max-w-4xl gap-5 lg:col-span-12" : sedeVerticale ? "grid gap-5 lg:col-span-7" : "grid gap-5 lg:col-span-5"}>
             <h2 id="family-title" className="text-display-l font-bold">
               {t("familyTitle")}
             </h2>
@@ -70,9 +74,11 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
             <p className="text-muted">{t("familyBody2")}</p>
           </Reveal>
           {/* foto vera dell'esterno (verticale) finché non c'è public/foto/officina/sede.webp (orizzontale) */}
-          <div className={sedeVerticale ? "mx-auto w-full max-w-[26rem] lg:col-span-5" : "lg:col-span-7"}>
-            <PhotoSlot id="sede" orientation="wide" vera={{ src: SEDE_VERA, orientation: "portrait" }} alt={t("photos.siteAlt")} caption={t("photos.site")} sizes={sedeVerticale ? "(min-width: 64rem) 26rem, 92vw" : "(min-width: 64rem) 55vw, 92vw"} />
-          </div>
+          {mostraSede ? (
+            <div className={sedeVerticale ? "mx-auto w-full max-w-[26rem] lg:col-span-5" : "lg:col-span-7"}>
+              <PhotoSlot id="sede" orientation="wide" vera={{ src: SEDE_VERA, orientation: "portrait" }} alt={t("photos.siteAlt")} caption={t("photos.site")} sizes={sedeVerticale ? "(min-width: 64rem) 26rem, 92vw" : "(min-width: 64rem) 55vw, 92vw"} />
+            </div>
+          ) : null}
         </div>
       </section>
 

@@ -120,6 +120,15 @@
 .hv-head {
   margin-bottom: clamp(2rem, 4vw, 3.25rem);
 }
+/* riga piccola sotto il titolo dei prodotti: famiglie · misure WR · flange */
+.hv-conteggio {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hv-accento);
+}
 .hv-head--sub {
   margin-bottom: 1.5rem;
 }
@@ -793,6 +802,13 @@
 }
 .hv-num-v > span {
   display: inline-block;
+}
+/* numero lungo (100.000+): si adatta alla larghezza della sua colonna, mai fuori dal riquadro */
+.hv-numeri-in > div:has(.hv-num-v--lungo) {
+  container-type: inline-size;
+}
+.hv-num-v--lungo {
+  font-size: min(clamp(2.1rem, 1.2rem + 4.3vw, 4.5rem), 20cqi);
 }
 .hv-num-v small {
   margin-left: 0.45em;

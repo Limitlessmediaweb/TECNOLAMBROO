@@ -28,7 +28,8 @@ export default async function ConfiguratorPage({ params }: PageProps<"/[locale]/
   return (
     <PageMessages namespaces={["premium", "configurator", "cfg"]}>
       <JsonLd data={await breadcrumbsFor(locale as Locale, [{ name: t("eyebrow"), href: "/configuratore" }])} />
-      <section className="container-site pb-16 pt-8 lg:pt-10">
+      {/* #configura: ancora dei link «Configura» di schede, tabelle e preventivo */}
+      <section id="configura" className="container-site scroll-mt-20 pb-16 pt-8 lg:pt-10">
         <Breadcrumbs items={[{ label: t("eyebrow") }]} />
         <header className="mb-8 mt-6 grid max-w-4xl gap-3">
           <h1 className="text-display-m font-extrabold uppercase wdth-wide">{t("title")}</h1>

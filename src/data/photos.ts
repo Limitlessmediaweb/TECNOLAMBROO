@@ -19,6 +19,15 @@ export const PHOTO_DIRS = {
   officinaNuove: "foto/officina-nuove",
 } as const;
 
+/**
+ * INTERRUTTORE foto della sede in /azienda («Storia di famiglia»), 18/12/2026.
+ * false = il riquadro si vede SOLO se c'è la foto vera public/foto/officina/sede.(webp|jpg|png); altrimenti
+ * è nascosto e il testo prende tutta la riga. La foto oggi disponibile (foto/officina-nuove/chisiamo-esterno.webp)
+ * è rielaborata (cancello e luce diversi dalla sede vera): il 30/11 era stata tolta come «generata».
+ * true = mostra di nuovo chisiamo-esterno.webp finché non arriva sede.webp.
+ */
+export const MOSTRA_SEDE_PROVVISORIA = false;
+
 export const OWNER_PHOTO = ["foto/persone/marco-pasquini.jpg", "foto/persone/marco-pasquini.webp"] as const;
 
 /** Testi alternativi specifici (chiave = percorso pubblico, es. "/foto/officina/collaudo-1.jpg"). */
