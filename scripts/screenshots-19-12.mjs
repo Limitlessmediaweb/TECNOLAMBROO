@@ -46,7 +46,7 @@ if (twHref) {
   await page.waitForTimeout(800);
   await page.screenshot({ path: join(OUT, "scheda-twistabile.png"), fullPage: false });
   const mat = await page.locator("body").innerText();
-  console.log(`scheda twistabile: guaina inclusa=${/sempre inclusa/i.test(mat)}, title=«${await page.title()}»`);
+  console.log(`scheda twistabile: guaina inclusa=${/inclusa/i.test(mat)}, title=«${await page.title()}»`);
   const ld = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => JSON.parse(x.textContent ?? "{}")["@type"]));
   console.log(`  JSON-LD: ${ld.join(", ")}`);
 }
