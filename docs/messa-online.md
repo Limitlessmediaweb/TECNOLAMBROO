@@ -61,7 +61,7 @@ Dopo aver cambiato le variabili: **Deployments → Redeploy**.
 - [ ] Prova i redirect: `www.tecnolambro.it`, `tecnolambroooo.vercel.app`, `/radioamatori`, `www.tecnolambro.com/about/`, `www.tecnolambro.com/2020/12/25/hello-world/`
 - [ ] Prova che `http://webmail.tecnolambro.it` si apra ancora dopo aver visitato il sito (HSTS senza includeSubDomains)
 - [ ] **Google Search Console**: aggiungi la proprietà `tecnolambro.it` (verifica con un record TXT su Aruba) e invia la sitemap `https://tecnolambro.it/sitemap.xml`
-- [ ] **Scheda Google Business** di Tecnolambro: aggiorna il sito con `https://tecnolambro.it` e controlla gli orari (lun–ven 8:00–12:00 e 13:30–17:30)
+- [ ] **Scheda Google Business** di Tecnolambro: aggiorna il sito con `https://tecnolambro.it` e controlla gli orari: sulla scheda vanno quelli dell'**ufficio**, lun–ven 9:00–12:00 e 13:30–17:30, sabato e domenica chiuso (gli stessi del sito e dei dati strutturati schema.org). Il reparto produttivo apre alle 8:00: non va negli orari della scheda, al massimo nella descrizione («Reparto produttivo aperto dalle 8:00»)
 - [ ] Vercel → Analytics → Enable
 - [ ] Testi legali rivisti da un legale; traduzioni riviste da madrelingua (se le lingue nuove vanno online)
 

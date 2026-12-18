@@ -18,7 +18,7 @@
     },
     "about": {
       "title": "Since 1987 in Miradolo Terme | Tecnolambro",
-      "description": "We have designed, built and tested waveguides since 1987. Miradolo Terme, Italy."
+      "description": "We have designed, built and tested waveguides since 1987, working with the largest telecommunications companies. Miradolo Terme, Italy."
     },
     "quality": {
       "title": "Quality & certifications | Tecnolambro",
@@ -152,7 +152,7 @@
   },
   "company": {
     "title": "From drawing to tested part.",
-    "body": "Tecnolambro was founded in 1987. We design, build and test our own components.",
+    "body": "Tecnolambro was founded in 1987. We design, build and test our own components, working with the largest telecommunications companies.",
     "factFounded": "Year founded",
     "factYears": "Years building microwave parts",
     "factFlexValue": "100%",
@@ -461,7 +461,7 @@
     "items": [
       {
         "label": "1987",
-        "body": "Tecnolambro is founded."
+        "body": "Tecnolambro is founded, working with the largest telecommunications companies."
       },
       {
         "label": "Production",
@@ -684,7 +684,7 @@
   },
   "aboutPage": {
     "title": "Our own waveguides, since 1987.",
-    "intro": "Tecnolambro designs, builds and tests mechanical microwave components and waveguide devices. It was founded in 1987.",
+    "intro": "Tecnolambro designs, builds and tests mechanical microwave components and waveguide devices. Founded in 1987, it works with the largest telecommunications companies.",
     "productionTitle": "Production",
     "productionBody": "Cutting, milling, turning, assembly and joining. Our twistable and seamless flexible waveguide is made in-house.",
     "labTitle": "100% final test",
@@ -1329,8 +1329,8 @@
     "title": "Who leads Tecnolambro",
     "name": "Marco Pasquini",
     "role": "Owner",
-    "body": "Marco Pasquini leads Tecnolambro, which has designed, built and tested its own waveguides since 1987. The company tests 100% of parts before shipping.",
-    "bodyShort": "Since 1987 Tecnolambro has designed, built and tested its own waveguides.",
+    "body": "Marco Pasquini leads Tecnolambro, which has designed, built and tested its own waveguides since 1987. The company works with the largest telecommunications companies and tests 100% of parts before shipping.",
+    "bodyShort": "Since 1987 Tecnolambro has designed, built and tested its own waveguides, working with the largest telecommunications companies.",
     "photoAlt": "Marco Pasquini, owner of Tecnolambro",
     "more": "About the company"
   },

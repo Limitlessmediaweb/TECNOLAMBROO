@@ -27,8 +27,11 @@ generici e documenti di norma. Aggiornato il 24/11/2026.
 ## Verifiche fatte
 
 - Bande di frequenza dei datasheet TFTG uguali a quelle di `waveguides.ts` per tutte le 10 misure.
-- TLFX-32 (WR-284): quote del disegno della guida nuda A 79,9 · B 39,4 · C 73,5 · D 33,1 · P 3,3; il sito ha B 39,2.
-- TLFX-48 (WR-187): il disegno dice A 54,2 · B 26,3 · C 48,5 · D 20,7 · P 2,8; il sito ha 54,4 · 26,7 · 48 · 20,4 · 2,5. Da chiarire con l'ufficio tecnico: i valori del sito non sono stati cambiati.
+- 18/12/2026, tabella dimensioni seamless (`DIM_TABLE`) allineata ai disegni della ditta su richiesta del titolare:
+  - TLFX-32 (WR-284, `WR284 R32 DIMENSIONI FLEX SEAMLESS.pdf`): B 39,2 → 39,4. A, C, D, P e tolleranza ±0,3 già uguali.
+  - TLFX-48 (WR-187, `WR187 R48 DIMENSIONI FLEX SEAMLESS.pdf`): A 54,4 → 54,2 · B 26,7 → 26,3 · C 48 → 48,5 · D 20,4 → 20,7 · P 2,5 → 2,8. Tolleranza ±0,25 già uguale.
+  - TLFX-100 (WR-90, `TLFX-100.pdf`): A 27,9 → 28 · B 13,8 → 13,6 · C 23,9 → 24 · D 9,4 → 9,6. r 3, R 5, perdita 0,30 dB/m, VSWR 1,07 e raggi minimi 20/38 mm già uguali.
+  - Non cambiati: TLFX-100 il datasheet dà ±0,30 sulle quote esterne e ±0,20 su quelle interne (la tabella ha una sola colonna, resta ±0,2); banda 8,2–12,5 GHz sul datasheet contro 8,2–12,4 del sito (banda standard WR-90, usata in tutto il sito). Le altre righe non hanno un datasheet con cui confrontarle.
 
 ## Dati che mancano (sul sito: «su richiesta»)
 

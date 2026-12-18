@@ -11,7 +11,7 @@ Questi dati stanno **in un solo punto**, `src/data/site.ts`. Cambiato il valore 
 | PEC | `PEC` | tecnolambrosnc@pec.it |
 | Cellulare e WhatsApp | `MOBILE` | +39 375 577 1084 (WhatsApp e link `tel:` derivati) |
 | Tempo di risposta del preventivo | `QUOTE_REPLY_HOURS`; le formulazioni per lingua sono in `QUOTE_TIME_FORMS` | 24 ("24 ore", "24 ore lavorative", "24 h") |
-| Orari dell'ufficio | `COMPANY.hours` (giorni ISO, 1 = lunedì) | lun–ven 8:00–12:00 e 13:30–17:30; sabato e domenica chiuso |
+| Orari dell'ufficio | `COMPANY.hours` (giorni ISO, 1 = lunedì) | lun–ven 9:00–12:00 e 13:30–17:30; sabato e domenica chiuso (reparto produttivo dalle 8:00: `COMPANY.workshopOpens`) |
 
 **Come funziona**
 - Nei file `messages/*.json` i valori sono scritti come segnaposto: `%legalName%`, `%legalNameShort%`, `%pec%`, `%phone%`, `%quoteTime%`, `%quoteTimeWorking%`, `%quoteTimeShort%`, `%officeDays%`, `%officeHours%`, `%closedDays%`.

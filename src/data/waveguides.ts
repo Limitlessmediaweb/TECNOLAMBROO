@@ -123,6 +123,7 @@ export function isOnRequest(row: SeamlessRow): boolean {
  * Tabella 3 — Dimensioni della guida flessibile (codici TLFX), ottone OT 80 UNI 4897.
  * A × B: ingombro esterno dell'ondulazione · C × D: fondo dell'ondulazione · P: passo
  * r / R: raggi interno ed esterno degli spigoli. `null` = non indicato (TLFX-180).
+ * Quote di TLFX-32, TLFX-48 e TLFX-100 allineate ai disegni/datasheet della ditta il 18/12/2026 (src/data/FONTI.md).
  * `note` segnala le righe con note a piè di tabella (asterischi della tabella originale).
  */
 export type DimRow = {
@@ -147,12 +148,12 @@ export type DimRow = {
 };
 
 export const DIM_TABLE: readonly DimRow[] = [
-  { code: "TLFX-32", wr: "WR-284", A: 79.9, B: 39.2, C: 73.5, D: 33.1, P: 3.3, r: 4, R: 7, tol: 0.3, min: 2.6, max: 3.95, att: 0.15, vswr: 1.07 },
+  { code: "TLFX-32", wr: "WR-284", A: 79.9, B: 39.4, C: 73.5, D: 33.1, P: 3.3, r: 4, R: 7, tol: 0.3, min: 2.6, max: 3.95, att: 0.15, vswr: 1.07 },
   { code: "TLFX-40", wr: "WR-229", A: 64.8, B: 34, C: 59.5, D: 28.5, P: 3.2, r: 4, R: 7, tol: 0.3, min: 3.2, max: 4.9, att: 0.18, vswr: 1.09 },
-  { code: "TLFX-48", wr: "WR-187", A: 54.4, B: 26.7, C: 48, D: 20.4, P: 2.5, r: 3.2, R: 7, tol: 0.25, min: 3.94, max: 5.99, att: 0.19, vswr: 1.08 },
+  { code: "TLFX-48", wr: "WR-187", A: 54.2, B: 26.3, C: 48.5, D: 20.7, P: 2.8, r: 3.2, R: 7, tol: 0.25, min: 3.94, max: 5.99, att: 0.19, vswr: 1.08 },
   { code: "TLFX-70", wr: "WR-137", A: 40, B: 20, C: 35.4, D: 15.1, P: 2.5, r: 3.5, R: 6, tol: 0.2, min: 5.8, max: 8.5, att: 0.2, vswr: 1.07 },
   { code: "TLFX-84", wr: "WR-112", A: 34, B: 16.7, C: 30.4, D: 12.1, P: 2.1, r: 3.5, R: 5.5, tol: 0.2, min: 7.0, max: 10, att: 0.25, vswr: 1.07 },
-  { code: "TLFX-100", wr: "WR-90", A: 27.9, B: 13.8, C: 23.9, D: 9.4, P: 2, r: 3, R: 5, tol: 0.2, min: 8.2, max: 12.4, att: 0.3, vswr: 1.07 },
+  { code: "TLFX-100", wr: "WR-90", A: 28, B: 13.6, C: 24, D: 9.6, P: 2, r: 3, R: 5, tol: 0.2, min: 8.2, max: 12.4, att: 0.3, vswr: 1.07 },
   { code: "TLFX-120", wr: "WR-75", A: 22.7, B: 12.2, C: 20, D: 9.4, P: 1.3, r: 2.75, R: 4, tol: 0.15, min: 10.0, max: 15.0, att: 0.4, vswr: 1.06 },
   { code: "TLFX-140", wr: "WR-62", A: 19.2, B: 10.3, C: 16.5, D: 7.4, P: 1.3, r: 2, R: 3.9, tol: 0.15, min: 12.4, max: 18.0, att: 0.45, vswr: 1.06 },
   { code: "TLFX-180", wr: "WR-51", A: null, B: null, C: null, D: null, P: null, r: null, R: null, tol: 0.15, min: 15.0, max: 22.0, att: 0.6, vswr: 1.08 },

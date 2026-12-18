@@ -18,7 +18,7 @@
     },
     "about": {
       "title": "Seit 1987 in Miradolo Terme | Tecnolambro",
-      "description": "Seit 1987 entwickeln, fertigen und prüfen wir Hohlleiter. Miradolo Terme, Italien."
+      "description": "Seit 1987 entwickeln, fertigen und prüfen wir Hohlleiter, in Zusammenarbeit mit den größten Telekommunikationsunternehmen. Miradolo Terme, Italien."
     },
     "quality": {
       "title": "Qualität und Zertifizierungen | Tecnolambro",
@@ -152,7 +152,7 @@
   },
   "company": {
     "title": "Von der Zeichnung zum geprüften Teil.",
-    "body": "Tecnolambro wurde 1987 gegründet. Wir entwickeln, fertigen und prüfen unsere eigenen Komponenten.",
+    "body": "Tecnolambro wurde 1987 gegründet. Wir entwickeln, fertigen und prüfen unsere eigenen Komponenten, in Zusammenarbeit mit den größten Telekommunikationsunternehmen.",
     "factFounded": "Gründungsjahr",
     "factYears": "Jahre Erfahrung mit Mikrowellen",
     "factFlexValue": "100%",
@@ -461,7 +461,7 @@
     "items": [
       {
         "label": "1987",
-        "body": "Gründung von Tecnolambro."
+        "body": "Gründung von Tecnolambro, in Zusammenarbeit mit den größten Telekommunikationsunternehmen."
       },
       {
         "label": "Fertigung",
@@ -684,7 +684,7 @@
   },
   "aboutPage": {
     "title": "Eigene Hohlleiter, seit 1987.",
-    "intro": "Tecnolambro entwickelt, fertigt und prüft mechanische Mikrowellenkomponenten und Hohlleiterbauteile. Das Unternehmen wurde 1987 gegründet.",
+    "intro": "Tecnolambro entwickelt, fertigt und prüft mechanische Mikrowellenkomponenten und Hohlleiterbauteile. Das 1987 gegründete Unternehmen arbeitet mit den größten Telekommunikationsunternehmen zusammen.",
     "productionTitle": "Fertigung",
     "productionBody": "Schneiden, Fräsen, Drehen, Montage und Fügen. Unsere verdrehbaren und nahtlosen flexiblen Hohlleiter fertigen wir selbst.",
     "labTitle": "100-%-Endprüfung",
@@ -1329,8 +1329,8 @@
     "title": "Wer Tecnolambro leitet",
     "name": "Marco Pasquini",
     "role": "Inhaber",
-    "body": "Marco Pasquini leitet Tecnolambro, das seit 1987 eigene Hohlleiter entwickelt, fertigt und prüft. Das Unternehmen prüft 100% der Teile vor dem Versand.",
-    "bodyShort": "Seit 1987 entwickelt, fertigt und prüft Tecnolambro eigene Hohlleiter.",
+    "body": "Marco Pasquini leitet Tecnolambro, das seit 1987 eigene Hohlleiter entwickelt, fertigt und prüft. Das Unternehmen arbeitet mit den größten Telekommunikationsunternehmen zusammen und prüft 100% der Teile vor dem Versand.",
+    "bodyShort": "Seit 1987 entwickelt, fertigt und prüft Tecnolambro eigene Hohlleiter, in Zusammenarbeit mit den größten Telekommunikationsunternehmen.",
     "photoAlt": "Marco Pasquini, Inhaber von Tecnolambro",
     "more": "Über das Unternehmen"
   },

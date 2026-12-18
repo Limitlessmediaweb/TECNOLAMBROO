@@ -116,7 +116,7 @@ const hhmm = (t: string) => t.replace(/^0(\d)/, "$1");
 
 /**
  * Testi degli orari generati da COMPANY.hours:
- * days "Lunedì–venerdì" · hours "8:00–12:00 e 13:30–17:30" · closed "Sabato e domenica".
+ * days "Lunedì–venerdì" · hours "9:00–12:00 e 13:30–17:30" · closed "Sabato e domenica".
  */
 export function officeHoursText(locale: string): { days: string; hours: string; closed: string } {
   const zh = locale === "zh";

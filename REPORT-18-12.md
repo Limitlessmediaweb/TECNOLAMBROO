@@ -195,3 +195,15 @@ Prima di tutto, col titolare: punti 1–6 della sezione 3 (collaudo, 1986/1987, 
 
 - **Variabili su Vercel non controllate:** non ho il permesso di leggerle da qui, quindi la checklist parte dallo stato del 06/12, quando c'erano solo `NEXT_PUBLIC_DEMO` e `NEXT_PUBLIC_NEW_LOCALES_NOINDEX`.
 - **«Collaudo al 100%» lasciato com'è**, in attesa della conferma del titolare.
+
+## Correzioni del pomeriggio
+
+- **Frase sulle telecomunicazioni ripristinata** in 5 lingue e nei 6 punti in cui era (meta e intro di /azienda, storia 1987, chi siamo, i due testi del titolare), senza nomi né loghi di clienti. Il resto di eaeff9b non è stato toccato.
+- **«Ogni pezzo collaudato uno per uno», anno 1987, PEC, ragione sociale, P.IVA, REA e cellulare** lasciati come sono, perché confermati.
+- **Orari:** il sito era già giusto. Ufficio lun–ven 9:00–12:00 e 13:30–17:30 (il pomeriggio coincide), reparto produttivo dalle 8:00, uguali in footer, contatti, FAQ e schema.org `openingHours` (solo ufficio), in 5 lingue. Ho corretto le note interne che dicevano ancora 8:00: `docs/messa-online.md` (scheda Google = orari dell'ufficio), `docs/dati-centralizzati.md` e un commento in `src/data/site.ts`.
+- **Tabella seamless confrontata con i datasheet:** 3 righe corrette (dettaglio in `src/data/FONTI.md`).
+  - TLFX-32: B 39,2 → 39,4.
+  - TLFX-48: A 54,2 · B 26,3 · C 48,5 · D 20,7 · P 2,8 (prima 54,4 · 26,7 · 48 · 20,4 · 2,5).
+  - TLFX-100: A 28 · B 13,6 · C 24 · D 9,6 (prima 27,9 · 13,8 · 23,9 · 9,4).
+  - Dati elettrici e raggi del WR-90 già corretti. Le altre misure non hanno un datasheet con cui confrontarle.
+- **Lasciati così, da far decidere al titolare:** per TLFX-100 la tabella del sito ha una sola tolleranza (±0,2), mentre il datasheet indica ±0,30 per le quote esterne e ±0,20 per quelle interne. Il datasheet riporta poi 8,2–12,5 GHz, contro gli 8,2–12,4 del sito (banda standard WR-90).

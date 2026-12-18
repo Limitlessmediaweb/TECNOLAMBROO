@@ -18,7 +18,7 @@
     },
     "about": {
       "title": "自1987年起扎根 Miradolo Terme | Tecnolambro",
-      "description": "自1987年起设计、制造和检测波导。意大利 Miradolo Terme。"
+      "description": "自1987年起设计、制造和检测波导，与各大电信企业合作。意大利 Miradolo Terme。"
     },
     "quality": {
       "title": "质量与认证 | Tecnolambro",
@@ -152,7 +152,7 @@
   },
   "company": {
     "title": "从图纸到检测合格的部件。",
-    "body": "Tecnolambro 成立于1987年。我们自主设计、制造和检测元件。",
+    "body": "Tecnolambro 成立于1987年。我们自主设计、制造和检测元件，与各大电信企业合作。",
     "factFounded": "成立年份",
     "factYears": "深耕微波部件的年数",
     "factFlexValue": "100%",
@@ -461,7 +461,7 @@
     "items": [
       {
         "label": "1987",
-        "body": "Tecnolambro 成立。"
+        "body": "Tecnolambro 成立，与各大电信企业合作。"
       },
       {
         "label": "生产",
@@ -684,7 +684,7 @@
   },
   "aboutPage": {
     "title": "自1987年起，自主生产波导。",
-    "intro": "Tecnolambro 设计、制造和检测微波机械元件及波导器件。公司成立于1987年。",
+    "intro": "Tecnolambro 设计、制造和检测微波机械元件及波导器件。公司成立于1987年，与各大电信企业合作。",
     "productionTitle": "生产",
     "productionBody": "切割、铣削、车削、装配与连接。可扭转柔性波导和无缝柔性波导均为自主生产。",
     "labTitle": "100%终检",
@@ -1329,8 +1329,8 @@
     "title": "Tecnolambro 负责人",
     "name": "Marco Pasquini",
     "role": "所有人",
-    "body": "Marco Pasquini 领导 Tecnolambro。公司自1987年起自主设计、制造和检测波导，所有部件发货前100%检测。",
-    "bodyShort": "自1987年起，Tecnolambro 自主设计、制造和检测波导。",
+    "body": "Marco Pasquini 领导 Tecnolambro。公司自1987年起自主设计、制造和检测波导，与各大电信企业合作，所有部件发货前100%检测。",
+    "bodyShort": "自1987年起，Tecnolambro 自主设计、制造和检测波导，与各大电信企业合作。",
     "photoAlt": "Marco Pasquini，Tecnolambro 所有人",
     "more": "了解公司"
   },

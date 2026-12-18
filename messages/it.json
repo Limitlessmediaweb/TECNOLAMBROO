@@ -18,7 +18,7 @@
     },
     "about": {
       "title": "Dal 1987 a Miradolo Terme | Tecnolambro",
-      "description": "Progettiamo, costruiamo e collaudiamo guide d’onda dal 1987. Miradolo Terme (PV)."
+      "description": "Progettiamo, costruiamo e collaudiamo guide d’onda dal 1987, in collaborazione con le più grandi aziende di telecomunicazioni. Miradolo Terme (PV)."
     },
     "quality": {
       "title": "Qualità e certificazioni | Tecnolambro",
@@ -152,7 +152,7 @@
   },
   "company": {
     "title": "Dal disegno al pezzo collaudato.",
-    "body": "Tecnolambro nasce nel 1987. Progettiamo, costruiamo e collaudiamo i nostri componenti.",
+    "body": "Tecnolambro nasce nel 1987. Progettiamo, costruiamo e collaudiamo i nostri componenti, in collaborazione con le più grandi aziende di telecomunicazioni.",
     "factFounded": "Anno di fondazione",
     "factYears": "Anni di lavoro sulle microonde",
     "factFlexValue": "100%",
@@ -461,7 +461,7 @@
     "items": [
       {
         "label": "1987",
-        "body": "Nasce Tecnolambro."
+        "body": "Nasce Tecnolambro, in collaborazione con le più grandi aziende di telecomunicazioni."
       },
       {
         "label": "Produzione",
@@ -684,7 +684,7 @@
   },
   "aboutPage": {
     "title": "Dal 1987, guide d’onda di produzione propria.",
-    "intro": "Tecnolambro progetta, costruisce e collauda componenti meccanici a microonde e dispositivi in guida d’onda. È nata nel 1987.",
+    "intro": "Tecnolambro progetta, costruisce e collauda componenti meccanici a microonde e dispositivi in guida d’onda. È nata nel 1987 e lavora in collaborazione con le più grandi aziende di telecomunicazioni.",
     "productionTitle": "Produzione",
     "productionBody": "Taglio, fresatura, tornitura, assemblaggio e giunzione. La guida d’onda flessibile twistabile e seamless è di nostra produzione.",
     "labTitle": "Collaudo finale al 100%",
@@ -1329,8 +1329,8 @@
     "title": "Chi guida Tecnolambro",
     "name": "Marco Pasquini",
     "role": "Titolare",
-    "body": "Marco Pasquini guida Tecnolambro, che dal 1987 progetta, costruisce e collauda guide d’onda di produzione propria. L’azienda collauda il 100% dei pezzi prima della spedizione.",
-    "bodyShort": "Dal 1987 Tecnolambro progetta, costruisce e collauda guide d’onda di produzione propria.",
+    "body": "Marco Pasquini guida Tecnolambro, che dal 1987 progetta, costruisce e collauda guide d’onda di produzione propria. L’azienda lavora in collaborazione con le più grandi aziende di telecomunicazioni e collauda il 100% dei pezzi prima della spedizione.",
+    "bodyShort": "Dal 1987 Tecnolambro progetta, costruisce e collauda guide d’onda di produzione propria, in collaborazione con le più grandi aziende di telecomunicazioni.",
     "photoAlt": "Marco Pasquini, titolare di Tecnolambro",
     "more": "Scopri l’azienda"
   },
