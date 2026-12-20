@@ -741,15 +741,15 @@
     ],
     "photos": {
       "site": "Betriebsstätte",
-      "siteAlt": "Außenansicht der Tecnolambro-Betriebsstätte",
+      "siteAlt": "Tecnolambro-Betriebsstätte in Miradolo Terme: Gebäude und Hof",
       "cnc": "CNC-Fräsen",
       "cncAlt": "CNC-Fräsen eines Hohlleiterbauteils",
       "flanges": "Flanschmontage",
-      "flangesAlt": "Montage der Flansche an einem Hohlleiter",
-      "stock": "Rohmateriallager",
-      "stockAlt": "Lager für Rohmaterial und Halbzeuge",
+      "flangesAlt": "Am Hohlleiterende montierter Flansch, Vorderansicht",
+      "stock": "Verpackte Teile",
+      "stockAlt": "Hohlleiter mit Flanschen in Schutzfolie auf einem Werkstattwagen",
       "test": "Endprüfung",
-      "testAlt": "Prüfung eines Hohlleiterbauteils",
+      "testAlt": "Prüfplatz mit Netzwerkanalysator",
       "flangesProvisional": "Flexible Hohlleiter mit montierten Flanschen"
     }
   },
@@ -2147,7 +2147,7 @@
         "cnc": "CNC-Bearbeitung",
         "cncAlt": "CNC-Fräsen eines Hohlleiterbogens in der Tecnolambro-Werkstatt",
         "flanges": "Flanschmontage",
-        "flangesAlt": "Flexible Hohlleiter mit montierten Flanschen",
+        "flangesAlt": "Am Hohlleiterende montierter Flansch, Vorderansicht",
         "test": "Prüfung",
         "testAlt": "Netzwerkanalysator am Prüfplatz"
       }

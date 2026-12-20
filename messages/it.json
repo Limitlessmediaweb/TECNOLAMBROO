@@ -741,15 +741,15 @@
     ],
     "photos": {
       "site": "Sede operativa",
-      "siteAlt": "Esterno della sede operativa Tecnolambro",
+      "siteAlt": "Sede operativa Tecnolambro a Miradolo Terme: edificio e cortile",
       "cnc": "Fresatura CNC",
       "cncAlt": "Fresatura CNC di un componente in guida d’onda",
       "flanges": "Montaggio delle flange",
-      "flangesAlt": "Montaggio delle flange su una guida d’onda",
-      "stock": "Magazzino materie prime",
-      "stockAlt": "Magazzino di materie prime e semilavorati",
+      "flangesAlt": "Flangia montata all’estremità di una guida d’onda, vista frontale",
+      "stock": "Pezzi imballati",
+      "stockAlt": "Guide d’onda con flange, avvolte nel film protettivo, su un carrello dell’officina",
       "test": "Collaudo finale",
-      "testAlt": "Collaudo di un componente in guida d’onda",
+      "testAlt": "Banco di collaudo con analizzatore di rete",
       "flangesProvisional": "Guide d’onda flessibili con le flange montate"
     }
   },
@@ -2147,7 +2147,7 @@
         "cnc": "Lavorazione CNC",
         "cncAlt": "Fresatura CNC di una curva in guida d’onda nell’officina Tecnolambro",
         "flanges": "Montaggio delle flange",
-        "flangesAlt": "Guide d’onda flessibili con le flange montate",
+        "flangesAlt": "Flangia montata all’estremità di una guida d’onda, vista frontale",
         "test": "Collaudo",
         "testAlt": "Analizzatore di rete al banco di collaudo"
       }

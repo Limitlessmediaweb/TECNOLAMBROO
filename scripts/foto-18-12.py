@@ -58,6 +58,8 @@ SIGLA_FLANGIA = re.compile(r"flangia-((?:ubr|pbr|cbr|udr|pdr|cdr|uer|per|uar|par
 F_43 = (1600, 1200)
 F_169 = (2048, 1152)
 F_34 = (1125, 1500)
+MAX_BYTE = 300 * 1024
+VERSIONE = "v1812"  # da cambiare (es. v0501) quando si rimettono foto nuove negli stessi spazi
 
 Piano = list[tuple[Path, Path, tuple[int, int], str]]
 
@@ -74,13 +76,35 @@ def correggi(img: Image.Image) -> Image.Image:
     return img
 
 
-def ritaglia(img: Image.Image, formato: tuple[int, int]) -> Image.Image:
-    """Ritaglio centrato al rapporto del formato, poi ridimensiona (mai ingrandire oltre l'originale)."""
+# Punto di ritaglio (x, y da 0 a 1) per le foto verticali messe in uno spazio orizzontale: dove il centro
+# taglierebbe il soggetto. Controllato sul provino del 20/12 (screenshots/20-12/provino-ritagli.jpg).
+CENTRO = {
+    "pezzi-carrello": (0.5, 0.64),  # al centro si perdeva la base dei pezzi sul carrello
+    "sede-frontale": (0.5, 0.44),   # un po' più edificio e meno pavimento del cortile
+}
+
+
+def apri_ombre(img: Image.Image, forza: float = 0.6) -> Image.Image:
+    """Curva per le foto in controluce: y = x + forza·x·(1−x)². Alza le ombre (x=0,2 -> 0,28), lascia quasi
+    ferme le luci (x=0,8 -> 0,82) ed è sempre crescente: niente inversioni di tono, niente aloni."""
+    lut = [min(255, round(255 * (x + forza * x * (1 - x) ** 2))) for x in (i / 255 for i in range(256))]
+    return img.point(lut * 3)
+
+
+def ritaglia(img: Image.Image, formato: tuple[int, int], centro: tuple[float, float] = (0.5, 0.5)) -> Image.Image:
+    """Ritaglio al rapporto del formato attorno a «centro», poi ridimensiona (mai ingrandire oltre l'originale)."""
     w, h = formato
     if img.width >= w and img.height >= h:
-        return ImageOps.fit(img, (w, h), method=Image.Resampling.LANCZOS)
+        return ImageOps.fit(img, (w, h), method=Image.Resampling.LANCZOS, centering=centro)
     r = min(img.width / w, img.height / h)
-    return ImageOps.fit(img, (int(w * r), int(h * r)), method=Image.Resampling.LANCZOS)
+    return ImageOps.fit(img, (int(w * r), int(h * r)), method=Image.Resampling.LANCZOS, centering=centro)
+
+
+def elabora(src: Path, formato: tuple[int, int]) -> Image.Image:
+    img = correggi(Image.open(src))
+    if formato == F_34:  # le 3 foto verticali dell'officina sono in controluce
+        img = apri_ombre(img)
+    return ritaglia(img, formato, CENTRO.get(src.stem.lower(), (0.5, 0.5)))
 
 
 def destinazioni(files: list[Path]) -> Piano:
@@ -169,12 +193,29 @@ def main() -> int:
     if not scrivi:
         return 0
     BACKUP.mkdir(parents=True, exist_ok=True)
-    for src, dest, formato, _ in piano:
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        if dest.exists():
-            shutil.copy2(dest, BACKUP / f"{dest.parent.name}__{dest.name}")
-        img = ritaglia(correggi(Image.open(src)), formato)
-        img.save(dest, "WEBP", quality=80, method=6)
+    for src, base, formato, _ in piano:
+        base.parent.mkdir(parents=True, exist_ok=True)
+        # Nome con versione (collaudo.v1812.webp): l'ottimizzatore di immagini tiene in cache per indirizzo, con
+        # lo stesso nome il sito mostrerebbe ancora la foto vecchia. Il codice prende la versione più alta
+        # (src/lib/public-files.ts, publicVersioned). Le versioni precedenti si salvano e si tolgono dal sito.
+        dest = base.with_name(f"{base.stem}.{VERSIONE}{base.suffix}") if PUB / "foto" in base.parents else base
+        for vecchia in base.parent.glob(f"{base.stem}.*"):
+            if vecchia == dest or not re.fullmatch(rf"{re.escape(base.stem)}(\.v\d+)?\.(webp|jpe?g|png)", vecchia.name, re.I):
+                continue
+            copia = BACKUP / f"{vecchia.parent.name}__{vecchia.name}"
+            if not copia.exists():  # si tiene la PRIMA versione sostituita, anche rilanciando
+                shutil.copy2(vecchia, copia)
+            vecchia.unlink()
+        img = elabora(src, formato)
+        # nessun file pubblico sopra i 300 KB: si scende di qualità (mai sotto 60) e poi, se serve, di misura
+        qualita = 80
+        img.save(dest, "WEBP", quality=qualita, method=6)
+        while dest.stat().st_size > MAX_BYTE:
+            if qualita > 60:
+                qualita -= 5
+            else:
+                img = img.resize((int(img.width * 0.9), int(img.height * 0.9)), Image.Resampling.LANCZOS)
+            img.save(dest, "WEBP", quality=qualita, method=6)
         print(f"  ok {dest.relative_to(SITO).as_posix()} ({dest.stat().st_size // 1024} KB)")
     print("\nFatto. Controllare il provino, poi build e anteprima (scripts/foto-18-12.ps1 -Pubblica).")
     return 0

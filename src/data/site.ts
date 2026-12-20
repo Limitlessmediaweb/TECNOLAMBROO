@@ -174,6 +174,8 @@ export const ENV = {
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://tecnolambro.it").replace(/\/$/, ""),
   allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true",
   plausibleDomain: process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ?? "",
+  /** codice del tag di verifica di Google Search Console (solo il valore di content="..."); vuoto = nessun tag */
+  googleSiteVerification: (process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "").trim(),
   limitlessUrl: process.env.NEXT_PUBLIC_LIMITLESS_URL ?? "https://www.limitlessmedia.it",
   /** Anteprima: vedi next.config.ts (false se NEXT_PUBLIC_DEMO manca, sempre false in produzione) */
   demo: process.env.TL_DEMO === "true",

@@ -741,15 +741,15 @@
     ],
     "photos": {
       "site": "Operational site",
-      "siteAlt": "Outside the Tecnolambro operational site",
+      "siteAlt": "Tecnolambro operational site in Miradolo Terme: building and yard",
       "cnc": "CNC milling",
       "cncAlt": "CNC milling of a waveguide component",
       "flanges": "Flange assembly",
-      "flangesAlt": "Assembling flanges on a waveguide",
-      "stock": "Raw material stock",
-      "stockAlt": "Stock of raw materials and semi-finished parts",
+      "flangesAlt": "Flange fitted on the end of a waveguide, front view",
+      "stock": "Packed parts",
+      "stockAlt": "Flanged waveguides wrapped in protective film on a workshop trolley",
       "test": "Final test",
-      "testAlt": "Testing a waveguide component",
+      "testAlt": "Test bench with network analyser",
       "flangesProvisional": "Flexible waveguides with flanges fitted"
     }
   },
@@ -2147,7 +2147,7 @@
         "cnc": "CNC machining",
         "cncAlt": "CNC milling of a waveguide bend in the Tecnolambro workshop",
         "flanges": "Flange assembly",
-        "flangesAlt": "Flexible waveguides with their flanges fitted",
+        "flangesAlt": "Flange fitted on the end of a waveguide, front view",
         "test": "Testing",
         "testAlt": "Network analyser on the test bench"
       }

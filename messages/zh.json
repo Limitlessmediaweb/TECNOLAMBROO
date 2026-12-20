@@ -741,15 +741,15 @@
     ],
     "photos": {
       "site": "运营基地",
-      "siteAlt": "Tecnolambro 运营基地外景",
+      "siteAlt": "Tecnolambro 位于 Miradolo Terme 的运营基地：厂房与院子",
       "cnc": "CNC 铣削",
       "cncAlt": "波导零件的 CNC 铣削",
       "flanges": "法兰装配",
-      "flangesAlt": "在波导上装配法兰",
-      "stock": "原材料库存",
-      "stockAlt": "原材料和半成品库存",
+      "flangesAlt": "安装在波导端部的法兰（正视图）",
+      "stock": "已包装的零件",
+      "stockAlt": "车间推车上包着保护膜的带法兰波导",
       "test": "最终测试",
-      "testAlt": "波导零件测试",
+      "testAlt": "配有网络分析仪的检测台",
       "flangesProvisional": "已装配法兰的柔性波导"
     }
   },
@@ -2147,7 +2147,7 @@
         "cnc": "CNC 加工",
         "cncAlt": "Tecnolambro 车间内弯波导的 CNC 铣削",
         "flanges": "法兰装配",
-        "flangesAlt": "已装配法兰的软波导",
+        "flangesAlt": "安装在波导端部的法兰（正视图）",
         "test": "检测",
         "testAlt": "检测台上的网络分析仪"
       }

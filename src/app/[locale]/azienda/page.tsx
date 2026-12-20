@@ -4,7 +4,7 @@ import { Factory, Landmark, PencilRuler, MapPin, Warehouse } from "lucide-react"
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata, breadcrumbsFor } from "@/lib/page";
 import { Breadcrumbs, PageHeader } from "@/components/ui/Bits";
-import { PhotoSlot } from "@/components/ui/PhotoSlot";
+import { PhotoSlot, realPhoto } from "@/components/ui/PhotoSlot";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Stagger } from "@/components/motion/Stagger";
 import { Reveal } from "@/components/motion/Reveal";
@@ -44,7 +44,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
   ];
   const finishes = t.raw("finishes") as { name: string; text: string }[];
   // la foto vera dell'esterno è verticale: finché si usa lei la colonna della foto è più stretta
-  const sedeVera = ["webp", "jpg", "jpeg", "png"].some((e) => publicExists(`/foto/officina/sede.${e}`));
+  const sedeVera = realPhoto("sede") !== null;
   const sedeVerticale = !sedeVera && publicExists(SEDE_VERA);
   // interruttore in src/data/photos.ts: senza la foto vera della sede il riquadro resta nascosto
   const mostraSede = sedeVera || (MOSTRA_SEDE_PROVVISORIA && sedeVerticale);

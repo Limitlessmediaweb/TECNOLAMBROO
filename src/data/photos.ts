@@ -31,7 +31,51 @@ export const MOSTRA_SEDE_PROVVISORIA = false;
 export const OWNER_PHOTO = ["foto/persone/marco-pasquini.jpg", "foto/persone/marco-pasquini.webp"] as const;
 
 /** Testi alternativi specifici (chiave = percorso pubblico, es. "/foto/officina/collaudo-1.jpg"). */
-export const PHOTO_ALTS: Record<string, Partial<Record<Locale, string>> & { it: string; en: string }> = {};
+export const PHOTO_ALTS: Record<string, Partial<Record<Locale, string>> & { it: string; en: string }> = {
+  // foto vere del 18/12/2026 (scripts/foto-18-12.py): descrivono solo ciò che si vede
+  "/foto/officina-nuove/officina-1.v1812.webp": {
+    it: "Macchine per la produzione delle guide d’onda flessibili seamless",
+    en: "Machines for producing seamless flexible waveguides",
+    es: "Máquinas para la producción de guías de onda flexibles sin costura",
+    zh: "无缝软波导生产设备",
+    de: "Maschinen für die Fertigung nahtloser flexibler Hohlleiter",
+  },
+  "/foto/officina-nuove/officina-2.v1812.webp": {
+    it: "Banchi di saldatura con bracci di aspirazione dei fumi",
+    en: "Welding benches with fume extraction arms",
+    es: "Bancos de soldadura con brazos de aspiración de humos",
+    zh: "配有烟尘抽吸臂的焊接工作台",
+    de: "Schweißplätze mit Absaugarmen",
+  },
+  "/foto/officina-nuove/officina-3.v1812.webp": {
+    it: "Banchi di saldatura con bracci di aspirazione dei fumi, seconda vista",
+    en: "Welding benches with fume extraction arms, second view",
+    es: "Bancos de soldadura con brazos de aspiración de humos, segunda vista",
+    zh: "配有烟尘抽吸臂的焊接工作台（另一视角）",
+    de: "Schweißplätze mit Absaugarmen, zweite Ansicht",
+  },
+  "/foto-nuove/lavorazione-1.webp": {
+    it: "Tubi di guida d’onda rettangolare in ottone in officina",
+    en: "Rectangular brass waveguide tubes in the workshop",
+    es: "Tubos de guía de onda rectangular de latón en el taller",
+    zh: "车间里的黄铜矩形波导管",
+    de: "Rechteckige Hohlleiterrohre aus Messing in der Werkstatt",
+  },
+  "/foto-nuove/lavorazione-2.webp": {
+    it: "Componente per guida d’onda in alluminio fresato, con flange",
+    en: "Machined aluminium waveguide component with flanges",
+    es: "Componente de guía de onda de aluminio mecanizado, con bridas",
+    zh: "带法兰的铝制机加工波导元件",
+    de: "Gefrästes Hohlleiterbauteil aus Aluminium mit Flanschen",
+  },
+  "/foto-nuove/lavorazione-3.webp": {
+    it: "Componente per guida d’onda in alluminio fresato, con flange, seconda vista",
+    en: "Machined aluminium waveguide component with flanges, second view",
+    es: "Componente de guía de onda de aluminio mecanizado, con bridas, segunda vista",
+    zh: "带法兰的铝制机加工波导元件（另一视角）",
+    de: "Gefrästes Hohlleiterbauteil aus Aluminium mit Flanschen, zweite Ansicht",
+  },
+};
 
 /** Reparti dell'officina riconosciuti dal nome del file. */
 export const WORKSHOP_AREAS = ["lavorazione", "collaudo", "magazzino"] as const;

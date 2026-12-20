@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { publicExists } from "@/lib/public-files";
+import { publicExists, publicVersioned } from "@/lib/public-files";
 import { cn } from "@/lib/cn";
 
 /**
@@ -19,12 +19,9 @@ const PROVISIONAL: Partial<Record<PhotoSlotId, string>> = {
   sede: "/foto/officina/sede-provvisoria.webp",
 };
 
-function realPhoto(id: PhotoSlotId): string | null {
-  for (const ext of ["webp", "jpg", "jpeg", "png"]) {
-    const path = `/foto/officina/${id}.${ext}`;
-    if (publicExists(path)) return path;
-  }
-  return null;
+/** public/foto/officina/<id>.v<n>.webp (versione più recente) oppure <id>.webp/.jpg/.png */
+export function realPhoto(id: PhotoSlotId): string | null {
+  return publicVersioned("foto/officina", id);
 }
 
 export function PhotoSlot({

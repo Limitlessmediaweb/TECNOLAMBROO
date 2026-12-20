@@ -39,7 +39,7 @@ export async function FotoNuove() {
             {verticali.map((src, i) => (
               <li key={src} className="photo-slot">
                 <div className="photo-slot-frame aspect-[3/4]">
-                  <Image src={src} alt={t("alt", { what: t("generic").toLowerCase(), n: i + 1 })} fill sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 30vw, 92vw" className="object-cover" />
+                  <Image src={src} alt={(PHOTO_ALTS[src] ? pick(PHOTO_ALTS[src], locale) : undefined) ?? t("alt", { what: t("generic").toLowerCase(), n: i + 1 })} fill sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 30vw, 92vw" className="object-cover" />
                 </div>
               </li>
             ))}

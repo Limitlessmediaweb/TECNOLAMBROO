@@ -33,6 +33,12 @@ generici e documenti di norma. Aggiornato il 24/11/2026.
   - TLFX-100 (WR-90, `TLFX-100.pdf`): A 27,9 → 28 · B 13,8 → 13,6 · C 23,9 → 24 · D 9,4 → 9,6. r 3, R 5, perdita 0,30 dB/m, VSWR 1,07 e raggi minimi 20/38 mm già uguali.
   - Non cambiati: TLFX-100 il datasheet dà ±0,30 sulle quote esterne e ±0,20 su quelle interne (la tabella ha una sola colonna, resta ±0,2); banda 8,2–12,5 GHz sul datasheet contro 8,2–12,4 del sito (banda standard WR-90, usata in tutto il sito). Le altre righe non hanno un datasheet con cui confrontarle.
 
+- 20/12/2026, bande di `DIM_TABLE` confrontate con i datasheet di `DATASHEET FLEX` e con la tabella «Caratteristiche elettriche»
+  appesa in ditta (foto del 18/12): TLFX-70 5,8–8,5 → 5,38–8,18 (`TGRF-70-600-DF-DF.pdf`, `TGF-70-350-DF.EF.pdf`) ·
+  TLFX-84 7,0–10 → 6,58–10,0 (`TGRF-84-*.pdf`, `TGFG-84-*.pdf`) · TLFX-100 8,2–12,4 → 8,2–12,5 (`TLFX-100.pdf`).
+  Le altre righe TLFX non hanno un datasheet leggibile: restano come sono (differenze elencate in REPORT-20-12.md).
+  `src/data/wr.ts` (bande Apex, file generato) NON toccato: decisione del titolare.
+
 ## Dati che mancano (sul sito: «su richiesta»)
 
 - Dati elettrici della twistabile per WR-22, WR-159, WR-229, WR-284.

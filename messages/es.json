@@ -741,15 +741,15 @@
     ],
     "photos": {
       "site": "Sede operativa",
-      "siteAlt": "Exterior de la sede operativa de Tecnolambro",
+      "siteAlt": "Sede operativa de Tecnolambro en Miradolo Terme: edificio y patio",
       "cnc": "Fresado CNC",
       "cncAlt": "Fresado CNC de un componente en guía de onda",
       "flanges": "Montaje de las bridas",
-      "flangesAlt": "Montaje de las bridas en una guía de onda",
-      "stock": "Almacén de materias primas",
-      "stockAlt": "Almacén de materias primas y semielaborados",
+      "flangesAlt": "Brida montada en el extremo de una guía de onda, vista frontal",
+      "stock": "Piezas embaladas",
+      "stockAlt": "Guías de onda con bridas, envueltas en film protector, sobre un carro del taller",
       "test": "Prueba final",
-      "testAlt": "Prueba de un componente en guía de onda",
+      "testAlt": "Banco de ensayo con analizador de redes",
       "flangesProvisional": "Guías de onda flexibles con las bridas montadas"
     }
   },
@@ -2147,7 +2147,7 @@
         "cnc": "Mecanizado CNC",
         "cncAlt": "Fresado CNC de un codo en guía de onda en el taller de Tecnolambro",
         "flanges": "Montaje de las bridas",
-        "flangesAlt": "Guías de onda flexibles con las bridas montadas",
+        "flangesAlt": "Brida montada en el extremo de una guía de onda, vista frontal",
         "test": "Ensayo",
         "testAlt": "Analizador de redes en el banco de ensayo"
       }

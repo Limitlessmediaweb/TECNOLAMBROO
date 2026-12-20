@@ -53,6 +53,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     formatDetection: { telephone: false, email: false, address: false },
     authors: [{ name: COMPANY.legalNameShort }],
     creator: "LIMITLESS",
+    // Search Console: PUNTO UNICO per il tag di verifica. Si incolla solo il codice (content="...") nella variabile
+    // NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION; vuota = nessun tag. Esce <meta name="google-site-verification"> su ogni pagina.
+    verification: ENV.googleSiteVerification ? { google: ENV.googleSiteVerification } : undefined,
   };
 }
 
