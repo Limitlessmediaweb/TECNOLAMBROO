@@ -2088,7 +2088,9 @@
       "stile": "Type"
     },
     "metaTitle": "{sigla} flange for {wr} rectangular waveguide | Tecnolambro",
-    "metaDescription": "{sigla} flange ({tipo}) for {wr} waveguide, {norma} standard: we fit it to our flexible and rigid waveguides. 3D model, quotation in %quoteTime%."
+    "metaTitleBreve": "{sigla} flange for {wr} waveguide | Tecnolambro",
+    "metaDescription": "{sigla} flange ({tipo}) for {wr} waveguide, {norma} standard: we fit it to our flexible and rigid waveguides. 3D model, quotation in %quoteTime%.",
+    "metaDescriptionBreve": "{sigla} flange ({tipo}) for {wr} waveguide, {norma} standard, for our flexible and rigid waveguides. 3D model, quotation in %quoteTime%."
   },
   "homeV5": {
     "hero": {

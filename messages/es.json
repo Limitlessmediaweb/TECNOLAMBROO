@@ -2088,7 +2088,9 @@
       "stile": "Tipo"
     },
     "metaTitle": "Brida {sigla} para guía de ondas {wr} | Tecnolambro",
-    "metaDescription": "Brida {sigla} ({tipo}) para guía de ondas {wr}, norma {norma}, montada en nuestras guías flexibles y rígidas. Modelo 3D, presupuesto en %quoteTime%."
+    "metaTitleBreve": "Brida {sigla} para guía de ondas {wr} | Tecnolambro",
+    "metaDescription": "Brida {sigla} ({tipo}) para guía de ondas {wr}, norma {norma}, montada en nuestras guías flexibles y rígidas. Modelo 3D, presupuesto en %quoteTime%.",
+    "metaDescriptionBreve": "Brida {sigla} ({tipo}) para guía de ondas {wr}, norma {norma}, para guías flexibles y rígidas. Modelo 3D, presupuesto en %quoteTime%."
   },
   "homeV5": {
     "hero": {

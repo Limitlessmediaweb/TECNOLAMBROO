@@ -2088,7 +2088,9 @@
       "stile": "Typ"
     },
     "metaTitle": "Flansch {sigla} für Hohlleiter {wr} | Tecnolambro",
-    "metaDescription": "Flansch {sigla} ({tipo}) für Hohlleiter {wr}, Norm {norma}, für unsere flexiblen und starren Hohlleiter. 3D-Modell, Angebot in %quoteTime%."
+    "metaTitleBreve": "Flansch {sigla} für Hohlleiter {wr} | Tecnolambro",
+    "metaDescription": "Flansch {sigla} ({tipo}) für Hohlleiter {wr}, Norm {norma}, für unsere flexiblen und starren Hohlleiter. 3D-Modell, Angebot in %quoteTime%.",
+    "metaDescriptionBreve": "Flansch {sigla} ({tipo}) für Hohlleiter {wr}, Norm {norma}, für flexible und starre Hohlleiter. 3D-Modell, Angebot in %quoteTime%."
   },
   "homeV5": {
     "hero": {

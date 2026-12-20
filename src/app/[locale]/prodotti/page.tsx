@@ -22,6 +22,9 @@ import { CATALOGO, configurazioneBase, prodottoDi } from "@/3d/dati";
 import { FINITURE_CARD, PEZZO_3D } from "@/3d/pezzo-famiglia";
 import { Foto3D } from "@/3d/Foto3D";
 import { fotoProdotto, inquadraturaFoto } from "@/lib/foto-prodotti";
+import { absoluteUrl } from "@/lib/seo";
+import { familyRender } from "@/lib/family-media";
+import { COMPANY, ENV } from "@/data/site";
 
 /** Elenco delle flange di una riga. «*» nel catalogo ufficiale = qualsiasi flangia della misura (regola del titolare, src/data/catalogo.ts). */
 function flangeText(list: string[], all: string): string {
@@ -53,9 +56,35 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
   const configurePath = await localizedHref("/configuratore");
   const { names } = await familyTexts();
 
+  // dati strutturati: le famiglie elencate nella pagina (schema.org ItemList di Product, senza prezzi)
+  const elencoFamiglie = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: page("title"),
+    numberOfItems: families.length,
+    itemListElement: families.map((f, i) => {
+      const immagine = f.family ? familyRender(f.family) : null;
+      return {
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Product",
+          name: types(`${f.type}.name`),
+          description: `${types(`${f.type}.short`)}. ${f.range}`,
+          url: absoluteUrl(f.href, locale as Locale),
+          ...(immagine ? { image: new URL(immagine, ENV.siteUrl).toString() } : {}),
+          category: page("title"),
+          brand: { "@type": "Brand", name: COMPANY.brand },
+          manufacturer: { "@id": `${ENV.siteUrl}/#organization` },
+        },
+      };
+    }),
+  };
+
   return (
     <PageMessages namespaces={["tables", "configurator"]}>
       <JsonLd data={await breadcrumbsFor(locale as Locale, [{ name: page("title"), href: "/prodotti" }])} />
+      <JsonLd data={elencoFamiglie} />
       <PageHeader
         crumbs={<Breadcrumbs items={[{ label: page("title") }]} />}
         title={<h1 className="text-display-l font-extrabold uppercase wdth-wide [overflow-wrap:break-word] [hyphens:auto] md:[overflow-wrap:normal] lg:text-[clamp(3rem,5.4vw,5.5rem)]">{page("title")}</h1>}

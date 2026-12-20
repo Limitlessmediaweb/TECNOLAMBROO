@@ -20,6 +20,7 @@ import { SpecTables } from "@/components/tables/SpecTables";
 import { AddCustomButton } from "@/components/request/AddCustomButton";
 import { SchedaProdotto } from "@/components/schede/SchedaProdotto";
 import { PRODOTTI_ATTIVI } from "@/lib/configurazione";
+import { familyRender } from "@/lib/family-media";
 
 type Props = PageProps<"/[locale]/prodotti/[famiglia]">;
 
@@ -74,6 +75,8 @@ export default async function FamilyPage({ params }: Props) {
   const shopPath = await localizedHref("/configuratore");
   const prodotti = PRODOTTI_ATTIVI.filter((p) => p.famiglia === family.key);
   const shopQuery = prodotti.length ? { famiglia: family.key } : undefined;
+  // foto vera, foto di studio o miniatura 3D della famiglia (la stessa delle card), per il Product
+  const immagine = familyRender(family);
   const COMPOSE: Record<string, string> = { bends: "composeBends", twists: "composeTwists", offsets: "composeOffsets" };
   const composeLabel = COMPOSE[family.key] ? page(COMPOSE[family.key]) : nav("shop");
 
@@ -96,6 +99,7 @@ export default async function FamilyPage({ params }: Props) {
           category: page("title"),
           brand: { "@type": "Brand", name: COMPANY.brand },
           manufacturer: { "@id": `${ENV.siteUrl}/#organization` },
+          ...(immagine ? { image: new URL(immagine, ENV.siteUrl).toString() } : {}),
           ...(family.sizes.length ? { additionalProperty: [{ "@type": "PropertyValue", name: "WR", value: family.sizes.join(", ") }] } : {}),
         }}
       />

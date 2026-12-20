@@ -2088,7 +2088,9 @@
       "stile": "Tipo"
     },
     "metaTitle": "Flangia {sigla} per guida d’onda {wr} | Tecnolambro",
-    "metaDescription": "Flangia {sigla} ({tipo}) per guida d’onda {wr}, norma {norma}, montata sulle nostre guide flessibili e rigide. Modello 3D, preventivo in %quoteTime%."
+    "metaTitleBreve": "Flangia {sigla} per guida d’onda {wr} | Tecnolambro",
+    "metaDescription": "Flangia {sigla} ({tipo}) per guida d’onda {wr}, norma {norma}, montata sulle nostre guide flessibili e rigide. Modello 3D, preventivo in %quoteTime%.",
+    "metaDescriptionBreve": "Flangia {sigla} ({tipo}) per guida d’onda {wr}, norma {norma}, per le nostre guide flessibili e rigide. Modello 3D, preventivo in %quoteTime%."
   },
   "homeV5": {
     "hero": {

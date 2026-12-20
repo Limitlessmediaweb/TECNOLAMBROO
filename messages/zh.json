@@ -2088,7 +2088,9 @@
       "stile": "类型"
     },
     "metaTitle": "{sigla} 法兰，适用于 {wr} 波导 | Tecnolambro",
-    "metaDescription": "{sigla} 法兰（{tipo}），适用于 {wr} 波导，标准 {norma}：可安装在我们的软波导和硬波导上。提供 3D 模型，%quoteTime%内报价。"
+    "metaTitleBreve": "{sigla} 法兰，适用于 {wr} 波导 | Tecnolambro",
+    "metaDescription": "{sigla} 法兰（{tipo}），适用于 {wr} 波导，标准 {norma}：可安装在我们的软波导和硬波导上。提供 3D 模型，%quoteTime%内报价。",
+    "metaDescriptionBreve": "{sigla} 法兰（{tipo}），适用于 {wr} 波导，标准 {norma}，用于软波导和硬波导。3D 模型，%quoteTime%内报价。"
   },
   "homeV5": {
     "hero": {
