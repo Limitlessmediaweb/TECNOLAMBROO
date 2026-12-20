@@ -1,7 +1,22 @@
 # Fonti dei dati (documento interno, non pubblicato)
 
 Da quale documento arriva ogni dato di `src/data`. Sono citati solo documenti di catalogo Tecnolambro
-generici e documenti di norma. Aggiornato il 24/11/2026.
+generici e documenti di norma. Aggiornato il 24/11/2026; regola della tabella ditta aggiunta il 20/12/2026.
+
+## Regola: vince la tabella della ditta (decisa dal titolare, 20/12/2026)
+
+Dove la tabella «Caratteristiche elettriche» appesa in ditta (guida flessibile SEAMLESS e TWISTABILE, foto
+`00_MATERIALE/FOTO-NUOVE-18-12/_tabelle-NON-PUBBLICARE-solo-verifica.jpg`, da NON pubblicare) ha un valore, sul sito
+vale quello. Datasheet di assiemi e dati Apex non vincono mai sulla tabella della ditta. Dove la tabella della
+ditta non ha il valore, il dato resta com'è e va nell'elenco delle domande.
+
+- Bande: `SIZES` in `waveguides.ts` (tutte e 14 le misure; WR-159 corretta a mano sulla tabella, da confermare).
+  Chi legge `wr.ts` (file generato da Apex, non si modifica) per mostrare la banda passa da `bandaDitta()`.
+- Seamless: `SEAMLESS_TABLE`, `DIM_TABLE` e la famiglia `seamless` di `prodotti.json` (WR-112/137/284: VSWR 1,07,
+  0,25 · 0,20 · 0,15 dB/m).
+- Twistabile: `TWIST_TABLE`, e la perdita di `TFTG` (`catalogo-ditta.ts`) e della famiglia `twistable` di
+  `prodotti.json` per R320, R140, R120, R100.
+- I PDF dei datasheet originali in `public/schede/*` non si modificano: sono documenti di assiemi specifici.
 
 ## `catalogo-ditta.ts`
 
@@ -38,6 +53,11 @@ generici e documenti di norma. Aggiornato il 24/11/2026.
   TLFX-84 7,0–10 → 6,58–10,0 (`TGRF-84-*.pdf`, `TGFG-84-*.pdf`) · TLFX-100 8,2–12,4 → 8,2–12,5 (`TLFX-100.pdf`).
   Le altre righe TLFX non hanno un datasheet leggibile: restano come sono (differenze elencate in REPORT-20-12.md).
   `src/data/wr.ts` (bande Apex, file generato) NON toccato: decisione del titolare.
+- 20/12/2026 (sera), tabella della ditta applicata ovunque (REPORT-DATI-20-12.md): bande delle altre righe TLFX
+  (TLFX-40, -120, -140, -180, -220, -320, -400); bande mostrate da scheda prodotto, configuratore semplice e PDF
+  flange (prima Apex, ora `bandaDitta()`); seamless WR-112/137 VSWR 1,08 → 1,07, WR-284 0,05 → 0,15 dB/m e VSWR
+  1,05 → 1,07 (`prodotti.json`); twistabile perdita TFTG-320 2 → 2,10, TFTG-140 0,8 → 0,90, TFTG-120 0,5 → 0,55,
+  TFTG-100 0,4 → 0,42 (`catalogo-ditta.ts` e `prodotti.json`). Non cambiati: TFTG-260 e TFTG-180.
 
 ## Dati che mancano (sul sito: «su richiesta»)
 

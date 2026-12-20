@@ -15,6 +15,7 @@
 import { PDFDocument, StandardFontEmbedder, StandardFonts, degrees, rgb, LineCapStyle, type PDFFont, type PDFImage } from "pdf-lib";
 import type { Flangia } from "@/data/types";
 import { WR } from "@/data/wr";
+import { bandaDitta } from "@/data/waveguides";
 import { CATALOGO, sezioneDi } from "../dati";
 import { disegnoDi, type DisegnoFlangia } from "../disegni-interni";
 import { schemaFlangia, type SchemaFlangia } from "../geometria/flangia";
@@ -238,7 +239,7 @@ export function datiFlangia(id: string, nomiEn: Record<string, string> = {}): Da
     a: sez.a,
     b: sez.b,
     d,
-    banda: w ? `${num(w.fMin)} – ${num(w.fMax)} GHz` : undefined,
+    banda: w ? `${num(bandaDitta(wr, w).min)} – ${num(bandaDitta(wr, w).max)} GHz` : undefined,
     prodotti: CATALOGO.prodotti.filter((p) => p.flangeCompatibili.includes(id)).map((p) => p.nome),
     sorelle: FLANGE_VERIFICATE.filter((x) => x !== id && CATALOGO.flange.find((f) => f.id === x)?.perWR.includes(wr)).map((x) => disegnoDi(x)?.sigla ?? x),
     finitureIt: [...new Set(fin.map((f) => f.nome))],

@@ -38,17 +38,22 @@ export const TFTG_LENGTHS = [600, 900, 1200] as const;
 export const TFTG_PRESSURE = { max: 30, operating: 5.8 } as const;
 
 const IEC4 = ["UBR", "PBR", "UDR", "PDR"] as const;
+/**
+ * 20/12/2026: `il` di TFTG-320, -140, -120 e -100 portata ai valori della tabella appesa in ditta (2,10 · 0,90 ·
+ * 0,55 · 0,42 dB/m, come TWIST_TABLE). Regola del titolare: dove la tabella della ditta ha il valore, vince lei.
+ * TFTG-260 e TFTG-180 non toccati (da confermare, vedi REPORT-DATI-20-12.md).
+ */
 export const TFTG: Readonly<Record<string, TftgRow>> = {
   "WR-187": { code: "TFTG-48", il: 0.17, rl: { 600: 28.3, 900: 27.3, 1200: 27.3 }, cw: 3000, rE: 160, rH: 310, twist: 110, jacket: "35.5 × 62", flanges: ["UDR", "PDR"] },
   "WR-137": { code: "TFTG-70", il: 0.3, rl: { 600: 28.3, 900: 27.3, 1200: 27.3 }, cw: 2000, rE: 60, rH: 85, twist: 210, jacket: "27 × 46", flanges: ["UDR", "PDR"] },
   "WR-112": { code: "TFTG-84", il: 0.36, rl: { 600: 27.3, 900: 26.4, 1200: 26.4 }, cw: 1500, rE: 77, rH: 120, twist: 260, jacket: "22 × 40", flanges: IEC4 },
-  "WR-90": { code: "TFTG-100", il: 0.4, rl: { 600: 27.3, 900: 26.4, 1200: 26.4 }, cw: 1000, rE: 44, rH: 63, twist: 230, jacket: "18.5 × 32", flanges: IEC4 },
-  "WR-75": { code: "TFTG-120", il: 0.5, rl: { 600: 25.7, 900: 24.9, 1200: 24.9 }, cw: 750, rE: 35, rH: 63, twist: 230, jacket: "18.5 × 27.5", flanges: IEC4 },
-  "WR-62": { code: "TFTG-140", il: 0.8, rl: { 600: 25.7, 900: 24.9, 1200: 24.9 }, cw: 400, rE: 25, rH: 47, twist: 250, jacket: "16 × 24", flanges: IEC4 },
+  "WR-90": { code: "TFTG-100", il: 0.42, rl: { 600: 27.3, 900: 26.4, 1200: 26.4 }, cw: 1000, rE: 44, rH: 63, twist: 230, jacket: "18.5 × 32", flanges: IEC4 },
+  "WR-75": { code: "TFTG-120", il: 0.55, rl: { 600: 25.7, 900: 24.9, 1200: 24.9 }, cw: 750, rE: 35, rH: 63, twist: 230, jacket: "18.5 × 27.5", flanges: IEC4 },
+  "WR-62": { code: "TFTG-140", il: 0.9, rl: { 600: 25.7, 900: 24.9, 1200: 24.9 }, cw: 400, rE: 25, rH: 47, twist: 250, jacket: "16 × 24", flanges: IEC4 },
   "WR-51": { code: "TFTG-180", il: 1, rl: { 600: 24.9, 900: 23.1, 1200: 23.1 }, cw: 250, rE: 25, rH: 47, twist: 250, jacket: "14 × 22", flanges: IEC4 },
   "WR-42": { code: "TFTG-220", il: 1.2, rl: { 600: 20.8, 900: 20.8, 1200: 20.8 }, cw: 100, rE: 35, rH: 64, twist: 360, jacket: "Ø 17.5", flanges: ["UBR", "PBR"] },
   "WR-34": { code: "TFTG-260", il: 1.5, rl: { 600: 20.8, 900: 20.1, 1200: 19.4 }, cw: 100, rE: 35, rH: 64, twist: 360, jacket: "Ø 16", flanges: ["UBR", "PBR"] },
-  "WR-28": { code: "TFTG-320", il: 2, rl: { 600: 19.7, 900: 18.8, 1200: 18.8 }, cw: 75, rE: 22, rH: 40, twist: 360, jacket: "Ø 13.5", flanges: ["UBR", "PBR"] },
+  "WR-28": { code: "TFTG-320", il: 2.1, rl: { 600: 19.7, 900: 18.8, 1200: 18.8 }, cw: 75, rE: 22, rH: 40, twist: 360, jacket: "Ø 13.5", flanges: ["UBR", "PBR"] },
 };
 
 /* --------------------------------------------------- flessibile seamless */

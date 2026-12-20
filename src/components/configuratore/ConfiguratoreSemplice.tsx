@@ -10,6 +10,7 @@ import { track } from "@/lib/analytics";
 import type { Configurazione, OpzioneFinitura, Prodotto } from "@/data/types";
 import { REGOLE_PARAMETRI, UNITA_PARAMETRI, type RegolaParametro } from "@/data/prodotti";
 import type { FlangiaDati } from "@/data/flange";
+import { bandaDitta } from "@/data/waveguides";
 import { Viewer3D } from "@/3d/Viewer3D";
 import { CATALOGO, configurazioneFlangia } from "@/3d/dati";
 import {
@@ -331,7 +332,7 @@ export default function ConfiguratoreSemplice({ requestPath }: { requestPath: st
                 <button key={w.id} type="button" role="radio" aria-checked={on} className={scheda(on)} onClick={() => set(cambiaMisura(p, cfg, w.id))} data-wr={w.id}>
                   <span className="grid gap-0.5">
                     <span className="font-semibold">{w.id}</span>
-                    <span className="text-xs text-muted tabular">{[w.iec, w.fMin && w.fMax ? `${mm(w.fMin)}–${mm(w.fMax)} GHz` : ""].filter(Boolean).join(" · ")}</span>
+                    <span className="text-xs text-muted tabular">{[w.iec, w.fMin && w.fMax ? `${mm(bandaDitta(w.id, w).min)}–${mm(bandaDitta(w.id, w).max)} GHz` : ""].filter(Boolean).join(" · ")}</span>
                   </span>
                   {pallino(on)}
                 </button>

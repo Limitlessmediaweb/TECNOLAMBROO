@@ -10,6 +10,7 @@ import { LocalLink as Link } from "@/components/ui/LocalLink";
 import { finiturePer, flangePer, misurePer, unaSolaFlangia } from "@/lib/configurazione";
 import { intlLocale } from "@/i18n/locales";
 import { materialiPerFamiglia } from "@/data/materiali";
+import { bandaDitta } from "@/data/waveguides";
 
 const GRUPPI = [
   ["interno", "trattamento", "interno"],
@@ -120,7 +121,7 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
                     </th>
                     <td className="px-3 py-2">{w.iec}</td>
                     <td className="px-3 py-2">
-                      {nf.format(w.fMin)}–{nf.format(w.fMax)} GHz
+                      {nf.format(bandaDitta(w.id, w).min)}–{nf.format(bandaDitta(w.id, w).max)} GHz
                     </td>
                   </tr>
                 ))}

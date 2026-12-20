@@ -161,9 +161,9 @@
         },
         {
           "misura": "WR-90",
-          "fonte": "TFTG-100",
+          "fonte": "TFTG-100; perdita: tabella appesa in ditta (20/12/2026)",
           "dati": {
-            "il_m": 0.4,
+            "il_m": 0.42,
             "cw": 1000,
             "rE": 44,
             "rH": 63,
@@ -173,9 +173,9 @@
         },
         {
           "misura": "WR-75",
-          "fonte": "TFTG-120",
+          "fonte": "TFTG-120; perdita: tabella appesa in ditta (20/12/2026)",
           "dati": {
-            "il_m": 0.5,
+            "il_m": 0.55,
             "cw": 750,
             "rE": 35,
             "rH": 63,
@@ -185,9 +185,9 @@
         },
         {
           "misura": "WR-62",
-          "fonte": "TFTG-140",
+          "fonte": "TFTG-140; perdita: tabella appesa in ditta (20/12/2026)",
           "dati": {
-            "il_m": 0.8,
+            "il_m": 0.9,
             "cw": 400,
             "rE": 25,
             "rH": 47,
@@ -233,9 +233,9 @@
         },
         {
           "misura": "WR-28",
-          "fonte": "TFTG-320",
+          "fonte": "TFTG-320; perdita: tabella appesa in ditta (20/12/2026)",
           "dati": {
-            "il_m": 2,
+            "il_m": 2.1,
             "cw": 75,
             "rE": 22,
             "rH": 40,
@@ -932,26 +932,26 @@
         },
         {
           "misura": "WR-112",
-          "fonte": "TGRF-84/600-DF.DF, TGRF-84/900-DF.DF, TGFG-84/600-HF-IF",
+          "fonte": "tabella seamless appesa in ditta (20/12/2026); prima TGRF-84/600-DF.DF, TGRF-84/900-DF.DF, TGFG-84/600-HF-IF (VSWR 1,08)",
           "dati": {
             "il_m": 0.25,
-            "vswr": 1.08
+            "vswr": 1.07
           }
         },
         {
           "misura": "WR-137",
-          "fonte": "TGRF-70/600-DF.DF, TGF-70/350-DF.EF",
+          "fonte": "tabella seamless appesa in ditta (20/12/2026); prima TGRF-70/600-DF.DF, TGF-70/350-DF.EF (VSWR 1,08)",
           "dati": {
             "il_m": 0.2,
-            "vswr": 1.08
+            "vswr": 1.07
           }
         },
         {
           "misura": "WR-284",
-          "fonte": "TGFG-32/152.4-IF.IF, TGFG-32/380-IF.IF",
+          "fonte": "tabella seamless appesa in ditta (20/12/2026); prima TGFG-32/152.4-IF.IF, TGFG-32/380-IF.IF (0,05 dB/m, VSWR 1,05)",
           "dati": {
-            "il_m": 0.05,
-            "vswr": 1.05
+            "il_m": 0.15,
+            "vswr": 1.07
           }
         }
       ]

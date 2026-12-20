@@ -47,6 +47,22 @@ export const SIZES: readonly Size[] = [
 export const SIZE_BY_WR: ReadonlyMap<string, Size> = new Map(SIZES.map((s) => [s.wr, s]));
 export const WR_LIST = SIZES.map((s) => s.wr);
 
+/**
+ * Misure la cui banda in SIZES è quella della tabella «Caratteristiche elettriche» appesa in ditta
+ * (controllata sulla foto il 20/12/2026). Regola del titolare: dove la tabella della ditta ha il valore,
+ * vale quello. WR-159 è escluso: sulla tabella la banda è corretta a mano, da confermare.
+ */
+const BANDE_DITTA: ReadonlySet<string> = new Set(["WR-22", "WR-28", "WR-34", "WR-42", "WR-51", "WR-62", "WR-75", "WR-90", "WR-112", "WR-137", "WR-187", "WR-229", "WR-284"]);
+
+/**
+ * Banda da mostrare per una misura: quella della ditta se c'è, altrimenti `altra` (es. la banda Apex di
+ * src/data/wr.ts per le misure fuori dalla tabella della ditta, da WR-340 in su).
+ */
+export function bandaDitta(wr: string, altra: { fMin: number; fMax: number }): { min: number; max: number } {
+  const s = BANDE_DITTA.has(wr) ? SIZE_BY_WR.get(wr) : undefined;
+  return s ? { min: s.min, max: s.max } : { min: altra.fMin, max: altra.fMax };
+}
+
 /** "WR-90 · R100 · WG16" */
 export function sizeLabel(s: Size): string {
   return `${s.wr} · ${s.iec} · ${s.wg}`;
@@ -125,7 +141,8 @@ export function isOnRequest(row: SeamlessRow): boolean {
  * r / R: raggi interno ed esterno degli spigoli. `null` = non indicato (TLFX-180).
  * Quote di TLFX-32, TLFX-48 e TLFX-100 allineate ai disegni/datasheet della ditta il 18/12/2026 (src/data/FONTI.md).
  * Bande di TLFX-70 (5,38–8,18), TLFX-84 (6,58–10,0) e TLFX-100 (8,2–12,5) corrette il 20/12/2026: datasheet R70/R84/TLFX-100
- * e tabella «Caratteristiche elettriche» appesa in ditta concordano. Le altre righe non hanno un datasheet di confronto.
+ * e tabella «Caratteristiche elettriche» appesa in ditta concordano. Il 20/12/2026 (sera) anche le bande di TLFX-40, -120, -140,
+ * -180, -220, -320 e -400 portate a quelle della tabella della ditta (regola del titolare: vince la tabella della ditta).
  * `note` segnala le righe con note a piè di tabella (asterischi della tabella originale).
  */
 export type DimRow = {
@@ -151,17 +168,17 @@ export type DimRow = {
 
 export const DIM_TABLE: readonly DimRow[] = [
   { code: "TLFX-32", wr: "WR-284", A: 79.9, B: 39.4, C: 73.5, D: 33.1, P: 3.3, r: 4, R: 7, tol: 0.3, min: 2.6, max: 3.95, att: 0.15, vswr: 1.07 },
-  { code: "TLFX-40", wr: "WR-229", A: 64.8, B: 34, C: 59.5, D: 28.5, P: 3.2, r: 4, R: 7, tol: 0.3, min: 3.2, max: 4.9, att: 0.18, vswr: 1.09 },
+  { code: "TLFX-40", wr: "WR-229", A: 64.8, B: 34, C: 59.5, D: 28.5, P: 3.2, r: 4, R: 7, tol: 0.3, min: 3.22, max: 4.9, att: 0.18, vswr: 1.09 },
   { code: "TLFX-48", wr: "WR-187", A: 54.2, B: 26.3, C: 48.5, D: 20.7, P: 2.8, r: 3.2, R: 7, tol: 0.25, min: 3.94, max: 5.99, att: 0.19, vswr: 1.08 },
   { code: "TLFX-70", wr: "WR-137", A: 40, B: 20, C: 35.4, D: 15.1, P: 2.5, r: 3.5, R: 6, tol: 0.2, min: 5.38, max: 8.18, att: 0.2, vswr: 1.07 },
   { code: "TLFX-84", wr: "WR-112", A: 34, B: 16.7, C: 30.4, D: 12.1, P: 2.1, r: 3.5, R: 5.5, tol: 0.2, min: 6.58, max: 10.0, att: 0.25, vswr: 1.07 },
   { code: "TLFX-100", wr: "WR-90", A: 28, B: 13.6, C: 24, D: 9.6, P: 2, r: 3, R: 5, tol: 0.2, min: 8.2, max: 12.5, att: 0.3, vswr: 1.07 },
-  { code: "TLFX-120", wr: "WR-75", A: 22.7, B: 12.2, C: 20, D: 9.4, P: 1.3, r: 2.75, R: 4, tol: 0.15, min: 10.0, max: 15.0, att: 0.4, vswr: 1.06 },
-  { code: "TLFX-140", wr: "WR-62", A: 19.2, B: 10.3, C: 16.5, D: 7.4, P: 1.3, r: 2, R: 3.9, tol: 0.15, min: 12.4, max: 18.0, att: 0.45, vswr: 1.06 },
-  { code: "TLFX-180", wr: "WR-51", A: null, B: null, C: null, D: null, P: null, r: null, R: null, tol: 0.15, min: 15.0, max: 22.0, att: 0.6, vswr: 1.08 },
-  { code: "TLFX-220", wr: "WR-42", A: 13.4, B: 6.8, C: 11, D: 4, P: 1.2, r: 1.25, R: 3, tol: 0.15, min: 18.0, max: 26.5, att: 0.9, vswr: 1.12 },
-  { code: "TLFX-320", wr: "WR-28", A: 9.6, B: 5.8, C: 7.6, D: 3.5, P: 1.2, r: 1.25, R: 2.5, tol: 0.15, min: 26.5, max: 40.0, att: 1.6, vswr: 1.2 },
-  { code: "TLFX-400", wr: "WR-22", A: 8, B: 5.3, C: 6, D: 2.9, P: 1.2, r: 1.25, R: 2.4, tol: 0.15, min: 33.0, max: 50.0, att: 1.2, vswr: 1.35, notes: { code: true, att: true, vswr: true } },
+  { code: "TLFX-120", wr: "WR-75", A: 22.7, B: 12.2, C: 20, D: 9.4, P: 1.3, r: 2.75, R: 4, tol: 0.15, min: 9.84, max: 15.0, att: 0.4, vswr: 1.06 },
+  { code: "TLFX-140", wr: "WR-62", A: 19.2, B: 10.3, C: 16.5, D: 7.4, P: 1.3, r: 2, R: 3.9, tol: 0.15, min: 11.9, max: 18.0, att: 0.45, vswr: 1.06 },
+  { code: "TLFX-180", wr: "WR-51", A: null, B: null, C: null, D: null, P: null, r: null, R: null, tol: 0.15, min: 14.5, max: 22.0, att: 0.6, vswr: 1.08 },
+  { code: "TLFX-220", wr: "WR-42", A: 13.4, B: 6.8, C: 11, D: 4, P: 1.2, r: 1.25, R: 3, tol: 0.15, min: 17.6, max: 26.7, att: 0.9, vswr: 1.12 },
+  { code: "TLFX-320", wr: "WR-28", A: 9.6, B: 5.8, C: 7.6, D: 3.5, P: 1.2, r: 1.25, R: 2.5, tol: 0.15, min: 26.4, max: 40.1, att: 1.6, vswr: 1.2 },
+  { code: "TLFX-400", wr: "WR-22", A: 8, B: 5.3, C: 6, D: 2.9, P: 1.2, r: 1.25, R: 2.4, tol: 0.15, min: 33.0, max: 50.1, att: 1.2, vswr: 1.35, notes: { code: true, att: true, vswr: true } },
 ] as const;
 
 export const DIM_BY_WR: ReadonlyMap<string, DimRow> = new Map(DIM_TABLE.map((d) => [d.wr, d]));
