@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 import { LOCALES } from "@/i18n/locales";
 import { pageMetadata, breadcrumbsFor } from "@/lib/page";
+import { buildMetadata, minuscolo } from "@/lib/seo";
 import { Breadcrumbs, PageHeader } from "@/components/ui/Bits";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { LocalLink as Link } from "@/components/ui/LocalLink";
@@ -26,11 +27,22 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[locale]/flange/[id]">): Promise<Metadata> {
   const { locale, id } = await params;
   const f = perId(decodeURIComponent(id));
-  const base = await pageMetadata(locale, "flanges", "/flange");
-  if (!f) return base;
+  if (!f) return pageMetadata(locale, "flanges", "/flange");
   const t = await getTranslations({ locale, namespace: "schede" });
-  const titolo = `${t("flangia", { sigla: disegnoDi(f.id)?.sigla ?? f.nome })} · ${f.perWR.join(", ")}`;
-  return { ...base, title: titolo, openGraph: { ...base.openGraph, title: titolo } };
+  const tf = await getTranslations({ locale, namespace: "flangePage" });
+  const valori = {
+    sigla: disegnoDi(f.id)?.sigla ?? f.nome,
+    wr: f.perWR.join(", "),
+    norma: f.standard,
+    tipo: minuscolo(t(f.stile === "piana" ? "tipoPiana" : f.stile === "gola" ? "tipoGola" : "tipoChoke"), locale),
+  };
+  // prima canonical e description erano quelli dell'elenco /flange (tutte le schede uguali per Google)
+  return buildMetadata({
+    locale: locale as Locale,
+    href: { pathname: "/flange/[id]", params: { id: f.id } },
+    title: tf("metaTitle", valori),
+    description: tf("metaDescription", valori),
+  });
 }
 
 /**
@@ -65,7 +77,7 @@ export default async function FlangiaPage({ params }: PageProps<"/[locale]/flang
 
   return (
     <>
-      <JsonLd data={await breadcrumbsFor(locale as Locale, [{ name: tf("title"), href: "/flange" }, { name: sigla, href: "/flange" }])} />
+      <JsonLd data={await breadcrumbsFor(locale as Locale, [{ name: tf("title"), href: "/flange" }, { name: sigla, href: { pathname: "/flange/[id]", params: { id: f.id } } }])} />
       <PageHeader
         crumbs={<Breadcrumbs items={[{ label: tf("title"), href: "/flange" }, { label: sigla }]} />}
         title={<h1 className="text-display-l font-extrabold uppercase wdth-wide">{titolo}</h1>}

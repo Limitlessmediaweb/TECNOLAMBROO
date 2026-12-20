@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import type { MetadataRoute } from "next";
 import { routing, type Locale, type StaticPathname } from "@/i18n/routing";
 import { absoluteUrl, indexedLocales } from "@/lib/seo";
@@ -28,9 +29,23 @@ const STATIC: { href: StaticPathname; priority: number; changeFrequency: "monthl
   { href: "/cookie", priority: 0.2, changeFrequency: "yearly" },
 ];
 
+/**
+ * Data dell'ultima modifica ai contenuti (testi, dati, catalogo, pagine) dalla storia di git: prima era l'ora
+ * della build, uguale per tutte le pagine e diversa a ogni deploy anche senza cambiamenti. Senza git: ora della build.
+ */
+function contentDate(): Date {
+  try {
+    const iso = execSync("git log -1 --format=%cI -- messages src/data src/app catalogo", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    if (iso) return new Date(iso);
+  } catch {
+    /* niente git (es. copia senza storia): si usa l'ora della build */
+  }
+  return new Date();
+}
+
 /** Tutte le rotte pubbliche in italiano e inglese, con gli alternates hreflang. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const lastModified = contentDate();
   const entries: MetadataRoute.Sitemap = [];
 
   for (const page of STATIC) {

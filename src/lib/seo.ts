@@ -77,6 +77,11 @@ export function buildMetadata({
   };
 }
 
+/** Parola in minuscolo dentro una frase («piana», «plain»), tranne in tedesco dove i nomi restano maiuscoli («Mit Nut»). */
+export function minuscolo(parola: string, locale: string): string {
+  return locale === "de" ? parola : parola.toLocaleLowerCase(locale);
+}
+
 /* ------------------------------------------------------------------ JSON-LD */
 
 const ORG_ID = `${ENV.siteUrl}/#organization`;
