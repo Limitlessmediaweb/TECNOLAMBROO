@@ -2,34 +2,46 @@
   "meta": {
     "siteName": "Tecnolambro Microwave Components",
     "home": {
-      "title": "Guías de ondas flexibles y rígidas, WR-22 a WR-284 | Tecnolambro",
-      "description": "Guía de ondas flexible torsionable y sin costura, guía rígida, codos, torsiones y transiciones. Bridas UBR/PBR, UDR/PDR, CPR, UG. Cada pieza probada, desde 1987."
+      "title": "Guías de ondas flexibles y rígidas WR-22–284 | Tecnolambro",
+      "description": "Guía de ondas flexible torsionable y sin costura, guía rígida, codos E/H, torsiones y transiciones. Bridas UBR, PBR, UDR, PDR, CPR, UG. Cada pieza probada."
     },
     "products": {
-      "title": "Componentes en guía de ondas flexible y rígida | Tecnolambro",
-      "description": "Guía flexible torsionable y sin costura de WR-22 a WR-284, guía rígida, codos E/H, torsiones, desplazamientos, transiciones, terminaciones. Tablas y configurador 3D."
+      "title": "Guía de ondas flexible y rígida: componentes | Tecnolambro",
+      "description": "Guía flexible torsionable y sin costura de WR-22 a WR-284, guía rígida, codos E/H, torsiones, desplazamientos, transiciones y terminaciones. Tablas y 3D."
     },
     "family": {
       "title": "{name} | Tecnolambro",
       "byKey": {
-        "twistable": "Guía de ondas flexible torsionable (flex-twist)",
-        "seamless": "Guía de ondas flexible sin costura",
-        "bends": "Codos de guía de ondas, plano E y H",
-        "twists": "Torsiones en guía de ondas rígida",
+        "twistable": "Guía de ondas flexible torsionable flex-twist",
+        "seamless": "Guía de ondas flexible sin costura (seamless)",
+        "bends": "Codos de guía de ondas rígida, plano E y H",
+        "twists": "Torsiones en guía de ondas rígida, 90° y 45°",
         "offsets": "Desplazamientos (offset) en guía de ondas",
         "straight": "Guía de ondas rígida recta con bridas",
         "transitions": "Transiciones de guía de ondas entre tamaños WR",
         "terminations": "Terminaciones (cargas) para guía de ondas",
-        "pressurizers": "Presurizadores para guía de ondas",
+        "pressurizers": "Tramos presurizadores para guía de ondas",
         "spacers": "Espaciadores para bridas de guía de ondas"
+      },
+      "descByKey": {
+        "twistable": "Guía de ondas flexible torsionable de Copper Alloy plateado: se dobla en los planos E y H y se tuerce sobre su eje. WR-28 a WR-187, presupuesto en %quoteTimeShort%.",
+        "seamless": "Guía de ondas flexible sin costura a lo largo del cuerpo, de WR-22 a WR-284: VSWR, atenuación y potencia por tamaño. Funda disponible bajo pedido.",
+        "bends": "Codos en guía de ondas rígida en plano E y plano H, a 90° en todos los tamaños o con ángulo y radio a medida. Copper Alloy o aluminio, todo probado.",
+        "twists": "Torsiones en guía de ondas rígida para girar la polarización: 90° en todos los tamaños, 45° o a medida, dextrógiras o levógiras. Presupuesto en %quoteTimeShort%.",
+        "offsets": "Desplazamientos en guía de ondas rígida para unir dos bridas paralelas pero desalineadas, en plano E o H. Copper Alloy o aluminio, cada pieza probada.",
+        "straight": "Tramos de guía de ondas rígida recta con bridas UBR, PBR, UDR, PDR, CPR o UG en los extremos y la longitud que necesite. Presupuesto en %quoteTime%.",
+        "transitions": "Transiciones en guía de ondas rígida entre dos tamaños WR contiguos, como WR-137/WR-112 y WR-112/WR-90, con la brida adecuada en cada lado. Todo probado.",
+        "terminations": "Terminaciones en guía de ondas rígida con una sola brida: cierran la línea sobre una carga que absorbe la señal. Para bancos de medida y puertos libres.",
+        "pressurizers": "Tramos presurizadores en guía de ondas rígida con entrada de aire seco: mantienen la humedad y el polvo fuera de la línea. Presupuesto en %quoteTime%.",
+        "spacers": "Espaciadores en guía de ondas rígida con dos bridas del mismo tamaño, para recuperar pequeñas distancias en la línea. Copper Alloy o aluminio, a medida."
       }
     },
     "custom": {
-      "title": "Componentes de microondas según plano | Tecnolambro",
-      "description": "Envíe su plano en PDF, DWG, DXF, STEP, IGES o STL: diseñamos, fabricamos y probamos la pieza. Presupuesto en %quoteTime%."
+      "title": "Guías de ondas y componentes según plano | Tecnolambro",
+      "description": "Envíe su plano en PDF, DWG, DXF, STEP, IGES o STL: diseñamos, fabricamos y probamos cada pieza en guía de ondas. Presupuesto en %quoteTime%."
     },
     "about": {
-      "title": "Desde 1987 en Miradolo Terme | Tecnolambro",
+      "title": "Fabricante de guías de ondas desde 1987 | Tecnolambro",
       "description": "Diseñamos, fabricamos y probamos guías de ondas desde 1987, en colaboración con las mayores empresas de telecomunicaciones. Miradolo Terme, Italia."
     },
     "quality": {
@@ -37,7 +49,7 @@
       "description": "Prueba final del 100 % de las piezas antes del envío, tratamientos con proveedores históricos y seleccionados. Certificaciones y procedimientos de calidad."
     },
     "contact": {
-      "title": "Contacto y presupuestos | Tecnolambro",
+      "title": "Contacto y presupuestos de guías de ondas | Tecnolambro",
       "description": "Solicite un presupuesto de guías de ondas y componentes de microondas: respuesta en %quoteTime%. %phone%, info@tecnolambro.it, Miradolo Terme."
     },
     "faq": {
@@ -45,16 +57,16 @@
       "description": "Tamaños disponibles, fabricación según plano, formatos de archivo, plazos, envíos a todo el mundo, facturación con NIF-IVA de la UE, pruebas."
     },
     "privacy": {
-      "title": "Política de privacidad | Tecnolambro",
+      "title": "Política de privacidad y datos personales | Tecnolambro",
       "description": "Cómo trata %legalNameShort% los datos personales recogidos por el sitio web y el formulario de presupuesto, según el Reglamento (UE) 2016/679."
     },
     "terms": {
-      "title": "Condiciones de uso | Tecnolambro",
-      "description": "Condiciones de uso del sitio web Tecnolambro Microwave Components y normas sobre los planos cargados con la solicitud de presupuesto."
+      "title": "Condiciones de uso del sitio y de los planos | Tecnolambro",
+      "description": "Condiciones de uso del sitio web Tecnolambro Microwave Components y normas sobre los planos cargados con la solicitud de presupuesto y su confidencialidad."
     },
     "cookie": {
-      "title": "Política de cookies | Tecnolambro",
-      "description": "El sitio web de Tecnolambro usa solo almacenamiento técnico y estadísticas sin cookies. Ninguna cookie de elaboración de perfiles."
+      "title": "Política de cookies: el sitio no usa cookies | Tecnolambro",
+      "description": "El sitio de Tecnolambro no instala cookies: ni técnicas, ni de perfiles, ni publicitarias. Solo almacenamiento técnico y estadísticas sin cookies."
     },
     "notFound": {
       "title": "Señal perdida | Tecnolambro",
@@ -89,12 +101,12 @@
       "itemDescription": "{name} (código {code}): material, medidas, norma y tratamientos disponibles. Pida información a Tecnolambro."
     },
     "configurator3d": {
-      "title": "Configurador 3D de guías de onda | Tecnolambro",
-      "description": "Configure su guía de onda con el modelo 3D: tipo, tamaño WR, bridas, longitud, material y acabado. Sin precios en línea, presupuesto en %quoteTime%."
+      "title": "Configurador 3D de guías de ondas y bridas | Tecnolambro",
+      "description": "Configure su guía de ondas con el modelo 3D: tipo, tamaño WR, bridas, longitud, material y acabado. Sin precios en línea, presupuesto en %quoteTime%."
     },
     "flanges": {
       "title": "Bridas para guía de ondas: siglas y normas | Tecnolambro",
-      "description": "Bridas IEC, EIA y MIL para cada tamaño WR: sigla, norma y tipo. Elija la adecuada en el configurador y pida presupuesto."
+      "description": "Bridas IEC, EIA y MIL para cada tamaño WR: UBR, PBR, UDR, PDR, CBR, CPR y UG, con sigla, norma y tipo. Elija la suya en el configurador y pida presupuesto."
     }
   },
   "nav": {
@@ -304,6 +316,10 @@
           "Cuerpo de Copper Alloy o aluminio",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "Tratamientos: abrillantado (solo Copper Alloy), plateado, estañado, Surtec 650 (solo aluminio), pintura (color bajo pedido)"
+        ],
+        "intro": [
+          "La torsión (twist) gira el plano de polarización entre las dos bridas: se usa cuando el equipo y la antena, o dos tramos de línea, tienen la guía orientada de forma distinta. La fabricamos en guía de ondas rígida a 90° para cada tamaño, a 45° o con el giro que necesite, dextrógira o levógira.",
+          "El cuerpo es de Copper Alloy o aluminio, con abrillantado, plateado, estañado, Surtec 650 (solo aluminio) o pintura. El corte, el fresado, el torneado y la unión se hacen en nuestro taller, y cada torsión se prueba antes del envío. Bridas distintas en cada lado, longitudes especiales o piezas según su plano: presupuesto en %quoteTime%."
         ]
       },
       "offsets": {
@@ -356,7 +372,11 @@
           "Bancos de medida"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "La transición une dos tamaños de guía de ondas contiguos, por ejemplo WR-137 con WR-112 o WR-112 con WR-90: se usa cuando equipos, antenas o instrumentos tienen bridas de tamaños distintos. En cada lado se elige libremente una brida de su tamaño (UBR, PBR, UDR, PDR, CPR o UG).",
+          "La fabricamos en guía rígida, de Copper Alloy o aluminio, con el acabado que necesite, y cada pieza se prueba antes del envío. Los pares de tamaños fuera de catálogo se fabrican bajo pedido o según su plano, con presupuesto en %quoteTime%."
+        ]
       },
       "terminations": {
         "name": "Terminaciones",
@@ -367,7 +387,11 @@
           "Puertos de equipos sin usar"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "La terminación cierra la línea de guía de ondas sobre una carga: tiene una sola brida y el extremo cerrado absorbe la señal en lugar de reflejarla. Se usa en bancos de medida y de prueba y para cerrar los puertos libres de un equipo.",
+          "La fabricamos en guía rígida, de Copper Alloy o aluminio, con la brida de su tamaño elegida entre las normas IEC, EIA y MIL. Cada terminación se prueba antes del envío. Para tamaños o bridas que no están en la tabla partimos de su plano: presupuesto en %quoteTime%."
+        ]
       },
       "pressurizers": {
         "name": "Presurizadores",
@@ -378,7 +402,11 @@
           "Estaciones terrenas satelitales"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "El tramo presurizador es un tramo de guía de ondas rígida con una entrada de aire seco: con la línea en ligera presión se mantienen fuera la humedad y el polvo. Es la solución típica para radioenlaces, líneas a la intemperie y estaciones terrenas de satélite.",
+          "Se monta entre dos bridas del mismo tamaño; en las líneas presurizadas se suelen elegir bridas con ranura para junta. Lo fabricamos de Copper Alloy o aluminio, con el acabado que necesite, y lo probamos pieza por pieza antes del envío. Otros tamaños o posiciones de la entrada bajo pedido: presupuesto en %quoteTime%."
+        ]
       },
       "spacers": {
         "name": "Espaciadores",
@@ -389,7 +417,11 @@
           "Bancos de medida"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "El espaciador (shim) es un tramo muy corto de guía de ondas rígida con dos bridas del mismo tamaño: recupera pequeñas distancias en la línea y ayuda a alinear equipos y antenas sin rehacer las demás piezas. También se usa en bancos de medida.",
+          "Lo fabricamos de Copper Alloy o aluminio, con bridas de su tamaño según las normas IEC, EIA y MIL y el acabado que necesite. Indique el espesor que necesita en la solicitud o envíenos el plano: cada pieza se prueba antes del envío y el presupuesto llega en %quoteTime%."
+        ]
       }
     },
     "page": {
@@ -423,7 +455,8 @@
       "rigidWall": "Espesor de pared",
       "specsTitle": "Ficha técnica",
       "featuresTitle": "Características",
-      "materialsTitle": "Materiales y acabados"
+      "materialsTitle": "Materiales y acabados",
+      "aboutTitle": "En resumen"
     }
   },
   "bandFinder": {
@@ -1371,7 +1404,7 @@
   "wrPage": {
     "title": "Guía de ondas flexible {wr}",
     "metaTitle": "Guía de ondas flexible {wr} {band} GHz | Tecnolambro",
-    "metaDescription": "Guía de ondas flexible {wr} ({iec}, {wg}) para {band} GHz, torsionable y sin costura: datos eléctricos y bridas. Presupuesto en %quoteTime%.",
+    "metaDescription": "Guía de ondas flexible {wr} ({iec}, {wg}) para {band} GHz, torsionable y sin costura: datos eléctricos, bridas y 3D. Presupuesto en %quoteTime%.",
     "intro": "La guía de ondas flexible {wr} ({iec} · {wg}) cubre {band} GHz. La fabricamos torsionable y sin costura, con las bridas y la longitud que necesite.",
     "category": "Guía de ondas flexible",
     "configureTwistable": "Configurar torsionable",
@@ -1849,7 +1882,21 @@
     "flangesTitle": "Bridas",
     "flangesText": "Las bridas que montamos en nuestras guías: planas, con ranura para junta tórica, choke y redondas, según normas IEC, UG y CPR. En el configurador elegís la brida de cada extremo.",
     "flangeAlt": "Brida {name} de Copper Alloy",
-    "gasket": "Junta tórica"
+    "gasket": "Junta tórica",
+    "allFlanges": "Todas las bridas del tamaño",
+    "configureName": "Configurar: {name}",
+    "headings": {
+      "straight": "Guía de ondas rígida recta",
+      "twistable": "Guía de ondas flexible torsionable",
+      "seamless": "Guía de ondas flexible sin costura",
+      "bend": "Codos en plano E y plano H",
+      "twist": "Torsiones en guía rígida",
+      "offset": "Desplazamientos en plano E y H",
+      "transition": "Transiciones entre tamaños WR",
+      "termination": "Terminaciones (cargas)",
+      "pressure": "Tramos presurizadores",
+      "spacer": "Espaciadores entre bridas"
+    }
   },
   "cfg": {
     "passiLabel": "Pasos del configurador",
@@ -2039,7 +2086,9 @@
       "sigla": "Designación",
       "norma": "Norma",
       "stile": "Tipo"
-    }
+    },
+    "metaTitle": "Brida {sigla} para guía de ondas {wr} | Tecnolambro",
+    "metaDescription": "Brida {sigla} ({tipo}) para guía de ondas {wr}, norma {norma}, montada en nuestras guías flexibles y rígidas. Modelo 3D, presupuesto en %quoteTime%."
   },
   "homeV5": {
     "hero": {
@@ -2062,18 +2111,31 @@
     },
     "products": {
       "eyebrow": "Productos",
-      "title": "Toda la línea, de la brida a la flexible.",
+      "title": "Guías de ondas flexibles, rígidas y bridas: toda la línea.",
       "range": "{families} familias de producto · {sizes} medidas WR · {flanges} bridas",
       "text": "Estándar o a medida, en todas las medidas WR. Pase el ratón sobre una pieza para verla en 3D.",
       "sizes": "{count, plural, one {# medida} other {# medidas}}",
-      "flangeTitle": "¿Qué brida utiliza su instalación?",
+      "flangeTitle": "Bridas UBR, PBR, UDR, PDR, CPR y UG: ¿cuál utiliza su instalación?",
       "flangeText": "Planas, con ranura y choke, según las normas IEC, EIA y MIL. Las cotas y tolerancias se indican en el presupuesto.",
       "hintMouse": "Pase el ratón para el 3D",
       "hintTouch": "Toque para el 3D",
       "open": "Abrir la ficha",
       "openFamily": "Ver la familia",
       "all": "Todos los productos",
-      "allFlange": "Todas las bridas"
+      "allFlange": "Todas las bridas",
+      "flangeAlt": "{nome} para guía de ondas {wr}, brida {tipo}",
+      "alt": {
+        "straight": "Tramo de guía de ondas rígida recta con una brida en cada extremo",
+        "twistable": "Guía de ondas flexible torsionable plateada, con bridas en los dos extremos",
+        "seamless": "Guía de ondas flexible sin costura de Copper Alloy, con bridas en los dos extremos",
+        "bend": "Codo en plano E de guía de ondas rígida, con dos bridas",
+        "twist": "Torsión en guía de ondas rígida: la sección gira entre las dos bridas",
+        "offset": "Desplazamiento en guía de ondas rígida: dos bridas paralelas pero desalineadas",
+        "transition": "Transición de guía de ondas de WR-112 a WR-90, con una brida por tamaño",
+        "termination": "Terminación en guía de ondas rígida con una sola brida",
+        "pressure": "Tramo presurizador de guía de ondas con su entrada de aire",
+        "spacer": "Espaciador de guía de ondas entre dos bridas del mismo tamaño"
+      }
     },
     "config": {
       "eyebrow": "Configurador 3D",
@@ -2118,6 +2180,10 @@
           "title": "Industria",
           "text": "Instalaciones y equipos de microondas, en serie o según plano del cliente."
         }
+      ],
+      "text": [
+        "Diseñamos y fabricamos guías de ondas rectangulares y componentes de microondas de WR-22 a WR-284: guía de ondas flexible torsionable y sin costura, guía rígida recta, codos en plano E y H, torsiones, desplazamientos, transiciones entre tamaños WR, terminaciones, presurizadores y espaciadores. Montamos bridas IEC, EIA y MIL (UBR, PBR, UDR, PDR, CPR y UG), elegidas libremente para cada extremo.",
+        "Cada pieza, de catálogo o fabricada según su plano, supera una prueba eléctrica y dimensional antes del envío. Configure la pieza en 3D o envíenos el plano: el presupuesto llega en %quoteTime%."
       ]
     },
     "why": {

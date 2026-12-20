@@ -6,6 +6,7 @@ import { localizedHref } from "@/components/ui/TrackedLink";
 import { InlineScript } from "@/components/ui/InlineScript";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
+import { minuscolo } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 import { CERTIFICATIONS } from "@/data/certifications";
 import { COMPANY, ENV, whatsappHref } from "@/data/site";
@@ -134,6 +135,7 @@ export async function HomeV5() {
       config: { ...configurazioneBase(CATALOGO, pezzo), ...FINITURE_CARD[pezzo.id] },
       foto: fotoProdotto(pezzo.id, pezzo.famiglia),
       posa: inquadraturaFoto(pezzo.id),
+      alt: t.has(`products.alt.${c.type}`) ? t(`products.alt.${c.type}`) : types(`${c.type}.name`),
     });
   }
 
@@ -141,9 +143,11 @@ export async function HomeV5() {
   for (const id of FLANGE_HOME) {
     const f = FLANGE.find((x) => x.id === id);
     if (!f) continue;
+    const nomeFlangia = ts("flangia", { sigla: disegnoDi(id)?.sigla ?? f.nome });
     flange.push({
       id,
-      nome: ts("flangia", { sigla: disegnoDi(id)?.sigla ?? f.nome }),
+      nome: nomeFlangia,
+      alt: t("products.flangeAlt", { nome: nomeFlangia, wr: f.perWR.join(", "), tipo: minuscolo(ts(f.stile === "piana" ? "tipoPiana" : f.stile === "gola" ? "tipoGola" : "tipoChoke"), locale) }),
       tipo: ts(f.stile === "piana" ? "tipoPiana" : f.stile === "gola" ? "tipoGola" : "tipoChoke"),
       meta: `${f.perWR.join(", ")} · ${f.standard}`,
       href: await localizedHref({ pathname: "/flange/[id]", params: { id } }),
@@ -164,6 +168,7 @@ export async function HomeV5() {
   const cifre = new Intl.NumberFormat(locale, { useGrouping: true });
   const passi = t.raw("config.steps") as string[];
   const settori = t.raw("sectors.items") as { title: string; text: string }[];
+  const testoSettori = t.raw("sectors.text") as string[];
   const punti = t.raw("why.points") as { k: string; v: string }[];
 
   // dati strutturati: le famiglie di prodotto mostrate in home (schema.org ItemList di Product, senza prezzi)
@@ -401,6 +406,12 @@ export async function HomeV5() {
           <h2 id="hv-sectors" className="hv-h2">
             {t("sectors.title")}
           </h2>
+          {/* testo tecnico discorsivo: cosa costruiamo, flange, collaudo, preventivo */}
+          {testoSettori.map((p) => (
+            <p key={p} className="hv-lead">
+              {p}
+            </p>
+          ))}
         </header>
         <ul className="hv-settori">
           {settori.map((s, i) => {

@@ -2,34 +2,46 @@
   "meta": {
     "siteName": "Tecnolambro Microwave Components",
     "home": {
-      "title": "Guide d’onda flessibili e rigide, WR-22 – WR-284 | Tecnolambro",
-      "description": "Guide d’onda flessibili twistabili e seamless, guide rigide, curve, twist e transizioni. Flange UBR/PBR, UDR/PDR, CPR, UG. Collaudo pezzo per pezzo, dal 1987."
+      "title": "Guide d’onda flessibili e rigide WR-22–WR-284 | Tecnolambro",
+      "description": "Guide d’onda flessibili twistabili e seamless, rigide, curve E/H, twist e transizioni. Flange UBR, PBR, UDR, PDR, CPR e UG. Ogni pezzo collaudato."
     },
     "products": {
       "title": "Guide d’onda flessibili, rigide e componenti | Tecnolambro",
-      "description": "Flessibili twistabili e seamless da WR-22 a WR-284, guide rigide, curve E/H, twist, disassati, transizioni, terminazioni. Tabelle tecniche e configuratore 3D."
+      "description": "Flessibili twistabili e seamless da WR-22 a WR-284, guide rigide, curve E/H, twist, disassati, transizioni, terminazioni. Tabelle tecniche e modelli 3D."
     },
     "family": {
       "title": "{name} | Tecnolambro",
       "byKey": {
-        "twistable": "Guida d’onda flessibile twistabile (flex-twist)",
-        "seamless": "Guida d’onda flessibile seamless",
-        "bends": "Curve in guida d’onda, piano E e H",
-        "twists": "Twist in guida d’onda rigida",
-        "offsets": "Disassati in guida d’onda (offset)",
+        "twistable": "Guida d’onda flessibile twistabile flex-twist",
+        "seamless": "Guida d’onda flessibile seamless, WR-22–WR-284",
+        "bends": "Curve in guida d’onda rigida, piano E e H",
+        "twists": "Twist in guida d’onda rigida, 90° e 45°",
+        "offsets": "Disassati (offset) in guida d’onda rigida",
         "straight": "Guida d’onda rigida dritta con flange",
         "transitions": "Transizioni di guida d’onda tra misure WR",
         "terminations": "Terminazioni (carichi) per guida d’onda",
         "pressurizers": "Tronchetti pressurizzatori per guida d’onda",
-        "spacers": "Spessori per flange di guida d’onda"
+        "spacers": "Spessori per flange di guida d’onda (shim)"
+      },
+      "descByKey": {
+        "twistable": "Guida d’onda flessibile twistabile in Copper Alloy argentata: si piega nei piani E e H e si torce sul suo asse. Da WR-28 a WR-187, preventivo in %quoteTimeShort%.",
+        "seamless": "Guida d’onda flessibile seamless, senza saldature lungo il corpo, da WR-22 a WR-284: VSWR, attenuazione e potenza per misura. Guaina a richiesta.",
+        "bends": "Curve in guida d’onda rigida in piano E e piano H, a 90° in ogni misura o con angolo e raggio su richiesta. Copper Alloy o alluminio, collaudo al 100%.",
+        "twists": "Twist in guida d’onda rigida per ruotare la polarizzazione: 90° in ogni misura, 45° o su misura, destrorsi o sinistrorsi. Preventivo in %quoteTime%.",
+        "offsets": "Disassati in guida d’onda rigida per collegare due flange parallele ma sfalsate, in piano E o H. Copper Alloy o alluminio, ogni pezzo collaudato.",
+        "straight": "Tratti di guida d’onda rigida dritta con flange UBR, PBR, UDR, PDR, CPR o UG alle estremità e la lunghezza che vi serve. Preventivo in %quoteTime%.",
+        "transitions": "Transizioni in guida d’onda rigida tra due misure WR vicine, come WR-137/WR-112 e WR-112/WR-90, con la flangia giusta su ogni lato. Collaudo al 100%.",
+        "terminations": "Terminazioni in guida d’onda rigida con una sola flangia: chiudono la linea su un carico che assorbe il segnale. Per banchi di misura e porte libere.",
+        "pressurizers": "Tronchetti pressurizzatori in guida d’onda rigida con ingresso per l’aria secca: tengono umidità e polvere fuori dalla linea. Preventivo in %quoteTime%.",
+        "spacers": "Spessori in guida d’onda rigida con due flange della stessa misura, per recuperare piccole distanze nella linea. Copper Alloy o alluminio, su misura."
       }
     },
     "custom": {
-      "title": "Componenti a microonde su disegno | Tecnolambro",
-      "description": "Inviate il disegno in PDF, DWG, DXF, STEP, IGES o STL: progettiamo, costruiamo e collaudiamo il pezzo. Preventivo in %quoteTime%."
+      "title": "Guide d’onda e componenti su disegno | Tecnolambro",
+      "description": "Inviate il disegno in PDF, DWG, DXF, STEP, IGES o STL: progettiamo, costruiamo e collaudiamo il pezzo in guida d’onda. Preventivo in %quoteTime%."
     },
     "about": {
-      "title": "Dal 1987 a Miradolo Terme | Tecnolambro",
+      "title": "Guide d’onda dal 1987 a Miradolo Terme (PV) | Tecnolambro",
       "description": "Progettiamo, costruiamo e collaudiamo guide d’onda dal 1987, in collaborazione con le più grandi aziende di telecomunicazioni. Miradolo Terme (PV)."
     },
     "quality": {
@@ -37,7 +49,7 @@
       "description": "Collaudo finale del 100% dei pezzi prima della spedizione, trattamenti con fornitori storici e selezionati. Certificazioni e procedure di qualità."
     },
     "contact": {
-      "title": "Contatti e preventivi | Tecnolambro",
+      "title": "Contatti e preventivi per guide d’onda | Tecnolambro",
       "description": "Richiedi un preventivo per guide d’onda e componenti a microonde: risposta in %quoteTime%. %phone%, info@tecnolambro.it, Miradolo Terme (PV)."
     },
     "faq": {
@@ -45,16 +57,16 @@
       "description": "Misure disponibili, costruzione su disegno, formati dei file, tempi, spedizioni nel mondo, fatturazione con P.IVA UE, collaudo."
     },
     "privacy": {
-      "title": "Privacy policy | Tecnolambro",
-      "description": "Come %legalNameShort% tratta i dati personali raccolti dal sito e dal form di richiesta preventivo, ai sensi del Regolamento UE 2016/679."
+      "title": "Informativa privacy e trattamento dei dati | Tecnolambro",
+      "description": "Come %legalNameShort% tratta i dati personali raccolti dal sito e dal form di richiesta preventivo, ai sensi del Regolamento UE 2016/679 (GDPR)."
     },
     "terms": {
-      "title": "Termini d’uso | Tecnolambro",
-      "description": "Condizioni d’uso del sito Tecnolambro Microwave Components e regole sui disegni caricati con la richiesta di preventivo."
+      "title": "Termini d’uso del sito e dei disegni caricati | Tecnolambro",
+      "description": "Condizioni d’uso del sito Tecnolambro Microwave Components e regole sui disegni caricati con la richiesta di preventivo: riservatezza e utilizzo dei file."
     },
     "cookie": {
-      "title": "Cookie policy | Tecnolambro",
-      "description": "Il sito Tecnolambro usa solo cookie tecnici e una statistica senza cookie. Nessun cookie di profilazione."
+      "title": "Informativa cookie: il sito non usa cookie | Tecnolambro",
+      "description": "Il sito Tecnolambro non installa cookie: né tecnici, né di profilazione, né pubblicitari. Solo memoria tecnica del browser e statistiche senza cookie."
     },
     "notFound": {
       "title": "Segnale perso | Tecnolambro",
@@ -89,12 +101,12 @@
       "itemDescription": "{name} (codice {code}): materiale, misure, norma e trattamenti disponibili. Chiedete informazioni a Tecnolambro."
     },
     "configurator3d": {
-      "title": "Configuratore 3D di guide d’onda | Tecnolambro",
+      "title": "Configuratore 3D di guide d’onda e flange | Tecnolambro",
       "description": "Configura la guida d’onda con il modello 3D: tipo, misura WR, flange, lunghezza, materiale e trattamenti. Nessun prezzo online, preventivo in %quoteTime%."
     },
     "flanges": {
       "title": "Flange per guida d’onda: sigle e norme | Tecnolambro",
-      "description": "Flange IEC, EIA e MIL per ogni misura WR: sigla, norma e tipo. Scegli quella giusta nel configuratore e chiedi il preventivo."
+      "description": "Flange IEC, EIA e MIL per ogni misura WR: UBR, PBR, UDR, PDR, CBR, CPR e UG, con sigla, norma e tipo. Sceglietela nel configuratore e chiedete preventivo."
     }
   },
   "nav": {
@@ -304,6 +316,10 @@
           "Corpo in Copper Alloy o alluminio",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "Trattamenti: brillantatura (solo Copper Alloy), argentatura, stagnatura, Surtec 650 (solo alluminio), verniciatura (colore su richiesta)"
+        ],
+        "intro": [
+          "Il twist ruota il piano di polarizzazione tra le due flange: serve quando l’apparato e l’antenna, o due tratti di linea, hanno la guida orientata in modo diverso. Lo costruiamo in guida d’onda rigida a 90° per ogni misura, a 45° o con la rotazione che vi serve, destrorso o sinistrorso.",
+          "Il corpo è in Copper Alloy o in alluminio, con brillantatura, argentatura, stagnatura, Surtec 650 (solo alluminio) o verniciatura. Taglio, fresatura, tornitura e giunzione si fanno nella nostra officina, e ogni twist è collaudato prima della spedizione. Flange diverse sui due lati, lunghezze speciali o pezzi dal vostro disegno: preventivo in %quoteTime%."
         ]
       },
       "offsets": {
@@ -356,7 +372,11 @@
           "Banchi di misura"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "La transizione collega due misure di guida d’onda vicine, per esempio WR-137 con WR-112 o WR-112 con WR-90: si usa quando apparati, antenne o strumenti hanno flange di misure diverse. Su ogni lato si sceglie liberamente una flangia della sua misura (UBR, PBR, UDR, PDR, CPR o UG).",
+          "La costruiamo in guida rigida, in Copper Alloy o alluminio, con il trattamento che vi serve, e la colleghiamo al resto della linea già collaudata: ogni pezzo viene provato prima della spedizione. Le coppie di misure non a catalogo si fanno su richiesta o dal vostro disegno, con preventivo in %quoteTime%."
+        ]
       },
       "terminations": {
         "name": "Terminazioni",
@@ -367,7 +387,11 @@
           "Porte inutilizzate di apparati"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "La terminazione chiude la linea in guida d’onda su un carico: ha una sola flangia e l’altra estremità, chiusa, assorbe il segnale invece di rifletterlo. Si usa sui banchi di misura e di collaudo e per chiudere le porte inutilizzate di un apparato.",
+          "La costruiamo in guida rigida, in Copper Alloy o alluminio, con la flangia della misura scelta tra quelle a norma IEC, EIA e MIL. Ogni terminazione è collaudata prima della spedizione. Per misure o flange diverse da quelle in tabella si parte dal vostro disegno: preventivo in %quoteTime%."
+        ]
       },
       "pressurizers": {
         "name": "Pressurizzatori",
@@ -378,7 +402,11 @@
           "Stazioni di terra satellitari"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "Il tronchetto pressurizzatore è un tratto di guida d’onda rigida con un ingresso per l’aria secca: mettendo la linea in leggera pressione si tengono fuori umidità e polvere. È la soluzione tipica per ponti radio, linee all’aperto e stazioni di terra satellitari.",
+          "Si monta tra due flange della stessa misura; per le linee pressurizzate si scelgono di solito flange con gola per la guarnizione. Lo costruiamo in Copper Alloy o alluminio, con il trattamento che vi serve, e lo collaudiamo pezzo per pezzo prima della spedizione. Altre misure o posizioni dell’ingresso su richiesta: preventivo in %quoteTime%."
+        ]
       },
       "spacers": {
         "name": "Spessori",
@@ -389,7 +417,11 @@
           "Banchi di misura"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "Lo spessore è un tratto molto corto di guida d’onda rigida con due flange della stessa misura: recupera piccole distanze nella linea e aiuta ad allineare apparati e antenne senza rifare gli altri pezzi. Si usa anche sui banchi di misura.",
+          "Lo costruiamo in Copper Alloy o alluminio, con le flange della misura scelte tra quelle a norma IEC, EIA e MIL e il trattamento che vi serve. Indicate nella richiesta lo spessore che vi occorre, oppure inviate il disegno: ogni pezzo è collaudato prima della spedizione e il preventivo arriva in %quoteTime%."
+        ]
       }
     },
     "page": {
@@ -423,7 +455,8 @@
       "rigidWall": "Spessore di parete",
       "specsTitle": "Scheda tecnica",
       "featuresTitle": "Caratteristiche",
-      "materialsTitle": "Materiali e finiture"
+      "materialsTitle": "Materiali e finiture",
+      "aboutTitle": "In breve"
     }
   },
   "bandFinder": {
@@ -1371,7 +1404,7 @@
   "wrPage": {
     "title": "{wr} guida d’onda flessibile",
     "metaTitle": "{wr} guida d’onda flessibile {band} GHz | Tecnolambro",
-    "metaDescription": "Guida d’onda flessibile {wr} ({iec}, {wg}) per {band} GHz, twistabile e seamless: dati elettrici e flange. Preventivo in %quoteTime%.",
+    "metaDescription": "Guida d’onda flessibile {wr} ({iec}, {wg}) per {band} GHz, twistabile e seamless: dati elettrici, flange e configuratore 3D. Preventivo in %quoteTime%.",
     "intro": "La guida d’onda flessibile {wr} ({iec} · {wg}) lavora da {band} GHz. La costruiamo twistabile e seamless, con le flange e la lunghezza che vi servono.",
     "category": "Guida d’onda flessibile",
     "configureTwistable": "Configura la twistabile",
@@ -1849,7 +1882,21 @@
     "flangesTitle": "Flange",
     "flangesText": "Le flange che montiamo sulle nostre guide: piane, con gola per o-ring, choke e tonde, secondo norma IEC, UG e CPR. Nel configuratore scegliete la flangia per ogni estremità.",
     "flangeAlt": "Flangia {name} in Copper Alloy",
-    "gasket": "Guarnizione o-ring"
+    "gasket": "Guarnizione o-ring",
+    "allFlanges": "Tutte le flange della misura",
+    "configureName": "Configura: {name}",
+    "headings": {
+      "straight": "Guida d’onda rigida dritta",
+      "twistable": "Guida d’onda flessibile twistabile",
+      "seamless": "Guida d’onda flessibile seamless",
+      "bend": "Curve in piano E e piano H",
+      "twist": "Twist in guida rigida",
+      "offset": "Disassati in piano E e H",
+      "transition": "Transizioni tra misure WR",
+      "termination": "Terminazioni (carichi)",
+      "pressure": "Tronchetti pressurizzatori",
+      "spacer": "Spessori tra flange (shim)"
+    }
   },
   "cfg": {
     "passiLabel": "Passi del configuratore",
@@ -2039,7 +2086,9 @@
       "sigla": "Sigla",
       "norma": "Norma",
       "stile": "Tipo"
-    }
+    },
+    "metaTitle": "Flangia {sigla} per guida d’onda {wr} | Tecnolambro",
+    "metaDescription": "Flangia {sigla} ({tipo}) per guida d’onda {wr}, norma {norma}, montata sulle nostre guide flessibili e rigide. Modello 3D, preventivo in %quoteTime%."
   },
   "homeV5": {
     "hero": {
@@ -2062,18 +2111,31 @@
     },
     "products": {
       "eyebrow": "Prodotti",
-      "title": "Tutta la linea, dalla flangia alla flessibile.",
+      "title": "Guide d’onda flessibili, rigide e flange: tutta la linea.",
       "range": "{families} famiglie di prodotto · {sizes} misure WR · {flanges} flange",
       "text": "Standard o su misura, in tutte le misure WR. Passate sopra un pezzo per vederlo in 3D.",
       "sizes": "{count, plural, one {# misura} other {# misure}}",
-      "flangeTitle": "Quale flangia monta il vostro impianto?",
+      "flangeTitle": "Flange UBR, PBR, UDR, PDR, CPR e UG: quale monta il vostro impianto?",
       "flangeText": "Piane, con gola e choke, secondo le norme IEC, EIA e MIL. Quote e tolleranze vengono indicate nel preventivo.",
       "hintMouse": "Passa sopra per il 3D",
       "hintTouch": "Tocca per il 3D",
       "open": "Apri la scheda",
       "openFamily": "Vedi la famiglia",
       "all": "Tutti i prodotti",
-      "allFlange": "Tutte le flange"
+      "allFlange": "Tutte le flange",
+      "flangeAlt": "{nome} per guida d’onda {wr}, flangia {tipo}",
+      "alt": {
+        "straight": "Tratto di guida d’onda rigida dritta con una flangia a ciascuna estremità",
+        "twistable": "Guida d’onda flessibile twistabile argentata, con le flange alle due estremità",
+        "seamless": "Guida d’onda flessibile seamless in Copper Alloy, con le flange alle due estremità",
+        "bend": "Curva in piano E in guida d’onda rigida, con due flange",
+        "twist": "Twist in guida d’onda rigida: la sezione ruota tra le due flange",
+        "offset": "Disassato in guida d’onda rigida: due flange parallele ma sfalsate",
+        "transition": "Transizione in guida d’onda da WR-112 a WR-90, con una flangia per misura",
+        "termination": "Terminazione in guida d’onda rigida con una sola flangia",
+        "pressure": "Tronchetto pressurizzatore in guida d’onda con l’ingresso per l’aria",
+        "spacer": "Spessore in guida d’onda tra due flange della stessa misura"
+      }
     },
     "config": {
       "eyebrow": "Configuratore 3D",
@@ -2118,6 +2180,10 @@
           "title": "Industria",
           "text": "Impianti e apparati a microonde, in serie o su disegno del cliente."
         }
+      ],
+      "text": [
+        "Progettiamo e costruiamo guide d’onda rettangolari e componenti a microonde da WR-22 a WR-284: guida d’onda flessibile twistabile e seamless, guida rigida dritta, curve in piano E e H, twist, disassati, transizioni tra misure WR, terminazioni, pressurizzatori e spessori. Montiamo flange IEC, EIA e MIL (UBR, PBR, UDR, PDR, CPR e UG), scelte liberamente per ogni estremità.",
+        "Ogni pezzo, da catalogo o costruito sul vostro disegno, passa il collaudo elettrico e dimensionale prima della spedizione. Configurate il pezzo in 3D o inviate il disegno: il preventivo arriva in %quoteTime%."
       ]
     },
     "why": {

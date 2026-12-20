@@ -40,7 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     href: Object.fromEntries(routing.locales.map((l) => [l, { pathname: "/prodotti/[famiglia]" as const, params: { famiglia: familySlug(family, l) } }])) as Record<Locale, { pathname: "/prodotti/[famiglia]"; params: { famiglia: string } }>,
     // titolo SEO della famiglia con le parole che cercano i buyer (meta.family.byKey); ripiego sul nome
     title: m("title", { name: m.has(`byKey.${family.key}`) ? m(`byKey.${family.key}`) : name }),
-    description: fitDescription(description),
+    // descrizione SEO scritta per la famiglia (140–155 caratteri, meta.family.descByKey); ripiego sul testo della pagina
+    description: m.has(`descByKey.${family.key}`) ? m(`descByKey.${family.key}`) : fitDescription(description),
   });
 }
 
@@ -66,6 +67,8 @@ export default async function FamilyPage({ params }: Props) {
   const applications = visibleTexts(t.raw(`items.${family.key}.applications`) as string[]);
   // scheda tecnica: caratteristiche e materiali (i segnaposto [DA COMPLETARE …] si vedono solo in anteprima)
   const specs = visibleTexts(t.raw(`items.${family.key}.specs`) as string[]);
+  // testo discorsivo (a cosa serve, quando si sceglie, materiali, collaudo, preventivo): solo sulle famiglie che lo hanno
+  const intro = t.has(`items.${family.key}.intro`) ? (t.raw(`items.${family.key}.intro`) as string[]) : [];
   const href = { pathname: "/prodotti/[famiglia]" as const, params: { famiglia: familySlug(family, locale) } };
   const { names } = await familyTexts();
   const shopPath = await localizedHref("/configuratore");
@@ -119,6 +122,21 @@ export default async function FamilyPage({ params }: Props) {
           </QuoteLink>
         </div>
       </PageHeader>
+
+      {intro.length ? (
+        <section className="container-site pb-12" aria-labelledby="about-title" data-family-intro>
+          <div className="grid gap-4 border-t border-line pt-8 lg:grid-cols-12 lg:gap-8">
+            <h2 id="about-title" className="text-display-s font-bold lg:col-span-4">
+              {page("aboutTitle")}
+            </h2>
+            <div className="grid max-w-[68ch] gap-4 text-lead text-muted lg:col-span-8">
+              {intro.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* schede dei prodotti della famiglia: dati, misure, flange, finiture, 3D con quote, download */}
       <div className="container-site">

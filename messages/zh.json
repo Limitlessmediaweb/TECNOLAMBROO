@@ -2,59 +2,71 @@
   "meta": {
     "siteName": "Tecnolambro Microwave Components",
     "home": {
-      "title": "软波导与硬波导 WR-22 至 WR-284 | Tecnolambro",
-      "description": "可扭转软波导、无缝软波导、硬波导、弯波导、扭波导及过渡波导。UBR/PBR、UDR/PDR、CPR、UG 法兰。自1987年起逐件检测。"
+      "title": "软波导与硬波导 WR-22 至 WR-284，可扭转与无缝 | Tecnolambro",
+      "description": "可扭转软波导、无缝软波导、硬波导、E/H 面弯波导、扭波导及过渡波导，配 UBR、PBR、UDR、PDR、CPR、UG 法兰。自1987年起设计制造，每件产品出厂前均经检测。"
     },
     "products": {
-      "title": "软波导与硬波导元件 | Tecnolambro",
-      "description": "WR-22 至 WR-284 可扭转软波导和无缝软波导、硬波导、E/H 面弯波导、扭波导、偏移波导、过渡波导、终端负载。技术参数表与 3D 配置器。"
+      "title": "软波导、硬波导及波导元件 WR-22 至 WR-284 | Tecnolambro",
+      "description": "WR-22 至 WR-284 可扭转软波导和无缝软波导、硬波导、E/H 面弯波导、扭波导、偏移波导、过渡波导和终端负载。提供技术参数表、3D 模型与配置器，24/48小时内报价。"
     },
     "family": {
       "title": "{name} | Tecnolambro",
       "byKey": {
-        "twistable": "可扭转软波导（flex-twist）",
-        "seamless": "无缝软波导",
-        "bends": "波导弯头（E 面与 H 面）",
-        "twists": "硬波导扭波导",
-        "offsets": "偏移波导",
-        "straight": "带法兰的直硬波导",
-        "transitions": "WR 规格间过渡波导",
-        "terminations": "波导终端负载",
-        "pressurizers": "波导充气段",
-        "spacers": "波导法兰垫片"
+        "twistable": "可扭转软波导（flex-twist）WR-28 至 WR-187",
+        "seamless": "无缝软波导 WR-22 至 WR-284",
+        "bends": "硬波导弯头：E 面与 H 面弯波导",
+        "twists": "硬波导扭波导：90° 与 45°",
+        "offsets": "硬波导偏移波导（offset）",
+        "straight": "带法兰的直硬波导段",
+        "transitions": "WR 规格间过渡波导（变换段）",
+        "terminations": "波导终端负载（匹配负载）",
+        "pressurizers": "波导充气段（加压段）",
+        "spacers": "波导法兰垫片（shim）"
+      },
+      "descByKey": {
+        "twistable": "镀银 Copper Alloy 可扭转软波导：可在 E 面和 H 面弯曲，并可绕自身轴线扭转。规格 WR-28 至 WR-187，每件出厂前检测，%quoteTime%内报价。",
+        "seamless": "无缝软波导，管身无焊缝，规格 WR-22 至 WR-284：每个规格均列出驻波比、衰减和功率。可按需加装护套，每件出厂前检测。",
+        "bends": "E 面与 H 面硬波导弯头：各规格 90°，或按需定制角度和半径。Copper Alloy 或铝材，每件出厂前均经电气与尺寸检测。",
+        "twists": "用于旋转极化方向的硬波导扭波导：各规格 90°，也可 45° 或定制角度，右旋或左旋。每件出厂前检测，%quoteTime%内报价。",
+        "offsets": "硬波导偏移波导，用于连接两个平行但错位的法兰，可做 E 面或 H 面。Copper Alloy 或铝材，每件出厂前均经检测。",
+        "straight": "直硬波导段，两端配 UBR、PBR、UDR、PDR、CPR 或 UG 法兰，长度按需定制。每件出厂前检测，%quoteTime%内报价。",
+        "transitions": "相邻两个 WR 规格之间的硬波导过渡段，如 WR-137/WR-112、WR-112/WR-90，两侧各配合适的法兰。每件出厂前均经检测。",
+        "terminations": "单法兰硬波导终端负载：将传输线终接于吸收信号的负载上。适用于测试台以及设备的空闲端口，每件出厂前检测。",
+        "pressurizers": "带干燥空气入口的硬波导充气段：使传输线保持微正压，防止潮气和灰尘进入。每件出厂前检测，%quoteTime%内报价。",
+        "spacers": "两端为同规格法兰的硬波导垫片，用于补偿传输线中的小间距。Copper Alloy 或铝材，厚度按需定制，每件出厂前检测。"
       }
     },
     "custom": {
-      "title": "定制微波元件 | Tecnolambro",
-      "description": "发送 PDF、DWG、DXF、STEP、IGES 或 STL 格式的图纸：我们负责设计、制造和检测部件。%quoteTime%内报价。"
+      "title": "按图纸定制波导及微波元件 | Tecnolambro",
+      "description": "发送 PDF、DWG、DXF、STEP、IGES 或 STL 格式的图纸：我们负责设计、制造和检测波导部件，每件产品出厂前均经检测，%quoteTime%内报价。"
     },
     "about": {
-      "title": "自1987年起扎根 Miradolo Terme | Tecnolambro",
-      "description": "自1987年起设计、制造和检测波导，与各大电信企业合作。意大利 Miradolo Terme。"
+      "title": "意大利波导制造商，始于1987年 | Tecnolambro",
+      "description": "自1987年起在意大利 Miradolo Terme 设计、制造和检测波导，与各大电信企业合作。设计、加工与检测集中于同一工厂，通过 ISO 9001 与 ISO 14001 认证。"
     },
     "quality": {
       "title": "质量与认证 | Tecnolambro",
       "description": "所有部件发货前100%终检，表面处理由长期合作的精选供应商完成。认证与质量程序。"
     },
     "contact": {
-      "title": "联系与报价 | Tecnolambro",
-      "description": "波导及微波元件询价：%quoteTime%内回复。%phone%，info@tecnolambro.it，意大利 Miradolo Terme。"
+      "title": "波导询价与联系方式 | Tecnolambro",
+      "description": "波导及微波元件询价：%quoteTime%内回复。电话 %phone%，邮箱 info@tecnolambro.it，工厂位于意大利 Miradolo Terme（PV），可发送图纸或配置清单。"
     },
     "faq": {
       "title": "常见问题 | Tecnolambro",
       "description": "可选规格、按图定制、文件格式、交期、全球发货、欧盟增值税号开票、检测。"
     },
     "privacy": {
-      "title": "隐私政策 | Tecnolambro",
-      "description": "%legalNameShort% 如何依据欧盟第2016/679号条例，处理通过网站及询价表单收集的个人数据。"
+      "title": "隐私政策与个人数据处理 | Tecnolambro",
+      "description": "%legalNameShort% 如何依据欧盟第2016/679号条例（GDPR），处理通过网站及询价表单收集的个人数据，以及您的各项权利与联系方式。"
     },
     "terms": {
-      "title": "使用条款 | Tecnolambro",
-      "description": "Tecnolambro Microwave Components 网站使用条款，以及随询价上传图纸的相关规定。"
+      "title": "网站及上传图纸使用条款 | Tecnolambro",
+      "description": "Tecnolambro Microwave Components 网站使用条款，以及随询价上传图纸的相关规定：文件保密、使用范围以及按要求删除文件。"
     },
     "cookie": {
-      "title": "Cookie 政策 | Tecnolambro",
-      "description": "Tecnolambro 网站仅使用技术性存储和无 Cookie 统计分析，不使用用户画像 Cookie。"
+      "title": "Cookie 政策：本网站不安装任何 Cookie | Tecnolambro",
+      "description": "Tecnolambro 网站不安装任何 Cookie：没有技术性 Cookie、用户画像 Cookie 或第三方广告 Cookie，仅使用浏览器中的技术性存储和无 Cookie 的统计分析。"
     },
     "notFound": {
       "title": "信号丢失 | Tecnolambro",
@@ -89,12 +101,12 @@
       "itemDescription": "{name}（编号 {code}）：材料、尺寸、标准及可选处理。欢迎向 Tecnolambro 咨询。"
     },
     "configurator3d": {
-      "title": "波导 3D 配置器 | Tecnolambro",
-      "description": "通过 3D 模型配置波导：类型、WR 规格、法兰、长度、材料和表面处理。不在线报价，%quoteTime%内回复报价。"
+      "title": "波导与法兰 3D 在线配置器 | Tecnolambro",
+      "description": "通过 3D 模型配置波导：类型、WR 规格、法兰、长度、材料和表面处理，实时显示模型。不在线标价，%quoteTime%内回复报价。"
     },
     "flanges": {
-      "title": "波导法兰：型号与标准 | Tecnolambro",
-      "description": "各 WR 规格的 IEC、EIA 和 MIL 法兰：型号、标准和类型。在配置器中选择合适的法兰并申请报价。"
+      "title": "波导法兰：型号、标准与类型 | Tecnolambro",
+      "description": "各 WR 规格的 IEC、EIA 和 MIL 法兰：UBR、PBR、UDR、PDR、CBR、CPR 和 UG，含型号、标准和类型。在配置器中选择合适的法兰并申请报价。"
     }
   },
   "nav": {
@@ -304,6 +316,10 @@
           "本体为 Copper Alloy 或铝",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "表面处理：光亮处理（仅 Copper Alloy）、镀银、镀锡、Surtec 650（仅铝）、喷漆（颜色按需定制）"
+        ],
+        "intro": [
+          "扭波导使两个法兰之间的极化面发生旋转：当设备与天线、或两段传输线的波导方向不一致时使用。我们以硬波导制造，各规格均可做 90°，也可做 45° 或您需要的任意角度，右旋或左旋。",
+          "管体材料为 Copper Alloy 或铝，表面处理可选光亮处理、镀银、镀锡、Surtec 650（仅限铝）或喷漆。切割、铣削、车削和连接均在我们自己的车间完成，每件扭波导出厂前均经检测。两侧法兰不同、特殊长度或按图纸定制：%quoteTime%内报价。"
         ]
       },
       "offsets": {
@@ -356,7 +372,11 @@
           "测试台"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "过渡波导连接两个相邻的波导规格，例如 WR-137 与 WR-112、WR-112 与 WR-90：适用于设备、天线或仪器的法兰规格不同的场合。每一侧都可自由选择该规格的法兰（UBR、PBR、UDR、PDR、CPR 或 UG）。",
+          "我们以硬波导制造，材料为 Copper Alloy 或铝，表面处理按需选择，每件出厂前均经检测。目录以外的规格组合可按需或按您的图纸制造，%quoteTime%内报价。"
+        ]
       },
       "terminations": {
         "name": "终端负载",
@@ -367,7 +387,11 @@
           "设备空闲端口"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "终端负载将波导传输线终接于负载上：只有一个法兰，封闭的一端吸收信号而不是将其反射。用于测量和测试台，以及封闭设备上未使用的端口。",
+          "我们以硬波导制造，材料为 Copper Alloy 或铝，法兰可在该规格的 IEC、EIA 和 MIL 法兰中选择。每件终端负载出厂前均经检测。表中没有的规格或法兰可按您的图纸制造：%quoteTime%内报价。"
+        ]
       },
       "pressurizers": {
         "name": "充气段",
@@ -378,7 +402,11 @@
           "卫星地面站"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "充气段是一段带干燥空气入口的硬波导：使传输线保持微正压，可防止潮气和灰尘进入。这是微波中继、室外传输线和卫星地面站的典型方案。",
+          "充气段安装在两个同规格法兰之间；加压传输线通常选用带密封圈槽的法兰。我们以 Copper Alloy 或铝制造，表面处理按需选择，出厂前逐件检测。其他规格或入口位置可按需定制：%quoteTime%内报价。"
+        ]
       },
       "spacers": {
         "name": "垫片",
@@ -389,7 +417,11 @@
           "测试台"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "垫片是一段很短的硬波导，两端为同规格法兰：用于补偿传输线中的小间距，帮助对准设备和天线，而无需重新制造其他部件。也用于测试台。",
+          "我们以 Copper Alloy 或铝制造，法兰按该规格的 IEC、EIA 和 MIL 标准选择，表面处理按需选择。请在询价中注明所需厚度，或直接发送图纸：每件出厂前均经检测，%quoteTime%内报价。"
+        ]
       }
     },
     "page": {
@@ -423,7 +455,8 @@
       "rigidWall": "壁厚",
       "specsTitle": "技术资料",
       "featuresTitle": "特性",
-      "materialsTitle": "材料与表面处理"
+      "materialsTitle": "材料与表面处理",
+      "aboutTitle": "简介"
     }
   },
   "bandFinder": {
@@ -1371,7 +1404,7 @@
   "wrPage": {
     "title": "{wr} 软波导",
     "metaTitle": "{wr} 软波导 {band} GHz | Tecnolambro",
-    "metaDescription": "{wr} 软波导（{iec}，{wg}），适用于 {band} GHz，可扭转型及无缝型：电气数据和法兰。%quoteTime%内报价。",
+    "metaDescription": "{wr} 软波导（{iec}，{wg}），适用于 {band} GHz，可扭转型及无缝型：电气数据、法兰和 3D 配置器。%quoteTime%内报价。",
     "intro": "{wr} 软波导（{iec} · {wg}）覆盖 {band} GHz。我们可按您所需的法兰和长度，制造可扭转型和无缝型。",
     "category": "软波导",
     "configureTwistable": "配置可扭转型",
@@ -1849,7 +1882,21 @@
     "flangesTitle": "法兰",
     "flangesText": "我们波导上安装的法兰：平面、带O形圈槽、扼流和圆形法兰，符合IEC、UG和CPR标准。在配置器中可为每一端选择法兰。",
     "flangeAlt": "{name} Copper Alloy 法兰",
-    "gasket": "O形密封圈"
+    "gasket": "O形密封圈",
+    "allFlanges": "该规格的全部法兰",
+    "configureName": "配置：{name}",
+    "headings": {
+      "straight": "直硬波导",
+      "twistable": "可扭转软波导",
+      "seamless": "无缝软波导",
+      "bend": "E 面与 H 面弯波导",
+      "twist": "硬波导扭波导",
+      "offset": "E 面与 H 面偏移波导",
+      "transition": "WR 规格间过渡波导",
+      "termination": "终端负载",
+      "pressure": "波导充气段",
+      "spacer": "法兰垫片"
+    }
   },
   "cfg": {
     "passiLabel": "配置步骤",
@@ -2039,7 +2086,9 @@
       "sigla": "型号",
       "norma": "标准",
       "stile": "类型"
-    }
+    },
+    "metaTitle": "{sigla} 法兰，适用于 {wr} 波导 | Tecnolambro",
+    "metaDescription": "{sigla} 法兰（{tipo}），适用于 {wr} 波导，标准 {norma}：可安装在我们的软波导和硬波导上。提供 3D 模型，%quoteTime%内报价。"
   },
   "homeV5": {
     "hero": {
@@ -2062,18 +2111,31 @@
     },
     "products": {
       "eyebrow": "产品",
-      "title": "从法兰到软波导的完整产品线。",
+      "title": "软波导、硬波导与法兰：完整产品线。",
       "range": "{families} 个产品系列 · {sizes} 种 WR 规格 · {flanges} 种法兰",
       "text": "标准件或定制件，覆盖全部 WR 规格。将鼠标移到部件上即可查看 3D。",
       "sizes": "{count, plural, other {# 种规格}}",
-      "flangeTitle": "您的设备使用哪种法兰？",
+      "flangeTitle": "UBR、PBR、UDR、PDR、CPR 和 UG 法兰：您的设备使用哪一种？",
       "flangeText": "平面、密封槽和扼流法兰，符合 IEC、EIA 和 MIL 标准。尺寸和公差在报价中注明。",
       "hintMouse": "移到上方查看 3D",
       "hintTouch": "点击查看 3D",
       "open": "打开资料页",
       "openFamily": "查看系列",
       "all": "全部产品",
-      "allFlange": "全部法兰"
+      "allFlange": "全部法兰",
+      "flangeAlt": "{nome}，适用于 {wr} 波导，{tipo}法兰",
+      "alt": {
+        "straight": "直硬波导段，两端各有一个法兰",
+        "twistable": "镀银可扭转软波导，两端带法兰",
+        "seamless": "Copper Alloy 无缝软波导，两端带法兰",
+        "bend": "带两个法兰的 E 面硬波导弯头",
+        "twist": "硬波导扭波导：截面在两个法兰之间旋转",
+        "offset": "硬波导偏移波导：两个平行但错位的法兰",
+        "transition": "WR-112 至 WR-90 过渡波导，每个规格一个法兰",
+        "termination": "单法兰硬波导终端负载",
+        "pressure": "带空气入口的波导充气段",
+        "spacer": "位于两个同规格法兰之间的波导垫片"
+      }
     },
     "config": {
       "eyebrow": "3D 配置器",
@@ -2118,6 +2180,10 @@
           "title": "工业",
           "text": "微波设备与系统，批量生产或按客户图纸制造。"
         }
+      ],
+      "text": [
+        "我们设计并制造 WR-22 至 WR-284 的矩形波导和微波元件：可扭转软波导和无缝软波导、直硬波导、E 面和 H 面弯波导、扭波导、偏移波导、WR 规格间过渡波导、终端负载、充气段和垫片。可配 IEC、EIA 和 MIL 法兰（UBR、PBR、UDR、PDR、CPR 和 UG），两端可自由选择。",
+        "无论是目录产品还是按您的图纸制造的部件，出厂前均经过电气和尺寸检测。您可以在 3D 配置器中配置部件，或直接发送图纸：%quoteTime%内收到报价。"
       ]
     },
     "why": {

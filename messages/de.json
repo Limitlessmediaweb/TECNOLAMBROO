@@ -2,34 +2,46 @@
   "meta": {
     "siteName": "Tecnolambro Microwave Components",
     "home": {
-      "title": "Flexible und starre Hohlleiter, WR-22 bis WR-284 | Tecnolambro",
-      "description": "Flexible verdrehbare und nahtlose Hohlleiter, starre Hohlleiter, Bögen, Twists und Übergänge. Flansche UBR/PBR, UDR/PDR, CPR, UG. Jedes Teil geprüft, seit 1987."
+      "title": "Flexible und starre Hohlleiter WR-22–WR-284 | Tecnolambro",
+      "description": "Flexible verdrehbare und nahtlose Hohlleiter, starre Hohlleiter, E/H-Bögen, Twists und Übergänge. Flansche UBR, PBR, UDR, PDR, CPR, UG. Jedes Teil geprüft."
     },
     "products": {
       "title": "Flexible und starre Hohlleiterkomponenten | Tecnolambro",
-      "description": "Flexible verdrehbare und nahtlose Hohlleiter WR-22 bis WR-284, starre Hohlleiter, Bögen E/H, Twists, Versätze, Übergänge, Abschlüsse. Tabellen und 3D-Konfigurator."
+      "description": "Flexible verdrehbare und nahtlose Hohlleiter WR-22 bis WR-284, starre Hohlleiter, E/H-Bögen, Twists, Versätze, Übergänge, Abschlüsse. Tabellen und 3D."
     },
     "family": {
       "title": "{name} | Tecnolambro",
       "byKey": {
         "twistable": "Flexibler verdrehbarer Hohlleiter (Flex-Twist)",
-        "seamless": "Nahtloser flexibler Hohlleiter",
-        "bends": "Hohlleiterbögen, E- und H-Ebene",
-        "twists": "Twists aus starrem Hohlleiter",
-        "offsets": "Hohlleiter-Versätze (Offsets)",
+        "seamless": "Nahtloser flexibler Hohlleiter WR-22–WR-284",
+        "bends": "Hohlleiterbögen aus starrem Hohlleiter, E/H",
+        "twists": "Twists aus starrem Hohlleiter, 90° und 45°",
+        "offsets": "Hohlleiter-Versätze (Offsets), E- und H-Ebene",
         "straight": "Gerader starrer Hohlleiter mit Flanschen",
         "transitions": "Hohlleiter-Übergänge zwischen WR-Größen",
-        "terminations": "Hohlleiter-Abschlüsse (Lasten)",
-        "pressurizers": "Druckstücke für Hohlleiter",
-        "spacers": "Distanzstücke für Hohlleiterflansche"
+        "terminations": "Hohlleiter-Abschlüsse (angepasste Lasten)",
+        "pressurizers": "Druckstücke für Hohlleiter (Belüftung)",
+        "spacers": "Distanzstücke für Hohlleiterflansche (Shims)"
+      },
+      "descByKey": {
+        "twistable": "Flexibler verdrehbarer Hohlleiter aus versilbertem Copper Alloy: biegbar in E- und H-Ebene und verdrehbar. WR-28 bis WR-187, Angebot in %quoteTimeShort%.",
+        "seamless": "Nahtloser flexibler Hohlleiter ohne Nähte am Körper, WR-22 bis WR-284: VSWR, Dämpfung und Leistung je Größe. Ummantelung auf Anfrage, jedes Teil geprüft.",
+        "bends": "Bögen aus starrem Hohlleiter in E- und H-Ebene, 90° in jeder Größe oder mit Winkel und Radius nach Wunsch. Copper Alloy oder Aluminium, jedes Teil geprüft.",
+        "twists": "Twists aus starrem Hohlleiter zum Drehen der Polarisation: 90° in jeder Größe, 45° oder nach Maß, rechts- oder linksdrehend. Angebot in %quoteTimeShort%.",
+        "offsets": "Versätze aus starrem Hohlleiter für zwei parallele, aber versetzte Flansche, in E- oder H-Ebene. Copper Alloy oder Aluminium, jedes Teil geprüft.",
+        "straight": "Gerade starre Hohlleiterstücke mit Flanschen UBR, PBR, UDR, PDR, CPR oder UG an beiden Enden, in der benötigten Länge. Angebot in %quoteTime%.",
+        "transitions": "Übergänge aus starrem Hohlleiter zwischen zwei benachbarten WR-Größen, etwa WR-137/WR-112 und WR-112/WR-90, mit passendem Flansch auf jeder Seite.",
+        "terminations": "Abschlüsse aus starrem Hohlleiter mit einem Flansch: Sie schließen die Leitung mit einer Last ab, die das Signal absorbiert. Für Messplätze, freie Ports.",
+        "pressurizers": "Druckstücke aus starrem Hohlleiter mit Trockenlufteinlass: Sie halten Feuchtigkeit und Staub aus der Leitung fern. Jedes Teil geprüft, Angebot in %quoteTimeShort%.",
+        "spacers": "Distanzstücke aus starrem Hohlleiter mit zwei Flanschen gleicher Größe, für kleine Abstände in der Leitung. Copper Alloy oder Aluminium, nach Maß."
       }
     },
     "custom": {
-      "title": "Mikrowellenkomponenten nach Zeichnung | Tecnolambro",
-      "description": "Senden Sie Ihre Zeichnung als PDF, DWG, DXF, STEP, IGES oder STL: Wir entwickeln, fertigen und prüfen das Teil. Angebot in %quoteTime%."
+      "title": "Hohlleiter und Mikrowellenteile nach Zeichnung | Tecnolambro",
+      "description": "Senden Sie Ihre Zeichnung als PDF, DWG, DXF, STEP, IGES oder STL: Wir entwickeln, fertigen und prüfen das Hohlleiterteil. Angebot in %quoteTime%."
     },
     "about": {
-      "title": "Seit 1987 in Miradolo Terme | Tecnolambro",
+      "title": "Hohlleiterhersteller seit 1987 in Italien | Tecnolambro",
       "description": "Seit 1987 entwickeln, fertigen und prüfen wir Hohlleiter, in Zusammenarbeit mit den größten Telekommunikationsunternehmen. Miradolo Terme, Italien."
     },
     "quality": {
@@ -37,7 +49,7 @@
       "description": "Endprüfung von 100% der Teile vor dem Versand, Oberflächen von langjährigen, ausgewählten Lieferanten. Zertifizierungen und Qualitätsverfahren."
     },
     "contact": {
-      "title": "Kontakt und Angebote | Tecnolambro",
+      "title": "Kontakt und Angebote für Hohlleiterteile | Tecnolambro",
       "description": "Angebot für Hohlleiter und Mikrowellenteile anfragen: Antwort in %quoteTime%. %phone%, info@tecnolambro.it, Miradolo Terme, Italien."
     },
     "faq": {
@@ -45,16 +57,16 @@
       "description": "Verfügbare Größen, Fertigung nach Zeichnung, Dateiformate, Lieferzeiten, weltweiter Versand, Rechnung mit EU-USt-IdNr., Prüfung."
     },
     "privacy": {
-      "title": "Datenschutzerklärung | Tecnolambro",
+      "title": "Datenschutzerklärung und Datenverarbeitung | Tecnolambro",
       "description": "Wie %legalNameShort% personenbezogene Daten aus der Website und dem Formular für Angebotsanfragen gemäß Verordnung (EU) 2016/679 verarbeitet."
     },
     "terms": {
-      "title": "Nutzungsbedingungen | Tecnolambro",
+      "title": "Nutzungsbedingungen und Zeichnungsupload | Tecnolambro",
       "description": "Nutzungsbedingungen der Website Tecnolambro Microwave Components und Regeln für Zeichnungen, die mit einer Angebotsanfrage hochgeladen werden."
     },
     "cookie": {
-      "title": "Cookie-Richtlinie | Tecnolambro",
-      "description": "Die Website von Tecnolambro nutzt nur technische Speicherung und eine Statistik ohne Cookies. Keine Profiling-Cookies."
+      "title": "Cookie-Richtlinie: Website ohne Cookies | Tecnolambro",
+      "description": "Die Website von Tecnolambro setzt keine Cookies, weder technische noch Profiling- oder Werbe-Cookies. Nur technischer Speicher und Statistik ohne Cookies."
     },
     "notFound": {
       "title": "Signal verloren | Tecnolambro",
@@ -89,12 +101,12 @@
       "itemDescription": "{name} (Artikelnummer {code}): Werkstoff, Größen, Norm und verfügbare Behandlungen. Fragen Sie bei Tecnolambro an."
     },
     "configurator3d": {
-      "title": "3D-Konfigurator für Hohlleiter | Tecnolambro",
-      "description": "Konfigurieren Sie Ihren Hohlleiter mit 3D-Modell: Typ, WR-Größe, Flansche, Länge, Material und Oberfläche. Keine Online-Preise, Angebot innerhalb von %quoteTime%."
+      "title": "3D-Konfigurator für Hohlleiter und Flansche | Tecnolambro",
+      "description": "Konfigurieren Sie Ihren Hohlleiter mit 3D-Modell: Typ, WR-Größe, Flansche, Länge, Material und Oberfläche. Keine Online-Preise, Angebot in %quoteTime%."
     },
     "flanges": {
-      "title": "Hohlleiterflansche: Bezeichnungen und Normen | Tecnolambro",
-      "description": "IEC-, EIA- und MIL-Flansche für jede WR-Größe: Bezeichnung, Norm und Typ. Wählen Sie den passenden im Konfigurator und fordern Sie ein Angebot an."
+      "title": "Hohlleiterflansche: Bezeichnungen, Normen | Tecnolambro",
+      "description": "IEC-, EIA- und MIL-Flansche für jede WR-Größe: UBR, PBR, UDR, PDR, CBR, CPR und UG mit Bezeichnung, Norm und Typ. Im Konfigurator wählen, Angebot anfragen."
     }
   },
   "nav": {
@@ -304,6 +316,10 @@
           "Körper aus Copper Alloy oder Aluminium",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "Oberflächen: Glanzbeize (nur Copper Alloy), Versilberung, Verzinnung, Surtec 650 (nur Aluminium), Lackierung (Farbe auf Anfrage)"
+        ],
+        "intro": [
+          "Ein Hohlleiter-Twist dreht die Polarisationsebene zwischen den beiden Flanschen: Er wird eingesetzt, wenn Funkgerät und Antenne oder zwei Leitungsabschnitte unterschiedlich ausgerichtete Hohlleiter haben. Wir fertigen ihn aus starrem Hohlleiter mit 90° für jede Größe, mit 45° oder mit der benötigten Drehung, rechts- oder linksdrehend.",
+          "Der Körper besteht aus Copper Alloy oder Aluminium, mit Glanzbehandlung, Versilberung, Verzinnung, Surtec 650 (nur Aluminium) oder Lackierung. Schneiden, Fräsen, Drehen und Fügen erfolgen in unserer eigenen Werkstatt, und jeder Twist wird vor dem Versand geprüft. Unterschiedliche Flansche, Sonderlängen oder Teile nach Zeichnung: Angebot in %quoteTime%."
         ]
       },
       "offsets": {
@@ -356,7 +372,11 @@
           "Messplätze"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "Ein Hohlleiterübergang verbindet zwei benachbarte Hohlleitergrößen, zum Beispiel WR-137 mit WR-112 oder WR-112 mit WR-90: Er wird eingesetzt, wenn Geräte, Antennen oder Messgeräte Flansche unterschiedlicher Größe haben. Auf jeder Seite wählen Sie frei einen Flansch der jeweiligen Größe (UBR, PBR, UDR, PDR, CPR oder UG).",
+          "Wir fertigen ihn aus starrem Hohlleiter, aus Copper Alloy oder Aluminium, mit der benötigten Oberfläche, und jedes Teil wird vor dem Versand geprüft. Größenpaare außerhalb des Katalogs fertigen wir auf Anfrage oder nach Ihrer Zeichnung, mit Angebot in %quoteTime%."
+        ]
       },
       "terminations": {
         "name": "Abschlüsse",
@@ -367,7 +387,11 @@
           "Ungenutzte Geräteanschlüsse"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "Ein Hohlleiterabschluss schließt die Leitung mit einer Last ab: Er hat nur einen Flansch, und das geschlossene Ende absorbiert das Signal, statt es zu reflektieren. Er wird an Mess- und Prüfplätzen eingesetzt und um nicht genutzte Ports eines Geräts abzuschließen.",
+          "Wir fertigen ihn aus starrem Hohlleiter, aus Copper Alloy oder Aluminium, mit einem Flansch der jeweiligen Größe nach IEC-, EIA- oder MIL-Norm. Jeder Abschluss wird vor dem Versand geprüft. Für Größen oder Flansche, die nicht in der Tabelle stehen, gehen wir von Ihrer Zeichnung aus: Angebot in %quoteTime%."
+        ]
       },
       "pressurizers": {
         "name": "Druckstücke",
@@ -378,7 +402,11 @@
           "Satelliten-Bodenstationen"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "Ein Druckstück ist ein Abschnitt aus starrem Hohlleiter mit einem Einlass für Trockenluft: Steht die Leitung unter leichtem Überdruck, bleiben Feuchtigkeit und Staub draußen. Das ist die typische Lösung für Richtfunk, Außenleitungen und Satelliten-Bodenstationen.",
+          "Es wird zwischen zwei Flansche gleicher Größe montiert; für Druckleitungen wählt man meist Flansche mit Dichtungsnut. Wir fertigen es aus Copper Alloy oder Aluminium, mit der benötigten Oberfläche, und prüfen jedes Teil vor dem Versand. Andere Größen oder Einlasspositionen auf Anfrage: Angebot in %quoteTime%."
+        ]
       },
       "spacers": {
         "name": "Distanzstücke",
@@ -389,7 +417,11 @@
           "Messplätze"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "Ein Distanzstück (Shim) ist ein sehr kurzer Abschnitt aus starrem Hohlleiter mit zwei Flanschen gleicher Größe: Es gleicht kleine Abstände in der Leitung aus und hilft, Geräte und Antennen auszurichten, ohne die übrigen Teile neu zu fertigen. Es wird auch an Messplätzen eingesetzt.",
+          "Wir fertigen es aus Copper Alloy oder Aluminium, mit Flanschen der jeweiligen Größe nach IEC-, EIA- und MIL-Norm und der benötigten Oberfläche. Geben Sie die benötigte Dicke in Ihrer Anfrage an oder senden Sie eine Zeichnung: Jedes Teil wird vor dem Versand geprüft, das Angebot kommt innerhalb von %quoteTime%."
+        ]
       }
     },
     "page": {
@@ -423,7 +455,8 @@
       "rigidWall": "Wandstärke",
       "specsTitle": "Technisches Datenblatt",
       "featuresTitle": "Eigenschaften",
-      "materialsTitle": "Werkstoffe und Oberflächen"
+      "materialsTitle": "Werkstoffe und Oberflächen",
+      "aboutTitle": "Kurz erklärt"
     }
   },
   "bandFinder": {
@@ -1371,7 +1404,7 @@
   "wrPage": {
     "title": "Flexibler Hohlleiter {wr}",
     "metaTitle": "Flexibler Hohlleiter {wr} {band} GHz | Tecnolambro",
-    "metaDescription": "Flexibler Hohlleiter {wr} ({iec}, {wg}) für {band} GHz, verdrehbar und nahtlos: elektrische Daten und Flansche. Angebot in %quoteTime%.",
+    "metaDescription": "Flexibler Hohlleiter {wr} ({iec}, {wg}) für {band} GHz, verdrehbar und nahtlos: elektrische Daten, Flansche, 3D-Konfigurator. Angebot in %quoteTime%.",
     "intro": "Der flexible Hohlleiter {wr} ({iec} · {wg}) deckt {band} GHz ab. Wir fertigen ihn verdrehbar und nahtlos, mit den Flanschen und der Länge, die Sie benötigen.",
     "category": "Flexibler Hohlleiter",
     "configureTwistable": "Verdrehbar konfigurieren",
@@ -1849,7 +1882,21 @@
     "flangesTitle": "Flansche",
     "flangesText": "Die Flansche an unseren Hohlleitern: plan, mit O-Ring-Nut, Choke und rund, nach IEC-, UG- und CPR-Norm. Im Konfigurator wählen Sie den Flansch für jedes Ende.",
     "flangeAlt": "Flansch {name} aus Copper Alloy",
-    "gasket": "O-Ring-Dichtung"
+    "gasket": "O-Ring-Dichtung",
+    "allFlanges": "Alle Flansche der Größe",
+    "configureName": "Konfigurieren: {name}",
+    "headings": {
+      "straight": "Gerader starrer Hohlleiter",
+      "twistable": "Flexibler verdrehbarer Hohlleiter",
+      "seamless": "Nahtloser flexibler Hohlleiter",
+      "bend": "Bögen in E- und H-Ebene",
+      "twist": "Twists aus starrem Hohlleiter",
+      "offset": "Versätze in E- und H-Ebene",
+      "transition": "Übergänge zwischen WR-Größen",
+      "termination": "Abschlüsse (Lasten)",
+      "pressure": "Druckstücke",
+      "spacer": "Distanzstücke (Shims)"
+    }
   },
   "cfg": {
     "passiLabel": "Schritte des Konfigurators",
@@ -2039,7 +2086,9 @@
       "sigla": "Bezeichnung",
       "norma": "Norm",
       "stile": "Typ"
-    }
+    },
+    "metaTitle": "Flansch {sigla} für Hohlleiter {wr} | Tecnolambro",
+    "metaDescription": "Flansch {sigla} ({tipo}) für Hohlleiter {wr}, Norm {norma}, für unsere flexiblen und starren Hohlleiter. 3D-Modell, Angebot in %quoteTime%."
   },
   "homeV5": {
     "hero": {
@@ -2062,18 +2111,31 @@
     },
     "products": {
       "eyebrow": "Produkte",
-      "title": "Das ganze Programm, vom Flansch bis zum flexiblen Hohlleiter.",
+      "title": "Flexible und starre Hohlleiter und Flansche: das ganze Programm.",
       "range": "{families} Produktfamilien · {sizes} WR-Größen · {flanges} Flansche",
       "text": "Standard oder nach Maß, in allen WR-Größen. Fahren Sie über ein Teil, um es in 3D zu sehen.",
       "sizes": "{count, plural, one {# Größe} other {# Größen}}",
-      "flangeTitle": "Welchen Flansch hat Ihre Anlage?",
+      "flangeTitle": "Flansche UBR, PBR, UDR, PDR, CPR und UG: Welchen hat Ihre Anlage?",
       "flangeText": "Plan-, Nut- und Choke-Flansche nach IEC, EIA und MIL. Maße und Toleranzen werden im Angebot angegeben.",
       "hintMouse": "Für 3D darüberfahren",
       "hintTouch": "Für 3D tippen",
       "open": "Datenblatt öffnen",
       "openFamily": "Familie ansehen",
       "all": "Alle Produkte",
-      "allFlange": "Alle Flansche"
+      "allFlange": "Alle Flansche",
+      "flangeAlt": "{nome} für Hohlleiter {wr}, Flansch {tipo}",
+      "alt": {
+        "straight": "Gerades starres Hohlleiterstück mit je einem Flansch an beiden Enden",
+        "twistable": "Versilberter flexibler verdrehbarer Hohlleiter mit Flanschen an beiden Enden",
+        "seamless": "Nahtloser flexibler Hohlleiter aus Copper Alloy mit Flanschen an beiden Enden",
+        "bend": "E-Ebenen-Bogen aus starrem Hohlleiter mit zwei Flanschen",
+        "twist": "Twist aus starrem Hohlleiter: der Querschnitt dreht sich zwischen den beiden Flanschen",
+        "offset": "Versatz aus starrem Hohlleiter: zwei parallele, aber versetzte Flansche",
+        "transition": "Hohlleiterübergang von WR-112 auf WR-90 mit je einem Flansch pro Größe",
+        "termination": "Abschluss aus starrem Hohlleiter mit nur einem Flansch",
+        "pressure": "Hohlleiter-Druckstück mit Lufteinlass",
+        "spacer": "Hohlleiter-Distanzstück zwischen zwei Flanschen gleicher Größe"
+      }
     },
     "config": {
       "eyebrow": "3D-Konfigurator",
@@ -2118,6 +2180,10 @@
           "title": "Industrie",
           "text": "Mikrowellenanlagen und -geräte, in Serie oder nach Kundenzeichnung."
         }
+      ],
+      "text": [
+        "Wir entwickeln und fertigen Rechteckhohlleiter und Mikrowellenkomponenten von WR-22 bis WR-284: flexible verdrehbare und nahtlose Hohlleiter, gerade starre Hohlleiter, Bögen in E- und H-Ebene, Twists, Versätze, Übergänge zwischen WR-Größen, Abschlüsse, Druckstücke und Distanzstücke. Wir montieren IEC-, EIA- und MIL-Flansche (UBR, PBR, UDR, PDR, CPR und UG), frei wählbar für jedes Ende.",
+        "Jedes Teil, ob aus dem Katalog oder nach Ihrer Zeichnung gefertigt, wird vor dem Versand elektrisch und maßlich geprüft. Konfigurieren Sie das Teil in 3D oder senden Sie uns Ihre Zeichnung: Das Angebot kommt innerhalb von %quoteTime%."
       ]
     },
     "why": {

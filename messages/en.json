@@ -2,59 +2,71 @@
   "meta": {
     "siteName": "Tecnolambro Microwave Components",
     "home": {
-      "title": "Flexible & rigid waveguide, WR-22 to WR-284 | Tecnolambro",
-      "description": "Twistable and seamless flexible waveguide, rigid waveguide, bends, twists and transitions. UBR/PBR, UDR/PDR, CPR and UG flanges. Every part tested, since 1987."
+      "title": "Flexible and rigid waveguide, WR-22 to WR-284 | Tecnolambro",
+      "description": "Twistable and seamless flexible waveguide, rigid waveguide, E/H bends, twists and transitions. UBR, PBR, UDR, PDR, CPR and UG flanges. Every part tested."
     },
     "products": {
-      "title": "Flexible and rigid waveguide components | Tecnolambro",
-      "description": "Twistable and seamless flexible waveguide WR-22 to WR-284, rigid waveguide, E/H bends, twists, offsets, transitions, terminations. Data tables and 3D configurator."
+      "title": "Flexible and rigid waveguide components WR | Tecnolambro",
+      "description": "Twistable and seamless flexible waveguide WR-22 to WR-284, rigid waveguide, E/H bends, twists, offsets, transitions, terminations. Data tables and 3D."
     },
     "family": {
       "title": "{name} | Tecnolambro",
       "byKey": {
         "twistable": "Twistable flexible waveguide (flex-twist)",
-        "seamless": "Seamless flexible waveguide",
-        "bends": "Waveguide bends, E-plane and H-plane",
-        "twists": "Rigid waveguide twists",
-        "offsets": "Waveguide offsets",
-        "straight": "Straight rigid waveguide with flanges",
+        "seamless": "Seamless flexible waveguide, WR-22 to WR-284",
+        "bends": "Rigid waveguide bends, E-plane and H-plane",
+        "twists": "Rigid waveguide twists, 90° and 45° rotation",
+        "offsets": "Rigid waveguide offsets, E-plane and H-plane",
+        "straight": "Straight rigid waveguide sections with flanges",
         "transitions": "Waveguide transitions between WR sizes",
-        "terminations": "Waveguide terminations (loads)",
-        "pressurizers": "Waveguide pressurization sections",
-        "spacers": "Waveguide flange spacers (shims)"
+        "terminations": "Waveguide terminations (matched loads)",
+        "pressurizers": "Waveguide pressurization sections (dry air)",
+        "spacers": "Waveguide flange spacers and shims, WR"
+      },
+      "descByKey": {
+        "twistable": "Twistable flexible waveguide in silver-plated Copper Alloy: it bends in the E and H planes and twists on its own axis. WR-28 to WR-187, quote in %quoteTimeShort%.",
+        "seamless": "Seamless flexible waveguide with no seams along the body, WR-22 to WR-284: VSWR, attenuation and power for every size. Jacket available on request.",
+        "bends": "Rigid waveguide bends in the E-plane and H-plane, 90° in every size or with custom angle and radius. Copper Alloy or aluminium, every part tested.",
+        "twists": "Rigid waveguide twists to rotate the polarization: 90° in every size, 45° or custom, right-hand or left-hand. Every part tested, quote in %quoteTime%.",
+        "offsets": "Rigid waveguide offsets to connect two parallel but misaligned flanges, in the E-plane or H-plane. Copper Alloy or aluminium, every part tested.",
+        "straight": "Straight rigid waveguide sections with UBR, PBR, UDR, PDR, CPR or UG flanges at both ends, in the length you need. Every part tested, quote in %quoteTime%.",
+        "transitions": "Rigid waveguide transitions between two adjacent WR sizes, such as WR-137/WR-112 and WR-112/WR-90, with the right flange on each side. Every part tested.",
+        "terminations": "Rigid waveguide terminations with a single flange: they close the line on a load that absorbs the signal. For test benches and unused equipment ports.",
+        "pressurizers": "Rigid waveguide pressurization sections with a dry-air inlet: they keep moisture and dust out of the line. Every part tested, quote in %quoteTime%.",
+        "spacers": "Rigid waveguide spacers with two flanges of the same size, to make up small gaps in the line. Copper Alloy or aluminium, built to your thickness."
       }
     },
     "custom": {
-      "title": "Custom microwave components | Tecnolambro",
-      "description": "Send your drawing as PDF, DWG, DXF, STEP, IGES or STL: we design, build and test the part. Quote in %quoteTime%."
+      "title": "Custom waveguide and microwave components | Tecnolambro",
+      "description": "Send your drawing as PDF, DWG, DXF, STEP, IGES or STL: we design, build and test the waveguide part to your specification. Quote in %quoteTime%."
     },
     "about": {
-      "title": "Since 1987 in Miradolo Terme | Tecnolambro",
-      "description": "We have designed, built and tested waveguides since 1987, working with the largest telecommunications companies. Miradolo Terme, Italy."
+      "title": "Waveguide manufacturer since 1987, Italy | Tecnolambro",
+      "description": "We have designed, built and tested waveguides since 1987, working with the largest telecommunications companies. Miradolo Terme (PV), Italy."
     },
     "quality": {
       "title": "Quality & certifications | Tecnolambro",
       "description": "Final test on 100% of parts before shipping, finishing by long-standing, selected suppliers. Certifications and quality procedures."
     },
     "contact": {
-      "title": "Contact & quotes | Tecnolambro",
-      "description": "Request a quote for waveguides and microwave components: reply in %quoteTime%. %phone%, info@tecnolambro.it, Miradolo Terme, Italy."
+      "title": "Contact and quotes for waveguide parts | Tecnolambro",
+      "description": "Request a quote for waveguides and microwave components: reply in %quoteTime%. %phone%, info@tecnolambro.it, Miradolo Terme (PV), Italy."
     },
     "faq": {
       "title": "FAQ | Tecnolambro",
       "description": "Available sizes, build-to-print, file formats, lead times, worldwide shipping, invoicing with an EU VAT number, testing."
     },
     "privacy": {
-      "title": "Privacy policy | Tecnolambro",
-      "description": "How %legalNameShort% processes personal data collected by the website and the quote request form, under Regulation (EU) 2016/679."
+      "title": "Privacy policy and personal data processing | Tecnolambro",
+      "description": "How %legalNameShort% processes personal data collected by the website and the quote request form, under Regulation (EU) 2016/679 (GDPR) and your rights."
     },
     "terms": {
-      "title": "Terms of use | Tecnolambro",
-      "description": "Terms of use of the Tecnolambro Microwave Components website and rules for drawings uploaded with a quote request."
+      "title": "Terms of use of the site and uploaded drawings | Tecnolambro",
+      "description": "Terms of use of the Tecnolambro Microwave Components website and rules for drawings uploaded with a quote request: confidentiality and use of files."
     },
     "cookie": {
-      "title": "Cookie policy | Tecnolambro",
-      "description": "The Tecnolambro website uses only technical storage and cookie-free analytics. No profiling cookies."
+      "title": "Cookie policy: this website sets no cookies | Tecnolambro",
+      "description": "The Tecnolambro website sets no cookies: no technical, profiling or advertising cookies. Only technical browser storage and cookie-free analytics."
     },
     "notFound": {
       "title": "Signal lost | Tecnolambro",
@@ -89,12 +101,12 @@
       "itemDescription": "{name} (code {code}): material, sizes, standard and available treatments. Ask Tecnolambro for information."
     },
     "configurator3d": {
-      "title": "3D waveguide configurator | Tecnolambro",
+      "title": "3D waveguide and flange configurator | Tecnolambro",
       "description": "Configure your waveguide with a live 3D model: type, WR size, flanges, length, material and finish. No online prices, quotation in %quoteTime%."
     },
     "flanges": {
-      "title": "Waveguide flanges: designations and standards | Tecnolambro",
-      "description": "IEC, EIA and MIL flanges for every WR size: designation, standard and type. Pick the right one in the configurator and request a quote."
+      "title": "Waveguide flanges: designations, standards | Tecnolambro",
+      "description": "IEC, EIA and MIL flanges for every WR size: UBR, PBR, UDR, PDR, CBR, CPR and UG, with designation, standard and type. Pick one and request a quote."
     }
   },
   "nav": {
@@ -304,6 +316,10 @@
           "Copper Alloy or aluminium body",
           "[DA COMPLETARE – foto/scheda: materiale delle flange]",
           "Finishes: bright dip (Copper Alloy only), silver plating, tin plating, Surtec 650 (aluminium only), painting (colour on request)"
+        ],
+        "intro": [
+          "A waveguide twist rotates the plane of polarization between its two flanges: it is used when the radio and the antenna, or two sections of a line, have the waveguide oriented differently. We build it in rigid waveguide at 90° for every size, at 45° or with the rotation you need, right-hand or left-hand.",
+          "The body is Copper Alloy or aluminium, with bright dip, silver plating, tin plating, Surtec 650 (aluminium only) or paint. Cutting, milling, turning and joining are done in our own workshop, and every twist is tested before shipment. Different flanges on each side, special lengths or parts to your drawing: quotation in %quoteTime%."
         ]
       },
       "offsets": {
@@ -356,7 +372,11 @@
           "Test benches"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "A waveguide transition connects two adjacent waveguide sizes, for example WR-137 to WR-112 or WR-112 to WR-90: it is used when equipment, antennas or instruments have flanges of different sizes. On each side you choose any flange of that size (UBR, PBR, UDR, PDR, CPR or UG).",
+          "We build it in rigid waveguide, in Copper Alloy or aluminium, with the finish you need, and every part is tested before shipment. Size pairs not listed in the catalogue are made on request or to your drawing, with a quotation in %quoteTime%."
+        ]
       },
       "terminations": {
         "name": "Terminations",
@@ -367,7 +387,11 @@
           "Unused equipment ports"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "A waveguide termination closes the line on a load: it has a single flange, and the closed end absorbs the signal instead of reflecting it. It is used on measurement and test benches and to close unused ports of equipment.",
+          "We build it in rigid waveguide, in Copper Alloy or aluminium, with the flange of your choice among the IEC, EIA and MIL flanges of that size. Every termination is tested before shipment. For sizes or flanges not in the table we start from your drawing: quotation in %quoteTime%."
+        ]
       },
       "pressurizers": {
         "name": "Pressurizers",
@@ -378,7 +402,11 @@
           "Satellite ground stations"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "A pressurization section is a length of rigid waveguide with a dry-air inlet: keeping the line under slight pressure keeps moisture and dust out. It is the typical solution for radio links, outdoor lines and satellite earth stations.",
+          "It is fitted between two flanges of the same size; pressurized lines usually use flanges with a gasket groove. We build it in Copper Alloy or aluminium, with the finish you need, and test every part before shipment. Other sizes or inlet positions on request: quotation in %quoteTime%."
+        ]
       },
       "spacers": {
         "name": "Spacers",
@@ -389,7 +417,11 @@
           "Test benches"
         ],
         "specs": [],
-        "materials": []
+        "materials": [],
+        "intro": [
+          "A waveguide spacer (shim) is a very short section of rigid waveguide with two flanges of the same size: it makes up small gaps in the line and helps align equipment and antennas without rebuilding the other parts. It is also used on test benches.",
+          "We build it in Copper Alloy or aluminium, with flanges of that size among the IEC, EIA and MIL standards and the finish you need. State the thickness you need in your request, or send us a drawing: every part is tested before shipment and the quotation arrives within %quoteTime%."
+        ]
       }
     },
     "page": {
@@ -423,7 +455,8 @@
       "rigidWall": "Wall thickness",
       "specsTitle": "Technical sheet",
       "featuresTitle": "Features",
-      "materialsTitle": "Materials and finishes"
+      "materialsTitle": "Materials and finishes",
+      "aboutTitle": "In short"
     }
   },
   "bandFinder": {
@@ -1371,7 +1404,7 @@
   "wrPage": {
     "title": "{wr} flexible waveguide",
     "metaTitle": "{wr} flexible waveguide {band} GHz | Tecnolambro",
-    "metaDescription": "{wr} flexible waveguide ({iec}, {wg}) for {band} GHz, twistable and seamless: electrical data and flanges. Quote in %quoteTime%.",
+    "metaDescription": "{wr} flexible waveguide ({iec}, {wg}) for {band} GHz, twistable and seamless: electrical data, flanges and 3D configurator. Quote in %quoteTime%.",
     "intro": "The {wr} flexible waveguide ({iec} · {wg}) covers {band} GHz. We build it twistable and seamless, with the flanges and length you need.",
     "category": "Flexible waveguide",
     "configureTwistable": "Configure twistable",
@@ -1849,7 +1882,21 @@
     "flangesTitle": "Flanges",
     "flangesText": "The flanges we fit on our waveguides: flat, o-ring groove, choke and round, to IEC, UG and CPR standards. In the configurator you choose the flange for each end.",
     "flangeAlt": "{name} Copper Alloy flange",
-    "gasket": "O-ring gasket"
+    "gasket": "O-ring gasket",
+    "allFlanges": "All flanges of the size",
+    "configureName": "Configure: {name}",
+    "headings": {
+      "straight": "Straight rigid waveguide",
+      "twistable": "Twistable flexible waveguide",
+      "seamless": "Seamless flexible waveguide",
+      "bend": "E-plane and H-plane bends",
+      "twist": "Rigid waveguide twists",
+      "offset": "E-plane and H-plane offsets",
+      "transition": "Transitions between WR sizes",
+      "termination": "Terminations (loads)",
+      "pressure": "Pressurization sections",
+      "spacer": "Flange spacers (shims)"
+    }
   },
   "cfg": {
     "passiLabel": "Configurator steps",
@@ -2039,7 +2086,9 @@
       "sigla": "Designation",
       "norma": "Standard",
       "stile": "Type"
-    }
+    },
+    "metaTitle": "{sigla} flange for {wr} rectangular waveguide | Tecnolambro",
+    "metaDescription": "{sigla} flange ({tipo}) for {wr} waveguide, {norma} standard: we fit it to our flexible and rigid waveguides. 3D model, quotation in %quoteTime%."
   },
   "homeV5": {
     "hero": {
@@ -2062,18 +2111,31 @@
     },
     "products": {
       "eyebrow": "Products",
-      "title": "The whole line, from flange to flexible.",
+      "title": "Flexible and rigid waveguide and flanges: the whole line.",
       "range": "{families} product families · {sizes} WR sizes · {flanges} flanges",
       "text": "Standard or custom, in every WR size. Hover a part to see it in 3D.",
       "sizes": "{count, plural, one {# size} other {# sizes}}",
-      "flangeTitle": "Which flange does your system use?",
+      "flangeTitle": "UBR, PBR, UDR, PDR, CPR and UG flanges: which one does your system use?",
       "flangeText": "Plain, gasket-groove and choke flanges to IEC, EIA and MIL standards. Dimensions and tolerances are stated in the quote.",
       "hintMouse": "Hover for 3D",
       "hintTouch": "Tap for 3D",
       "open": "Open the sheet",
       "openFamily": "See the family",
       "all": "All products",
-      "allFlange": "All flanges"
+      "allFlange": "All flanges",
+      "flangeAlt": "{nome} for {wr} waveguide, {tipo} flange",
+      "alt": {
+        "straight": "Straight rigid waveguide section with a flange at each end",
+        "twistable": "Silver-plated twistable flexible waveguide with flanges at both ends",
+        "seamless": "Copper Alloy seamless flexible waveguide with flanges at both ends",
+        "bend": "Rigid waveguide E-plane bend with two flanges",
+        "twist": "Rigid waveguide twist: the cross-section rotates between the two flanges",
+        "offset": "Rigid waveguide offset: two parallel but misaligned flanges",
+        "transition": "Waveguide transition from WR-112 to WR-90, with one flange per size",
+        "termination": "Rigid waveguide termination with a single flange",
+        "pressure": "Waveguide pressurization section with its air inlet",
+        "spacer": "Waveguide spacer between two flanges of the same size"
+      }
     },
     "config": {
       "eyebrow": "3D configurator",
@@ -2118,6 +2180,10 @@
           "title": "Industry",
           "text": "Microwave systems and equipment, in series or to the customer’s drawing."
         }
+      ],
+      "text": [
+        "We design and build rectangular waveguides and microwave components from WR-22 to WR-284: twistable and seamless flexible waveguide, straight rigid waveguide, E-plane and H-plane bends, twists, offsets, transitions between WR sizes, terminations, pressurization sections and spacers. We fit IEC, EIA and MIL flanges (UBR, PBR, UDR, PDR, CPR and UG), chosen freely for each end.",
+        "Every part, from the catalogue or built to your drawing, passes electrical and dimensional testing before shipment. Configure the part in 3D or send us your drawing: the quotation arrives within %quoteTime%."
       ]
     },
     "why": {
