@@ -91,6 +91,10 @@
   line-height: 1.3;
   pointer-events: none;
 }
+.f3d-hint-mouse::before,
+.f3d-hint-touch::before {
+  content: attr(data-testo);
+}
 .f3d-hint svg {
   width: 0.95rem;
   height: 0.95rem;

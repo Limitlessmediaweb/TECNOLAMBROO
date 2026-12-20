@@ -23,6 +23,12 @@ import { FINITURE_CARD, PEZZO_3D } from "@/3d/pezzo-famiglia";
 import { Foto3D } from "@/3d/Foto3D";
 import { fotoProdotto, inquadraturaFoto } from "@/lib/foto-prodotti";
 
+/** Elenco delle flange di una riga. «*» nel catalogo ufficiale = qualsiasi flangia della misura (regola del titolare, src/data/catalogo.ts). */
+function flangeText(list: string[], all: string): string {
+  if (!list.length) return "—";
+  return list.every((x) => x === "*") ? all : list.filter((x) => x !== "*").join(" · ");
+}
+
 export async function generateMetadata({ params }: PageProps<"/[locale]/prodotti">): Promise<Metadata> {
   const { locale } = await params;
   return pageMetadata(locale, "products", "/prodotti");
@@ -95,7 +101,7 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
                     config={{ ...configurazioneBase(CATALOGO, pezzo), ...FINITURE_CARD[pezzo.id] }}
                     foto={foto}
                     posa={inquadraturaFoto(pezzo.id)}
-                    alt={t("photoAlt", { name })}
+                    alt={home.has(`alt.${f.type}`) ? home(`alt.${f.type}`) : t("photoAlt", { name })}
                     nome={name}
                     hintMouse={home("hintMouse")}
                     hintTouch={home("hintTouch")}
@@ -112,7 +118,7 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
                   </span>
                 )}
                 <h2 id={`${f.anchor}-title`} className="text-display-m font-bold">
-                  {name}
+                  {t.has(`headings.${f.type}`) ? t(`headings.${f.type}`) : name}
                 </h2>
                 <p className="max-w-[44ch] text-muted">{t(`families.${f.type}`)}</p>
                 <p className="annot text-primary-ink">
@@ -121,6 +127,8 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
                 <div className="flex flex-wrap gap-3">
                   <Link href={{ pathname: "/configuratore", query: { tipo: f.anchor } }} className="btn btn-primary" data-track="cta_shop_click" data-source={`products_${f.type}`}>
                     {t("configure")}
+                    {/* «Configura» ripetuto 9 volte: il nome della famiglia per lettori di schermo e motori */}
+                    <span className="sr-only"> {name}</span>
                     <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
                   </Link>
                   <QuoteLink source={`products_${f.type}`} href={{ pathname: "/contatti", query: { famiglia: f.family?.key ?? f.anchor }, hash: "preventivo" }} className="btn btn-ghost">
@@ -159,7 +167,7 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
                             {r.plane ? <span className="annot ml-2 font-normal text-muted">{t("plane", { plane: r.plane })}</span> : null}
                           </th>
                           <td className="tabular whitespace-nowrap">{r.code ?? "—"}</td>
-                          <td className="min-w-[16rem] whitespace-normal text-muted">{[...new Set([...r.flanges, ...(r.flanges2 ?? [])])].join(" · ") || "—"}</td>
+                          <td className="min-w-[16rem] whitespace-normal text-muted">{flangeText([...new Set([...r.flanges, ...(r.flanges2 ?? [])])], t("allFlanges"))}</td>
                         </tr>
                       ))}
                     </tbody>

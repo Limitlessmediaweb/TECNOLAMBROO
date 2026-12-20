@@ -44,7 +44,13 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
   const requestPath = await localizedHref("/shop/richiesta");
   // flange compatibili per gruppo di norma, con le misure in cui ci sono
   const flangeGruppi = new Map<string, Set<string>>();
-  for (const w of misure) for (const f of flangePer(p, w.id)) flangeGruppi.set(f.famigliaNorma, (flangeGruppi.get(f.famigliaNorma) ?? new Set()).add(f.standard));
+  // prima flangia di ogni gruppo (misura più comune del prodotto): link alla sua scheda
+  const primaDelGruppo = new Map<string, { id: string; wr: string }>();
+  for (const w of misure)
+    for (const f of flangePer(p, w.id)) {
+      flangeGruppi.set(f.famigliaNorma, (flangeGruppi.get(f.famigliaNorma) ?? new Set()).add(f.standard));
+      if (!primaDelGruppo.has(f.famigliaNorma)) primaDelGruppo.set(f.famigliaNorma, { id: f.id, wr: w.id });
+    }
   const parametri = Object.entries(p.parametri).filter(([k]) => k !== "bocche");
   const p3d = prodottoDi(CATALOGO, p.id);
   const materiali = materialiPerFamiglia(p.famiglia);
@@ -128,11 +134,26 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
         <section aria-label={t("flange")}>
           <h3 className="annot mb-3 uppercase tracking-[0.14em] text-muted">{t("flange")}</h3>
           <ul className="flex flex-wrap gap-2">
-            {[...flangeGruppi].map(([g, std]) => (
-              <li key={g} className="rounded-full border border-line-strong px-3 py-1 text-sm">
-                <span className="font-mono font-semibold">{g}</span> <span className="text-xs text-muted">{[...std].join(", ")}</span>
-              </li>
-            ))}
+            {[...flangeGruppi].map(([g, std]) => {
+              const prima = primaDelGruppo.get(g);
+              const testo = (
+                <>
+                  <span className="font-mono font-semibold">{g}</span> <span className="text-xs text-muted">{[...std].join(", ")}</span>
+                </>
+              );
+              return (
+                <li key={g} className="rounded-full border border-line-strong text-sm transition-colors hover:border-accent">
+                  {/* link alla scheda della flangia (prima misura del prodotto in cui c'è): collegamento interno scheda → flange */}
+                  {prima ? (
+                    <Link href={{ pathname: "/flange/[id]", params: { id: prima.id } }} className="inline-flex min-h-8 items-center gap-1 px-3 py-1" title={`${prima.id} · ${prima.wr}`}>
+                      {testo}
+                    </Link>
+                  ) : (
+                    <span className="inline-flex px-3 py-1">{testo}</span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
           <Link href="/flange" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline decoration-accent underline-offset-4">
             {t("tutte")}
@@ -170,7 +191,7 @@ export async function SchedaProdotto({ prodotto: p, configurePath, headingLevel 
       </div>
 
       <aside className="grid content-start gap-4 lg:sticky lg:top-24 lg:col-span-5" aria-label={t("anteprima")}>
-        {p3d ? <Viewer3D config={configurazioneBase(CATALOGO, p3d)} /> : null}
+        {p3d ? <Viewer3D config={configurazioneBase(CATALOGO, p3d)} nome={nome} /> : null}
         <p className="text-sm text-muted">
           {t("modelloNota")} {tcom("quoteNota")}
         </p>

@@ -227,8 +227,10 @@ export function Foto3D({
       {!senza3d && fase !== "3d" ? (
         <span className="f3d-hint" data-carico={fase === "carico" ? "1" : undefined} aria-hidden="true">
           <Box strokeWidth={1.75} />
-          <span className="f3d-hint-mouse">{hintMouse}</span>
-          <span className="f3d-hint-touch">{hintTouch}</span>
+          {/* testo dal CSS (content: attr(data-testo)): non finisce nel testo della pagina indicizzato, ripetuto
+              in ogni card. Per tastiera e lettori di schermo l'invito è già nell'aria-label del riquadro. */}
+          <span className="f3d-hint-mouse" data-testo={hintMouse} />
+          <span className="f3d-hint-touch" data-testo={hintTouch} />
         </span>
       ) : null}
     </div>

@@ -30,7 +30,8 @@ const TESTI: Record<string, { iso: string; fronte: string; lato: string; reset: 
 const nessuno = () => () => {};
 const linguaPagina = () => document.documentElement.lang.slice(0, 2).toLowerCase();
 
-export function Viewer3D({ config, vista = "iso" }: { config: Configurazione; vista?: "iso" | "fronte" | "lato" }) {
+/** nome: nome leggibile del pezzo (es. «Transizione WR-112 → WR-90»), per l'immagine di attesa e chi usa un lettore di schermo */
+export function Viewer3D({ config, vista = "iso", nome }: { config: Configurazione; vista?: "iso" | "fronte" | "lato"; nome?: string }) {
   const lingua = useSyncExternalStore(nessuno, linguaPagina, () => "it");
   const t = TESTI[lingua] ?? TESTI.it;
   const scena = useRef<HTMLDivElement>(null);
@@ -112,9 +113,9 @@ export function Viewer3D({ config, vista = "iso" }: { config: Configurazione; vi
     >
       {!pronto && !senzaMiniatura ? (
         // eslint-disable-next-line @next/next/no-img-element -- miniatura statica già ottimizzata (WebP), niente layout shift: il riquadro ha rapporto fisso
-        <img src={urlMiniatura(config.prodottoId)} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-contain p-[8%]" onError={() => setSenzaMiniatura(true)} />
+        <img src={urlMiniatura(config.prodottoId)} alt={nome ? `${nome} · ${config.wr}` : ""} loading="lazy" decoding="async" className="absolute inset-0 size-full object-contain p-[8%]" onError={() => setSenzaMiniatura(true)} />
       ) : null}
-      <div ref={scena} role="img" aria-label={`${t.aria}: ${config.prodottoId} ${config.wr}`} className="absolute inset-0" />
+      <div ref={scena} role="img" aria-label={`${t.aria}: ${nome ?? config.prodottoId} ${config.wr}`} className="absolute inset-0" />
       {ceduto !== false ? (
         <button type="button" className="absolute inset-0 block size-full cursor-pointer" onClick={() => setCeduto(false)} aria-label={t.riattiva} title={t.riattiva}>
           {ceduto ? (
