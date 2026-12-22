@@ -2275,5 +2275,14 @@
         }
       ]
     }
+  },
+  "wow": {
+    "productsBand": {
+      "title": "Componentes rígidos con brida.",
+      "text": "Codos, torsiones, desplazamientos y transiciones: estándar o fabricados según su plano.",
+      "alt": "Componentes rígidos en guía de ondas con brida, sobre una superficie oscura"
+    },
+    "twistableAlt": "Guía de ondas flexible con funda negra y brida, curvada en S sobre una superficie clara",
+    "flangeAlt": "Brida cuadrada de cuatro taladros montada en una guía de ondas flexible con funda negra"
   }
 }

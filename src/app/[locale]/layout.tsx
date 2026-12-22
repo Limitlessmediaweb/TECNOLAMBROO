@@ -25,6 +25,7 @@ import { InlineScript, BOOT_SCRIPT } from "@/components/ui/InlineScript";
 import { ScrollSync } from "@/components/motion/ScrollSync";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { CursorFollower } from "@/components/motion/CursorFollower";
+import { Riflettore } from "@/components/wow/Riflettore";
 import { PageTransition } from "@/components/motion/PageTransition";
 
 export function generateStaticParams() {
@@ -88,6 +89,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <ScrollSync />
           <ScrollProgress />
           <CursorFollower />
+          <Riflettore />
           <Header />
           <PageTransition>
             <main id="main" tabIndex={-1} className="outline-none">

@@ -1,0 +1,559 @@
+/*
+ * Pagine interne «wow» (22/12/2026 sera): la stessa lingua visiva della home su /azienda, /prodotti, pagine
+ * famiglia, /su-misura e /flange. Intestazione con luce rame e foto vera, fascia fotografica, riflesso rame
+ * sulle card, entrate morbide.
+ * Regole (le stesse di home-wow.css):
+ * - Movimento solo in CSS (animation-timeline: scroll()/view()): niente JavaScript, niente librerie, niente WebGL.
+ *   Solo transform, opacity e clip-path.
+ * - Tutto dentro @supports + prefers-reduced-motion: no-preference: dove manca il supporto o con «riduci
+ *   movimento» la pagina è la stessa, ferma e completa.
+ * - Colori dai token del sito (--c-*): funziona in tema scuro e chiaro. Le fasce con la foto dietro al testo
+ *   sono scure in entrambi i temi.
+ */
+
+/* ------------------------------------------------------------ intestazione */
+.ww-testa {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+/* luce rame in alto a destra e azzurra in basso a sinistra, sopra una griglia appena visibile */
+.ww-testa-luce {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(62rem 30rem at 88% -6%, color-mix(in srgb, var(--c-copper) 17%, transparent), transparent 68%),
+    radial-gradient(46rem 26rem at -8% 108%, color-mix(in srgb, var(--c-primary) 9%, transparent), transparent 70%);
+}
+.ww-testa-luce::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--c-grid-major) 1px, transparent 1px) 0 0 / 4rem 4rem,
+    linear-gradient(90deg, var(--c-grid-major) 1px, transparent 1px) 0 0 / 4rem 4rem;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 82%);
+}
+/* titoli: la sillabazione automatica resta solo per le parole molto lunghe (tedesco); senza questo limite Firefox
+   spezza anche «FLES-SIBILE» e «GUI-DE» */
+.ww-testa h1 {
+  hyphenate-limit-chars: 14 5 5;
+}
+.ww-occhiello {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-copper-ink);
+}
+.ww-occhiello::before {
+  content: "";
+  flex: none;
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+}
+/* foto vera a lato dell'introduzione */
+.ww-testa-foto {
+  margin: 0;
+  min-width: 0;
+}
+.ww-testa-quadro {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: 4px;
+  background: var(--c-surface-2);
+}
+.ww-testa-quadro img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ww-testa-foto figcaption,
+.ww-credito {
+  margin-top: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+/* intestazione con la foto dietro (scura in entrambi i temi) */
+.ww-testa--sfondo {
+  display: flex;
+  align-items: flex-end;
+  min-height: min(92svh, 56rem);
+  background: #060b11;
+  color: #eaf0f5;
+  --c-fg: #eaf0f5;
+  --c-muted: #c3cfda;
+  --c-copper-ink: #f0a368;
+  --c-line: rgb(160 190 215 / 0.2);
+}
+.ww-testa--sfondo > .ww-testa-in {
+  width: 100%;
+}
+.ww-testa-sfondo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+.ww-testa-sfondo img {
+  position: absolute;
+  top: -4%;
+  left: 0;
+  width: 100%;
+  height: 108%;
+  object-fit: cover;
+}
+/* velo: scuro in alto (sotto il menu) e in basso (sotto il testo) */
+.ww-testa-sfondo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(6 11 17 / 0.72) 0%, rgb(6 11 17 / 0.18) 30%, rgb(6 11 17 / 0.5) 58%, rgb(6 11 17 / 0.95) 100%),
+    linear-gradient(90deg, rgb(6 11 17 / 0.55) 0%, rgb(6 11 17 / 0) 70%);
+}
+.ww-testa--sfondo .ww-testa-luce {
+  background: radial-gradient(50rem 26rem at 90% 0%, rgb(240 163 104 / 0.2), transparent 68%);
+  mix-blend-mode: screen;
+}
+.ww-testa--sfondo .ww-testa-luce::after {
+  display: none;
+}
+
+/* --------------------------------------------- riga tra le sezioni, con tratto rame */
+.ww-riga {
+  position: relative;
+}
+.ww-riga::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--c-copper-deep) 0, var(--c-copper-deep) clamp(3rem, 8vw, 7rem), var(--c-line) clamp(3rem, 8vw, 7rem));
+}
+
+/* invito finale: luce rame dal basso, come la chiusura della home */
+.ww-finale {
+  isolation: isolate;
+  overflow: clip;
+}
+.ww-finale::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(58rem 24rem at 50% 112%, color-mix(in srgb, var(--c-copper) 20%, transparent), transparent 70%);
+}
+
+/* ------------------------------------------------------- fascia fotografica */
+.ww-fascia {
+  position: relative;
+  background: #060b11;
+}
+.ww-fascia-quadro {
+  position: relative;
+  isolation: isolate;
+  height: min(80svh, 125vw);
+  overflow: hidden;
+}
+@media (min-width: 48rem) {
+  .ww-fascia-quadro {
+    height: min(80svh, 48rem);
+  }
+}
+.ww-fascia-quadro img {
+  position: absolute;
+  top: -7%;
+  left: 0;
+  width: 100%;
+  height: 114%;
+  object-fit: cover;
+}
+.ww-fascia-quadro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(6 11 17 / 0.5) 0%, rgb(6 11 17 / 0) 26%, rgb(6 11 17 / 0.12) 46%, rgb(6 11 17 / 0.92) 100%);
+}
+.ww-fascia-testo {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 clamp(1.75rem, 5vw, 4.5rem);
+}
+.ww-fascia-titolo {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1rem + 4.6vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  font-variation-settings: "wdth" 114;
+  color: #fff;
+  text-wrap: balance;
+}
+.ww-fascia-sotto {
+  margin: 1.1rem 0 0;
+  max-width: 46ch;
+  font-size: clamp(1rem, 0.95rem + 0.35vw, 1.2rem);
+  line-height: 1.5;
+  color: #d3dde6;
+}
+.ww-fascia .ww-credito {
+  margin-top: 1.25rem;
+  color: #a3b3c2;
+}
+
+/* ------------------------------------------------------------------ numeri */
+.ww-numeri {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--c-line);
+}
+.ww-numeri > div {
+  padding: 1.5rem 1rem 1.6rem 0;
+  border-bottom: 1px solid var(--c-line);
+}
+.ww-numeri > div:nth-child(2n) {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--c-line);
+}
+.ww-numeri dt {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variation-settings: "wdth" 112;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-copper-ink);
+}
+.ww-numeri dt small {
+  margin-left: 0.25em;
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--c-fg);
+}
+.ww-numeri dd {
+  margin: 0.7rem 0 0;
+  max-width: 26ch;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--c-muted);
+}
+
+/* ----------------------------------------- mosaico: una foto grande e due impilate */
+.ww-mosaico {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.ww-mosaico > :first-child {
+  grid-column: 1 / -1;
+}
+@media (min-width: 48rem) {
+  .ww-mosaico {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: start;
+  }
+  .ww-mosaico > :first-child {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .ww-mosaico > :first-child .photo-slot-frame {
+    aspect-ratio: 4 / 3.34;
+  }
+}
+.ww-mosaico .photo-slot-frame {
+  border-radius: 4px;
+}
+
+/* --------------------------------------------- indice delle famiglie (/prodotti) */
+.ww-indice {
+  position: sticky;
+  top: 4rem;
+  z-index: 30;
+  border-block: 1px solid var(--c-line);
+  background: color-mix(in srgb, var(--c-bg) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+.ww-indice ul {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding-block: 0.6rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.ww-indice ul::-webkit-scrollbar {
+  display: none;
+}
+.ww-indice li {
+  flex: none;
+}
+.ww-indice a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transition:
+    border-color 0.25s var(--ease-out-quart),
+    color 0.25s var(--ease-out-quart);
+}
+.ww-indice a.ww-indice-2 {
+  border-color: var(--c-line);
+  color: var(--c-muted);
+}
+.ww-indice a:hover {
+  border-color: var(--c-copper);
+  color: var(--c-copper-ink);
+}
+@media (min-width: 64rem) {
+  .ww-indice {
+    top: 4.5rem;
+  }
+}
+/* con l'indice fisso sotto il menu, ancore e fuoco da tastiera si fermano più in basso: niente resta coperto */
+html:has(.ww-indice) {
+  scroll-padding-top: 9.5rem;
+}
+/* solo anteprima: il cartellino «Versione demo» scende in basso, altrimenti copre la prima voce dell'indice */
+html:has(.ww-indice) .demo-badge {
+  top: auto;
+  bottom: 1rem;
+}
+
+/* ------------------------------------------------ settori (gli stessi della home) */
+.ww-settori {
+  display: grid;
+  gap: 1px;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--c-line);
+  background: var(--c-line);
+}
+.ww-settori > li {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.75rem;
+  background: var(--c-bg);
+}
+@media (min-width: 40rem) {
+  .ww-settori {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* -------------------------------------------- formati dei file come etichette */
+.ww-formati {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+.ww-formati span:not(.sr-only) {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+/* ------------------------------------ riflesso rame sulle card (solo mouse vero) */
+.ww-rf {
+  position: relative;
+  transition: border-color 0.3s var(--ease-out-quart);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ww-rf::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(17rem circle at var(--rx, 50%) var(--ry, 50%), color-mix(in srgb, var(--c-copper) 17%, transparent), transparent 68%);
+    transition: opacity 0.4s var(--ease-out-quart);
+  }
+  .ww-rf:hover::before {
+    opacity: 1;
+  }
+  /* il bordo si accende solo sulle card che portano da qualche parte */
+  .ww-rf:has(a):hover {
+    border-color: color-mix(in srgb, var(--c-copper) 55%, var(--c-line));
+  }
+}
+
+/* =============================== movimento legato allo scroll (solo CSS) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* entrata morbida: sale di poco e compare mentre entra nello schermo */
+    .ww-rv {
+      animation: ww-entra linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+    @keyframes ww-entra {
+      from {
+        transform: translate3d(0, 1.75rem, 0);
+        opacity: 0;
+      }
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+    /* la foto della fascia e quella dietro l'intestazione scorrono un po' più lente della pagina */
+    .ww-fascia-quadro img {
+      animation: ww-fascia-scorri linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes ww-fascia-scorri {
+      from {
+        transform: translate3d(0, -5%, 0) scale(1.07);
+      }
+      to {
+        transform: translate3d(0, 5%, 0) scale(1);
+      }
+    }
+    .ww-testa-sfondo img {
+      animation: ww-sfondo-scorri linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+    }
+    @keyframes ww-sfondo-scorri {
+      to {
+        transform: translate3d(0, 3.5%, 0) scale(1.05);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    /* intestazione: scendendo il testo sale e sfuma, la foto a lato resta indietro (profondità, come nell'hero della home) */
+    .ww-testa-testo {
+      animation: ww-testa-testo linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 80vh;
+    }
+    @keyframes ww-testa-testo {
+      to {
+        transform: translate3d(0, -5vh, 0);
+        opacity: 0.2;
+      }
+    }
+    .ww-testa-foto {
+      animation: ww-testa-foto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 80vh;
+    }
+    @keyframes ww-testa-foto {
+      to {
+        transform: translate3d(0, 6vh, 0);
+      }
+    }
+    .ww-testa-quadro img {
+      animation: ww-testa-zoom linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 80vh;
+    }
+    @keyframes ww-testa-zoom {
+      from {
+        transform: scale(1.01);
+      }
+      to {
+        transform: scale(1.09);
+      }
+    }
+    /* foto che si scopre dal basso mentre entra */
+    .ww-scopri {
+      animation: ww-scopri linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes ww-scopri {
+      from {
+        clip-path: inset(14% 0 0 0);
+        transform: translate3d(0, 1.5rem, 0);
+      }
+      to {
+        clip-path: inset(0 0 0 0);
+        transform: none;
+      }
+    }
+    /* la fascia si apre da riquadro a tutta larghezza mentre entra */
+    .ww-fascia-quadro {
+      animation: ww-fascia-apri linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 100%;
+    }
+    @keyframes ww-fascia-apri {
+      from {
+        clip-path: inset(9% 7% 0 7% round 1.25rem 1.25rem 0 0);
+      }
+      to {
+        clip-path: inset(0 0 0 0 round 0);
+      }
+    }
+    .ww-fascia-testo {
+      animation: ww-entra linear both;
+      animation-timeline: view();
+      animation-range: entry 40% entry 100%;
+    }
+    /* mosaico: le foto scorrono a velocità diverse */
+    .ww-mosaico > :first-child {
+      animation: ww-su linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .ww-mosaico > :last-child {
+      animation: ww-giu linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes ww-su {
+      from {
+        transform: translate3d(0, 1.25rem, 0);
+      }
+      to {
+        transform: translate3d(0, -1.25rem, 0);
+      }
+    }
+    @keyframes ww-giu {
+      from {
+        transform: translate3d(0, -0.75rem, 0);
+      }
+      to {
+        transform: translate3d(0, 1.5rem, 0);
+      }
+    }
+  }
+}

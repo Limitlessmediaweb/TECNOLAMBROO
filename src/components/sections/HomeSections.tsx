@@ -211,7 +211,7 @@ export async function FaqPreviewSection() {
 export async function FinalCta({ href }: { href?: Href } = {}) {
   const t = await getTranslations("finalCta");
   return (
-    <section className="section-y border-t border-line" aria-labelledby="final-title">
+    <section className="ww-riga ww-finale section-y" aria-labelledby="final-title">
       <div className="container-site text-center">
         <h2 id="final-title" className="mx-auto max-w-[16ch] text-display-l font-extrabold uppercase wdth-wide [overflow-wrap:break-word] sm:text-display-xl">
           {t("title")}

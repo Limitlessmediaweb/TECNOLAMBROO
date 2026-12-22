@@ -9,6 +9,7 @@ import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { minuscolo } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 import { CERTIFICATIONS } from "@/data/certifications";
+import { PEZZI_COSTRUITI } from "@/data/numeri";
 import { COMPANY, ENV, whatsappHref } from "@/data/site";
 import { FLANGE, flangiaUsabile } from "@/data/flange";
 import { WR } from "@/data/wr";
@@ -26,7 +27,6 @@ import { FONT_HERO_BASE64 } from "@/data/font-hero";
 import { Rivela } from "./Rivela";
 import { Officina } from "./Officina";
 import { Pellicola } from "./Pellicola";
-import { Riflettore } from "./Riflettore";
 import TRACCIA from "./hero-traccia.json";
 import "./home-v5.css";
 import "./home-wow.css";
@@ -36,8 +36,6 @@ const MAX_FAMIGLIE = 6;
 const SALTA: PartType[] = ["spacer"];
 /** Una flangia per tipo: piana, con gola, con choke. */
 const FLANGE_HOME = ["UBR-100", "PBR-100", "CBR-100"];
-/** Pezzi costruiti dal 1987: il titolare conferma «almeno 100.000» (18/12/2026). Non alzarlo senza conferma. */
-const PEZZI_COSTRUITI = 100000;
 /**
  * Configurazioni del configuratore, arrotondate PER DIFETTO (calcolo del 18/12/2026, REPORT-18-12.md).
  * Conteggio più prudente: solo misure confermate del catalogo, flange 1/2 invertite = stesso pezzo,
@@ -307,7 +305,6 @@ export async function HomeV5() {
       <Pellicola />
 
       {/* 3) Prodotti e flange */}
-      <Riflettore />
       <section className="hv-sec hv-light" aria-labelledby="hv-products" id="prodotti-principali">
         <header className="hv-head" data-rv>
           <p className="hv-eyebrow">{t("products.eyebrow")}</p>

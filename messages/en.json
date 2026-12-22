@@ -2275,5 +2275,14 @@
         }
       ]
     }
+  },
+  "wow": {
+    "productsBand": {
+      "title": "Rigid components with flanges.",
+      "text": "Bends, twists, offsets and transitions: standard, or built to your drawing.",
+      "alt": "Rigid waveguide components with flanges on a dark surface"
+    },
+    "twistableAlt": "Flexible waveguide with black jacket and flange, bent into an S shape on a light surface",
+    "flangeAlt": "Square four-hole flange fitted to a flexible waveguide with black jacket"
   }
 }

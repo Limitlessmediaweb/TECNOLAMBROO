@@ -2275,5 +2275,14 @@
         }
       ]
     }
+  },
+  "wow": {
+    "productsBand": {
+      "title": "Componenti rigidi con flangia.",
+      "text": "Curve, twist, disassati e transizioni: standard o costruiti sul vostro disegno.",
+      "alt": "Componenti rigidi in guida d’onda con flangia, su un piano scuro"
+    },
+    "twistableAlt": "Guida d’onda flessibile con guaina nera e flangia, piegata a S su un piano chiaro",
+    "flangeAlt": "Flangia quadrata a quattro fori montata su una guida d’onda flessibile con guaina nera"
   }
 }

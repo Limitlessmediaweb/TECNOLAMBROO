@@ -20,7 +20,7 @@ export async function CertificationCards() {
         const hasPreview = publicExists(cert.preview);
         const expired = isExpired(cert);
         return (
-          <article key={cert.id} className="grid gap-5 border border-line bg-surface p-6 sm:grid-cols-[9rem_minmax(0,1fr)] sm:p-7 md:grid-cols-1 lg:grid-cols-[9rem_minmax(0,1fr)]" data-cert={cert.id}>
+          <article key={cert.id} className="ww-rf grid gap-5 border border-line bg-surface p-6 sm:grid-cols-[9rem_minmax(0,1fr)] sm:p-7 md:grid-cols-1 lg:grid-cols-[9rem_minmax(0,1fr)]" data-cert={cert.id}>
             {/* su telefono la miniatura resta piccola: il certificato intero si apre col PDF */}
             <div className="max-w-[9rem] sm:max-w-none">
               {hasPdf && hasPreview ? (

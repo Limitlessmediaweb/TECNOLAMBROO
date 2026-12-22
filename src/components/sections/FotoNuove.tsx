@@ -28,7 +28,7 @@ export async function FotoNuove() {
     return { src, alt: (PHOTO_ALTS[src] ? pick(PHOTO_ALTS[src], locale) : undefined) ?? t("alt", { what: what.toLowerCase(), n: i + 1 }) };
   });
   return (
-    <section id="officina" className="section-y scroll-mt-20 border-t border-line" aria-labelledby="foto-nuove-title">
+    <section id="officina" className="ww-riga section-y scroll-mt-20" aria-labelledby="foto-nuove-title">
       <div className="container-site">
         <h2 id="foto-nuove-title" className="text-display-l font-bold">
           {t("title")}

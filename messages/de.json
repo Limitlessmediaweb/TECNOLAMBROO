@@ -2275,5 +2275,14 @@
         }
       ]
     }
+  },
+  "wow": {
+    "productsBand": {
+      "title": "Starre Bauteile mit Flansch.",
+      "text": "Bögen, Twists, Versätze und Übergänge: Standard oder nach Ihrer Zeichnung gefertigt.",
+      "alt": "Starre Hohlleiterbauteile mit Flansch auf dunkler Unterlage"
+    },
+    "twistableAlt": "Flexibler Hohlleiter mit schwarzem Mantel und Flansch, S-förmig gebogen auf heller Unterlage",
+    "flangeAlt": "Quadratischer Flansch mit vier Bohrungen an einem flexiblen Hohlleiter mit schwarzem Mantel"
   }
 }

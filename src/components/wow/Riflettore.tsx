@@ -3,9 +3,10 @@
 import { useEffect } from "react";
 
 /**
- * Riflesso che segue il mouse sulle card dei prodotti (solo PC con puntatore vero): scrive la posizione in due
+ * Riflesso rame che segue il mouse sulle card (solo PC con puntatore vero): scrive la posizione in due
  * variabili CSS (--rx, --ry) sulla card sotto il cursore, al massimo una volta per fotogramma. Il disegno è in
- * home-wow.css (.hx-fcard::before). Nessun effetto su telefono, né con «riduci movimento».
+ * CSS: home-wow.css (.hx-fcard::before, card della home) e wow.css (.ww-rf::before, pagine interne).
+ * Montato una volta sola nel layout: vale per tutte le pagine. Nessun effetto su telefono, né con «riduci movimento».
  */
 export function Riflettore() {
   useEffect(() => {
@@ -16,7 +17,7 @@ export function Riflettore() {
     const disegna = () => {
       frame = 0;
       const e = ultimo;
-      const card = (e?.target as Element | null)?.closest?.<HTMLElement>(".hx-fcard");
+      const card = (e?.target as Element | null)?.closest?.<HTMLElement>(".hx-fcard, .ww-rf");
       if (!e || !card) return;
       const r = card.getBoundingClientRect();
       card.style.setProperty("--rx", `${e.clientX - r.left}px`);

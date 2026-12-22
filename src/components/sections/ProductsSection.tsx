@@ -46,7 +46,7 @@ export async function ProductGrid({ exclude, headingLevel = 3, images = true }: 
             <TiltCard className="h-full">
               <article
                 className={cn(
-                  "group relative flex h-full flex-col overflow-hidden border border-line bg-surface p-5 transition-colors duration-300 hover:border-accent sm:p-6",
+                  "ww-rf group relative flex h-full flex-col overflow-hidden border border-line bg-surface p-5 sm:p-6",
                   featured && "bg-[color-mix(in_srgb,var(--c-accent)_8%,var(--c-surface))]",
                 )}
               >
