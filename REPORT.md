@@ -52,6 +52,7 @@ La differenza di 1–2 punti viene dal TBT, che su questo PC oggi oscilla molto 
 - **Nessun video nell'hero**: l'unico video vero adatto (`IMG_8180`, la flessibile che si piega) dura 3 secondi, è mosso e inquadra anche pavimento e scarpe. Non l'ho usato. I video in `video-sito` sono generati e non li ho usati come riprese vere.
 - **Foto «guide flessibili curvate»** in «Perché Tecnolambro»: viene da un telefono del 2022 ed è un po' morbida a schermo grande.
 - `check:links` completo (2.009 pagine) e i test e2e del configuratore non li ho rilanciati: ho aggiunto un solo link interno (`/azienda#officina`, l'ancora esiste) e non ho toccato configuratore né moduli.
+- **Email [REPORT CC] non inviata e bozza non creata**: in questa sessione Gmail non era autorizzato, né per l'invio né per le bozze. Il report è in LIMITLESS OS (pagina Report, risposta 201) e in questo file.
 - L'installazione nel worktree ha richiesto `npm ci`: il collegamento alla cartella `node_modules` del progetto principale faceva fallire la build.
 
 ## 4. Cosa serve da Riccardo
