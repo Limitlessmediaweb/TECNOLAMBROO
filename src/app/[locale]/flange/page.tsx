@@ -24,6 +24,8 @@ export default async function FlangePage({ params }: PageProps<"/[locale]/flange
   setRequestLocale(locale);
   const t = await getTranslations("flangePage");
   const tc = await getTranslations("common");
+  const wow = await getTranslations("wow");
+  const film = await getTranslations("homeV5.film");
   const misure = WR.filter((w) => FLANGE.some((f) => flangiaUsabile(f) && f.perWR.includes(w.id)));
   // esempio: una flangia molto usata, in 3D
   const ubr = FLANGE.find((f) => f.id === "UBR-100");
@@ -36,6 +38,7 @@ export default async function FlangePage({ params }: PageProps<"/[locale]/flange
         crumbs={<Breadcrumbs items={[{ label: t("title") }]} />}
         title={<h1 className="text-display-l font-extrabold uppercase wdth-wide">{t("title")}</h1>}
         intro={<p>{t("intro")}</p>}
+        foto={{ src: "/foto/wow/flange-ottone.webp", width: 1600, height: 1200, alt: wow("flangeAlt"), didascalia: film("credit") }}
       />
 
       <section className="container-site grid gap-10 pb-12 lg:grid-cols-12 lg:gap-8">
@@ -59,14 +62,14 @@ export default async function FlangePage({ params }: PageProps<"/[locale]/flange
         </aside>
       </section>
 
-      <section className="container-site grid gap-3 pb-20" aria-labelledby="flange-misure">
+      <section className="container-site grid grid-cols-[minmax(0,1fr)] gap-3 pb-20" aria-labelledby="flange-misure">
         <h2 id="flange-misure" className="mb-3 text-display-m font-bold">
           {t("perMisura")}
         </h2>
         {misure.map((w) => {
           const list = FLANGE.filter((f) => flangiaUsabile(f) && f.perWR.includes(w.id));
           return (
-            <details key={w.id} className="group border border-line bg-surface" open={w.id === "WR-90"} data-flange-wr={w.id}>
+            <details key={w.id} className="ww-rf group border border-line bg-surface" open={w.id === "WR-90"} data-flange-wr={w.id}>
               <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-4 py-3">
                 <span className="font-semibold">
                   {w.id} <span className="text-sm font-normal text-muted">· {w.iec} · {w.wg}</span>

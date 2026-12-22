@@ -15,7 +15,11 @@ import { LocalLink as Link } from "@/components/ui/LocalLink";
 import { QuoteLink, localizedHref } from "@/components/ui/TrackedLink";
 import { SpecTables } from "@/components/tables/SpecTables";
 import { PartGlyph } from "@/components/home/PartGlyph";
-import { Reveal } from "@/components/motion/Reveal";
+import { Fascia } from "@/components/wow/Fascia";
+import { Settori } from "@/components/wow/Settori";
+import { Fragment } from "react";
+import { WR } from "@/data/wr";
+import { FLANGE, flangiaUsabile } from "@/data/flange";
 import Image from "next/image";
 import { STUDIO_FLANGES, STUDIO_PART } from "@/data/studio-photos";
 import { CATALOGO, configurazioneBase, prodottoDi } from "@/3d/dati";
@@ -52,9 +56,15 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
   const tables = await getTranslations("tables");
   const common = await getTranslations("common");
   const home = await getTranslations("homeV5.products");
+  const wow = await getTranslations("wow");
+  const film = await getTranslations("homeV5.film");
   const families = productFamilies(locale as Locale);
   const configurePath = await localizedHref("/configuratore");
   const { names } = await familyTexts();
+  // conteggi della riga sopra il titolo: gli stessi della home (stesso calcolo, stessi testi)
+  const nFlange = FLANGE.filter(flangiaUsabile).length;
+  // la fascia fotografica sta dopo l'ultima famiglia flessibile, prima di curve, twist e degli altri pezzi rigidi
+  const primaRigida = families.findLastIndex((f) => f.type === "twistable" || f.type === "seamless") + 1;
 
   // dati strutturati: le famiglie elencate nella pagina (schema.org ItemList di Product, senza prezzi)
   const elencoFamiglie = {
@@ -88,33 +98,32 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
       <PageHeader
         crumbs={<Breadcrumbs items={[{ label: page("title") }]} />}
         title={<h1 className="text-display-l font-extrabold uppercase wdth-wide [overflow-wrap:break-word] [hyphens:auto] md:[overflow-wrap:normal] lg:text-[clamp(3rem,5.4vw,5.5rem)]">{page("title")}</h1>}
+        occhiello={home("range", { families: families.length, sizes: WR.length, flanges: nFlange })}
         intro={<p>{t("intro")}</p>}
       />
 
-      {/* indice delle famiglie */}
-      <nav className="container-site pb-10" aria-label={t("indexLabel")}>
-        <ul className="flex flex-wrap gap-2">
+      {/* indice delle famiglie: resta in alto mentre si scorre (solo CSS, position: sticky) */}
+      <nav className="ww-indice" aria-label={t("indexLabel")}>
+        <ul className="container-site">
           {families.map((f) => (
             <li key={f.type}>
-              <a href={`#${f.anchor}`} className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-sm transition-colors hover:border-accent hover:text-accent">
-                {types(`${f.type}.name`)}
-              </a>
+              <a href={`#${f.anchor}`}>{types(`${f.type}.name`)}</a>
             </li>
           ))}
           <li>
-            <a href="#flange" className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm text-muted transition-colors hover:border-accent hover:text-accent">
+            <a href="#flange" className="ww-indice-2">
               {t("flangesTitle")}
             </a>
           </li>
           <li>
-            <a href="#tabelle" className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm text-muted transition-colors hover:border-accent hover:text-accent">
+            <a href="#tabelle" className="ww-indice-2">
               {t("wrTitle")}
             </a>
           </li>
         </ul>
       </nav>
 
-      {families.map((f) => {
+      {families.map((f, i) => {
         const name = types(`${f.type}.name`);
         const pair = f.type === "transition";
         // fotografia della famiglia: foto vera se c'è (public/foto-prodotti/<famiglia>/), altrimenti il render
@@ -122,9 +131,14 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
         const pezzo = prodottoDi(CATALOGO, PEZZO_3D[f.type] ?? "");
         const foto = pezzo ? fotoProdotto(pezzo.id, pezzo.famiglia) : null;
         return (
-          <section key={f.type} id={f.anchor} className="scroll-mt-24 border-t border-line py-14 lg:py-20" aria-labelledby={`${f.anchor}-title`} data-family-block={f.type}>
+          <Fragment key={f.type}>
+          {/* tra le flessibili e i pezzi rigidi: fascia con una foto vera d'archivio */}
+          {i === primaRigida && i > 0 ? (
+            <Fascia id="ww-rigidi" src="/foto/wow/prodotti-rigidi.webp" srcMobile="/foto/wow/prodotti-rigidi-m.webp" alt={wow("productsBand.alt")} titolo={wow("productsBand.title")} testo={wow("productsBand.text")} credito={film("credit")} posizione="50% 40%" />
+          ) : null}
+          <section id={f.anchor} className={i === 0 || (i === primaRigida && i > 0) ? "scroll-mt-4 py-14 lg:py-20" : "ww-riga scroll-mt-4 py-14 lg:py-20"} aria-labelledby={`${f.anchor}-title`} data-family-block={f.type}>
             <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-8">
-              <Reveal className="grid content-start gap-5 lg:col-span-4">
+              <div className="ww-rv grid content-start gap-5 lg:col-span-4">
                 {pezzo && foto ? (
                   <Foto3D
                     config={{ ...configurazioneBase(CATALOGO, pezzo), ...FINITURE_CARD[pezzo.id] }}
@@ -135,7 +149,7 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
                     hintMouse={home("hintMouse")}
                     hintTouch={home("hintTouch")}
                     sizes="(min-width: 64rem) 24rem, (min-width: 26rem) 24rem, 92vw"
-                    className="max-w-[24rem] border border-line"
+                    className="ww-rf max-w-[24rem] border border-line"
                   />
                 ) : STUDIO_PART[f.type] ? (
                   <span className="relative block aspect-[4/3] max-w-[18rem] overflow-hidden border border-line bg-[#e9eaec]">
@@ -173,7 +187,7 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
                     <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
                   </Link>
                 ) : null}
-              </Reveal>
+              </div>
 
               <div className="grid min-w-0 content-start gap-10 lg:col-span-8">
                 <div className="data-table-wrap" role="region" aria-label={t("tableLabel", { name })} tabIndex={0}>
@@ -208,10 +222,11 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
               </div>
             </div>
           </section>
+          </Fragment>
         );
       })}
 
-      <section id="flange" className="scroll-mt-24 border-t border-line py-14 lg:py-20" aria-labelledby="flanges-title">
+      <section id="flange" className="ww-riga scroll-mt-4 py-14 lg:py-20" aria-labelledby="flanges-title">
         <div className="container-site grid gap-8">
           <div className="grid gap-3">
             <h2 id="flanges-title" className="text-display-m font-bold">
@@ -224,7 +239,7 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
               const label = fl.gasket ? t("gasket") : fl.label;
               return (
                 <li key={fl.id} className="grid gap-2">
-                  <span className="relative block aspect-[4/3] overflow-hidden border border-line bg-[#e9eaec]">
+                  <span className="ww-rf relative block aspect-[4/3] overflow-hidden border border-line bg-[#e9eaec]">
                     <Image src={fl.src} alt={t("flangeAlt", { name: label })} fill sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 30vw, 46vw" className="object-cover" />
                   </span>
                   <span className="annot font-medium">{label}</span>
@@ -236,7 +251,7 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
       </section>
 
       {/* misure WR: sigle e banda, con il link alla pagina della misura. Niente quote in mm. */}
-      <section id="tabelle" className="scroll-mt-24 border-t border-line py-14 lg:py-20" aria-labelledby="wr-title">
+      <section id="tabelle" className="ww-riga scroll-mt-4 py-14 lg:py-20" aria-labelledby="wr-title">
         <div className="container-site grid gap-6">
           <h2 id="wr-title" className="text-display-m font-bold">
             {t("wrTitle")}
@@ -277,7 +292,9 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
         </div>
       </section>
 
-      <section className="border-t border-line" aria-labelledby="custom-cta">
+      <Settori />
+
+      <section className="ww-riga ww-finale" aria-labelledby="custom-cta">
         <div className="container-site flex flex-col gap-5 py-16 md:flex-row md:items-center md:justify-between">
           <div className="grid gap-2">
             <h2 id="custom-cta" className="text-display-s font-bold">

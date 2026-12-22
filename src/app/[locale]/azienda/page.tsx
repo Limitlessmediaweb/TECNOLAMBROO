@@ -4,19 +4,15 @@ import { Factory, Landmark, PencilRuler, MapPin, Warehouse } from "lucide-react"
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata, breadcrumbsFor } from "@/lib/page";
 import { Breadcrumbs, PageHeader } from "@/components/ui/Bits";
-import { PhotoSlot, realPhoto } from "@/components/ui/PhotoSlot";
+import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Stagger } from "@/components/motion/Stagger";
-import { Reveal } from "@/components/motion/Reveal";
 import { CertificationCards } from "@/components/sections/Certifications";
 import { FinalCta } from "@/components/sections/HomeSections";
 import { FotoNuove } from "@/components/sections/FotoNuove";
 import { COMPANY } from "@/data/site";
-import { publicExists } from "@/lib/public-files";
-import { MOSTRA_SEDE_PROVVISORIA } from "@/data/photos";
-
-/** Foto vera dell'esterno della sede (verticale), in public/foto/officina-nuove/. */
-const SEDE_VERA = "/foto/officina-nuove/chisiamo-esterno.webp";
+import { CERTIFICATIONS } from "@/data/certifications";
+import { PEZZI_COSTRUITI } from "@/data/numeri";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/azienda">): Promise<Metadata> {
   const { locale } = await params;
@@ -29,7 +25,9 @@ function mapsUrl(a: { street: string; postalCode: string; city: string; province
 
 /**
  * Azienda: storia di famiglia, officina e lavorazioni, #qualita (ISO 9001 e 14001, collaudo al 100%),
- * #finiture (una riga per lavorazione) e sedi. Gli spazi foto aspettano gli scatti di FOTO-DA-FARE.md.
+ * #finiture (una riga per lavorazione) e sedi.
+ * Dal 22/12/2026 (sera) parla la lingua della home: apertura con la foto vera della sede a tutto schermo,
+ * i numeri della home accanto alla storia, mosaico delle lavorazioni, riflesso rame sulle card (wow.css).
  */
 export default async function AboutPage({ params }: PageProps<"/[locale]/azienda">) {
   const { locale } = await params;
@@ -43,11 +41,16 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
     { icon: Warehouse, title: t("stockTitle"), body: t("stockBody") },
   ];
   const finishes = t.raw("finishes") as { name: string; text: string }[];
-  // la foto vera dell'esterno è verticale: finché si usa lei la colonna della foto è più stretta
-  const sedeVera = realPhoto("sede") !== null;
-  const sedeVerticale = !sedeVera && publicExists(SEDE_VERA);
-  // interruttore in src/data/photos.ts: senza la foto vera della sede il riquadro resta nascosto
-  const mostraSede = sedeVera || (MOSTRA_SEDE_PROVVISORIA && sedeVerticale);
+  const stats = await getTranslations("homeV5.stats");
+  // gli stessi numeri della home (stessi dati e stessi testi: nessuna cifra nuova)
+  const cifre = new Intl.NumberFormat(locale, { useGrouping: true });
+  const numeri = [
+    { v: String(COMPANY.founded), k: stats("since") },
+    { v: "24/48", u: "h", k: stats("quote") },
+    { v: String(CERTIFICATIONS.length), u: "ISO", k: stats("iso", { list: CERTIFICATIONS.map((c) => c.standard).join(" · ") }) },
+    { v: `${cifre.format(PEZZI_COSTRUITI)}+`, k: stats("pieces", { year: COMPANY.founded }) },
+  ];
+  const sede = COMPANY.operationalAddress;
   // sede operativa (visite, mappa) e sede legale, distinte: dati di src/data/site.ts
   const sites = [
     { label: t("operational"), address: COMPANY.operationalAddress, main: true },
@@ -59,31 +62,38 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
       <JsonLd data={await breadcrumbsFor(locale as Locale, [{ name: nav("about"), href: "/azienda" }])} />
       <PageHeader
         crumbs={<Breadcrumbs items={[{ label: nav("about") }]} />}
-        title={<h1 className="max-w-[16ch] text-display-l font-extrabold uppercase wdth-wide [overflow-wrap:break-word] [hyphens:auto] md:[overflow-wrap:normal] lg:text-[clamp(3rem,5.4vw,5.5rem)]">{t("title")}</h1>}
+        occhiello={`${sede.city} (${sede.province})`}
+        title={<h1 className="max-w-[16ch] text-display-l font-extrabold uppercase wdth-wide [overflow-wrap:break-word] [hyphens:auto] md:max-w-[20ch] md:[overflow-wrap:normal] md:[hyphens:manual] lg:text-[clamp(3rem,5.4vw,5.5rem)]">{t("title")}</h1>}
         intro={<p>{t("intro")}</p>}
+        foto={{ posto: "sfondo", src: "/foto/wow/azienda-sede.webp", srcMobile: "/foto/wow/azienda-sede-m.webp", width: 2400, height: 1350, alt: t("photos.siteAlt"), didascalia: t("photos.site") }}
       />
 
-      {/* Storia di famiglia */}
-      <section className="section-y border-t border-line" aria-labelledby="family-title">
-        <div className="container-site grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <Reveal className={!mostraSede ? "grid max-w-4xl gap-5 lg:col-span-12" : sedeVerticale ? "grid gap-5 lg:col-span-7" : "grid gap-5 lg:col-span-5"}>
+      {/* Storia di famiglia, con i numeri della home */}
+      <section className="section-y" aria-labelledby="family-title">
+        <div className="container-site grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="ww-rv grid gap-5 lg:col-span-5">
             <h2 id="family-title" className="text-display-l font-bold">
               {t("familyTitle")}
             </h2>
             <p className="text-lead text-muted">{t("familyBody")}</p>
             <p className="text-muted">{t("familyBody2")}</p>
-          </Reveal>
-          {/* foto vera dell'esterno (verticale) finché non c'è public/foto/officina/sede.webp (orizzontale) */}
-          {mostraSede ? (
-            <div className={sedeVerticale ? "mx-auto w-full max-w-[26rem] lg:col-span-5" : "lg:col-span-7"}>
-              <PhotoSlot id="sede" orientation="wide" vera={{ src: SEDE_VERA, orientation: "portrait" }} alt={t("photos.siteAlt")} caption={t("photos.site")} sizes={sedeVerticale ? "(min-width: 64rem) 26rem, 92vw" : "(min-width: 64rem) 55vw, 92vw"} />
-            </div>
-          ) : null}
+          </div>
+          <dl className="ww-numeri ww-rv lg:col-span-6 lg:col-start-7" aria-label={stats("aria")}>
+            {numeri.map((n) => (
+              <div key={n.k}>
+                <dt>
+                  {n.v}
+                  {n.u ? <small>{n.u}</small> : null}
+                </dt>
+                <dd>{n.k}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
       {/* Officina e lavorazioni */}
-      <section className="section-y border-t border-line" aria-labelledby="workshop-title">
+      <section className="ww-riga section-y" aria-labelledby="workshop-title">
         <div className="container-site">
           <h2 id="workshop-title" className="text-display-l font-bold">
             {t("workshopTitle")}
@@ -91,17 +101,18 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
           <p className="mt-4 max-w-[60ch] text-lead text-muted">{t("workshopBody")}</p>
           <Stagger className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
             {work.map(({ icon: Icon, title, body }) => (
-              <div key={title} className="flex flex-col gap-4 bg-bg p-7">
+              <div key={title} className="ww-rf flex flex-col gap-4 bg-bg p-7">
                 <Icon aria-hidden="true" className="size-7 text-accent" strokeWidth={1.5} />
                 <h3 className="text-display-s font-bold">{title}</h3>
                 <p className="text-muted">{body}</p>
               </div>
             ))}
           </Stagger>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            <PhotoSlot id="cnc" alt={t("photos.cncAlt")} caption={t("photos.cnc")} />
-            <PhotoSlot id="montaggio-flange" alt={t("photos.flangesAlt")} caption={t("photos.flanges")} provisionalCaption={t("photos.flangesProvisional")} />
-            <PhotoSlot id="magazzino" alt={t("photos.stockAlt")} caption={t("photos.stock")} />
+          {/* mosaico: la fresatura grande, flange e pezzi imballati a lato (su PC scorrono a velocità diverse) */}
+          <div className="ww-mosaico mt-10">
+            <PhotoSlot id="cnc" alt={t("photos.cncAlt")} caption={t("photos.cnc")} sizes="(min-width: 48rem) 62vw, 92vw" />
+            <PhotoSlot id="montaggio-flange" alt={t("photos.flangesAlt")} caption={t("photos.flanges")} provisionalCaption={t("photos.flangesProvisional")} sizes="(min-width: 48rem) 32vw, 46vw" />
+            <PhotoSlot id="magazzino" alt={t("photos.stockAlt")} caption={t("photos.stock")} sizes="(min-width: 48rem) 32vw, 46vw" />
           </div>
         </div>
       </section>
@@ -110,10 +121,10 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
       <FotoNuove />
 
       {/* Qualità */}
-      <section id="qualita" className="section-y scroll-mt-20 border-t border-line" aria-labelledby="quality-title">
+      <section id="qualita" className="ww-riga section-y scroll-mt-20" aria-labelledby="quality-title">
         <div className="container-site grid gap-10">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <div className="grid content-start gap-5 lg:col-span-6">
+            <div className="ww-rv grid content-start gap-5 lg:col-span-6">
               <h2 id="quality-title" className="text-display-l font-bold">
                 {t("qualityTitle")}
               </h2>
@@ -123,7 +134,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
                 <p className="mt-2 text-muted">{t("testBody")}</p>
               </div>
             </div>
-            <div className="lg:col-span-6">
+            <div className="ww-scopri lg:col-span-6">
               <PhotoSlot id="collaudo" alt={t("photos.testAlt")} caption={t("photos.test")} sizes="(min-width: 64rem) 45vw, 92vw" />
             </div>
           </div>
@@ -132,9 +143,9 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
       </section>
 
       {/* Finiture e trattamenti */}
-      <section id="finiture" className="section-y scroll-mt-20 border-t border-line" aria-labelledby="finish-title">
+      <section id="finiture" className="ww-riga section-y scroll-mt-20" aria-labelledby="finish-title">
         <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="grid content-start gap-4 lg:col-span-5">
+          <div className="ww-rv grid content-start gap-4 lg:col-span-5">
             <h2 id="finish-title" className="text-display-l font-bold">
               {t("finishTitle")}
             </h2>
@@ -152,14 +163,14 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
       </section>
 
       {/* Sedi */}
-      <section id="sedi" className="section-y scroll-mt-20 border-t border-line" aria-labelledby="sites-title">
+      <section id="sedi" className="ww-riga section-y scroll-mt-20" aria-labelledby="sites-title">
         <div className="container-site">
           <h2 id="sites-title" className="text-display-l font-bold">
             {t("sitesTitle")}
           </h2>
           <ul className="mt-10 grid gap-4 md:grid-cols-2">
             {sites.map(({ label, address, main }) => (
-              <li key={label} className={main ? "flex flex-col gap-3 border border-accent/50 bg-surface p-7" : "flex flex-col gap-3 border border-line p-7"}>
+              <li key={label} className={main ? "ww-rf flex flex-col gap-3 border border-accent/50 bg-surface p-7" : "ww-rf flex flex-col gap-3 border border-line p-7"}>
                 {main ? <MapPin aria-hidden="true" className="size-6 text-accent" strokeWidth={1.5} /> : <Landmark aria-hidden="true" className="size-6 text-muted" strokeWidth={1.5} />}
                 <h3 className="text-display-s font-bold">{label}</h3>
                 <address className="not-italic text-muted">

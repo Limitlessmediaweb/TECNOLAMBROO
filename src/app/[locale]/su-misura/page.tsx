@@ -18,6 +18,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/su-misur
 }
 
 const SEND_ICONS = [FileText, Gauge, Plug, Boxes];
+/** Formati accettati dal modulo di richiesta (gli stessi elencati nel testo e in home). */
+const FORMATI = ["PDF", "DWG", "DXF", "STEP", "IGES", "STL"];
 
 export default async function CustomPage({ params }: PageProps<"/[locale]/su-misura">) {
   const { locale } = await params;
@@ -26,6 +28,8 @@ export default async function CustomPage({ params }: PageProps<"/[locale]/su-mis
   const nav = await getTranslations("nav");
   const page = await getTranslations("products.page");
   const send = t.raw("send") as { title: string; body: string }[];
+  // foto vera della fresatura (la stessa di «Dentro l'officina» in home), con il suo testo alternativo
+  const passi = (await getTranslations("homeV5.workshop")).raw("steps") as { k: string; alt: string }[];
 
   return (
     <>
@@ -38,22 +42,23 @@ export default async function CustomPage({ params }: PageProps<"/[locale]/su-mis
           </SplitReveal>
         }
         intro={<p>{t("intro")}</p>}
+        foto={{ src: "/foto/wow/officina-2-fresatura.webp", width: 1200, height: 900, alt: passi[1].alt, didascalia: passi[1].k }}
       >
         <QuoteLink source="custom_header" className="btn btn-primary">
           {nav("quote")}
         </QuoteLink>
       </PageHeader>
 
-      <section className="section-y border-t border-line" aria-labelledby="send-title">
+      <section className="ww-riga section-y" aria-labelledby="send-title">
         <div className="container-site">
-          <h2 id="send-title" className="text-display-l font-bold">
+          <h2 id="send-title" className="ww-rv text-display-l font-bold">
             {t("sendTitle")}
           </h2>
           <Stagger as="ol" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {send.map((item, i) => {
               const Icon = SEND_ICONS[i];
               return (
-                <li key={item.title} className="flex flex-col gap-4 border border-line bg-surface p-6">
+                <li key={item.title} className="ww-rf flex flex-col gap-4 border border-line bg-surface p-6">
                   <Icon aria-hidden="true" className="size-6 text-accent" strokeWidth={1.5} />
                   <h3 className="text-display-s font-bold">{item.title}</h3>
                   <p className="text-muted">{item.body}</p>
@@ -72,19 +77,28 @@ export default async function CustomPage({ params }: PageProps<"/[locale]/su-mis
         labels={{ flange: page("partFlange"), body: page("partBody"), gasket: page("partGasket") }}
       />
 
-      <section className="border-t border-line" aria-label={t("formatsTitle")}>
-        <div className="container-site grid gap-px bg-line py-px md:grid-cols-3">
+      <section className="ww-riga section-y" aria-label={t("formatsTitle")}>
+        <div className="container-site">
+        <div className="grid gap-px border border-line bg-line md:grid-cols-3">
           {[
             { icon: FileCode2, title: t("formatsTitle"), body: t("formatsBody") },
             { icon: Clock, title: t("timeTitle"), body: t("timeBody") },
             { icon: FlaskConical, title: t("testTitle"), body: t("testBody") },
           ].map(({ icon: Icon, title, body }) => (
-            <div key={title} className="flex flex-col gap-4 bg-bg p-7 lg:p-10">
+            <div key={title} className="ww-rf flex flex-col gap-4 bg-bg p-7 lg:p-10">
               <Icon aria-hidden="true" className="size-6 text-primary-ink" strokeWidth={1.5} />
               <h2 className="text-display-s font-bold">{title}</h2>
               <p className="text-muted">{body}</p>
+              {Icon === FileCode2 ? (
+                <p className="ww-formati" aria-hidden="true">
+                  {FORMATI.map((f) => (
+                    <span key={f}>{f}</span>
+                  ))}
+                </p>
+              ) : null}
             </div>
           ))}
+        </div>
         </div>
       </section>
 

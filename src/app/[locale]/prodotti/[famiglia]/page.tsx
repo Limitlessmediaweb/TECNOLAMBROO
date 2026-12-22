@@ -8,7 +8,7 @@ import { absoluteUrl, buildMetadata } from "@/lib/seo";
 import { COMPANY, ENV } from "@/data/site";
 import { breadcrumbsFor } from "@/lib/page";
 import { familyTexts } from "@/lib/families-text";
-import { Breadcrumbs, PageHeader, WithTodo, visibleTexts } from "@/components/ui/Bits";
+import { Breadcrumbs, PageHeader, WithTodo, visibleTexts, type FotoTesta } from "@/components/ui/Bits";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageMessages } from "@/components/ui/PageMessages";
 import { QuoteLink, ShopLink, localizedHref } from "@/components/ui/TrackedLink";
@@ -79,6 +79,13 @@ export default async function FamilyPage({ params }: Props) {
   const immagine = familyRender(family);
   const COMPOSE: Record<string, string> = { bends: "composeBends", twists: "composeTwists", offsets: "composeOffsets" };
   const composeLabel = COMPOSE[family.key] ? page(COMPOSE[family.key]) : nav("shop");
+  // foto VERA d'archivio nell'intestazione, solo per le famiglie che ne hanno una (public/foto/wow, scripts/foto-wow-22-12.py)
+  const wow = await getTranslations("wow");
+  const film = await getTranslations("homeV5.film");
+  const FOTO_TESTA: Record<string, FotoTesta> = {
+    twistable: { src: "/foto/wow/famiglia-twistabile.webp", width: 1600, height: 1200, alt: wow("twistableAlt"), didascalia: film("credit") },
+    seamless: { src: "/foto/wow/famiglia-seamless.webp", width: 1600, height: 1200, alt: film("alt"), didascalia: film("credit") },
+  };
 
   return (
     <PageMessages namespaces={["tables", "configurator"]}>
@@ -111,6 +118,7 @@ export default async function FamilyPage({ params }: Props) {
           </SplitReveal>
         }
         intro={<p>{t(`items.${family.key}.description`)}</p>}
+        foto={FOTO_TESTA[family.key]}
       >
         <div className="flex flex-wrap gap-3">
           {prodotti.length ? (
@@ -129,7 +137,7 @@ export default async function FamilyPage({ params }: Props) {
 
       {intro.length ? (
         <section className="container-site pb-12" aria-labelledby="about-title" data-family-intro>
-          <div className="grid gap-4 border-t border-line pt-8 lg:grid-cols-12 lg:gap-8">
+          <div className="ww-riga ww-rv grid gap-4 pt-8 lg:grid-cols-12 lg:gap-8">
             <h2 id="about-title" className="text-display-s font-bold lg:col-span-4">
               {page("aboutTitle")}
             </h2>
@@ -150,9 +158,9 @@ export default async function FamilyPage({ params }: Props) {
       </div>
 
       {specs.length ? (
-        <section className="section-y border-t border-line" aria-labelledby="specs-title" data-family-specs>
+        <section className="ww-riga section-y" aria-labelledby="specs-title" data-family-specs>
           <div className="container-site grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
-            <h2 id="specs-title" className="text-display-m font-bold lg:col-span-4">
+            <h2 id="specs-title" className="ww-rv text-display-m font-bold lg:col-span-4">
               {page("specsTitle")}
             </h2>
             <div className="grid gap-10 sm:grid-cols-2 lg:col-span-8">
@@ -179,7 +187,7 @@ export default async function FamilyPage({ params }: Props) {
       ) : null}
 
       {/* tabelle elettriche (twistabile e seamless): solo banda e dati elettrici, nessuna quota in mm */}
-      <section id="tabelle" className="section-y scroll-mt-24 border-t border-line" aria-labelledby="sizes-title">
+      <section id="tabelle" className="ww-riga section-y scroll-mt-24" aria-labelledby="sizes-title">
         <div className="container-site">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <h2 id="sizes-title" className="text-display-m font-bold">
@@ -203,14 +211,14 @@ export default async function FamilyPage({ params }: Props) {
       </section>
 
       {applications.length ? (
-        <section className="section-y border-t border-line" aria-labelledby="apps-title">
+        <section className="ww-riga section-y" aria-labelledby="apps-title">
           <div className="container-site grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
-            <h2 id="apps-title" className="text-display-m font-bold lg:col-span-4">
+            <h2 id="apps-title" className="ww-rv text-display-m font-bold lg:col-span-4">
               {page("applicationsTitle")}
             </h2>
-            <Stagger as="ul" className="grid gap-px border border-line bg-line sm:grid-cols-3 lg:col-span-8">
+            <Stagger as="ul" className={`grid gap-px border border-line bg-line lg:col-span-8 ${applications.length % 3 === 0 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
               {applications.map((a) => (
-                <li key={a} className="flex flex-col gap-4 bg-bg p-6">
+                <li key={a} className="ww-rf flex flex-col gap-4 bg-bg p-6">
                   <Check aria-hidden="true" className="size-5 text-accent" strokeWidth={2} />
                   <span className="font-medium">
                     <WithTodo text={a} />
@@ -222,9 +230,9 @@ export default async function FamilyPage({ params }: Props) {
         </section>
       ) : null}
 
-      <section className="border-t border-line" aria-label={page("quoteTitle")}>
+      <section className="ww-riga ww-finale" aria-label={page("quoteTitle")}>
         <div className="container-site grid gap-4 py-16 md:grid-cols-2">
-          <div className="flex flex-col gap-4 border border-accent/50 bg-[color-mix(in_srgb,var(--c-accent)_9%,var(--c-bg))] p-7">
+          <div className="ww-rf flex flex-col gap-4 border border-accent/50 bg-[color-mix(in_srgb,var(--c-accent)_9%,var(--c-bg))] p-7">
             <h2 className="text-display-s font-bold">{page("quoteTitle")}</h2>
             <p className="text-muted">{page("quoteBody")}</p>
             <QuoteLink
@@ -236,7 +244,7 @@ export default async function FamilyPage({ params }: Props) {
               <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
             </QuoteLink>
           </div>
-          <div className="flex flex-col gap-4 border border-line bg-surface p-7">
+          <div className="ww-rf flex flex-col gap-4 border border-line bg-surface p-7">
             <h2 className="text-display-s font-bold">{page("shopTitle")}</h2>
             <p className="text-muted">{page("shopBody")}</p>
             <ShopLink source={`family_bottom_${family.key}`} query={shopQuery} hash="configura" className="btn btn-ghost mt-auto self-start">
@@ -246,9 +254,9 @@ export default async function FamilyPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section-y border-t border-line" aria-labelledby="others-title">
+      <section className="ww-riga section-y" aria-labelledby="others-title">
         <div className="container-site">
-          <h2 id="others-title" className="mb-10 text-display-m font-bold">
+          <h2 id="others-title" className="ww-rv mb-10 text-display-m font-bold">
             {page("others")}
           </h2>
           <ProductGrid exclude={family.key} images={false} />
