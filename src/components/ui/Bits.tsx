@@ -189,9 +189,10 @@ export function PageHeader({ crumbs, title, intro, children, occhiello, foto }: 
             {sfondo && foto.didascalia ? <p className="ww-credito !mt-0">{foto.didascalia}</p> : null}
           </div>
           {lato ? (
+            {/* caricamento differito: su telefono la foto sta sotto il testo e non deve rallentare la prima schermata */}
             <figure className="ww-testa-foto lg:col-span-6">
               <div className="ww-testa-quadro" style={{ aspectRatio: `${foto.width} / ${foto.height}` }}>
-                <Image src={foto.src} alt={foto.alt} width={foto.width} height={foto.height} sizes="(min-width: 64rem) 42rem, 92vw" loading="eager" fetchPriority="high" />
+                <Image src={foto.src} alt={foto.alt} width={foto.width} height={foto.height} sizes="(min-width: 64rem) 42rem, 92vw" loading="lazy" />
               </div>
               {foto.didascalia ? <figcaption>{foto.didascalia}</figcaption> : null}
             </figure>
