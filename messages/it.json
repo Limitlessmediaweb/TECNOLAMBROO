@@ -2217,7 +2217,9 @@
         "flanges": "Montaggio delle flange",
         "flangesAlt": "Flangia montata all’estremità di una guida d’onda, vista frontale",
         "test": "Collaudo",
-        "testAlt": "Analizzatore di rete al banco di collaudo"
+        "testAlt": "Analizzatore di rete al banco di collaudo",
+        "flex": "Guide flessibili curvate, con flangia",
+        "flexAlt": "Guide d’onda flessibili curvate e saldate alla flangia, su un banco dell’officina"
       }
     },
     "cta": {
@@ -2227,6 +2229,51 @@
       "config": "Configura il tuo pezzo",
       "phone": "Telefono",
       "email": "Email"
+    },
+    "film": {
+      "title": "Guide flessibili da WR-22 a WR-284.",
+      "text": "Twistabili e seamless, formate, saldate e collaudate nella nostra officina di Miradolo Terme.",
+      "alt": "Guide d’onda flessibili di misure diverse, allineate dalla più grande alla più piccola",
+      "credit": "Foto d’archivio Tecnolambro"
+    },
+    "workshop": {
+      "eyebrow": "Dentro l’officina",
+      "title": "Dal tubo di ottone al pezzo collaudato.",
+      "text": "Sei passaggi, tutti sotto lo stesso tetto. Le fotografie sono della nostra officina.",
+      "hint": "Scorrete per seguire il pezzo",
+      "cta": "L’azienda e l’officina",
+      "steps": [
+        {
+          "k": "Materiale",
+          "t": "Tubi di ottone a sezione rettangolare, pronti per il taglio a misura.",
+          "alt": "Tubi di ottone a sezione rettangolare sugli scaffali dell’officina"
+        },
+        {
+          "k": "Fresatura",
+          "t": "Le parti rigide si ricavano dal pieno: qui i canali di una curva, fresati in un blocco di alluminio.",
+          "alt": "Fresa CNC al lavoro su un blocco di alluminio con canali curvi"
+        },
+        {
+          "k": "Formatura",
+          "t": "Le macchine che formano le guide flessibili seamless, senza saldature lungo il tratto.",
+          "alt": "Macchine per la produzione delle guide d’onda flessibili seamless"
+        },
+        {
+          "k": "Saldatura",
+          "t": "Ai banchi di saldatura le flange vengono unite alla guida.",
+          "alt": "Banchi di saldatura con bracci di aspirazione dei fumi"
+        },
+        {
+          "k": "Collaudo",
+          "t": "Ogni pezzo passa dal banco di collaudo, con l’analizzatore di rete, prima di partire.",
+          "alt": "Banco di collaudo con analizzatore di rete"
+        },
+        {
+          "k": "Imballo",
+          "t": "I pezzi finiti vengono protetti uno per uno e preparati per la spedizione.",
+          "alt": "Guide d’onda con flange, avvolte nel film protettivo, su un carrello dell’officina"
+        }
+      ]
     }
   }
 }

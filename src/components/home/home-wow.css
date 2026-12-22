@@ -1,0 +1,420 @@
+/*
+ * Home «wow» (22/12/2026): fascia fotografica, «Dentro l'officina», profondità dell'hero, riflesso sulle card.
+ * Regole:
+ * - Tutto il movimento legato allo scroll è in CSS (animation-timeline: scroll()/view()): lo calcola il
+ *   browser fuori dal thread principale, senza JavaScript e senza librerie. Solo transform, opacity e
+ *   (su PC) clip-path.
+ * - Sta tutto dentro @supports + prefers-reduced-motion: no-preference. Dove manca il supporto (per esempio
+ *   Firefox) o con «riduci movimento» la pagina è la stessa, ferma: foto intere, fila da scorrere a mano.
+ * - Su telefono niente sezioni bloccate né ritagli animati: solo la foto che scorre un po' più lenta.
+ */
+
+/* ------------------------------------------------------- fascia fotografica */
+.hw-film {
+  position: relative;
+  background: var(--hv-notte);
+}
+.hw-film-quadro {
+  position: relative;
+  isolation: isolate;
+  height: min(88svh, 125vw);
+  overflow: hidden;
+}
+.hw-film-img {
+  position: absolute;
+  top: -7%;
+  left: 0;
+  width: 100%;
+  height: 114%;
+  object-fit: cover;
+  object-position: 30% 50%;
+}
+.hw-film-img--largo {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .hw-film-quadro {
+    height: min(88svh, 54rem);
+  }
+  .hw-film-img--largo {
+    display: block;
+    object-position: 50% 28%;
+  }
+  .hw-film-img--alto {
+    display: none;
+  }
+}
+/* velo: scuro in alto (stacco dalla sezione prima) e in basso (sotto il testo) */
+.hw-film-quadro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(6 11 17 / 0.5) 0%, rgb(6 11 17 / 0) 26%, rgb(6 11 17 / 0.1) 46%, rgb(6 11 17 / 0.92) 100%);
+}
+.hw-film-testo {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 clamp(1.75rem, 5vw, 4.5rem);
+  width: 100%;
+  max-width: calc(var(--hv-max) + 2 * var(--hv-pad));
+  margin-inline: auto;
+  padding-inline: var(--hv-pad);
+}
+.hw-film-titolo {
+  margin: 0;
+  max-width: 13ch;
+  font-size: clamp(2.2rem, 1rem + 5.4vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  font-variation-settings: "wdth" 114;
+  color: #fff;
+  text-wrap: balance;
+}
+.hw-film-sotto {
+  margin: 1.1rem 0 0;
+  max-width: 44ch;
+  font-size: clamp(1rem, 0.95rem + 0.35vw, 1.2rem);
+  line-height: 1.5;
+  color: #d3dde6;
+}
+.hw-film-credito {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a3b3c2;
+}
+
+/* ------------------------------------------------------ dentro l'officina */
+.hw-off {
+  position: relative;
+  padding: clamp(4rem, 9vw, 8rem) 0;
+  border-top: 1px solid var(--hv-linea);
+}
+.hw-off-testa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 46rem;
+  padding-inline: var(--hv-pad);
+}
+.hw-off-testa .hv-lead {
+  margin: 1.25rem 0 1.5rem;
+}
+.hw-off-invito,
+.hw-off-avanza {
+  display: none;
+}
+.hw-off-fila {
+  display: flex;
+  gap: clamp(0.9rem, 2vw, 1.75rem);
+  margin: clamp(2rem, 5vw, 3rem) 0 0;
+  padding: 0 var(--hv-pad) 1rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--hv-pad);
+  scrollbar-width: thin;
+  scrollbar-color: var(--hv-linea-forte) transparent;
+  overscroll-behavior-x: contain;
+}
+.hw-off-fila:focus-visible {
+  outline: 2px solid var(--hv-azzurro);
+  outline-offset: 4px;
+}
+.hw-off-passo {
+  flex: 0 0 min(78vw, 22rem);
+  scroll-snap-align: start;
+}
+.hw-off-passo figure {
+  margin: 0;
+}
+.hw-off-foto {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--hv-linea);
+  border-radius: 4px;
+  background: var(--hv-notte-2);
+}
+.hw-off-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hw-off-passo figcaption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 0.8rem;
+  margin-top: 1rem;
+}
+.hw-off-n {
+  grid-row: 1 / span 2;
+  padding-top: 0.28rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--hv-rame);
+}
+.hw-off-passo strong {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #fff;
+}
+.hw-off-passo figcaption > span:last-child {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--hv-testo);
+}
+
+/* ------------------------------------------------- foto in «Perché Tecnolambro» */
+.hv-foto.hw-foto2 > :first-child {
+  grid-column: auto;
+}
+.hv-foto.hw-foto2 .photo-slot-frame,
+.hv-foto.hw-foto2 > :first-child .photo-slot-frame {
+  aspect-ratio: 4 / 5;
+}
+@media (min-width: 64rem) {
+  .hv-foto.hw-foto2 > :last-child {
+    margin-top: 3.5rem;
+  }
+}
+
+/* -------------------------------------------- riflesso sulle card (solo mouse) */
+@media (hover: hover) and (pointer: fine) {
+  .hv .hx-fcard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(17rem circle at var(--rx, 50%) var(--ry, 50%), rgb(240 163 104 / 0.16), transparent 68%);
+    transition: opacity 0.4s var(--ease-out-quart);
+  }
+  .hv .hx-fcard:hover::before {
+    opacity: 1;
+  }
+}
+
+/* =============================== movimento legato allo scroll (solo CSS) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* la foto scorre un po' più lenta della pagina e si assesta */
+    .hw-film-img {
+      animation: hw-film-scorri linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes hw-film-scorri {
+      from {
+        transform: translate3d(0, -5%, 0) scale(1.07);
+      }
+      to {
+        transform: translate3d(0, 5%, 0) scale(1);
+      }
+    }
+    /* le due foto di «Perché Tecnolambro» scorrono a velocità diverse */
+    .hv-foto.hw-foto2 > * {
+      animation: hw-foto-su linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .hv-foto.hw-foto2 > :last-child {
+      animation-name: hw-foto-giu;
+    }
+    @keyframes hw-foto-su {
+      from {
+        transform: translate3d(0, 1.5rem, 0);
+      }
+      to {
+        transform: translate3d(0, -1.5rem, 0);
+      }
+    }
+    @keyframes hw-foto-giu {
+      from {
+        transform: translate3d(0, -1rem, 0);
+      }
+      to {
+        transform: translate3d(0, 1.75rem, 0);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    /* hero: scendendo il testo sale e sfuma, il pezzo resta indietro e si avvicina (profondità) */
+    .hv-hero-copy {
+      animation: hw-hero-testo linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 90vh;
+    }
+    .hv-hero-stage {
+      animation: hw-hero-pezzo linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 90vh;
+    }
+    @keyframes hw-hero-testo {
+      to {
+        transform: translate3d(0, -7vh, 0);
+        opacity: 0.15;
+      }
+    }
+    @keyframes hw-hero-pezzo {
+      to {
+        transform: translate3d(0, 9vh, 0) scale(1.08);
+        opacity: 0.55;
+      }
+    }
+
+    /* la fascia fotografica si apre da riquadro a tutta larghezza mentre entra */
+    .hw-film-quadro {
+      animation: hw-film-apri linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 100%;
+    }
+    @keyframes hw-film-apri {
+      from {
+        clip-path: inset(9% 7% 0 7% round 1.25rem 1.25rem 0 0);
+      }
+      to {
+        clip-path: inset(0 0 0 0 round 0);
+      }
+    }
+    .hw-film-testo {
+      animation: hw-film-testo linear both;
+      animation-timeline: view();
+      animation-range: entry 40% entry 100%;
+    }
+    @keyframes hw-film-testo {
+      from {
+        transform: translate3d(0, 2.5rem, 0);
+        opacity: 0;
+      }
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+  }
+
+  /* «Dentro l'officina» bloccata: la pagina scende, la fila scorre di lato. Solo PC con mouse e schermo abbastanza alto. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-height: 40rem) and (hover: hover) and (pointer: fine) {
+    .hw-off {
+      --foto-h: min(52svh, 34rem);
+      --card: calc(var(--foto-h) * 0.8);
+      --gap: clamp(1.25rem, 2.2vw, 2.25rem);
+      --testa: min(36rem, 40vw);
+      --largo: calc(var(--testa) + var(--n) * (var(--card) + var(--gap)) + 2 * var(--hv-pad));
+      --corsa: max(0px, calc(var(--largo) - 100vw));
+      height: calc(100svh + var(--corsa));
+      padding: 0;
+      view-timeline-name: --hw-off;
+      view-timeline-axis: block;
+      view-timeline-inset: 0px; /* senza, conta lo scroll-padding della pagina (header) e la fila parte in anticipo */
+    }
+    .hw-off-fermo {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      height: 100svh;
+      padding-top: 4.5rem; /* header */
+      overflow: hidden;
+    }
+    .hw-off-riga {
+      display: flex;
+      align-items: center;
+      gap: var(--gap);
+      width: max-content;
+      padding-inline: var(--hv-pad);
+      animation: hw-off-corsa linear both;
+      animation-timeline: --hw-off;
+      animation-range: contain 0% contain 100%;
+      will-change: transform;
+    }
+    @keyframes hw-off-corsa {
+      to {
+        transform: translate3d(calc(-1 * var(--corsa)), 0, 0);
+      }
+    }
+    .hw-off-testa {
+      flex: 0 0 var(--testa);
+      max-width: none;
+      padding: 0;
+    }
+    .hw-off-fila {
+      gap: var(--gap);
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+    .hw-off-passo {
+      flex: 0 0 var(--card);
+    }
+    /* la foto è un po' più larga del riquadro e scorre al contrario: profondità */
+    .hw-off-foto img {
+      width: 116%;
+      max-width: none;
+      margin-left: -8%;
+      animation: hw-off-dentro linear both;
+      animation-timeline: --hw-off;
+      animation-range: contain 0% contain 100%;
+    }
+    @keyframes hw-off-dentro {
+      from {
+        transform: translate3d(6%, 0, 0);
+      }
+      to {
+        transform: translate3d(-6%, 0, 0);
+      }
+    }
+    .hw-off-invito {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 2.25rem 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--hv-testo);
+    }
+    .hw-off-invito::after {
+      content: "";
+      width: 3rem;
+      height: 1px;
+      background: var(--hv-rame);
+    }
+    /* avanzamento: riga rame che si allunga con la fila */
+    .hw-off-avanza {
+      display: block;
+      position: absolute;
+      inset: auto var(--hv-pad) 2rem;
+      height: 2px;
+      background: var(--hv-linea);
+    }
+    .hw-off-avanza::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--hv-rame-2), var(--hv-rame));
+      transform-origin: left;
+      animation: hw-off-avanza linear both;
+      animation-timeline: --hw-off;
+      animation-range: contain 0% contain 100%;
+    }
+    @keyframes hw-off-avanza {
+      from {
+        transform: scaleX(0.04);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+}

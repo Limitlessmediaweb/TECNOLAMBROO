@@ -24,8 +24,12 @@ import { HeroPezzo } from "./HeroPezzo";
 import { POSTER_HERO_AVIF_640 } from "@/data/poster-hero";
 import { FONT_HERO_BASE64 } from "@/data/font-hero";
 import { Rivela } from "./Rivela";
+import { Officina } from "./Officina";
+import { Pellicola } from "./Pellicola";
+import { Riflettore } from "./Riflettore";
 import TRACCIA from "./hero-traccia.json";
 import "./home-v5.css";
+import "./home-wow.css";
 
 /** Famiglie in home (le altre in /prodotti). */
 const MAX_FAMIGLIE = 6;
@@ -299,7 +303,11 @@ export async function HomeV5() {
         </dl>
       </section>
 
+      {/* 2b) Fascia fotografica: foto vera d'archivio delle guide flessibili */}
+      <Pellicola />
+
       {/* 3) Prodotti e flange */}
+      <Riflettore />
       <section className="hv-sec hv-light" aria-labelledby="hv-products" id="prodotti-principali">
         <header className="hv-head" data-rv>
           <p className="hv-eyebrow">{t("products.eyebrow")}</p>
@@ -437,6 +445,9 @@ export async function HomeV5() {
         </p>
       </section>
 
+      {/* 6b) Dentro l'officina: sei foto vere nell'ordine del lavoro */}
+      <Officina />
+
       {/* 7) Perché Tecnolambro */}
       <section className="hv-sec hv-dark hv-perche" data-tone="dark" aria-labelledby="hv-why">
         <div className="hv-perche-copy" data-rv>
@@ -472,11 +483,15 @@ export async function HomeV5() {
             </Link>
           </div>
         </div>
-        {/* foto vere dell'officina (public/foto/officina) */}
-        <div className="hv-foto" data-rv style={{ "--i": 1 } as React.CSSProperties}>
-          <PhotoSlot id="cnc" alt={t("why.photos.cncAlt")} caption={t("why.photos.cnc")} sizes="(min-width: 64rem) 44vw, 92vw" />
-          <PhotoSlot id="montaggio-flange" alt={t("why.photos.flangesAlt")} caption={t("why.photos.flanges")} sizes="(min-width: 64rem) 22vw, 46vw" />
-          <PhotoSlot id="collaudo" alt={t("why.photos.testAlt")} caption={t("why.photos.test")} sizes="(min-width: 64rem) 22vw, 46vw" />
+        {/* foto vere: guide flessibili finite (public/foto/wow) e una flangia montata. Fresatura e collaudo sono in «Dentro l'officina» */}
+        <div className="hv-foto hw-foto2" data-rv style={{ "--i": 1 } as React.CSSProperties}>
+          <figure className="photo-slot">
+            <div className="photo-slot-frame">
+              <Image src="/foto/wow/dettaglio-flessibili.webp" alt={t("why.photos.flexAlt")} fill sizes="(min-width: 64rem) 22vw, 46vw" className="object-cover" />
+            </div>
+            <figcaption>{t("why.photos.flex")}</figcaption>
+          </figure>
+          <PhotoSlot id="montaggio-flange" alt={t("why.photos.flangesAlt")} caption={t("why.photos.flanges")} orientation="portrait" sizes="(min-width: 64rem) 22vw, 46vw" />
         </div>
       </section>
 

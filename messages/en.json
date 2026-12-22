@@ -2217,7 +2217,9 @@
         "flanges": "Flange assembly",
         "flangesAlt": "Flange fitted on the end of a waveguide, front view",
         "test": "Testing",
-        "testAlt": "Network analyser on the test bench"
+        "testAlt": "Network analyser on the test bench",
+        "flex": "Bent flexible waveguides with flange",
+        "flexAlt": "Bent flexible waveguides soldered to the flange, on a workshop bench"
       }
     },
     "cta": {
@@ -2227,6 +2229,51 @@
       "config": "Configure your part",
       "phone": "Phone",
       "email": "Email"
+    },
+    "film": {
+      "title": "Flexible waveguides from WR-22 to WR-284.",
+      "text": "Twistable and seamless, formed, soldered and tested in our workshop in Miradolo Terme, Italy.",
+      "alt": "Flexible waveguides of different sizes lined up from the largest to the smallest",
+      "credit": "Tecnolambro archive photo"
+    },
+    "workshop": {
+      "eyebrow": "Inside the workshop",
+      "title": "From brass tube to tested part.",
+      "text": "Six steps, all under one roof. The photographs were taken in our workshop.",
+      "hint": "Scroll to follow the part",
+      "cta": "The company and the workshop",
+      "steps": [
+        {
+          "k": "Material",
+          "t": "Rectangular brass tubes, ready to be cut to length.",
+          "alt": "Rectangular brass tubes on the workshop shelves"
+        },
+        {
+          "k": "Milling",
+          "t": "Rigid parts are machined from solid: here, the channels of a bend milled in an aluminium block.",
+          "alt": "CNC mill working on an aluminium block with curved channels"
+        },
+        {
+          "k": "Forming",
+          "t": "The machines that form seamless flexible waveguides, with no joints along the section.",
+          "alt": "Machines for producing seamless flexible waveguides"
+        },
+        {
+          "k": "Soldering",
+          "t": "At the soldering benches the flanges are joined to the waveguide.",
+          "alt": "Soldering benches with fume extraction arms"
+        },
+        {
+          "k": "Testing",
+          "t": "Every part goes through the test bench, with a network analyser, before it leaves.",
+          "alt": "Test bench with network analyser"
+        },
+        {
+          "k": "Packing",
+          "t": "Finished parts are protected one by one and prepared for shipping.",
+          "alt": "Flanged waveguides wrapped in protective film on a workshop trolley"
+        }
+      ]
     }
   }
 }

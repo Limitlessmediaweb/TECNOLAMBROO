@@ -2217,7 +2217,9 @@
         "flanges": "Flanschmontage",
         "flangesAlt": "Am Hohlleiterende montierter Flansch, Vorderansicht",
         "test": "Prüfung",
-        "testAlt": "Netzwerkanalysator am Prüfplatz"
+        "testAlt": "Netzwerkanalysator am Prüfplatz",
+        "flex": "Gebogene flexible Hohlleiter mit Flansch",
+        "flexAlt": "Gebogene flexible Hohlleiter, an den Flansch gelötet, auf einer Werkbank"
       }
     },
     "cta": {
@@ -2227,6 +2229,51 @@
       "config": "Teil konfigurieren",
       "phone": "Telefon",
       "email": "E-Mail"
+    },
+    "film": {
+      "title": "Flexible Hohlleiter von WR-22 bis WR-284.",
+      "text": "Verdrehbar und seamless: geformt, gelötet und geprüft in unserer Werkstatt in Miradolo Terme, Italien.",
+      "alt": "Flexible Hohlleiter verschiedener Größen, vom größten zum kleinsten aufgereiht",
+      "credit": "Archivfoto Tecnolambro"
+    },
+    "workshop": {
+      "eyebrow": "In der Werkstatt",
+      "title": "Vom Messingrohr zum geprüften Teil.",
+      "text": "Sechs Schritte, alle unter einem Dach. Die Fotos stammen aus unserer Werkstatt.",
+      "hint": "Scrollen Sie, um dem Teil zu folgen",
+      "cta": "Unternehmen und Werkstatt",
+      "steps": [
+        {
+          "k": "Material",
+          "t": "Messingrohre mit rechteckigem Querschnitt, bereit für den Zuschnitt.",
+          "alt": "Messingrohre mit rechteckigem Querschnitt in den Regalen der Werkstatt"
+        },
+        {
+          "k": "Fräsen",
+          "t": "Starre Teile werden aus dem Vollen gefertigt: hier die Kanäle eines Bogens, gefräst in einen Aluminiumblock.",
+          "alt": "CNC-Fräse an einem Aluminiumblock mit gebogenen Kanälen"
+        },
+        {
+          "k": "Formen",
+          "t": "Die Maschinen, die die flexiblen Seamless-Hohlleiter formen, ohne Lötnähte entlang der Strecke.",
+          "alt": "Maschinen zur Herstellung flexibler Seamless-Hohlleiter"
+        },
+        {
+          "k": "Löten",
+          "t": "An den Lötplätzen werden die Flansche mit dem Hohlleiter verbunden.",
+          "alt": "Lötplätze mit Rauchabsaugarmen"
+        },
+        {
+          "k": "Prüfung",
+          "t": "Jedes Teil geht vor dem Versand über den Prüfplatz mit Netzwerkanalysator.",
+          "alt": "Prüfplatz mit Netzwerkanalysator"
+        },
+        {
+          "k": "Verpackung",
+          "t": "Die fertigen Teile werden einzeln geschützt und für den Versand vorbereitet.",
+          "alt": "Hohlleiter mit Flanschen, in Schutzfolie gewickelt, auf einem Werkstattwagen"
+        }
+      ]
     }
   }
 }

@@ -2217,7 +2217,9 @@
         "flanges": "Montaje de las bridas",
         "flangesAlt": "Brida montada en el extremo de una guía de onda, vista frontal",
         "test": "Ensayo",
-        "testAlt": "Analizador de redes en el banco de ensayo"
+        "testAlt": "Analizador de redes en el banco de ensayo",
+        "flex": "Guías flexibles curvadas, con brida",
+        "flexAlt": "Guías de onda flexibles curvadas y soldadas a la brida, sobre un banco del taller"
       }
     },
     "cta": {
@@ -2227,6 +2229,51 @@
       "config": "Configure su pieza",
       "phone": "Teléfono",
       "email": "Correo"
+    },
+    "film": {
+      "title": "Guías flexibles de WR-22 a WR-284.",
+      "text": "Torsionables y seamless, conformadas, soldadas y verificadas en nuestro taller de Miradolo Terme (Italia).",
+      "alt": "Guías de onda flexibles de distintos tamaños, alineadas de la mayor a la menor",
+      "credit": "Foto de archivo Tecnolambro"
+    },
+    "workshop": {
+      "eyebrow": "Dentro del taller",
+      "title": "Del tubo de latón a la pieza verificada.",
+      "text": "Seis pasos, todos bajo el mismo techo. Las fotografías son de nuestro taller.",
+      "hint": "Desplácese para seguir la pieza",
+      "cta": "La empresa y el taller",
+      "steps": [
+        {
+          "k": "Material",
+          "t": "Tubos de latón de sección rectangular, listos para el corte a medida.",
+          "alt": "Tubos de latón de sección rectangular en las estanterías del taller"
+        },
+        {
+          "k": "Fresado",
+          "t": "Las partes rígidas se mecanizan en macizo: aquí, los canales de una curva fresados en un bloque de aluminio.",
+          "alt": "Fresadora CNC trabajando un bloque de aluminio con canales curvos"
+        },
+        {
+          "k": "Conformado",
+          "t": "Las máquinas que conforman las guías flexibles seamless, sin soldaduras a lo largo del tramo.",
+          "alt": "Máquinas para la producción de guías de onda flexibles seamless"
+        },
+        {
+          "k": "Soldadura",
+          "t": "En los bancos de soldadura las bridas se unen a la guía.",
+          "alt": "Bancos de soldadura con brazos de aspiración de humos"
+        },
+        {
+          "k": "Verificación",
+          "t": "Cada pieza pasa por el banco de pruebas, con analizador de redes, antes de salir.",
+          "alt": "Banco de pruebas con analizador de redes"
+        },
+        {
+          "k": "Embalaje",
+          "t": "Las piezas terminadas se protegen una a una y se preparan para el envío.",
+          "alt": "Guías de onda con bridas, envueltas en film protector, sobre un carro del taller"
+        }
+      ]
     }
   }
 }
