@@ -1,5 +1,6 @@
 """
-Foto vere per la home «wow» del 22/12/2026 (sezione «Dentro l'officina» e fascia fotografica).
+Foto vere per la home «wow» del 22/12/2026 (sezione «Dentro l'officina» e fascia fotografica) e, dalla sera,
+per le pagine interne (/azienda, /prodotti, famiglie flessibili, /flange).
 Solo camera oscura: ritaglio, curve, viraggio leggero uguale per tutte, vignettatura. Niente AI, niente ritocchi
 al contenuto. Sorgenti in ..\\00_MATERIALE (non modificate). Uscita: public/foto/wow/*.webp (max ~300 KB).
 Uso: python scripts/foto-wow-22-12.py
@@ -23,6 +24,14 @@ FOTO = {
     "officina-5-collaudo": ("FOTO-NUOVE-18-12/collaudo-banco-largo.jpg", 4 / 5, 1200, 0.5, 0.5, 1.0, 0.97),
     "dettaglio-flessibili": ("01_FOTO_ARCHIVIO_PAPA/ULTIME 2022/20221117_083707.jpg", 4 / 5, 1200, 0.5, 0.42, 1.0, 1.0),
     "officina-6-imballo": ("FOTO-NUOVE-18-12/pezzi-carrello.jpg", 4 / 5, 1200, 0.5, 0.6, 1.0, 1.0),
+    # 22/12 sera: pagine interne (/azienda, /prodotti, famiglie flessibili, /flange). Stesso sviluppo.
+    "azienda-sede": ("FOTO-NUOVE-18-12/sede-frontale.jpg", 16 / 9, 2400, 0.5, 0.42, 1.0, 0.9),
+    "azienda-sede-m": ("FOTO-NUOVE-18-12/sede-frontale.jpg", 4 / 5, 1200, 0.42, 0.5, 1.0, 0.9),
+    "prodotti-rigidi": ("01_FOTO_ARCHIVIO_PAPA/Foto sito 2/IMG_2084.JPG", 16 / 9, 2400, 0.5, 0.5, 1.0, 1.0),
+    "prodotti-rigidi-m": ("01_FOTO_ARCHIVIO_PAPA/Foto sito 2/IMG_2084.JPG", 4 / 5, 1200, 0.48, 0.5, 1.0, 1.0),
+    "famiglia-twistabile": ("01_FOTO_ARCHIVIO_PAPA/Foto sito 2/IMG_2060.JPG", 4 / 3, 1600, 0.5, 0.5, 1.0, 0.86),
+    "famiglia-seamless": ("01_FOTO_ARCHIVIO_PAPA/Foto sito 2/Nuova cartella/IMG_1850.JPG", 4 / 3, 1600, 0.5, 0.55, 1.15, 0.95),
+    "flange-ottone": ("01_FOTO_ARCHIVIO_PAPA/Foto sito 2/IMG_1943.JPG", 4 / 3, 1600, 0.56, 0.5, 1.0, 1.0),
 }
 
 
