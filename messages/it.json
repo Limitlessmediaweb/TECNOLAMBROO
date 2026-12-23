@@ -1332,7 +1332,14 @@
     "summaryTitle": "Riepilogo",
     "summaryCount": "{count} pezzi",
     "summaryOne": "1 pezzo",
-    "preparing": "Preparazione di disegni e modelli 3D…"
+    "preparing": "Preparazione di disegni e modelli 3D…",
+    "stepsLabel": "Passi della richiesta",
+    "stepItems": "Pezzi e file",
+    "continue": "Continua: i tuoi dati",
+    "edit": "Modifica",
+    "dataIntro": "Ultimo passo: a chi mandiamo il preventivo.",
+    "filesOne": "1 file allegato",
+    "filesCount": "{count} file allegati"
   },
   "requestSent": {
     "title": "Richiesta ricevuta.",

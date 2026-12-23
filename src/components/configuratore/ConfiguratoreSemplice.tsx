@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Link2, Minus, Plus } from "lucide-react";
 import { useClientLocale, useT } from "@/lib/client-i18n";
 import { cn } from "@/lib/cn";
-import { addItem } from "@/lib/request";
+import { PASSO_DATI, addItem } from "@/lib/request";
 import { track } from "@/lib/analytics";
 import type { Configurazione, OpzioneFinitura, Prodotto } from "@/data/types";
 import { REGOLE_PARAMETRI, UNITA_PARAMETRI, type RegolaParametro } from "@/data/prodotti";
@@ -129,7 +129,7 @@ export default function ConfiguratoreSemplice({ requestPath }: { requestPath: st
     const detail = [nomeProdotto(p), cfg.wr, ...righeParametri().map(([k, v]) => `${k} ${v}`), fa && `A: ${fa}`, fb && `B: ${fb}`, fin.join(", ")].filter(Boolean).join(" · ");
     addItem({ kind: "configured", code: codice, detail, qty, notes: note.trim() || undefined });
     track("request_add", { kind: "configured", type: p.famiglia, size: cfg.wr, source: "configuratore" });
-    router.push(requestPath);
+    router.push(requestPath + PASSO_DATI);
   };
 
   const copiaLink = async () => {

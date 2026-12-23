@@ -1332,7 +1332,14 @@
     "summaryTitle": "Übersicht",
     "summaryCount": "{count} Teile",
     "summaryOne": "1 Teil",
-    "preparing": "Zeichnungen und 3D-Modelle werden erstellt…"
+    "preparing": "Zeichnungen und 3D-Modelle werden erstellt…",
+    "stepsLabel": "Schritte der Anfrage",
+    "stepItems": "Teile und Dateien",
+    "continue": "Weiter: Ihre Daten",
+    "edit": "Ändern",
+    "dataIntro": "Letzter Schritt: An wen senden wir das Angebot?",
+    "filesOne": "1 Datei angehängt",
+    "filesCount": "{count} Dateien angehängt"
   },
   "requestSent": {
     "title": "Anfrage erhalten.",

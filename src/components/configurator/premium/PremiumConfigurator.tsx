@@ -11,7 +11,7 @@ import { SHOW_TBC, catalogFlanges, catalogProduct, catalogSizes, defaultFlanges,
 import { FREE_LENGTH, SIZES, SIZE_BY_WR, bestSizeFor, iecNumber, num, range, sizesFor, standardLengths } from "@/data/waveguides";
 import { OTHER_FLANGE, flangeLabel } from "@/data/flanges";
 import { specValid } from "@/lib/part";
-import { addItem } from "@/lib/request";
+import { PASSO_DATI, addItem } from "@/lib/request";
 import { saveItemFiles } from "@/lib/request-files";
 import { ACCEPTED_EXTENSIONS, MAX_FILE_BYTES, formatBytes, isAcceptedFile } from "@/lib/quote";
 import { track } from "@/lib/analytics";
@@ -1010,7 +1010,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
               {t("final.added")}
             </p>
             <div className="flex flex-wrap gap-2">
-              <NextLink href={requestPath} className="btn btn-primary">
+              <NextLink href={requestPath + PASSO_DATI} className="btn btn-primary">
                 {t("final.goRequest")}
                 <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
               </NextLink>
@@ -1023,7 +1023,7 @@ export function PremiumConfigurator({ requestPath }: { requestPath: string }) {
         ) : (
           <div className="grid gap-2">
             {/* azione principale del configuratore: grande, piena, sempre l'ultima cosa del percorso */}
-            <button type="button" className="btn btn-primary min-h-14 w-full text-base shadow-[0_16px_36px_-18px_var(--c-accent)]" onClick={async () => { if (await add()) router.push(requestPath); }} disabled={!allOk} data-continue-request>
+            <button type="button" className="btn btn-primary min-h-14 w-full text-base shadow-[0_16px_36px_-18px_var(--c-accent)]" onClick={async () => { if (await add()) router.push(requestPath + PASSO_DATI); }} disabled={!allOk} data-continue-request>
               {t("final.continue")}
               <ArrowRight aria-hidden="true" className="size-5" strokeWidth={2} />
             </button>

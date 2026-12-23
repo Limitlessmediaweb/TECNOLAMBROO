@@ -3,9 +3,9 @@
 import { useEffect, useId, useMemo, useRef, useState, type DragEvent, type FormEvent, type ReactNode } from "react";
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, FileText, LoaderCircle, Minus, Paperclip, Plus, Trash2, X } from "lucide-react";
+import { ArrowRight, Check, FileText, LoaderCircle, Minus, Paperclip, Pencil, Plus, Trash2, X } from "lucide-react";
 import { splitTag, useClientLocale, useT } from "@/lib/client-i18n";
-import { clearDraft, clearRequest, loadDraft, removeItem, saveDraft, updateItem, useRequestItems, type CustomerDraft, type RequestItem } from "@/lib/request";
+import { PASSO_DATI, clearDraft, clearRequest, loadDraft, removeItem, saveDraft, updateItem, useRequestItems, type CustomerDraft, type RequestItem } from "@/lib/request";
 import { clearItemFiles, deleteItemFiles, loadItemFiles } from "@/lib/request-files";
 import { ACCEPTED_EXTENSIONS, MAX_FILE_BYTES, formatBytes, isAcceptedFile, saveSent, submitQuote, type SubmitReason } from "@/lib/quote";
 import { EMAIL_RE } from "@/lib/quote-schema";
@@ -23,10 +23,18 @@ import { intlLocale, isLocale } from "@/i18n/locales";
 type Field = "company" | "name" | "email" | "country" | "privacy";
 const EMPTY: CustomerDraft = { company: "", name: "", email: "", phone: "", country: "", vat: "" };
 
+/** Tempo passato dall'apertura della pagina (controllo anti-spam del server). */
+const millisDa = (inizio: number) => Date.now() - inizio;
+const CAMPI: Field[] = ["company", "name", "email", "country", "privacy"];
+
 /**
- * "La tua richiesta": pezzi (quantità, note), pezzi su disegno con i file, file generali, dati del
- * cliente e invio. Riepilogo fisso a destra su desktop, pulsante di invio fisso in basso su mobile.
- * I dati restano nel browser finché l'invio non riesce.
+ * "La tua richiesta" in due passi (23/12/2026):
+ *   1) pezzi (quantità, note), pezzi su disegno con i file, file generali;
+ *   2) «I tuoi dati» (indirizzo …#dati): riepilogo dei pezzi con «Modifica», dati del cliente e invio.
+ * Chi arriva dal configuratore o da una scheda con un pezzo già scelto atterra direttamente sul passo 2.
+ * I due passi restano montati (cambia solo `hidden`): file e testi non si perdono passando dall'uno all'altro.
+ * Riepilogo fisso a destra su desktop, pulsante fisso in basso su mobile. I dati restano nel browser finché
+ * l'invio non riesce.
  */
 export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privacyHref: string; sentPath: string; shopPath: string; aside?: ReactNode }) {
   const t = useT("request");
@@ -38,6 +46,7 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
   const labels = useDrawingLabels();
   const items = useRequestItems();
   const summaryRef = useRef<HTMLParagraphElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const openedAt = useRef(0);
 
   const [customer, setCustomer] = useState<CustomerDraft>(EMPTY);
@@ -46,6 +55,11 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
   const [fileErrors, setFileErrors] = useState<string[]>([]);
   const [itemFiles, setItemFiles] = useState<Record<string, File[]>>({});
   const [submitted, setSubmitted] = useState(false);
+  // passo scelto ("dati" = …#dati) e controllo dei pezzi già fatto (mostra gli errori del passo 1)
+  const [wantData, setWantData] = useState(false);
+  const [checkedItems, setCheckedItems] = useState(false);
+  // dove portare lo sguardo dopo un cambio di passo: in cima al modulo, col fuoco sul primo campo da compilare
+  const [arrival, setArrival] = useState<"items" | "data" | null>(null);
   const [status, setStatus] = useState<"idle" | "preparing" | "uploading" | "sending" | "error">("idle");
   const [reason, setReason] = useState<SubmitReason | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -60,6 +74,22 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
     track("request_view", { items: items.length });
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // il passo segue l'indirizzo: …#dati apre «I tuoi dati», il tasto Indietro del browser torna ai pezzi
+  useEffect(() => {
+    const sync = () => setWantData(window.location.hash === PASSO_DATI);
+    const timer = window.setTimeout(() => {
+      sync();
+      if (window.location.hash === PASSO_DATI) setArrival("data");
+    }, 0);
+    window.addEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("hashchange", sync);
+    };
   }, []);
 
   // barra Invia fissa in basso (telefono): il pulsante WhatsApp si nasconde
@@ -111,6 +141,57 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
   const errorCount = Object.keys(errors).length + Object.keys(itemErrors).length;
   const shown = (f: Field) => (submitted ? errors[f] : undefined);
   const pieces = items.reduce((s, i) => s + (i.qty > 0 ? i.qty : 0), 0);
+  const itemsOk = canSend && Object.keys(itemErrors).length === 0;
+  const showItemErrors = submitted || checkedItems;
+  // al passo 2 si sta solo con dei pezzi (o dei file) in ordine: altrimenti si resta sui pezzi
+  const step: "items" | "data" = wantData && itemsOk ? "data" : "items";
+  const allFiles = files.length + items.reduce((n, i) => n + (itemFiles[i.id]?.length ?? 0), 0);
+
+  // …#dati aperto senza pezzi in ordine: si torna davvero al passo 1 (indirizzo compreso). Senza questo il modulo
+  // salterebbe da solo ai dati mentre si sta ancora completando la descrizione di un pezzo.
+  useEffect(() => {
+    if (!wantData || itemsOk) return;
+    const timer = window.setTimeout(() => {
+      if (window.location.hash === PASSO_DATI) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      setWantData(false);
+      setArrival(null);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [wantData, itemsOk]);
+
+  // dopo un cambio di passo: in cima al modulo e fuoco sul primo campo vuoto (preventScroll: niente salti)
+  useEffect(() => {
+    if (!arrival || arrival !== step) return;
+    const form = formRef.current;
+    if (!form) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    form.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    if (arrival === "data") {
+      const first = CAMPI.slice(0, 4).find((f) => !customer[f as keyof CustomerDraft].trim()) ?? "company";
+      form.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus({ preventScroll: true });
+    } else {
+      form.querySelector<HTMLElement>("[data-step-title=items]")?.focus({ preventScroll: true });
+    }
+    setArrival(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [arrival, step]);
+
+  const goData = () => {
+    setCheckedItems(true);
+    if (!itemsOk) {
+      summaryRef.current?.focus();
+      return;
+    }
+    if (window.location.hash !== PASSO_DATI) window.history.pushState(null, "", PASSO_DATI);
+    setWantData(true);
+    setArrival("data");
+    track("request_step", { step: "data", items: items.length });
+  };
+  const goItems = () => {
+    if (window.location.hash === PASSO_DATI) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    setWantData(false);
+    setArrival("items");
+  };
 
   /* ------------------------------------------------------------------ file */
   const addFiles = (list: FileList | File[]) => {
@@ -166,9 +247,18 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const honeypot = String(new FormData(e.currentTarget).get("website") ?? "");
+    // Invio dalla tastiera mentre si è ancora sui pezzi: vale come «Continua»
+    if (step === "items") {
+      goData();
+      return;
+    }
     setSubmitted(true);
     if (errorCount) {
-      summaryRef.current?.focus();
+      // fuoco sul primo campo da correggere (il riepilogo degli errori viene letto perché è role="alert")
+      const first = CAMPI.find((f) => errors[f]);
+      const el = first ? formRef.current?.querySelector<HTMLInputElement>(first === "privacy" ? "[data-privacy]" : `[name="${first}"]`) : null;
+      if (el) el.focus();
+      else summaryRef.current?.focus();
       return;
     }
     setStatus("preparing");
@@ -192,7 +282,7 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
         customer: { ...customer, country, countryCode: code, phone: customer.phone || undefined, vat: customer.vat || undefined },
         privacy,
         meta: requestMeta(),
-        elapsedMs: Date.now() - openedAt.current,
+        elapsedMs: millisDa(openedAt.current),
         website: honeypot,
       },
       { files: [...files, ...customFiles], drawings, models },
@@ -268,6 +358,13 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
       <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
     </>
   );
+  const continueLabel = (
+    <>
+      {t("continue")}
+      <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
+    </>
+  );
+  const stepErrors = step === "items" ? (checkedItems || submitted ? Object.keys(itemErrors).length + (canSend ? 0 : 1) : 0) : submitted ? errorCount : 0;
   const sendError =
     status === "error" && reason
       ? (() => {
@@ -285,16 +382,47 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
       : null;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12" aria-label={t("title")}>
-      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-14">
-        <p ref={summaryRef} tabIndex={-1} role="alert" className={cn("field-error outline-none", !(submitted && errorCount) && "sr-only")}>
-          {submitted && errorCount ? (errorCount === 1 ? t("errorSummaryOne") : t("errorSummaryOther", { count: errorCount })) : ""}
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="grid scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12" aria-label={t("title")} data-step={step}>
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-10">
+        {/* ----------------------------------------------------------- i due passi */}
+        <ol className="grid grid-cols-2 gap-2 sm:gap-3" aria-label={t("stepsLabel")} data-steps>
+          {(["items", "data"] as const).map((s, n) => {
+            const current = step === s;
+            const done = s === "items" && step === "data";
+            const locked = s === "data" && !itemsOk;
+            return (
+              <li key={s}>
+                <button
+                  type="button"
+                  onClick={s === "items" ? goItems : goData}
+                  aria-current={current ? "step" : undefined}
+                  aria-disabled={locked || undefined}
+                  className={cn(
+                    "flex min-h-12 w-full items-center gap-2.5 border-t-2 px-1 pt-3 text-left text-sm font-semibold transition-colors sm:text-base",
+                    current ? "border-accent text-fg" : done ? "border-ok text-fg hover:border-accent" : "border-line-strong text-muted hover:text-fg",
+                  )}
+                  data-step-tab={s}
+                >
+                  <span aria-hidden="true" className={cn("grid size-7 shrink-0 place-items-center rounded-full text-[0.8125rem] tabular", current ? "bg-accent text-on-accent" : done ? "bg-ok text-bg" : "border border-line-strong")}>
+                    {done ? <Check className="size-4" strokeWidth={2.5} /> : n + 1}
+                  </span>
+                  <span className="min-w-0 leading-tight">{s === "items" ? t("stepItems") : t("customerTitle")}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+
+        <p ref={summaryRef} tabIndex={-1} role="alert" className={cn("field-error outline-none", !stepErrors && "sr-only")}>
+          {stepErrors ? (stepErrors === 1 ? t("errorSummaryOne") : t("errorSummaryOther", { count: stepErrors })) : ""}
         </p>
 
+        {/* =========================================================== PASSO 1: pezzi e file */}
+        <div hidden={step !== "items"} className={step === "items" ? "grid grid-cols-[minmax(0,1fr)] content-start gap-14" : undefined} data-step-panel="items">
         {/* ----------------------------------------------------------- pezzi */}
         <section aria-labelledby={id("items")}>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id={id("items")} className="text-display-m font-bold">
+            <h2 id={id("items")} tabIndex={-1} className="text-display-m font-bold outline-none" data-step-title="items">
               {t("itemsTitle")}
             </h2>
             <NextLink href={shopPath} className="btn btn-ghost btn-sm">
@@ -311,12 +439,12 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
                 {t("emptyCta")}
                 <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
               </NextLink>
-              {submitted && errors.items ? <p className="field-error">{errors.items}</p> : null}
+              {showItemErrors && errors.items ? <p className="field-error">{errors.items}</p> : null}
             </div>
           ) : (
             <ul className="mt-6 grid gap-4" data-request-items>
               {items.map((i) => (
-                <li key={i.id} className={cn("grid gap-4 border bg-surface p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-6", submitted && itemErrors[i.id] ? "border-error" : "border-line")} data-request-item={i.kind}>
+                <li key={i.id} className={cn("grid gap-4 border bg-surface p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-6", showItemErrors && itemErrors[i.id] ? "border-error" : "border-line")} data-request-item={i.kind}>
                   <div className="min-w-0">
                     <p className="break-words font-mono font-medium">{i.kind === "custom" ? t("customItem") : i.code}</p>
                     {i.detail ? <p className="mt-1 text-sm text-muted">{i.detail}</p> : null}
@@ -366,10 +494,10 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
                       value={i.notes}
                       maxLength={3000}
                       onChange={(e) => updateItem(i.id, { notes: e.target.value })}
-                      aria-invalid={submitted && itemErrors[i.id] ? true : undefined}
+                      aria-invalid={showItemErrors && itemErrors[i.id] ? true : undefined}
                       data-notes
                     />
-                    {submitted && itemErrors[i.id] ? <p className="field-error">{itemErrors[i.id]}</p> : null}
+                    {showItemErrors && itemErrors[i.id] ? <p className="field-error">{itemErrors[i.id]}</p> : null}
                   </div>
                 </li>
               ))}
@@ -444,11 +572,51 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
           ) : null}
         </section>
 
+        {/* su PC il pulsante è anche nel riepilogo a destra, su telefono nella barra in basso */}
+        <div className="hidden justify-end lg:flex">
+          <button type="button" className="btn btn-primary btn-lg" onClick={goData} aria-disabled={!canSend || undefined} data-continue-inline>
+            {continueLabel}
+          </button>
+        </div>
+        </div>
+
+        {/* =========================================================== PASSO 2: i tuoi dati */}
+        <div hidden={step !== "data"} className={step === "data" ? "grid grid-cols-[minmax(0,1fr)] content-start gap-10" : undefined} data-step-panel="data">
+        {/* ----------------------------------------------------------- riepilogo dei pezzi, con «Modifica» */}
+        <section aria-label={t("summaryTitle")} className="grid gap-3 border border-line bg-surface p-5 sm:p-6" data-step-summary>
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="annot uppercase tracking-[0.14em] text-muted">
+              {t("summaryTitle")} · {pieces === 1 ? t("summaryOne") : t("summaryCount", { count: pieces })}
+            </h2>
+            <button type="button" className="btn btn-ghost btn-sm shrink-0" onClick={goItems} data-edit-items>
+              <Pencil aria-hidden="true" className="size-4" strokeWidth={1.75} />
+              {t("edit")}
+            </button>
+          </div>
+          {items.length ? (
+            <ul className="grid gap-2 text-sm">
+              {items.map((i) => (
+                <li key={i.id} className="flex items-start justify-between gap-3">
+                  <span className="min-w-0 break-words font-mono">{i.kind === "custom" ? t("customItem") : i.code}</span>
+                  <span className="shrink-0 tabular text-muted">× {i.qty}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {allFiles ? (
+            <p className="flex items-center gap-2 text-sm text-muted">
+              <Paperclip aria-hidden="true" className="size-4" strokeWidth={1.75} />
+              {allFiles === 1 ? t("filesOne") : t("filesCount", { count: allFiles })}
+            </p>
+          ) : null}
+        </section>
+
         {/* ----------------------------------------------------------- cliente */}
         <section aria-labelledby={id("customer")}>
           <h2 id={id("customer")} className="text-display-m font-bold">
             {t("customerTitle")}
           </h2>
+          <p className="mt-2 text-muted">{t("dataIntro")}</p>
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             {text("company", "organization")}
             {text("name", "name")}
@@ -537,6 +705,7 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
           </div>
           <div className="mt-6 lg:hidden">{sendError}</div>
         </section>
+        </div>
       </div>
 
       {/* ----------------------------------------------------------- riepilogo (desktop) */}
@@ -556,9 +725,15 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
               ))}
             </ul>
           ) : null}
-          <button type="submit" className="btn btn-primary w-full" disabled={busy || !canSend} aria-disabled={busy || !canSend} aria-describedby={!canSend ? id("cant-send") : undefined} data-submit>
-            {submitLabel}
-          </button>
+          {step === "items" ? (
+            <button key="continue" type="button" className="btn btn-primary w-full" onClick={goData} disabled={!canSend} aria-disabled={!canSend} aria-describedby={!canSend ? id("cant-send") : undefined} data-continue>
+              {continueLabel}
+            </button>
+          ) : (
+            <button key="submit" type="submit" className="btn btn-primary w-full" disabled={busy || !canSend} aria-disabled={busy || !canSend} data-submit>
+              {submitLabel}
+            </button>
+          )}
           {!canSend ? (
             <p id={id("cant-send")} className="text-sm text-muted" data-cant-send>
               {t("errors.itemsOrFiles")}
@@ -575,9 +750,15 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
       <div className="sticky bottom-0 z-30 -mx-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur lg:hidden" data-sticky-submit>
         {/* l'avviso «aggiungi almeno un pezzo» sta su una riga sua: accanto al pulsante si spezzava in quattro righe */}
         <span className={`min-w-0 text-sm tabular text-muted ${canSend ? "" : "basis-full"}`}>{!canSend ? t("errors.itemsOrFiles") : pieces === 1 ? t("summaryOne") : t("summaryCount", { count: pieces })}</span>
-        <button type="submit" className="btn btn-primary shrink-0" disabled={busy || !canSend} aria-disabled={busy || !canSend}>
-          {submitLabel}
-        </button>
+        {step === "items" ? (
+          <button key="continue" type="button" className="btn btn-primary shrink-0" onClick={goData} disabled={!canSend} aria-disabled={!canSend} data-continue-mobile>
+            {continueLabel}
+          </button>
+        ) : (
+          <button key="submit" type="submit" className="btn btn-primary shrink-0" disabled={busy || !canSend} aria-disabled={busy || !canSend} data-submit-mobile>
+            {submitLabel}
+          </button>
+        )}
       </div>
     </form>
   );

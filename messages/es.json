@@ -1332,7 +1332,14 @@
     "summaryTitle": "Resumen",
     "summaryCount": "{count} piezas",
     "summaryOne": "1 pieza",
-    "preparing": "Preparando planos y modelos 3D…"
+    "preparing": "Preparando planos y modelos 3D…",
+    "stepsLabel": "Pasos de la solicitud",
+    "stepItems": "Piezas y archivos",
+    "continue": "Continuar: sus datos",
+    "edit": "Modificar",
+    "dataIntro": "Último paso: a quién enviamos el presupuesto.",
+    "filesOne": "1 archivo adjunto",
+    "filesCount": "{count} archivos adjuntos"
   },
   "requestSent": {
     "title": "Solicitud recibida.",

@@ -1332,7 +1332,14 @@
     "summaryTitle": "Summary",
     "summaryCount": "{count} parts",
     "summaryOne": "1 part",
-    "preparing": "Preparing drawings and 3D models…"
+    "preparing": "Preparing drawings and 3D models…",
+    "stepsLabel": "Request steps",
+    "stepItems": "Parts and files",
+    "continue": "Continue: your details",
+    "edit": "Edit",
+    "dataIntro": "Last step: where we send the quote.",
+    "filesOne": "1 file attached",
+    "filesCount": "{count} files attached"
   },
   "requestSent": {
     "title": "Request received.",

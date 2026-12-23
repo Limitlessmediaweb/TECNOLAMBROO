@@ -1332,7 +1332,14 @@
     "summaryTitle": "概要",
     "summaryCount": "{count} 个部件",
     "summaryOne": "1 个部件",
-    "preparing": "正在准备图纸和3D模型…"
+    "preparing": "正在准备图纸和3D模型…",
+    "stepsLabel": "询价步骤",
+    "stepItems": "部件和文件",
+    "continue": "下一步：您的信息",
+    "edit": "修改",
+    "dataIntro": "最后一步：报价发送给谁。",
+    "filesOne": "已附 1 个文件",
+    "filesCount": "已附 {count} 个文件"
   },
   "requestSent": {
     "title": "询价已收到。",

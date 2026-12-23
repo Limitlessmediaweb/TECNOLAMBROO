@@ -14,6 +14,7 @@ export type AnalyticsEvent =
   | "config_share"
   | "request_add"
   | "request_view"
+  | "request_step"
   | "quote_submit_success"
   | "quote_submit_error"
   | "quote_3d_upload"

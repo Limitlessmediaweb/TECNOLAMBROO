@@ -7,6 +7,9 @@ import type { PartSpec } from "./part";
  * "La tua richiesta": lista dei pezzi da quotare, salvata nel localStorage del browser
  * (nessun prezzo, nessun pagamento). Si svuota dopo l'invio.
  */
+/** Ancora del passo «I tuoi dati» di «La tua richiesta»: chi ha appena scelto un pezzo atterra lì. */
+export const PASSO_DATI = "#dati";
+
 export type RequestItem = {
   id: string;
   /** configured = dal configuratore · ready = misura standard dal catalogo · custom = pezzo su disegno */

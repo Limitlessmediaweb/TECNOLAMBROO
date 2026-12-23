@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { ArrowRight, FileText } from "lucide-react";
-import { addItem } from "@/lib/request";
+import { PASSO_DATI, addItem } from "@/lib/request";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 
@@ -20,7 +20,7 @@ export function RichiediPezzo({ code, detail, requestPath, label, source, classN
       onClick={() => {
         addItem({ kind: "ready", code, detail });
         track("request_add", { kind: "ready", type: source, source });
-        router.push(requestPath);
+        router.push(requestPath + PASSO_DATI);
       }}
     >
       {label}
