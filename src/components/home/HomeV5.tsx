@@ -157,7 +157,7 @@ export async function HomeV5() {
     { v: [COMPANY.founded], k: t("stats.since") },
     { v: [24, "/", 48], u: "h", k: t("stats.quote") },
     { v: [CERTIFICATIONS.length], u: "ISO", k: t("stats.iso", { list: CERTIFICATIONS.map((c) => c.standard).join(" · ") }) },
-    // dato confermato dal titolare (18/12/2026): «almeno 100.000». Scrivere sempre 100.000+, mai di più.
+    // dato confermato dal titolare (23/12/2026): «oltre 1 milione». Scrivere 1.000.000+.
     { v: [PEZZI_COSTRUITI, "+"], k: t("stats.pieces", { year: COMPANY.founded }), migliaia: true },
   ] satisfies { v: (number | string)[]; u?: string; k: string; migliaia?: boolean }[];
   // separatore delle migliaia della lingua (100.000 in IT/DE/ES, 100,000 in EN/ZH); l'anno resta senza
