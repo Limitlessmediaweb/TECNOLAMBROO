@@ -55,6 +55,7 @@ Dalle 16 il PC era occupato da altre sessioni (37 processi node, indice di veloc
 - **Il visore delle schede flangia ha il fondo chiaro** anche nel tema scuro. È il visore tecnico con le quote: non l'ho scurito perché le quote sono disegnate per il fondo chiaro. Stona un po'.
 - **Scelte mie da segnalare**: l'onda è disegnata a centro banda e la lunghezza del tratto (tre lunghezze d'onda, circa 112 mm) è calcolata con la formula da manuale partendo dal lato largo: non sono dati di catalogo e non compaiono come numeri nella pagina. Il colore dell'ottone e i riflessi sono solo resa grafica.
 - `check:links` completo e i test e2e di configuratore e richiesta non rilanciati: nella richiesta ho cambiato solo due classi di impaginazione.
+- **Email [REPORT CC] non inviata e bozza non creata**: Gmail non era autorizzato in questa sessione, né per l'invio né per le bozze. Il report è in LIMITLESS OS (pagina Report, risposta 201) e in questo file.
 - La scansione di sicurezza HawkScan non è stata eseguita: su questo PC mancano programma e chiave.
 
 ## 4. Cosa serve
