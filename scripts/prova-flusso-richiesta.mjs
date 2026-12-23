@@ -22,7 +22,14 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 const BASE = process.env.BASE ?? "http://localhost:3311";
-const OUT = join(process.cwd(), "screenshots", "23-12-online");
+// Sul sito vero (LIVE=1) l'invio parte davvero: UNA volta sola (a 1440 px), con «TEST LIMITLESS – ignorare»
+// in azienda, nome e note. A 390 px l'invio viene saltato. EMAIL = dove arriva la conferma al cliente.
+const LIVE = process.env.LIVE === "1";
+const TEST = "TEST LIMITLESS – ignorare";
+const AZIENDA = LIVE ? TEST : "Prova Limitless Srl";
+const NOME = LIVE ? TEST : "Prova Limitless";
+const EMAIL = process.env.EMAIL ?? "prova@example.test";
+const OUT = join(process.cwd(), "screenshots", LIVE ? "23-12-online/dal-vivo" : "23-12-online");
 mkdirSync(OUT, { recursive: true });
 
 let failures = 0;
@@ -99,6 +106,7 @@ for (const vp of [
     await page.waitForTimeout(700);
     await page.screenshot({ path: join(OUT, `flusso-${vp.nome}-2-pezzi.png`) });
     await page.locator("[data-qty]").first().fill("3");
+    if (LIVE) await page.locator("[data-notes]").first().fill(`${TEST}. Prova tecnica del sito dopo la messa online: non è una richiesta vera.`);
     check(await continua().isVisible(), "pulsante «Continua: i tuoi dati» visibile");
     check(((await continua().textContent()) ?? "").trim() === LINGUE.it.continua, "testo del pulsante");
     await continua().click();
@@ -125,8 +133,8 @@ for (const vp of [
     check((await stepNow()) === "data", "si resta sul passo dei dati");
     await page.screenshot({ path: join(OUT, `flusso-${vp.nome}-3-errori.png`) });
     // un campo solo sbagliato: fuoco lì
-    await page.locator("input[name=company]").fill("Prova Limitless Srl");
-    await page.locator("input[name=name]").fill("Prova Limitless");
+    await page.locator("input[name=company]").fill(AZIENDA);
+    await page.locator("input[name=name]").fill(NOME);
     await page.locator("input[name=email]").fill("non-è-una-email");
     await page.locator("[data-country]").fill("Italia");
     await page.locator("[data-privacy]").check();
@@ -136,13 +144,25 @@ for (const vp of [
 
     /* ---------------------------------------------------------------- E */
     console.log("E. Invio compilato (modalità prova, nessuna email vera)");
-    await page.locator("input[name=email]").fill("prova@example.test");
-    await page.waitForTimeout(3200);
-    await invia().click();
-    await page.waitForURL(/\/shop\/richiesta\/inviata/, { timeout: 60000 });
-    const numero = ((await page.locator("[data-request-number]").textContent()) ?? "").trim();
-    check(/^TL-\d{6}-\d{4}$/.test(numero), `pagina «inviata» con numero ${numero}`);
-    await page.screenshot({ path: join(OUT, `flusso-${vp.nome}-4-inviata.png`) });
+    if (LIVE && vp.mobile) {
+      console.log("  – invio saltato a 390 px sul sito vero (un solo invio di prova, già fatto a 1440)");
+    } else {
+      await page.locator("input[name=email]").fill(EMAIL);
+      await page.waitForTimeout(3200);
+      await invia().click();
+      const esito = await Promise.race([
+        page.waitForURL(/\/shop\/richiesta\/inviata/, { timeout: 90000 }).then(() => "inviata"),
+        page.locator("[data-send-error]:visible").first().waitFor({ timeout: 90000 }).then(() => "errore"),
+      ]);
+      if (esito === "errore") {
+        check(false, `invio NON riuscito: «${((await page.locator("[data-send-error]:visible").first().textContent()) ?? "").trim()}»`);
+        await page.screenshot({ path: join(OUT, `flusso-${vp.nome}-4-errore-invio.png`) });
+      } else {
+        const numero = ((await page.locator("[data-request-number]").textContent()) ?? "").trim();
+        check(/^TL-\d{6}-\d{4}$/.test(numero), `pagina «inviata» con numero ${numero}`);
+        await page.screenshot({ path: join(OUT, `flusso-${vp.nome}-4-inviata.png`) });
+      }
+    }
 
     /* ---------------------------------------------------------------- F */
     console.log("F. Richiesta vuota aperta su #dati");
