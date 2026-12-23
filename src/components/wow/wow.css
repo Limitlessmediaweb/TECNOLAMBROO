@@ -244,6 +244,16 @@
   font-variant-numeric: tabular-nums;
   color: var(--c-copper-ink);
 }
+/* cifra lunga («1.000.000+»): la casella fa da contenitore e la cifra si stringe sulla sua larghezza, sempre su una riga */
+.ww-numeri > div:has(.ww-num-lungo) {
+  container-type: inline-size;
+}
+.ww-numeri dt.ww-num-lungo {
+  font-size: min(clamp(2.1rem, 1.4rem + 2.6vw, 3.75rem), 17cqi);
+  font-variation-settings: "wdth" 100;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
 .ww-numeri dt small {
   margin-left: 0.25em;
   font-size: 0.42em;

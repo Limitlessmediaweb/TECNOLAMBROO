@@ -48,8 +48,9 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
     { v: String(COMPANY.founded), k: stats("since") },
     { v: "24/48", u: "h", k: stats("quote") },
     { v: String(CERTIFICATIONS.length), u: "ISO", k: stats("iso", { list: CERTIFICATIONS.map((c) => c.standard).join(" · ") }) },
-    { v: `${cifre.format(PEZZI_COSTRUITI)}+`, k: stats("pieces", { year: COMPANY.founded }) },
-  ];
+    // cifra lunga (1.000.000+): si stringe sulla larghezza della casella, così resta su una riga (wow.css, .ww-num-lungo)
+    { v: `${cifre.format(PEZZI_COSTRUITI)}+`, k: stats("pieces", { year: COMPANY.founded }), lungo: true },
+  ] satisfies { v: string; u?: string; k: string; lungo?: boolean }[];
   const sede = COMPANY.operationalAddress;
   // sede operativa (visite, mappa) e sede legale, distinte: dati di src/data/site.ts
   const sites = [
@@ -81,7 +82,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/azienda
           <dl className="ww-numeri ww-rv lg:col-span-6 lg:col-start-7" aria-label={stats("aria")}>
             {numeri.map((n) => (
               <div key={n.k}>
-                <dt>
+                <dt className={"lungo" in n && n.lungo ? "ww-num-lungo" : undefined}>
                   {n.v}
                   {n.u ? <small>{n.u}</small> : null}
                 </dt>
