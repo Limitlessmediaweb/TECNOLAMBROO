@@ -37,13 +37,6 @@ const MAX_FAMIGLIE = 6;
 const SALTA: PartType[] = ["spacer"];
 /** Una flangia per tipo: piana, con gola, con choke. */
 const FLANGE_HOME = ["UBR-100", "PBR-100", "CBR-100"];
-/**
- * Configurazioni del configuratore, arrotondate PER DIFETTO (calcolo del 18/12/2026, REPORT-18-12.md).
- * Conteggio più prudente: solo misure confermate del catalogo, flange 1/2 invertite = stesso pezzo,
- * transizioni in un solo verso, senza guaina, geometria, accessori né voci «altro»: 43.941.
- * Contando tutto ciò che il configuratore permette sono 181.430. Se il catalogo cambia, ricalcolare.
- */
-const CONFIGURAZIONI = 40000;
 const FORMATI = ["STEP", "IGES", "STL", "PDF", "DWG", "DXF"];
 const ICONE_SETTORI = [Radar, SatelliteDish, FlaskConical, Factory];
 
@@ -108,7 +101,7 @@ const PEZZO_HERO = "curva-e";
 /**
  * Home (05/12/2026, decisione del titolare): hero leggera con un pezzo in 3D che ruota piano, numeri
  * grandi, sezioni chiare e scure alternate, accento rame accanto al blu del logo.
- *   1) hero  2) numeri  3) prodotti e flange (3D al passaggio)  4) configuratore  5) su misura
+ *   1) hero  2) numeri  3) prodotti e flange (3D al passaggio)  4) dentro la guida + configuratore  5) su misura
  *   6) settori  7) perché Tecnolambro  8) preventivo e contatti.
  * Solo dati già presenti nel sito. Nessuna quota, nessun cliente o logo di terzi.
  */
@@ -169,7 +162,6 @@ export async function HomeV5() {
   ] satisfies { v: (number | string)[]; u?: string; k: string; migliaia?: boolean }[];
   // separatore delle migliaia della lingua (100.000 in IT/DE/ES, 100,000 in EN/ZH); l'anno resta senza
   const cifre = new Intl.NumberFormat(locale, { useGrouping: true });
-  const passi = t.raw("config.steps") as string[];
   const settori = t.raw("sectors.items") as { title: string; text: string }[];
   const testoSettori = t.raw("sectors.text") as string[];
   const punti = t.raw("why.points") as { k: string; v: string }[];
@@ -345,38 +337,10 @@ export async function HomeV5() {
         </p>
       </section>
 
-      {/* 3b) Dentro la guida: WR-90 in 3D con l'onda TE10 (un solo renderer, caricato quando serve) */}
+      {/* 3b) Dentro la guida: WR-90 in 3D con l'onda TE10 (un solo renderer, caricato quando serve).
+          È anche la sezione del configuratore: la vecchia «Configuratore 3D» con l'immagine fissa è stata tolta
+          il 23/12/2026 (in home compariva due volte) */}
       <Onda />
-
-      {/* 4) Configuratore */}
-      <section className="hv-sec hv-dark hv-config" data-tone="dark" aria-labelledby="hv-config">
-        <div className="hv-config-copy" data-rv>
-          <p className="hv-eyebrow">{t("config.eyebrow")}</p>
-          <h2 id="hv-config" className="hv-h2 hv-h2--xl">
-            {t("config.title")}
-          </h2>
-          <p className="hv-conteggio">{t("config.count", { count: cifre.format(CONFIGURAZIONI) })}</p>
-          <p className="hv-lead">{t("config.text")}</p>
-          <ol className="hv-passi">
-            {passi.map((p, i) => (
-              <li key={p}>
-                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                {p}
-              </li>
-            ))}
-          </ol>
-          <div className="hv-cta">
-            <Link href="/configuratore" className="hv-btn hv-btn--azione" data-track="cta_shop_click" data-source="home_config">
-              {t("config.cta")}
-              <ArrowRight aria-hidden="true" strokeWidth={2} />
-            </Link>
-          </div>
-          <p className="hv-nota">{t("config.note")}</p>
-        </div>
-        <div className="hv-config-stage" data-rv style={{ "--i": 1 } as React.CSSProperties}>
-          <Image src="/home/config-pezzo.webp" alt={t("config.imgAlt")} width={1400} height={1000} sizes="(min-width: 64rem) 50vw, 92vw" />
-        </div>
-      </section>
 
       {/* 5) Su misura */}
       <section className="hv-sec hv-light hv-misura" aria-labelledby="hv-custom">
