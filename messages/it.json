@@ -2274,6 +2274,31 @@
           "alt": "Guide d’onda con flange, avvolte nel film protettivo, su un carrello dell’officina"
         }
       ]
+    },
+    "wave": {
+      "title": "Cosa succede dentro una guida d’onda.",
+      "text": "Un tratto dritto WR-90 con le sue due flange, costruito in 3D sulle misure del catalogo. Scorrendo, la parete si apre e si vede il campo che la attraversa.",
+      "steps": [
+        {
+          "k": "Il pezzo",
+          "t": "Un tratto dritto in ottone a sezione rettangolare, con due flange quadrate piane alle estremità. Sezione e flange hanno le misure che trovate nelle schede."
+        },
+        {
+          "k": "Il campo",
+          "t": "Nel modo fondamentale TE10 il campo elettrico è massimo al centro del lato largo e si annulla sulle pareti strette. Avanza da una flangia all’altra senza conduttore centrale: lo guidano le pareti."
+        },
+        {
+          "k": "Perché la precisione conta",
+          "t": "Un gradino tra due flange o una parete fuori quota rimanda indietro una parte del segnale. Per questo le nostre guide escono dall’officina collaudate una per una."
+        }
+      ],
+      "specs": {
+        "section": "Sezione interna",
+        "band": "Banda",
+        "flanges": "Flange"
+      },
+      "note": "Modello 3D sulle misure di catalogo. Onda del modo TE10 a centro banda, ampiezza non in scala.",
+      "alt": "Tratto dritto di guida d’onda WR-90 in ottone con due flange quadrate: la parete è trasparente e all’interno si vede l’onda del campo elettrico"
     }
   },
   "wow": {

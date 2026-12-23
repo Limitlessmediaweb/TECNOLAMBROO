@@ -26,6 +26,7 @@ import { POSTER_HERO_AVIF_640 } from "@/data/poster-hero";
 import { FONT_HERO_BASE64 } from "@/data/font-hero";
 import { Rivela } from "./Rivela";
 import { Officina } from "./Officina";
+import { Onda } from "./Onda";
 import { Pellicola } from "./Pellicola";
 import TRACCIA from "./hero-traccia.json";
 import "./home-v5.css";
@@ -343,6 +344,9 @@ export async function HomeV5() {
           </Link>
         </p>
       </section>
+
+      {/* 3b) Dentro la guida: WR-90 in 3D con l'onda TE10 (un solo renderer, caricato quando serve) */}
+      <Onda />
 
       {/* 4) Configuratore */}
       <section className="hv-sec hv-dark hv-config" data-tone="dark" aria-labelledby="hv-config">

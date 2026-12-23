@@ -418,3 +418,159 @@
     }
   }
 }
+
+/* ------------------------------------------------------- «Dentro la guida»: WR-90 in 3D con l'onda TE10 (23/12/2026)
+ * Telefono: titolo, riquadro, testi in colonna (niente sezioni bloccate). PC: il riquadro resta fermo con
+ * position: sticky mentre i tre testi scorrono; la rotazione la fa il 3D (src/3d/guida-onda.ts).
+ * Il riquadro ha proporzioni fisse (5:4): immagine statica e 3D occupano lo stesso spazio, nessuno spostamento. */
+.hw-onda {
+  position: relative;
+  padding: clamp(4rem, 9vw, 8rem) var(--hv-pad);
+  background: var(--hv-notte-2);
+  border-top: 1px solid var(--hv-linea);
+}
+.hw-onda-in {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--hv-max);
+  margin-inline: auto;
+}
+.hw-onda-testo {
+  display: contents;
+}
+.hw-onda-testa {
+  order: 1;
+}
+.hw-onda-fig {
+  order: 2;
+  margin: clamp(1.5rem, 5vw, 2.5rem) 0 0;
+}
+.hw-onda-passo {
+  order: 3;
+  margin-top: 2.25rem;
+  padding-left: 1.1rem;
+  border-left: 1px solid var(--hv-rame-2);
+}
+.hw-onda-cta {
+  order: 4;
+  margin-top: 2.5rem;
+}
+.hw-onda-passo h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--hv-fg);
+}
+.hw-onda-passo p {
+  margin: 0.6rem 0 0;
+  max-width: 46ch;
+  font-size: clamp(1rem, 0.97rem + 0.2vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--hv-testo);
+}
+.hw-onda-quadro {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  /* luce dietro il pezzo: rame al centro, si spegne verso i bordi */
+  background: radial-gradient(58% 52% at 50% 52%, rgb(240 163 104 / 0.13) 0%, rgb(76 194 255 / 0.05) 55%, rgb(11 19 28 / 0) 100%);
+}
+.hw-onda-img,
+.hw-onda-scena {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hw-onda-img {
+  object-fit: contain;
+  transition: opacity 0.5s ease;
+}
+.hw-onda-scena {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.hw-onda-quadro[data-pronto="1"] .hw-onda-scena {
+  opacity: 1;
+}
+.hw-onda-quadro[data-pronto="1"] .hw-onda-img {
+  opacity: 0;
+}
+.hw-onda-dati {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin: 0.75rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hv-linea);
+}
+.hw-onda-dati dt {
+  font-size: 0.8125rem;
+  color: var(--hv-testo);
+}
+.hw-onda-dati dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.0625rem);
+  color: var(--hv-fg);
+  white-space: nowrap;
+}
+.hw-onda-nota {
+  margin: 0.9rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--hv-testo);
+}
+@media (max-width: 26rem) {
+  .hw-onda-dati {
+    grid-template-columns: 1fr 1fr;
+    justify-content: start;
+  }
+}
+@media (min-width: 64rem) {
+  .hw-onda-in {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .hw-onda-testo {
+    display: block;
+  }
+  .hw-onda-testa {
+    padding-bottom: 12vh;
+  }
+  .hw-onda-passo {
+    margin-top: 0;
+    margin-bottom: 30vh;
+  }
+  .hw-onda-cta {
+    margin-top: -12vh;
+  }
+  .hw-onda-fig {
+    position: sticky;
+    top: max(5.5rem, calc(50vh - 23rem));
+    margin: 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    /* il testo che si sta leggendo è pieno, gli altri due restano in penombra */
+    .hw-onda-passo {
+      animation: hw-onda-passo linear both;
+      animation-timeline: view();
+      animation-range: cover 8% cover 92%;
+    }
+    @keyframes hw-onda-passo {
+      0%,
+      100% {
+        opacity: 0.3;
+      }
+      32%,
+      68% {
+        opacity: 1;
+      }
+    }
+  }
+}

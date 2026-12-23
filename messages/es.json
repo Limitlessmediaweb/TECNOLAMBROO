@@ -2274,6 +2274,31 @@
           "alt": "Guías de onda con bridas, envueltas en film protector, sobre un carro del taller"
         }
       ]
+    },
+    "wave": {
+      "title": "Qué ocurre dentro de una guía de onda.",
+      "text": "Un tramo recto WR-90 con sus dos bridas, modelado en 3D con las medidas del catálogo. Al desplazarse, la pared se abre y se ve el campo que la recorre.",
+      "steps": [
+        {
+          "k": "La pieza",
+          "t": "Un tramo recto de latón de sección rectangular, con una brida cuadrada plana en cada extremo. Sección y bridas tienen las medidas que aparecen en las fichas."
+        },
+        {
+          "k": "El campo",
+          "t": "En el modo fundamental TE10 el campo eléctrico es máximo en el centro del lado ancho y se anula en las paredes estrechas. Avanza de una brida a la otra sin conductor central: lo guían las paredes."
+        },
+        {
+          "k": "Por qué importa la precisión",
+          "t": "Un escalón entre dos bridas o una pared fuera de medida devuelve parte de la señal. Por eso nuestras guías salen del taller probadas una a una."
+        }
+      ],
+      "specs": {
+        "section": "Sección interior",
+        "band": "Banda",
+        "flanges": "Bridas"
+      },
+      "note": "Modelo 3D con las medidas del catálogo. Onda del modo TE10 en el centro de la banda, amplitud no a escala.",
+      "alt": "Tramo recto de guía de onda WR-90 de latón con dos bridas cuadradas: la pared es transparente y dentro se ve la onda del campo eléctrico"
     }
   },
   "wow": {

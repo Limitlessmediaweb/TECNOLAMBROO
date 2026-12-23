@@ -2274,6 +2274,31 @@
           "alt": "Hohlleiter mit Flanschen, in Schutzfolie gewickelt, auf einem Werkstattwagen"
         }
       ]
+    },
+    "wave": {
+      "title": "Was in einem Hohlleiter passiert.",
+      "text": "Ein gerades WR-90-Stück mit seinen zwei Flanschen, in 3D nach den Katalogmaßen aufgebaut. Beim Scrollen öffnet sich die Wand und das Feld im Inneren wird sichtbar.",
+      "steps": [
+        {
+          "k": "Das Teil",
+          "t": "Ein gerades Messingstück mit rechteckigem Querschnitt und je einem glatten quadratischen Flansch an den Enden. Querschnitt und Flansche haben die Maße aus unseren Datenblättern."
+        },
+        {
+          "k": "Das Feld",
+          "t": "In der Grundmode TE10 ist das elektrische Feld in der Mitte der Breitseite am stärksten und verschwindet an den Schmalseiten. Es läuft ohne Innenleiter von Flansch zu Flansch: Die Wände führen es."
+        },
+        {
+          "k": "Warum Präzision zählt",
+          "t": "Eine Stufe zwischen zwei Flanschen oder eine Wand außerhalb der Toleranz wirft einen Teil des Signals zurück. Deshalb verlassen unsere Hohlleiter die Werkstatt einzeln geprüft."
+        }
+      ],
+      "specs": {
+        "section": "Innenquerschnitt",
+        "band": "Band",
+        "flanges": "Flansche"
+      },
+      "note": "3D-Modell nach Katalogmaßen. Welle der TE10-Mode in Bandmitte, Amplitude nicht maßstäblich.",
+      "alt": "Gerades WR-90-Hohlleiterstück aus Messing mit zwei quadratischen Flanschen: Die Wand ist durchsichtig, im Inneren ist die Welle des elektrischen Feldes zu sehen"
     }
   },
   "wow": {

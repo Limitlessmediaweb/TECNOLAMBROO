@@ -2274,6 +2274,31 @@
           "alt": "Flanged waveguides wrapped in protective film on a workshop trolley"
         }
       ]
+    },
+    "wave": {
+      "title": "What happens inside a waveguide.",
+      "text": "A straight WR-90 section with its two flanges, modelled in 3D from the catalogue dimensions. As you scroll, the wall opens and you see the field travelling through it.",
+      "steps": [
+        {
+          "k": "The part",
+          "t": "A straight brass section with a rectangular cross-section and a plain square flange at each end. Cross-section and flanges have the dimensions you find in our data sheets."
+        },
+        {
+          "k": "The field",
+          "t": "In the fundamental TE10 mode the electric field peaks at the centre of the broad wall and drops to zero at the narrow walls. It travels from one flange to the other with no centre conductor: the walls guide it."
+        },
+        {
+          "k": "Why precision matters",
+          "t": "A step between two flanges or a wall out of tolerance reflects part of the signal back. That is why our waveguides leave the workshop tested one by one."
+        }
+      ],
+      "specs": {
+        "section": "Internal cross-section",
+        "band": "Band",
+        "flanges": "Flanges"
+      },
+      "note": "3D model built from catalogue dimensions. TE10 mode wave at mid-band, amplitude not to scale.",
+      "alt": "Straight brass WR-90 waveguide section with two square flanges: the wall is transparent and the electric field wave is visible inside"
     }
   },
   "wow": {
