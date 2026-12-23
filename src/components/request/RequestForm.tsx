@@ -572,8 +572,9 @@ export function RequestForm({ privacyHref, sentPath, shopPath, aside }: { privac
       </aside>
 
       {/* ----------------------------------------------------------- invio fisso (mobile) */}
-      <div className="sticky bottom-0 z-30 -mx-4 flex items-center justify-between gap-3 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur lg:hidden" data-sticky-submit>
-        <span className="min-w-0 text-sm tabular text-muted">{!canSend ? t("errors.itemsOrFiles") : pieces === 1 ? t("summaryOne") : t("summaryCount", { count: pieces })}</span>
+      <div className="sticky bottom-0 z-30 -mx-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur lg:hidden" data-sticky-submit>
+        {/* l'avviso «aggiungi almeno un pezzo» sta su una riga sua: accanto al pulsante si spezzava in quattro righe */}
+        <span className={`min-w-0 text-sm tabular text-muted ${canSend ? "" : "basis-full"}`}>{!canSend ? t("errors.itemsOrFiles") : pieces === 1 ? t("summaryOne") : t("summaryCount", { count: pieces })}</span>
         <button type="submit" className="btn btn-primary shrink-0" disabled={busy || !canSend} aria-disabled={busy || !canSend}>
           {submitLabel}
         </button>

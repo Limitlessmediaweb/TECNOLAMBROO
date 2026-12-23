@@ -125,7 +125,8 @@ export function Viewer3D({ config, vista = "iso", nome }: { config: Configurazio
         </button>
       ) : null}
       {errore ? (
-        <p className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-[#44505e]" role="alert">
+        // in basso, su una fascia chiara: al centro finiva sopra la miniatura del pezzo e non si leggeva
+        <p className="absolute inset-x-0 bottom-0 bg-[#f2f4f6]/90 px-4 py-2.5 text-center text-sm text-[#44505e]" role="alert">
           {t.errore}
         </p>
       ) : null}
