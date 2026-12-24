@@ -21,11 +21,13 @@ import type { Accessory, ViewFocus, ViewerLabels } from "@/lib/part3d";
 import { configCode } from "@/lib/config-code";
 import { drawingDate } from "@/lib/drawing";
 import { COAX, COVERS, GASKETS, SHIMS, TGR_LENGTHS, rigidSheets } from "@/data/catalogo-ditta";
-import { COMPANY, ENV } from "@/data/site";
+import { DOMINI } from "@/i18n/domini";
+import { COMPANY } from "@/data/site";
 import { MATERIALI, conTrattamenti, guainaFissa, materialeDi, materialeFisso, trattamentiPer } from "@/data/materiali";
 
 /** sito nel piè di pagina del datasheet, senza https:// */
-const COMPANY_SITE = ENV.siteUrl.replace(/^https?:\/\//, "").replace(/^www\./, "");
+/** Datasheet del configuratore: documento bilingue con le etichette in italiano, quindi il dominio italiano. */
+const COMPANY_SITE = new URL(DOMINI.it).host;
 import { usePartText } from "../Configurator";
 import { FlangeIcon } from "./FlangeIcon";
 import { Stage3D, type StageApi } from "./Stage3D";

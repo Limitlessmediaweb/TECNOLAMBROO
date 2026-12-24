@@ -10,7 +10,9 @@ import { minuscolo } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 import { CERTIFICATIONS } from "@/data/certifications";
 import { PEZZI_COSTRUITI } from "@/data/numeri";
-import { COMPANY, ENV, whatsappHref } from "@/data/site";
+import { originDi } from "@/i18n/domini";
+import { organizationId } from "@/lib/seo";
+import { COMPANY, whatsappHref } from "@/data/site";
 import { FLANGE, flangiaUsabile } from "@/data/flange";
 import { WR } from "@/data/wr";
 import { productFamilies } from "@/lib/product-families";
@@ -167,7 +169,7 @@ export async function HomeV5() {
   const punti = t.raw("why.points") as { k: string; v: string }[];
 
   // dati strutturati: le famiglie di prodotto mostrate in home (schema.org ItemList di Product, senza prezzi)
-  const assoluto = (percorso: string) => new URL(percorso, ENV.siteUrl).toString();
+  const assoluto = (percorso: string) => new URL(percorso, originDi(locale as Locale)).toString();
   const elencoProdotti = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -183,7 +185,7 @@ export async function HomeV5() {
         image: assoluto(urlMiniatura(p.id)),
         category: t("hero.eyebrow"),
         brand: { "@type": "Brand", name: COMPANY.brand },
-        manufacturer: { "@id": `${ENV.siteUrl}/#organization` },
+        manufacturer: { "@id": organizationId(locale as Locale) },
       },
     })),
   };

@@ -5,12 +5,13 @@ import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { Check, ChevronDown } from "lucide-react";
 import { useClientLocale, useT } from "@/lib/client-i18n";
-import { switchLocalePath } from "@/i18n/switch-path";
+import { switchLocaleUrl } from "@/i18n/switch-path";
 import { LOCALES, LOCALE_META, type Locale } from "@/i18n/locales";
 import { track } from "@/lib/analytics";
+import { versoAltroDominio } from "@/lib/cambia-lingua";
 import { cx } from "@/lib/cx";
 
-/** Selettore della lingua: IT · EN · ES · 中文 · DE, verso la stessa pagina (indirizzi e slug tradotti). */
+/** Selettore della lingua: IT · EN · ES · 中文 · DE, verso la stessa pagina (indirizzi e slug tradotti), sul dominio di quella lingua. */
 export function LanguageSwitcher({ className, inline = false }: { className?: string; inline?: boolean }) {
   const t = useT("nav");
   const locale = useClientLocale() as Locale;
@@ -38,19 +39,22 @@ export function LanguageSwitcher({ className, inline = false }: { className?: st
     };
   }, [inline]);
 
-  const links = LOCALES.map((l) => (
+  const links = LOCALES.map((l) => {
+    const href = switchLocaleUrl(pathname, locale, l);
+    return (
     <NextLink
       key={l}
-      href={switchLocalePath(pathname, locale, l)}
+      href={href}
       prefetch={false}
       hrefLang={LOCALE_META[l].hreflang}
       lang={LOCALE_META[l].hreflang}
       aria-current={l === locale ? "true" : undefined}
-      onClick={() => {
+      onClick={(e) => {
         if (l !== locale) track("language_switch", { from: locale, to: l });
         try {
           localStorage.setItem("tl-lang-choice", l);
         } catch {}
+        versoAltroDominio(e, href, l);
       }}
       className={cx(
         "flex min-h-11 items-center gap-3 px-3 text-sm transition-colors",
@@ -62,7 +66,8 @@ export function LanguageSwitcher({ className, inline = false }: { className?: st
       <span>{inline ? LOCALE_META[l].label : LOCALE_META[l].name}</span>
       {!inline && l === locale ? <Check aria-hidden="true" className="size-4 text-accent" strokeWidth={2} /> : null}
     </NextLink>
-  ));
+    );
+  });
 
   // nel menu mobile: tutte le lingue in riga
   if (inline)

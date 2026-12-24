@@ -7,8 +7,9 @@ import { DIM_BY_WR, SEAMLESS_TABLE, SIZES, SIZE_BY_WR, TWIST_TABLE, isOnRequest,
 import { flangesFor } from "@/data/flanges";
 import { NOME_MATERIALE } from "@/data/materiali";
 import { familyByKey, familySlug } from "@/data/families";
-import { COMPANY, ENV } from "@/data/site";
-import { absoluteUrl, buildMetadata } from "@/lib/seo";
+import { originDi } from "@/i18n/domini";
+import { COMPANY } from "@/data/site";
+import { absoluteUrl, buildMetadata, organizationId } from "@/lib/seo";
 import { breadcrumbsFor } from "@/lib/page";
 import { neighbours, wrFromSlug, wrSlug } from "@/lib/wr-page";
 import { Breadcrumbs, PageHeader } from "@/components/ui/Bits";
@@ -78,11 +79,11 @@ export default async function WrPage({ params }: Props) {
     name: title,
     description: t("metaDescription", { wr, band, iec: size.iec, wg: size.wg }),
     url: absoluteUrl(hrefOf(wr), locale as Locale),
-    image: `${ENV.siteUrl}/render/twistable.webp`,
+    image: `${originDi(locale as Locale)}/render/twistable.webp`,
     category: t("category"),
     ...(dim ? { sku: dim.code, mpn: dim.code } : {}),
     brand: { "@type": "Brand", name: COMPANY.brand },
-    manufacturer: { "@id": `${ENV.siteUrl}/#organization` },
+    manufacturer: { "@id": organizationId(locale as Locale) },
     material: NOME_MATERIALE.cu.it,
     additionalProperty: [
       { "@type": "PropertyValue", name: t("band"), minValue: size.min, maxValue: size.max, unitCode: "A86", unitText: "GHz" },

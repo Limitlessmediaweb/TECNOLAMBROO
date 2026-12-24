@@ -9,6 +9,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { LOCALE_META, isReviewLocale } from "@/i18n/locales";
 import { fontVariables } from "../fonts";
 import "../globals.css";
+import { originDi } from "@/i18n/domini";
 import { COMPANY, ENV } from "@/data/site";
 import { THEME } from "@/data/brand";
 import { organizationJsonLd } from "@/lib/seo";
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
-    metadataBase: new URL(ENV.siteUrl),
+    metadataBase: new URL(originDi(locale)),
     applicationName: t("siteName"),
     // Fino al lancio: noindex globale (NEXT_PUBLIC_ALLOW_INDEXING=false).
     // Lingue nuove (ES, ZH, DE) fuori dai motori finché non sono riviste: NEXT_PUBLIC_NEW_LOCALES_NOINDEX=true

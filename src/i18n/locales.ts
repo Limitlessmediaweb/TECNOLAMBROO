@@ -14,8 +14,10 @@ export type LocaleMeta = {
   label: string;
   /** nome della lingua nella lingua stessa */
   name: string;
-  /** attributo lang e hreflang */
+  /** attributo lang */
   hreflang: string;
+  /** codice in <link rel="alternate" hreflang> e nelle sitemap, se diverso da `hreflang` */
+  alternate?: string;
   /** locale per Intl (numeri, date) */
   intl: string;
   /** og:locale */
@@ -25,12 +27,17 @@ export type LocaleMeta = {
 };
 
 export const LOCALE_META: Record<Locale, LocaleMeta> = {
-  it: { label: "IT", name: "Italiano", hreflang: "it", intl: "it-IT", og: "it_IT" },
+  it: { label: "IT", name: "Italiano", hreflang: "it", alternate: "it-IT", intl: "it-IT", og: "it_IT" },
   en: { label: "EN", name: "English", hreflang: "en", intl: "en-GB", og: "en_GB" },
   es: { label: "ES", name: "Español", hreflang: "es", intl: "es-ES", og: "es_ES", review: true },
   zh: { label: "中文", name: "简体中文", hreflang: "zh-Hans", intl: "zh-Hans-CN", og: "zh_CN", review: true },
   de: { label: "DE", name: "Deutsch", hreflang: "de", intl: "de-DE", og: "de_DE", review: true },
 };
+
+/** Codice hreflang per i motori di ricerca ("it-IT", "en", "zh-Hans"…). */
+export function codiceAlternate(locale: Locale): string {
+  return LOCALE_META[locale].alternate ?? LOCALE_META[locale].hreflang;
+}
 
 /** Locale Intl (numeri, date) per un codice lingua del sito, anche sconosciuto. */
 export function intlLocale(locale: string): string {

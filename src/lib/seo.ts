@@ -2,22 +2,23 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPathname } from "@/i18n/switch-path";
 import { routing, type Locale, type AppPathname } from "@/i18n/routing";
-import { LOCALE_META, isReviewLocale, pick } from "@/i18n/locales";
-import { COMPANY, ENV } from "@/data/site";
+import { LOCALE_META, codiceAlternate, isReviewLocale, pick } from "@/i18n/locales";
+import { DOMINI, LINGUA_X_DEFAULT, conPrefisso, lingueDi, originDi, sitoDi } from "@/i18n/domini";
+import { COMPANY } from "@/data/site";
 import { CERTIFICATIONS, CERT_BODY } from "@/data/certifications";
 
 type Href = Parameters<typeof getPathname>[0]["href"];
 
-/** URL assoluto di una rotta nella lingua indicata ("/" per l'italiano, "/en/..." per l'inglese). */
+/** URL assoluto di una rotta nella lingua indicata, sul dominio di quella lingua (src/i18n/domini.ts). */
 export function absoluteUrl(href: Href, locale: Locale): string {
   const path = getPathname({ href, locale });
-  return `${ENV.siteUrl}${path === "/" ? "" : path}` || ENV.siteUrl;
+  return `${originDi(locale)}${path === "/" ? "" : path}`;
 }
 
 /** Varianti dello stesso href per lingua: utile quando lo slug cambia (famiglie). */
 export type LocalizedHref = Href | (Partial<Record<Locale, Href>> & { it: Href; en: Href });
 
-function hrefFor(href: LocalizedHref, locale: Locale): Href {
+export function hrefFor(href: LocalizedHref, locale: Locale): Href {
   if (typeof href === "object" && href !== null && "it" in href && "en" in href) {
     const byLocale = href as Partial<Record<Locale, Href>> & { en: Href };
     return byLocale[locale] ?? byLocale.en;
@@ -30,11 +31,16 @@ export function indexedLocales(): Locale[] {
   return routing.locales.filter((l) => !isReviewLocale(l));
 }
 
-export function alternatesFor(href: LocalizedHref, locale: Locale): Metadata["alternates"] {
+/** hreflang di una pagina: tutte le lingue indicizzate, ognuna sul suo dominio, più x-default (inglese, .com). */
+export function languagesFor(href: LocalizedHref): Record<string, string> {
   const languages: Record<string, string> = {};
-  for (const l of indexedLocales()) languages[LOCALE_META[l].hreflang] = absoluteUrl(hrefFor(href, l), l);
-  languages["x-default"] = absoluteUrl(hrefFor(href, routing.defaultLocale), routing.defaultLocale);
-  return { canonical: absoluteUrl(hrefFor(href, locale), locale), languages };
+  for (const l of indexedLocales()) languages[codiceAlternate(l)] = absoluteUrl(hrefFor(href, l), l);
+  languages["x-default"] = absoluteUrl(hrefFor(href, LINGUA_X_DEFAULT), LINGUA_X_DEFAULT);
+  return languages;
+}
+
+export function alternatesFor(href: LocalizedHref, locale: Locale): Metadata["alternates"] {
+  return { canonical: absoluteUrl(hrefFor(href, locale), locale), languages: languagesFor(href) };
 }
 
 export function buildMetadata({
@@ -51,7 +57,7 @@ export function buildMetadata({
   // percorso con una «lingua» non valida (es. /file-inesistente.png): 404 prima di leggere i dati della lingua
   if (!LOCALE_META[locale]) notFound();
   const url = absoluteUrl(hrefFor(href, locale), locale);
-  const ogImage = `${ENV.siteUrl}${locale === routing.defaultLocale ? "" : `/${locale}`}/opengraph-image`;
+  const ogImage = `${originDi(locale)}${conPrefisso("/opengraph-image", locale)}`;
   return {
     title: { absolute: title },
     description,
@@ -84,11 +90,16 @@ export function minuscolo(parola: string, locale: string): string {
 
 /* ------------------------------------------------------------------ JSON-LD */
 
-const ORG_ID = `${ENV.siteUrl}/#organization`;
-const BUSINESS_ID = `${ENV.siteUrl}/#miradolo`;
-const SITE_ID = `${ENV.siteUrl}/#website`;
+/** @id dell'azienda sul dominio della lingua: lo stesso che citano le schede prodotto (manufacturer). */
+export function organizationId(locale: Locale): string {
+  return `${originDi(locale)}/#organization`;
+}
 
 export function organizationJsonLd(locale: Locale) {
+  const sito = sitoDi(locale);
+  const base = DOMINI[sito];
+  const gemello = DOMINI[sito === "it" ? "com" : "it"];
+  const orgId = organizationId(locale);
   const op = COMPANY.operationalAddress;
   const lg = COMPANY.legalAddress;
   const description = pick(
@@ -106,12 +117,13 @@ export function organizationJsonLd(locale: Locale) {
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "@id": ORG_ID,
+      "@id": orgId,
       name: COMPANY.brandFull,
       legalName: COMPANY.legalName,
       alternateName: COMPANY.legalNameShort,
-      url: ENV.siteUrl,
-      logo: `${ENV.siteUrl}/brand/tecnolambro-wordmark.png`,
+      url: base,
+      sameAs: [gemello],
+      logo: `${base}/brand/tecnolambro-wordmark.png`,
       foundingDate: String(COMPANY.founded),
       vatID: COMPANY.vatFull,
       taxID: COMPANY.vat,
@@ -148,11 +160,12 @@ export function organizationJsonLd(locale: Locale) {
     {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
-      "@id": BUSINESS_ID,
+      "@id": `${base}/#miradolo`,
       name: `${COMPANY.brandFull} · Miradolo Terme`,
-      parentOrganization: { "@id": ORG_ID },
-      url: ENV.siteUrl,
-      image: `${ENV.siteUrl}/brand/tecnolambro-wordmark.png`,
+      parentOrganization: { "@id": orgId },
+      url: base,
+      sameAs: [gemello],
+      image: `${base}/brand/tecnolambro-wordmark.png`,
       email: COMPANY.email,
       telephone: COMPANY.phone,
       vatID: COMPANY.vatFull,
@@ -176,11 +189,11 @@ export function organizationJsonLd(locale: Locale) {
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "@id": SITE_ID,
+      "@id": `${base}/#website`,
       name: COMPANY.brandFull,
-      url: ENV.siteUrl,
-      inLanguage: indexedLocales().map((l) => LOCALE_META[l].hreflang),
-      publisher: { "@id": ORG_ID },
+      url: base,
+      inLanguage: indexedLocales().filter((l) => lingueDi(sito).includes(l)).map((l) => LOCALE_META[l].hreflang),
+      publisher: { "@id": orgId },
     },
   ];
 }

@@ -171,7 +171,6 @@ export function yearsActive(now = new Date()): number {
 }
 
 export const ENV = {
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://tecnolambro.it").replace(/\/$/, ""),
   allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true",
   plausibleDomain: process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ?? "",
   /** codice del tag di verifica di Google Search Console (solo il valore di content="..."); vuoto = nessun tag */

@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { PartSpec } from "./part";
+import { arrivaDalGemello } from "./gemello";
 
 /**
  * "La tua richiesta": lista dei pezzi da quotare, salvata nel localStorage del browser
@@ -50,6 +51,32 @@ function write(items: RequestItem[]) {
   window.dispatchEvent(new Event(EVENT));
 }
 
+const BAGAGLIO = "tl-richiesta=";
+
+/** La lista dei pezzi (mai i dati del cliente) da portare sull'altro dominio, nell'ancora dell'indirizzo: non arriva al server. */
+export function bagaglioRichiesta(): string {
+  const items = read();
+  if (!items.length) return "";
+  const testo = encodeURIComponent(JSON.stringify(items));
+  return testo.length > 30_000 ? "" : BAGAGLIO + testo;
+}
+
+/** All'arrivo dall'altro dominio: riprende la lista, se qui è vuota, e pulisce l'indirizzo. */
+function riprendiBagaglio(): void {
+  const { hash, pathname, search } = window.location;
+  if (!hash.startsWith(`#${BAGAGLIO}`)) return;
+  window.history.replaceState(window.history.state, "", pathname + search);
+  // solo se si arriva davvero dall'altro dominio del sito: un link costruito da altri non può riempire la lista
+  if (!arrivaDalGemello() || read().length) return;
+  try {
+    window.localStorage.setItem(KEY, decodeURIComponent(hash.slice(BAGAGLIO.length + 1)));
+    cache = null;
+    window.dispatchEvent(new Event(EVENT));
+  } catch {
+    // ancora rovinata: si parte con la lista vuota
+  }
+}
+
 function subscribe(cb: () => void) {
   const onStorage = (e: StorageEvent) => {
     if (e.key === KEY) {
@@ -59,6 +86,7 @@ function subscribe(cb: () => void) {
   };
   window.addEventListener(EVENT, cb);
   window.addEventListener("storage", onStorage);
+  riprendiBagaglio();
   return () => {
     window.removeEventListener(EVENT, cb);
     window.removeEventListener("storage", onStorage);

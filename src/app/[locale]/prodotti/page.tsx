@@ -26,9 +26,10 @@ import { CATALOGO, configurazioneBase, prodottoDi } from "@/3d/dati";
 import { FINITURE_CARD, PEZZO_3D } from "@/3d/pezzo-famiglia";
 import { Foto3D } from "@/3d/Foto3D";
 import { fotoProdotto, inquadraturaFoto } from "@/lib/foto-prodotti";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, organizationId } from "@/lib/seo";
 import { familyRender } from "@/lib/family-media";
-import { COMPANY, ENV } from "@/data/site";
+import { originDi } from "@/i18n/domini";
+import { COMPANY } from "@/data/site";
 
 /** Elenco delle flange di una riga. «*» nel catalogo ufficiale = qualsiasi flangia della misura (regola del titolare, src/data/catalogo.ts). */
 function flangeText(list: string[], all: string): string {
@@ -82,10 +83,10 @@ export default async function ProductsPage({ params }: PageProps<"/[locale]/prod
           name: types(`${f.type}.name`),
           description: `${types(`${f.type}.short`)}. ${f.range}`,
           url: absoluteUrl(f.href, locale as Locale),
-          ...(immagine ? { image: new URL(immagine, ENV.siteUrl).toString() } : {}),
+          ...(immagine ? { image: new URL(immagine, originDi(locale as Locale)).toString() } : {}),
           category: page("title"),
           brand: { "@type": "Brand", name: COMPANY.brand },
-          manufacturer: { "@id": `${ENV.siteUrl}/#organization` },
+          manufacturer: { "@id": organizationId(locale as Locale) },
         },
       };
     }),

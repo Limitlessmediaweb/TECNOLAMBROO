@@ -1,19 +1,15 @@
 import { routing, type Locale, type StaticPathname } from "./routing";
+import { conPrefisso, originDi, sitoDi } from "./domini";
 import { FAMILY_SLUGS, slugIn, type FamilySlug } from "@/data/family-slugs";
 
 /**
- * Converte un percorso reale ("/en/products/seamless-flexible-waveguide") nel percorso equivalente
+ * Converte un percorso reale ("/products/seamless-flexible-waveguide") nel percorso equivalente
  * dell'altra lingua ("/prodotti/guida-flessibile-seamless"). Funzione pura, usata dal selettore lingua lato client senza next-intl.
  */
 type Templates = Record<string, string | Record<Locale, string>>;
 
 function templateFor(entry: string | Record<Locale, string>, locale: Locale): string {
   return typeof entry === "string" ? entry : entry[locale];
-}
-
-function withPrefix(path: string, locale: Locale): string {
-  if (locale === routing.defaultLocale) return path;
-  return path === "/" ? `/${locale}` : `/${locale}${path}`;
 }
 
 const PREFISSO_LINGUA = new RegExp(`^/(${routing.locales.join("|")})(?=/|$)`);
@@ -23,27 +19,40 @@ export function stripLocale(pathname: string): string {
   return pathname.replace(PREFISSO_LINGUA, "") || "/";
 }
 
-export function switchLocalePath(pathname: string, from: Locale, target: Locale): string {
-  const bare = stripLocale(pathname);
-  const pathnames = routing.pathnames as Templates;
+const ESCAPE = /[.*+?^${}()|\\]/g;
 
-  // Prima i percorsi fissi, poi quelli con parametri (/prodotti/tabelle prima di /prodotti/[famiglia])
-  const entries = Object.values(pathnames).sort((a, b) => Number(templateFor(a, from).includes("[")) - Number(templateFor(b, from).includes("[")));
-  for (const entry of entries) {
-    const source = templateFor(entry, from);
-    const pattern = new RegExp(`^${source.replace(/\[(\w+)\]/g, "(?<$1>[^/]+)")}/?$`);
-    const match = bare.match(pattern);
-    if (!match) continue;
-    let out = templateFor(entry, target);
-    for (const [key, value] of Object.entries(match.groups ?? {})) {
-      // Le famiglie hanno slug tradotti
-      const slug = key === "famiglia" ? (Object.values(FAMILY_SLUGS) as FamilySlug[]).find((s) => slugIn(s, from) === value) : undefined;
-      const translated = slug ? slugIn(slug, target) : value;
-      out = out.replace(`[${key}]`, translated);
+/** Slug della famiglia nella lingua di arrivo; se non è una famiglia conosciuta resta com'è. */
+function famigliaIn(valore: string, da: Locale, verso: Locale): string {
+  const slug = (Object.values(FAMILY_SLUGS) as FamilySlug[]).find((s) => slugIn(s, da) === valore);
+  return slug ? slugIn(slug, verso) : valore;
+}
+
+/**
+ * Traduce un percorso SENZA prefisso di lingua; null se non è una pagina del sito. Con `interni` riconosce anche i
+ * percorsi interni in italiano: è quello che usePathname vede quando la pagina viene pre-generata ("/en/prodotti").
+ */
+export function traduciPercorso(percorso: string, da: Locale, verso: Locale, interni = false): string | null {
+  // Prima i percorsi fissi, poi quelli con parametri
+  const voci = Object.entries(routing.pathnames as Templates).sort((a, b) => Number(a[0].includes("[")) - Number(b[0].includes("[")));
+  for (const modello of interni ? ["pubblico", "interno"] : ["pubblico"]) {
+    for (const [interno, voce] of voci) {
+      const sorgente = modello === "interno" ? interno : templateFor(voce, da);
+      const pattern = new RegExp(`^${sorgente.replace(ESCAPE, "\\$&").replace(/\[(\w+)\]/g, "(?<$1>[^/]+)")}/?$`);
+      const match = percorso.match(pattern);
+      if (!match) continue;
+      let out = templateFor(voce, verso);
+      for (const [key, value] of Object.entries(match.groups ?? {})) out = out.replace(`[${key}]`, () => (key === "famiglia" ? famigliaIn(value, da, verso) : value));
+      return out;
     }
-    return withPrefix(out, target);
   }
-  return withPrefix("/", target);
+  return null;
+}
+
+/** Stessa pagina in un'altra lingua: percorso se resta sul dominio, indirizzo completo se la lingua sta sull'altro. */
+export function switchLocaleUrl(pathname: string, from: Locale, target: Locale): string {
+  const path = conPrefisso(traduciPercorso(stripLocale(pathname), from, target, true) ?? "/", target);
+  if (sitoDi(from) === sitoDi(target)) return path;
+  return originDi(target) + path;
 }
 
 /** Il percorso corrente corrisponde alla voce di menu? (entrambi confrontati senza prefisso di lingua) */
@@ -63,7 +72,7 @@ export type LocalHref =
   | { pathname: "/flange/[id]"; params: { id: string }; query?: Record<string, string>; hash?: string };
 
 /**
- * Percorso pubblico localizzato di un href interno ("/prodotti" → "/en/products").
+ * Percorso pubblico localizzato di un href interno ("/prodotti" → "/products").
  * Sostituisce getPathname di next-intl: importare createNavigation sul server porta nel bundle
  * client il Link di next-intl (con use-intl/IntlMessageFormat) anche se non viene usato.
  */
@@ -74,7 +83,7 @@ export function getPathname({ href, locale }: { href: LocalHref; locale: Locale 
   if ("params" in obj && obj.params) {
     for (const [key, value] of Object.entries(obj.params)) path = path.replace(`[${key}]`, encodeURIComponent(value));
   }
-  path = withPrefix(path, locale);
+  path = conPrefisso(path, locale);
   if (obj.query && Object.keys(obj.query).length) path += `?${new URLSearchParams(obj.query)}`;
   if (obj.hash) path += `#${obj.hash}`;
   return path;

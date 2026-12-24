@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 import { LOCALES } from "@/i18n/locales";
 import { pageMetadata, breadcrumbsFor } from "@/lib/page";
-import { absoluteUrl, buildMetadata, minuscolo } from "@/lib/seo";
+import { absoluteUrl, buildMetadata, minuscolo, organizationId } from "@/lib/seo";
 import { Breadcrumbs, PageHeader } from "@/components/ui/Bits";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { LocalLink as Link } from "@/components/ui/LocalLink";
@@ -17,7 +17,8 @@ import { RichiediPezzo } from "@/components/schede/RichiediPezzo";
 import { FLANGE, flangiaUsabile } from "@/data/flange";
 import { PRODOTTI_ATTIVI } from "@/lib/configurazione";
 import { familyByKey, familySlug } from "@/data/families";
-import { COMPANY, ENV } from "@/data/site";
+import { originDi } from "@/i18n/domini";
+import { COMPANY } from "@/data/site";
 import { fotoFlangia } from "@/lib/foto-prodotti";
 
 /** Lunghezze massime di title e description per i risultati di Google (in cinese i caratteri occupano il doppio). */
@@ -102,10 +103,10 @@ export default async function FlangiaPage({ params }: PageProps<"/[locale]/flang
     description: `${titolo} · ${f.perWR.join(", ")} · ${f.standard}`,
     url: absoluteUrl(href, locale as Locale),
     sku: f.id,
-    ...(foto ? { image: new URL(foto.src, ENV.siteUrl).toString() } : {}),
+    ...(foto ? { image: new URL(foto.src, originDi(locale as Locale)).toString() } : {}),
     category: tf("title"),
     brand: { "@type": "Brand", name: COMPANY.brand },
-    manufacturer: { "@id": `${ENV.siteUrl}/#organization` },
+    manufacturer: { "@id": organizationId(locale as Locale) },
     additionalProperty: [
       { "@type": "PropertyValue", name: t("norma"), value: f.standard },
       { "@type": "PropertyValue", name: "WR", value: f.perWR.join(", ") },

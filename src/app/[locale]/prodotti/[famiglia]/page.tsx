@@ -4,8 +4,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight, Check, FilePlus2 } from "lucide-react";
 import { routing, type Locale } from "@/i18n/routing";
 import { VISIBLE_FAMILIES, familyBySlug, familySlug } from "@/data/families";
-import { absoluteUrl, buildMetadata } from "@/lib/seo";
-import { COMPANY, ENV } from "@/data/site";
+import { absoluteUrl, buildMetadata, organizationId } from "@/lib/seo";
+import { originDi } from "@/i18n/domini";
+import { COMPANY } from "@/data/site";
 import { breadcrumbsFor } from "@/lib/page";
 import { familyTexts } from "@/lib/families-text";
 import { Breadcrumbs, PageHeader, WithTodo, visibleTexts, type FotoTesta } from "@/components/ui/Bits";
@@ -105,8 +106,8 @@ export default async function FamilyPage({ params }: Props) {
           url: absoluteUrl(href, locale as Locale),
           category: page("title"),
           brand: { "@type": "Brand", name: COMPANY.brand },
-          manufacturer: { "@id": `${ENV.siteUrl}/#organization` },
-          ...(immagine ? { image: new URL(immagine, ENV.siteUrl).toString() } : {}),
+          manufacturer: { "@id": organizationId(locale as Locale) },
+          ...(immagine ? { image: new URL(immagine, originDi(locale as Locale)).toString() } : {}),
           ...(family.sizes.length ? { additionalProperty: [{ "@type": "PropertyValue", name: "WR", value: family.sizes.join(", ") }] } : {}),
         }}
       />

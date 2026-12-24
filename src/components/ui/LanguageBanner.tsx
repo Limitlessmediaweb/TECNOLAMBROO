@@ -5,9 +5,11 @@ import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { useClientLocale } from "@/lib/client-i18n";
-import { switchLocalePath } from "@/i18n/switch-path";
+import { switchLocaleUrl } from "@/i18n/switch-path";
 import { LOCALES, LOCALE_META, type Locale } from "@/i18n/locales";
 import { track } from "@/lib/analytics";
+import { versoAltroDominio } from "@/lib/cambia-lingua";
+import { arrivaDalGemello } from "@/lib/gemello";
 
 /** Testi del banner nella lingua proposta (chi li legge parla quella lingua). */
 const TEXT: Record<Locale, { body: string; go: string; close: string }> = {
@@ -44,6 +46,8 @@ export function LanguageBanner() {
     const id = window.setTimeout(() => {
       try {
         if (localStorage.getItem(SEEN) || localStorage.getItem(CHOICE)) return;
+        // la scelta fatta sull'altro dominio qui non si vede: chi arriva da lì ha appena scelto questa lingua
+        if (arrivaDalGemello()) return;
       } catch {
         return;
       }
@@ -54,6 +58,7 @@ export function LanguageBanner() {
   }, [locale]);
 
   if (!target) return null;
+  const href = switchLocaleUrl(pathname, locale, target);
   const tx = TEXT[target];
   const remember = (value: string) => {
     try {
@@ -70,14 +75,15 @@ export function LanguageBanner() {
     >
       <p className="min-w-0 flex-1">{tx.body}</p>
       <NextLink
-        href={switchLocalePath(pathname, locale, target)}
+        href={href}
         // niente prefetch verso un'altra lingua: il prefetch della pagina italiana senza prefisso dalle pagine /en andava in loop (404 ripetuti)
         prefetch={false}
         hrefLang={LOCALE_META[target].hreflang}
         className="btn btn-primary btn-sm shrink-0"
-        onClick={() => {
+        onClick={(e) => {
           remember(target);
           track("language_switch", { from: locale, to: target, source: "banner" });
+          versoAltroDominio(e, href, target);
         }}
       >
         {tx.go}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { fontVariables } from "./fonts";
+import { DOMINI } from "@/i18n/domini";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,9 +28,9 @@ export default function GlobalNotFound() {
             <Link href="/" className="btn btn-primary">
               Torna alla home
             </Link>
-            <Link href="/en" lang="en" className="btn btn-ghost">
+            <a href={DOMINI.com} lang="en" className="btn btn-ghost">
               English home
-            </Link>
+            </a>
             <Link href="/contatti#preventivo" className="btn btn-ghost">
               Chiedi un preventivo
             </Link>
