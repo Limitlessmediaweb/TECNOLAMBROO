@@ -73,7 +73,8 @@ function controllaLd(url, obj, percorso = "") {
 }
 
 for (const url of urls) {
-  const res = await fetch(BASE + url, OPZIONI);
+  // il server locale a volte chiude una connessione riusata: un secondo tentativo
+  const res = await fetch(BASE + url, OPZIONI).catch(() => fetch(BASE + url, OPZIONI));
   const html = await res.text();
   if (res.status !== 200) {
     segnala(url, "status", res.status);

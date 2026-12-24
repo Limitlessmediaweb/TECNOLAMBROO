@@ -23,7 +23,8 @@ const PAGINE = [
   ["it", "/", "it"], ["it", "/prodotti", "it"], ["it", "/prodotti/guida-flessibile/wr-90", "it"], ["it", "/azienda", "it"], ["it", "/configuratore", "it"],
   ["com", "/", "en"], ["com", "/products", "en"], ["com", "/products/flexible-waveguide/wr-90", "en"], ["com", "/es", "es"], ["com", "/zh/products", "zh-Hans"], ["com", "/de/unternehmen", "de"], ["com", "/configurator", "en"],
 ];
-const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+// scheda video vera: con il 3D disegnato via software la home blocca il browser di prova per decine di secondi
+const browser = await chromium.launch({ args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] });
 const prova = async (vp) => {
   const nuovo = async (locale = "it-IT") => {
     const ctx = await browser.newContext({ viewport: { width: vp, height: vp === 390 ? 844 : 900 }, isMobile: vp === 390, hasTouch: vp === 390, locale });
@@ -84,6 +85,6 @@ const prova = async (vp) => {
   check(new URL(de.page.url()).pathname === "/de/produkte/boegen", `${vp} banner tedesco → ${de.page.url()}`);
   await de.ctx.close();
 };
-try { await Promise.all([1440, 390].map(prova)); } finally { await browser.close(); }
+try { await Promise.all((process.env.VP ? [Number(process.env.VP)] : [1440, 390]).map(prova)); } finally { await browser.close(); }
 console.log(ko ? `✗ ${ko} problemi` : "✓ tutto a posto");
 process.exit(ko ? 1 : 0);

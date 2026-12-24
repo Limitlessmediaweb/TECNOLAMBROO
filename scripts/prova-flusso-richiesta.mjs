@@ -52,7 +52,7 @@ const LINGUE = {
 };
 const PEZZO = [{ id: "prova-1", kind: "configured", code: "CURVA-H · WR-90 · 90°", detail: "Curva piano H · WR-90", qty: 1, notes: "" }];
 
-const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const browser = await chromium.launch({ args: process.env.GPU === "1" ? ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 
 for (const vp of [
   { nome: "1440", width: 1440, height: 900, mobile: false },
