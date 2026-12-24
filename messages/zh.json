@@ -1064,7 +1064,7 @@
     "verify": "数值待与 Tecnolambro 技术部门核实。",
     "scrollHint": "表格可横向滚动。",
     "sheetTitle": "技术参数表",
-    "sheetFooter": "询价：tecnolambro.it/shop · %phone%",
+    "sheetFooter": "询价：tecnolambro.com/zh/configurator · %phone%",
     "stdNote": "数值适用于标准长度；您所需长度的数据将在报价单中注明。"
   },
   "configurator": {

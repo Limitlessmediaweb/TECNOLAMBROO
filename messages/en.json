@@ -1064,7 +1064,7 @@
     "verify": "Values to be checked with the Tecnolambro technical office.",
     "scrollHint": "The table scrolls sideways.",
     "sheetTitle": "Datasheet",
-    "sheetFooter": "Request a quote: tecnolambro.it/shop · %phone%",
+    "sheetFooter": "Request a quote: tecnolambro.com/configurator · %phone%",
     "stdNote": "Values valid for standard lengths; the data for your length are stated in the quotation."
   },
   "configurator": {

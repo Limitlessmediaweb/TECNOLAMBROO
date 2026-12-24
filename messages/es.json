@@ -1064,7 +1064,7 @@
     "verify": "Valores que deben verificarse con la oficina técnica de Tecnolambro.",
     "scrollHint": "La tabla se desplaza lateralmente.",
     "sheetTitle": "Ficha técnica",
-    "sheetFooter": "Solicite un presupuesto: tecnolambro.it/shop · %phone%",
+    "sheetFooter": "Solicite un presupuesto: tecnolambro.com/es/configurador · %phone%",
     "stdNote": "Valores válidos para las longitudes estándar; los datos para su longitud se indican en el presupuesto."
   },
   "configurator": {
