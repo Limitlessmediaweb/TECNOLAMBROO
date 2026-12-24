@@ -26,7 +26,8 @@ function cerca(percorso: string, da: Locale, verso: Locale): Omit<Meta, "sito"> 
  * I percorsi sconosciuti restano dove sono, senza prefissi superflui, e finiscono nella 404 del dominio giusto.
  */
 export function instrada(sito: Sito, pathname: string): Meta {
-  const pulito = pathname.replace(/\/+$/, "") || "/";
+  // le barre doppie si riducono a una: /en//altrosito.com non deve diventare //altrosito.com, cioè un altro sito
+  const pulito = pathname.replace(/[/\\]+/g, "/").replace(/\/$/, "") || "/";
   const prefisso = LOCALES.find((l) => pulito === `/${l}` || pulito.startsWith(`/${l}/`));
   if (prefisso) {
     const nudo = stripLocale(pulito);

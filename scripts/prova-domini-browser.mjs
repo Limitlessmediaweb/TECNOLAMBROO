@@ -36,11 +36,16 @@ const prova = async (vp) => {
   const { ctx, page, err } = await nuovo();
   for (const [s, p, l] of PAGINE) {
     err.length = 0;
-    const r = await page.goto(apri(s, p), { waitUntil: "load" });
+    const r = await page.goto(apri(s, p), { waitUntil: "load", timeout: 60000 });
     await page.waitForTimeout(700);
     const i = await page.evaluate(() => ({ lang: document.documentElement.lang, largo: document.documentElement.scrollWidth - innerWidth }));
     check(r.status() === 200 && i.lang === l && new URL(page.url()).pathname === p && i.largo <= 0 && !err.length, `${vp} ${s} ${p} (${i.lang})${err.length ? ` ${err[0]}` : ""}${i.largo > 0 ? ` largo +${i.largo}` : ""}`);
     await page.screenshot({ path: join(OUT, `${vp}-${s}${p.replace(/\//g, "_")}.png`) });
+  }
+  for (const [s, p, l] of [["it", "/non-esiste", "it"], ["com", "/non-esiste", "en"], ["com", "/de/non-esiste", "de"]]) {
+    const r = await page.goto(apri(s, p), { waitUntil: "load" });
+    await page.waitForSelector("h1");
+    check(r.status() === 404 && (await page.evaluate(() => document.documentElement.lang)) === l, `${vp} 404 in ${l}`);
   }
   // cambio lingua: stessa pagina, dominio giusto, la lista segue
   await page.goto(apri("it", "/prodotti"), { waitUntil: "load" });

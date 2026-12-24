@@ -65,6 +65,13 @@ const esito = (u) => {
   if (!visti.has(u)) visti.set(u, chiedi(u).then(({ stato, verso, testo }) => ({ stato, verso, html: /^<!DOCTYPE html/i.test(testo), lang: testo.match(/<html lang="([^"]+)"/)?.[1] ?? "" })));
   return visti.get(u);
 };
+/** Percorso mandato così com'è, senza le correzioni di new URL. */
+const grezza = (origine, path) =>
+  new Promise((ok, ko) => {
+    http.request({ host: "127.0.0.1", port: PORTE[0], path, headers: { Host: new URL(origine).host } }, (r) => {
+      r.resume().on("end", () => ok({ stato: r.statusCode, verso: r.headers.location ? new URL(r.headers.location, origine).toString() : null }));
+    }).on("error", ko).end();
+  });
 const gruppo = async (lista, fai, n = 8 * PORTE.length) => {
   let i = 0;
   await Promise.all(Array.from({ length: n }, async () => { while (i < lista.length) await fai(lista[i++]); }));
@@ -186,11 +193,17 @@ if (PARTE === "doppioni") await gruppo(ital.flatMap((p) => [DOMINI.com + p, `${D
   if (r.stato === 200 && r.lang === "it") { itaSulCom++; no(u, "pagina italiana con 200 sul .com"); }
 });
 if (PARTE === "doppioni") {
-// 404: lingua del dominio
-for (const [u, l] of [[`${DOMINI.it}/non-esiste`, "it"], [`${DOMINI.com}/non-esiste`, "en"], [`${DOMINI.com}/de/non-esiste`, "de"], [`${DOMINI.com}/seo/it/sitemap`, "en"]]) {
+// 404 vere (la lingua della pagina si compone nel browser: la guarda prova-domini-browser.mjs)
+for (const u of [`${DOMINI.it}/non-esiste`, `${DOMINI.com}/non-esiste`, `${DOMINI.com}/de/non-esiste`, `${DOMINI.com}/seo/it/sitemap`]) {
   const r = await chiedi(u);
-  if (r.stato !== 404 || lingua(r.testo) !== l) no(u, `404 attesa in ${l}: ${r.stato} ${lingua(r.testo)}`);
+  if (r.stato !== 404) no(u, `404 attesa: ${r.stato}`);
 }
+// nessun indirizzo costruito ad arte porta fuori dai due domini
+for (const p of ["//evil.example", "/en//evil.example", "/it//evil.example/", "/en/\\evil.example", "/en/%5Cevil.example", "/en/%2F%2Fevil.example", "/en/@evil.example", "/prodotti//evil.example"])
+  for (const s of SITI) {
+    const r = await grezza(DOMINI[s], p);
+    if (r.verso && !SITI.some((x) => new URL(r.verso).origin === DOMINI[x])) no(DOMINI[s] + p, `porta fuori: ${r.verso}`);
+  }
 const q = await chiedi(`${DOMINI.com}/prodotti?utm_source=prova`);
 if (q.verso !== `${DOMINI.it}/prodotti?utm_source=prova`) no("query", q.verso);
 }

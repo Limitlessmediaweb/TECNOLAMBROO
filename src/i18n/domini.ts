@@ -55,9 +55,11 @@ export function casaDi(host: string): Casa {
 
 /** Origine a cui mandare chi passa all'altro dominio, restando nell'ambiente in cui si trova (vero, PC o anteprima). */
 export function destinazione(casa: Casa, richiesta: { protocol: string; host: string }, sito: Sito, percorso: string, search = ""): URL {
-  if (casa.tipo === "vero") return new URL(percorso + search, DOMINI[sito]);
-  if (casa.tipo === "locale") return new URL(percorso + search, `${richiesta.protocol}//${sito}.localhost${richiesta.host.match(/:\d+$/)?.[0] ?? ""}`);
-  const url = new URL(percorso + search, `${richiesta.protocol}//${richiesta.host}`);
-  url.searchParams.set(PARAMETRO_ANTEPRIMA, sito);
+  const porta = richiesta.host.match(/:\d+$/)?.[0] ?? "";
+  const url = new URL(casa.tipo === "vero" ? DOMINI[sito] : casa.tipo === "locale" ? `${richiesta.protocol}//${sito}.localhost${porta}` : `${richiesta.protocol}//${richiesta.host}`);
+  // percorso assegnato a parte: qualunque cosa contenga, il dominio resta quello scelto qui sopra
+  url.pathname = percorso;
+  url.search = search;
+  if (casa.tipo === "anteprima") url.searchParams.set(PARAMETRO_ANTEPRIMA, sito);
   return url;
 }
