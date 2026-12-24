@@ -1,5 +1,7 @@
 # Pubblicare tecnolambro.it (≈ 10 minuti + attesa DNS)
 
+> **Dal 24/12/2026 i domini sono due** (.it italiano, .com estero): vedi [due-domini.md](docs/due-domini.md). Le parti di questo documento su `NEXT_PUBLIC_SITE_URL`, `CANONICAL_REDIRECT`, `REDIRECT_HOSTS` e sul .com che rimanda al .it sono superate.
+
 Preparato il 30/10/2026. Progetto Vercel: **`tecnolambroooo`** (team limitlessmediaweb), repository GitHub **`TECNOLAMBROO`** (remote `nuovo` nel PC).
 Oggi tecnolambro.it mostra "Sito in costruzione" di Aruba (IP `31.11.36.13`).
 

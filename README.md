@@ -34,8 +34,6 @@ Script utili:
 
 | Variabile | Default | Note |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://tecnolambro.it` | canonical, hreflang, sitemap, Open Graph |
-| `CANONICAL_REDIRECT`, `REDIRECT_HOSTS` | vuote | al lancio: redirect 308 da www e da *.vercel.app al dominio (vedi [docs/messa-online.md](docs/messa-online.md)) |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | `false` | `false` = `noindex` globale + robots.txt `Disallow: /`. **Mettere a `true` solo al lancio.** |
 | `NEXT_PUBLIC_NEW_LOCALES_NOINDEX` | `true` | ES, ZH, DE in noindex e fuori dalla sitemap finché le traduzioni non sono riviste |
 | `NEXT_PUBLIC_DEMO` | `false` | `true` = badge "Versione demo" e segnaposto gialli ("manca: …", `[DA COMPLETARE]`), solo nelle anteprime. **Se manca vale `false`, e nel deploy di produzione Vercel è sempre spenta** (next.config.ts → `TL_DEMO`) |
@@ -283,7 +281,7 @@ L'elenco aggiornato è in [src/data/todo.ts](src/data/todo.ts) e, per i blocchi 
 - **Logo nel footer**: il PNG ha lo sfondo bianco, quindi sta su una targhetta chiara (`--c-plate`) leggibile in entrambi i temi.
 - **Tipografia.** Archivo variabile con asse `wdth` (122-125% per i titoli, 62% per gli accenti), IBM Plex Sans per il testo, IBM Plex Mono con cifre tabulari per i dati. Scala fluida con `clamp()` in `@theme`.
 - **Raggi.** Tutto squadrato (2 px, stile disegno tecnico), solo i bottoni a pillola.
-- **i18n.** next-intl con `localePrefix: "as-needed"` (italiano su `/`, inglese su `/en`), slug tradotti (`/prodotti/rigida` ↔ `/en/products/rigid`), nessun redirect automatico in base alla lingua del browser (URL stabili per SEO). Gli `hreflang` li generiamo noi da `NEXT_PUBLIC_SITE_URL` (`alternateLinks: false` nel proxy).
+- **i18n.** next-intl con `localePrefix: "as-needed"` (italiano su tecnolambro.it, inglese e altre lingue su tecnolambro.com: [docs/due-domini.md](docs/due-domini.md)), slug tradotti (`/prodotti/rigida` ↔ `/products/rigid`), nessun redirect automatico in base alla lingua del browser (URL stabili per SEO). Gli `hreflang` li generiamo noi da `src/i18n/domini.ts` (`alternateLinks: false` nel proxy).
 - **`cacheComponents` disattivato.** Next 16 lo propone di default; per un sito vetrina statico il rendering statico classico con `setRequestLocale` + `generateStaticParams` è più semplice e robusto con next-intl.
 - **GSAP in differita.** GSAP 3.15 include gratis tutti i plugin (SplitText, ScrambleText, DrawSVG, MorphSVG, Flip); usiamo ScrollTrigger, SplitText, ScrambleText e DrawSVG. Per non appesantire il primo caricamento GSAP e Lenis si caricano con `import()` dinamico ([lib/motion.ts](src/lib/motion.ts)). Al posto di `useGSAP` di `@gsap/react` c'è `useLazyGSAP`: stessa semantica (tutto in un `gsap.context`, cleanup con `ctx.revert()`), più due cose: il setup parte solo quando la sezione arriva a una schermata dal viewport, e un solo `ScrollTrigger.refresh()` con debounce. `@gsap/react` resta installato, ma il hook non viene più importato.
 - **Animazioni.** Si animano solo `transform` e opacità (opacità solo nell'intro e nelle transizioni), mai il testo sbiadito in attesa dello scroll. `gsap.matchMedia()` gestisce mobile/desktop e `prefers-reduced-motion`. Con reduced motion: nessuna intro animata (dissolvenza di 300 ms), canvas fermo, niente pin/scrub, Lenis spento. Marquee e campo TE10 hanno un bottone pausa (WCAG 2.2.2).

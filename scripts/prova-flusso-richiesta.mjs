@@ -2,7 +2,7 @@
 /**
  * Prova del flusso «pezzi → I tuoi dati» di «La tua richiesta» (23/12/2026), a 1440 e 390 px.
  * Avvio del sito:  QUOTE_TEST_MODE=1 npx next start --port 3311   (nessuna email vera)
- * Poi:             BASE=http://localhost:3311 node scripts/prova-flusso-richiesta.mjs
+ * Poi:             BASE=http://it.localhost:3311 BASE_COM=http://com.localhost:3311 node scripts/prova-flusso-richiesta.mjs
  *
  * Per ogni larghezza:
  *  A. dal configuratore, «Continua» porta a …/shop/richiesta#dati: passo 2 aperto, riepilogo dei pezzi sopra,
@@ -21,7 +21,9 @@ import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 
-const BASE = process.env.BASE ?? "http://localhost:3311";
+const BASE = process.env.BASE ?? "http://it.localhost:3311";
+/** Le lingue estere stanno sull'altro dominio (docs/due-domini.md). */
+const BASE_COM = process.env.BASE_COM ?? "http://com.localhost:3311";
 // Sul sito vero (LIVE=1) l'invio parte davvero: UNA volta sola (a 1440 px), con «TEST LIMITLESS – ignorare»
 // in azienda, nome e note. A 390 px l'invio viene saltato. EMAIL = dove arriva la conferma al cliente.
 const LIVE = process.env.LIVE === "1";
@@ -43,10 +45,10 @@ const check = (cond, msg) => {
 
 const LINGUE = {
   it: { home: "/", req: "/shop/richiesta", dati: "I tuoi dati", continua: "Continua: i tuoi dati", errore: "Inserisci il nome dell’azienda.", modifica: "Modifica" },
-  en: { home: "/en", req: "/en/shop/request", dati: "Your details", continua: "Continue: your details", errore: "Enter the company name.", modifica: "Edit" },
+  en: { home: "/", req: "/shop/request", dati: "Your details", continua: "Continue: your details", errore: "Enter the company name.", modifica: "Edit" },
   de: { home: "/de", req: "/de/shop/anfrage", dati: "Ihre Daten", continua: "Weiter: Ihre Daten", errore: "Geben Sie den Firmennamen ein.", modifica: "Ändern" },
   es: { home: "/es", req: "/es/shop/solicitud", dati: "Sus datos", continua: "Continuar: sus datos", errore: "Introduzca el nombre de la empresa.", modifica: "Modificar" },
-  zh: { home: "/zh", req: "/zh/shop/richiesta", dati: "您的信息", continua: "下一步：您的信息", errore: "请输入公司名称。", modifica: "修改" },
+  zh: { home: "/zh", req: "/zh/shop/request", dati: "您的信息", continua: "下一步：您的信息", errore: "请输入公司名称。", modifica: "修改" },
 };
 const PEZZO = [{ id: "prova-1", kind: "configured", code: "CURVA-H · WR-90 · 90°", detail: "Curva piano H · WR-90", qty: 1, notes: "" }];
 
@@ -55,7 +57,8 @@ const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--ena
 for (const vp of [
   { nome: "1440", width: 1440, height: 900, mobile: false },
   { nome: "390", width: 390, height: 844, mobile: true },
-]) {
+  // VP=1440 o VP=390: una larghezza sola, per lanciarle insieme in due processi
+].filter((v) => !process.env.VP || process.env.VP === v.nome)) {
   console.log(`\n===== ${vp.nome} px =====`);
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.mobile, hasTouch: vp.mobile, deviceScaleFactor: vp.mobile ? 2 : 1 });
   await ctx.addInitScript(() => localStorage.setItem("tl-consent", JSON.stringify({ v: 1, stats: false, at: new Date().toISOString() })));
@@ -188,8 +191,8 @@ for (const vp of [
     /* ---------------------------------------------------------------- H */
     console.log("H. Le 5 lingue");
     for (const [l, d] of Object.entries(LINGUE)) {
-      await semina(PEZZO);
-      await page.goto(`${BASE}${d.req}`, { waitUntil: "load" });
+      await page.goto(`${d === LINGUE.it ? BASE : BASE_COM}${d.req}`, { waitUntil: "load" });
+      await semina(PEZZO); // la lista sta nel browser, separata per dominio
       await page.reload({ waitUntil: "load" });
       await page.waitForSelector("[data-request-item]");
       const pulsante = ((await continua().textContent()) ?? "").trim();
@@ -218,7 +221,7 @@ for (const vp of [
     /* ---------------------------------------------------------------- home */
     console.log("Home: una sola sezione del configuratore");
     for (const [l, d] of Object.entries(LINGUE)) {
-      await page.goto(`${BASE}${d.home}`, { waitUntil: "load" });
+      await page.goto(`${d === LINGUE.it ? BASE : BASE_COM}${d.home}`, { waitUntil: "load" });
       const r = await page.evaluate(() => ({
         vecchia: document.querySelectorAll(".hv-config, #hv-config").length,
         nuova: document.querySelectorAll(".hw-onda").length,

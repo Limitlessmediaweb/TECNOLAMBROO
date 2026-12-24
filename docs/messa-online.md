@@ -1,5 +1,7 @@
 # Messa online: tecnolambro.it su Vercel
 
+> **Dal 24/12/2026 i domini sono due** (.it italiano, .com estero): vedi [due-domini.md](due-domini.md). Le parti di questo documento su `NEXT_PUBLIC_SITE_URL`, `CANONICAL_REDIRECT`, `REDIRECT_HOSTS` e sul .com che rimanda al .it sono superate.
+
 Promemoria per il giorno del lancio. **Non farlo prima** che il titolare abbia approvato testi e traduzioni.
 
 ## 1. Collegare il dominio su Vercel

@@ -5,16 +5,21 @@
  * og:locale(:alternate), robots, JSON-LD (sintassi, campi vuoti, niente price), un solo H1, salti di livello
  * nei titoli, immagini senza alt, testi ripetuti («Passa sopra per il 3D»), link «Configura» senza nome.
  *
- * Uso: BASE_URL=http://localhost:3000 node scripts/seo-audit.mjs [--tutte] [--json=file]
+ * Uso: BASE_URL=http://localhost:3000 DOMINIO=it node scripts/seo-audit.mjs [--tutte] [--json=file]
  *   senza --tutte controlla un campione (tutte le pagine statiche e le famiglie, 3 WR e 3 flange per lingua).
  */
 import { writeFileSync } from "node:fs";
 
 const BASE = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-const SITE = (process.env.SITE_URL ?? "https://tecnolambro.it").replace(/\/$/, "");
+// un dominio per volta: DOMINIO=it (italiano, tecnolambro.it) o DOMINIO=com (inglese, es, zh, de)
+const DOMINIO = process.env.DOMINIO === "com" ? "com" : "it";
+const SITE = `https://tecnolambro.${DOMINIO}`;
+const RADICE = DOMINIO === "com" ? "en" : "it";
+/** Su localhost e sulle anteprime il dominio si sceglie con questo cookie (src/i18n/domini.ts). */
+const OPZIONI = { headers: { cookie: `tl-anteprima-dominio=${DOMINIO}` } };
 const TUTTE = process.argv.includes("--tutte");
 const JSON_OUT = process.argv.find((a) => a.startsWith("--json="))?.slice(7);
-const HREFLANG = ["it", "en", "es", "zh-Hans", "de", "x-default"];
+const HREFLANG = ["it-IT", "en", "es", "zh-Hans", "de", "x-default"];
 const OG = ["it_IT", "en_GB", "es_ES", "zh_CN", "de_DE"];
 
 const decode = (s) =>
@@ -29,14 +34,14 @@ const attr = (tag, name) => {
   return m ? decode(m[1]) : null;
 };
 
-const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
+const sitemap = await (await fetch(`${BASE}/sitemap.xml`, OPZIONI)).text();
 let urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE, "") || "/");
 if (!TUTTE) {
   const conta = new Map();
   urls = urls.filter((u) => {
     const tipo = /\/(guida-flessibile|flexible-waveguide|guia-de-ondas-flexible|flexibler-hohlleiter)\//.test(u) ? "wr" : /\/(flange|flanges|bridas|flansche)\/./.test(u) ? "fl" : null;
     if (!tipo) return true;
-    const lingua = u.match(/^\/(en|es|zh|de)\//)?.[1] ?? "it";
+    const lingua = u.match(/^\/(en|es|zh|de)\//)?.[1] ?? RADICE;
     const k = `${tipo}-${lingua}`;
     conta.set(k, (conta.get(k) ?? 0) + 1);
     return conta.get(k) <= 3;
@@ -68,7 +73,7 @@ function controllaLd(url, obj, percorso = "") {
 }
 
 for (const url of urls) {
-  const res = await fetch(BASE + url);
+  const res = await fetch(BASE + url, OPZIONI);
   const html = await res.text();
   if (res.status !== 200) {
     segnala(url, "status", res.status);
@@ -76,7 +81,7 @@ for (const url of urls) {
   }
   const head = html.split("</head>")[0];
   const lang = attr(html.match(/<html[^>]*>/)[0], "lang");
-  const lingua = url.match(/^\/(en|es|zh|de)(\/|$)/)?.[1] ?? "it";
+  const lingua = url.match(/^\/(en|es|zh|de)(\/|$)/)?.[1] ?? RADICE;
   const atteso = lingua === "zh" ? "zh-Hans" : lingua;
   if (lang !== atteso) segnala(url, "lang", `${lang} ≠ ${atteso}`);
 

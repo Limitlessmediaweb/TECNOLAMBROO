@@ -109,7 +109,7 @@ function picture(partType, alt) {
 /** Note in fondo alla scheda: validità dei dati elettrici (se ci sono) e frase sulle quote. */
 const notes = (t, electrical) => `${electrical ? `<p class="note">${esc(t("tables.stdNote"))}</p>` : ""}<p class="note">${esc(t("common.quoteNota"))}</p>`;
 
-const absolute = (href, locale) => `${D.ENV.siteUrl}${D.getPathname({ href, locale })}`;
+const absolute = (href, locale) => `${D.originDi(locale)}${D.getPathname({ href, locale })}`;
 
 async function wrSheet(locale, t, size) {
   const n = (v, d = 0) => (v == null ? "—" : D.num(v, locale, d, d));
